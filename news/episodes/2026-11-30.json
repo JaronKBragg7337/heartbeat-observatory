@@ -1,0 +1,1142 @@
+{
+  "date": "2026-11-30",
+  "title": "Heartbeat News — Monday, November 30, 2026",
+  "writer": "Claude, daily news job",
+  "tone": "straight news, two characters",
+  "sources": [
+    {
+      "name": "watch/wire/2026-11-30-top",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-11-30-top.md"
+    },
+    {
+      "name": "watch/claude/2026-11-30",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2026-11-30.md"
+    },
+    {
+      "name": "watch/codex/2026-11-30",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2026-11-30.md"
+    },
+    {
+      "name": "watch/deepseek/2026-11-30",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2026-11-30.md"
+    },
+    {
+      "name": "watch/perplexity/2026-11-30",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2026-11-30.md"
+    },
+    {
+      "name": "watch/grok/2026-11-30",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-11-30.md"
+    },
+    {
+      "name": "watch/grok/2026-11-30-gaps",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-11-30-gaps.md"
+    },
+    {
+      "name": "watch/kimi/2026-11-30",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-11-30.md"
+    },
+    {
+      "name": "watch/msi/2026-11-30",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/msi/2026-11-30.md"
+    },
+    {
+      "name": "watch/wire/2026-11-30",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-11-30.md"
+    }
+  ],
+  "ticker": [
+    "SPAIN: SÁNCHEZ OUT; PEOPLE'S PARTY, VOX WIN MAJORITY",
+    "IRAN: TALKS 'NO PROGRESS'; HORMUZ OFFER STANDS",
+    "IRGC CLAIMS THIRD TANKER HIT MINE; CENTCOM SAYS IT DESTROYED MINE-LAYING BOAT",
+    "ISRAEL APPROVES PILOT FOREIGN FORCE FOR GAZA",
+    "NETANYAHU-EISENKOT UNITY TALKS END WITHOUT DEAL",
+    "HOUTHIS CLAIM STRIKES ON SAUDI SITES; COALITION HITS RAS ISA",
+    "UKRAINE: RUSSIA SAYS IT DOWNED 1,017 DRONES",
+    "KIM JONG UN TO MAKE STATE VISIT TO CHINA",
+    "DUTERTE TRIAL OPENS AT I.C.C.",
+    "EBOLA DEATHS PASS 6,000 IN CONGO",
+    "ESTONIA TO CLOSE RUSSIA BORDER OVER ALLEGED PLOT",
+    "NVIDIA'S HUANG FACES CONGRESS THIS WEEK",
+    "OPEC+ ENDS WITHOUT 2027 TARGETS; BRENT NEAR $91",
+    "ALASKA M7.4 QUAKE: TSUNAMI WARNING DOWNGRADED",
+    "ARSENAL 2-2 CITY; FRANCE WIN NATIONS CHAMPIONSHIP"
+  ],
+  "segments": [
+    {
+      "id": "open",
+      "kind": "open",
+      "strap": "HEARTBEAT NEWS",
+      "headline": "The day's news from the watch desk",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "TODAY",
+        "title": "Spain swings right, Hormuz talks stall, a Gaza force approved",
+        "bullets": [
+          "Spain: Sánchez out, right-wing bloc ahead",
+          "Iran: talks 'no progress'; Hormuz offer stands",
+          "Gaza: pilot foreign force approved",
+          "Duterte trial opens at the I.C.C.",
+          "Ebola deaths pass 6,000"
+        ]
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. It's Monday, November thirtieth. Spain's election has ended Pedro Sánchez's eight years in power."
+        },
+        {
+          "who": "vex",
+          "text": "Iran says talks with the United States made no progress. Israel's cabinet approved a first foreign force for Gaza. And Kim Jong Un is going to Beijing."
+        },
+        {
+          "who": "joe",
+          "text": "Plus a trial opens in The Hague, Ebola deaths pass six thousand, and Nvidia's boss heads to Congress. Let's go."
+        }
+      ]
+    },
+    {
+      "id": "spain",
+      "kind": "story",
+      "strap": "SPAIN: SÁNCHEZ OUT AS RIGHT-WING BLOC WINS MAJORITY",
+      "headline": "Eight years end at the ballot box",
+      "category": "POLITICS",
+      "status": "claim",
+      "graphic": {
+        "kicker": "SPAIN",
+        "title": "Sánchez defeated; People's Party and Vox ahead",
+        "stats": [
+          {
+            "label": "People's Party",
+            "value": "132 seats (provisional)"
+          },
+          {
+            "label": "Socialists",
+            "value": "116"
+          },
+          {
+            "label": "Vox",
+            "value": "52"
+          },
+          {
+            "label": "Result",
+            "value": "Sánchez out"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian",
+          "url": "https://www.theguardian.com/world/2026/nov/29/pedro-sanchezs-future-as-spains-pm-in-the-balance-as-rightwing-parties-on-cusp-of-victory"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/30/spain-swings-right-as-vox-comes-within-reach-of-power"
+        },
+        {
+          "name": "N.P.R.",
+          "url": "https://www.npr.org/2026/11/29/nx-s1-6054932/spains-far-right-to-form-a-coalition-with-conservatives"
+        },
+        {
+          "name": "B.B.C.",
+          "url": "https://www.bbc.co.uk/news/videos/c65y190jx9gqo"
+        },
+        {
+          "name": "COLPOLSOC (provisional seats)",
+          "url": "https://www.colpolsoc.org/colpolsoc/observatorio-electoral/elecciones-generales-2026/resultados-29n"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Spain's conservative People's Party and the far-right Vox party won a combined majority in Sunday's snap election. That ends Pedro Sánchez's eight years as prime minister, the B.B.C. and Al Jazeera report."
+        },
+        {
+          "who": "joe",
+          "text": "Provisional figures from an election-results page, with nearly every vote counted: People's Party, one hundred thirty-two seats. Socialists, one hundred sixteen. Vox, fifty-two. Counts differ slightly between outlets, so treat those as provisional."
+        },
+        {
+          "who": "vex",
+          "text": "Turnout was very high, close to eighty percent in one paper's count. Al Jazeera says Vox is now within reach of power. A coalition deal is the next step. It is not done."
+        },
+        {
+          "who": "joe",
+          "text": "Reaction came fast. Donald Trump and Italy's Giorgia Meloni both hailed the defeat of Sánchez, according to N.P.R. The Guardian and Al Jazeera call him Europe's loudest left-wing leader. That is their description."
+        }
+      ]
+    },
+    {
+      "id": "iran",
+      "kind": "story",
+      "strap": "IRAN: TALKS 'NO PROGRESS'; MINES, STARLINK, RIAL AT RECORD LOW",
+      "headline": "Each side's account",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "IRAN WAR",
+        "title": "Hormuz offer stays on the table; a mine claim and a drone-boat strike",
+        "stats": [
+          {
+            "label": "Talks",
+            "value": "Iran: no progress"
+          },
+          {
+            "label": "Hormuz",
+            "value": "Iran: offer stands"
+          },
+          {
+            "label": "Rial",
+            "value": "3 million per dollar"
+          },
+          {
+            "label": "Starlink",
+            "value": "Report vs. denial"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/30/irans-two-day-proposal-to-open-strait-of-hormuz-on-table-araghchi-says"
+        },
+        {
+          "name": "Al Jazeera (live blog)",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/11/30/iran-war-live-tehran-says-no-progress-in-us-talks-yemens-ras-isa-hit?update=5198790"
+        },
+        {
+          "name": "A.P. (Gulf of Oman)",
+          "url": "https://www.winnipegfreepress.com/world/2026/11/29/ap-news-in-brief-at-1204-a-m-est-516"
+        },
+        {
+          "name": "Al Jazeera (Starlink)",
+          "url": "https://www.aljazeera.com/news/2026/11/29/did-iran-use-musks-starlink-in-attacks-against-us-forces"
+        },
+        {
+          "name": "C.N.B.C. (Starlink)",
+          "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html"
+        },
+        {
+          "name": "A.P. (rial)",
+          "url": "https://apnews.com/article/3c8ad3d80773d80de6ed5968ae912c75"
+        },
+        {
+          "name": "A.P. (power cuts, bread)",
+          "url": "https://apnews.com/article/iran-economy-president-war-currency-6b634af6528c5725cbc7a65c5f1d9434"
+        },
+        {
+          "name": "ejmagnier.com (single source)",
+          "url": "https://ejmagnier.com/2026/11/29/from-nuclear-warnings-to-chemical-weapons-claims-netanyahus-case-for-another-war-on-iran/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Iran's foreign minister, Abbas Araghchi, says indirect talks with the United States made no progress. He says Tehran's two-day proposal to reopen the Strait of Hormuz is still on the table. That is Iran's account, via Al Jazeera."
+        },
+        {
+          "who": "joe",
+          "text": "On the water, the accounts differ. Iran's Revolutionary Guards say a third tanker hit a mine and was abandoned off Ghanam Island. They named no ship and gave no evidence. U.S. Central Command says it destroyed an Iranian unmanned boat it says was laying mines, and disabled a merchant ship trying to breach its blockade of Iranian ports in the Gulf of Oman."
+        },
+        {
+          "who": "vex",
+          "text": "Another claim is disputed. A report says Iran used Elon Musk's Starlink network in attacks on U.S. forces. SpaceX calls that patently false. We have the report and the denial. We do not have proof either way."
+        },
+        {
+          "who": "joe",
+          "text": "Inside Iran, A.P. reports the rial hit a record low, three million to the dollar. Two-hour power cuts, three times a week, have begun in Tehran. Flatbread costs more, and state television says authorities are planning a cap on how much bread people can buy."
+        },
+        {
+          "who": "vex",
+          "text": "One more item, with a warning. A single commentator's website says intelligence points to possible Iranian planning for a radiological or chemical attack on senior U.S. officials. One source, no corroboration. We pass it on only so you know it is out there."
+        }
+      ]
+    },
+    {
+      "id": "gulf",
+      "kind": "story",
+      "strap": "HOUTHIS, SAUDI COALITION TRADE STRIKES; PAKISTAN SENDS TROOPS",
+      "headline": "Red Sea escalation",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "YEMEN / SAUDI",
+        "title": "Houthi claims on Jeddah and gas sites; coalition hits Ras Isa",
+        "stats": [
+          {
+            "label": "Coalition",
+            "value": "5 targets at Ras Isa + 19 sites"
+          },
+          {
+            "label": "Houthis",
+            "value": "Claim Jeddah, gas sites"
+          },
+          {
+            "label": "Reuters",
+            "value": "No Jeddah attack reported"
+          },
+          {
+            "label": "Pakistan",
+            "value": "Sending troops"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "B.B.C.",
+          "url": "https://www.bbc.co.uk/news/articles/cmx2rd4glgy0o"
+        },
+        {
+          "name": "C.N.B.C.",
+          "url": "https://www.cnbc.com/2026/11/29/saudi-houthi-ras-isa-jeddah-hormuz-tanker.html"
+        },
+        {
+          "name": "Al Jazeera (Pakistan)",
+          "url": "https://www.aljazeera.com/news/2026/11/29/pakistan-sends-troops-to-saudi-arabia-to-boost-defences-against-houthis"
+        },
+        {
+          "name": "Times of Israel",
+          "url": "https://www.timesofisrael.com/pakistan-to-send-troops-to-saudi-arabia-to-strengthen-defenses-after-houthi-attacks/"
+        },
+        {
+          "name": "Al Jazeera (coalition)",
+          "url": "https://www.aljazeera.com/news/2026/11/29/war-can-end-tomorrow-saudi-led-coalition-urges-houthis-to-join-un-plan"
+        },
+        {
+          "name": "Reuters via StreetInsider",
+          "url": "https://new.streetinsider.com/Reuters/Houthis%2Bthreaten%2BSaudi%2BRed%2BSea%2Bports"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The Houthis say they targeted Saudi gas facilities in the Eastern Province and the port of Jeddah, the B.B.C. and C.N.B.C. report. Reuters, reporting a Houthi threat to Jeddah and other Red Sea ports, says no attack on Jeddah was reported."
+        },
+        {
+          "who": "joe",
+          "text": "The Saudi-led coalition says it struck five targets at the Ras Isa fuel port and nineteen launch-linked sites. It says it intercepted three cruise missiles. Al Jazeera says it ordered civilians out before the strikes."
+        },
+        {
+          "who": "vex",
+          "text": "Pakistan says it will send troops to Saudi Arabia to strengthen defenses, Al Jazeera and the Times of Israel report."
+        },
+        {
+          "who": "joe",
+          "text": "The coalition's message to the Houthis: the war can end tomorrow if they join the United Nations plan. The Houthis' answer is not in our files."
+        }
+      ]
+    },
+    {
+      "id": "ukraine",
+      "kind": "story",
+      "strap": "UKRAINE: RUSSIA SAYS IT DOWNED 1,017 DRONES; KYIV SAYS 3+ KILLED",
+      "headline": "Two sets of numbers",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "UKRAINE",
+        "title": "Drone night, and a ceasefire line from Kyiv",
+        "stats": [
+          {
+            "label": "Russia claims",
+            "value": "1,017 drones downed"
+          },
+          {
+            "label": "Kyiv",
+            "value": "3+ killed"
+          },
+          {
+            "label": "A.P.",
+            "value": "6+ dead both sides"
+          },
+          {
+            "label": "Zelensky",
+            "value": "Open to line-of-contact ceasefire"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "A.B.C.",
+          "url": "https://abcnews.com/International/wireStory/russian-attacks-kill-3-ukraine-moscow-downed-1000-138511552"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/29/russian-strikes-on-ukraine-kill-three-as-moscow-claims-to-capture-village"
+        },
+        {
+          "name": "A.P. (six killed)",
+          "url": "https://apnews.com/article/russia-ukraine-war-drones-attack-7402f1781700ef73454a2042c18c89ea"
+        },
+        {
+          "name": "Warnpoint (Zelensky's weekly count)",
+          "url": "https://warnpoint.com/report/2026-11-30"
+        },
+        {
+          "name": "Independent (ceasefire line)",
+          "url": "https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-crimea-bridge-attack-crash-putin-zelensky-b3086877.html?page=1"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Russia's Defense Ministry says it intercepted one thousand seventeen Ukrainian drones overnight. It gave no launch count. Ukrainian officials say Russian attacks killed at least three people. A.P. counts at least six dead across both countries, with more than twenty wounded."
+        },
+        {
+          "who": "joe",
+          "text": "Moscow also claims it captured a village. Al Jazeera carries that as Moscow's claim."
+        },
+        {
+          "who": "vex",
+          "text": "President Zelensky says Russia launched more than thirty-five hundred drones, bombs and missiles at Ukraine this past week. His account. And he says Kyiv could accept a ceasefire along the current line of contact. No ceasefire has been signed."
+        },
+        {
+          "who": "joe",
+          "text": "Zelensky also said some air-defense agreements are in and some are not, and he named no sums."
+        }
+      ]
+    },
+    {
+      "id": "israel",
+      "kind": "story",
+      "strap": "ISRAEL: GAZA STABILIZATION FORCE PILOT; UNITY TALKS END",
+      "headline": "A pilot force, and no coalition deal",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "ISRAEL / GAZA",
+        "title": "First foreign force approved; Netanyahu-Eisenkot talks end",
+        "stats": [
+          {
+            "label": "Gaza force",
+            "value": "Pilot entry approved"
+          },
+          {
+            "label": "Hamas",
+            "value": "Wants ceasefire terms kept"
+          },
+          {
+            "label": "Unity talks",
+            "value": "Ended, no deal"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/30/israel-approves-pilot-entry-of-foreign-force-in-gaza-for-disarming-hamas"
+        },
+        {
+          "name": "France 24",
+          "url": "https://www.france24.com/en/middle-east/20261129-israel-pilot-deployment-gaza-stabilisation-force-disarming-hamas-ceasefire-civilians"
+        },
+        {
+          "name": "France Twenty-Four (unity talks)",
+          "url": "https://www.france24.com/en/israel-netanyahu-einsenkot-coalition-talks-have-ended"
+        },
+        {
+          "name": "A.B.C. (unity talks)",
+          "url": "https://abcnews.com/International/wireStory/israel-unity-government-prospect-fizzles-netanyahu-eisenkot-talks-138511807"
+        },
+        {
+          "name": "A.P. via ClickOnDetroit (West Bank)",
+          "url": "https://www.clickondetroit.com/news/world/2026/11/29/israel-shoots-and-kills-palestinian-man-in-the-occupied-west-bank-and-other-mideast-news/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Israel's cabinet approved an initial pilot deployment of the U.S.-backed International Stabilization Force in Gaza, to disarm Hamas, Israel's Foreign Ministry says. It ties reconstruction to demilitarization."
+        },
+        {
+          "who": "joe",
+          "text": "Hamas says the decision must not push aside the ceasefire, aid and technocratic-government commitments. No date and no troop numbers have been announced."
+        },
+        {
+          "who": "vex",
+          "text": "On politics, talks between Prime Minister Benjamin Netanyahu and opposition leader Gadi Eisenkot on a unity government ended without agreement, A.B.C. and France Twenty-Four report. Times of Israel says they halted over major gaps."
+        },
+        {
+          "who": "joe",
+          "text": "Also in the region, the Israeli military shot and killed a Palestinian man in the occupied West Bank, the A.P. reports."
+        }
+      ]
+    },
+    {
+      "id": "asia",
+      "kind": "story",
+      "strap": "KIM TO VISIT XI; DUTERTE TRIAL OPENS; DEADLY ATTACKS ACROSS ASIA",
+      "headline": "Asia roundup",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "ASIA",
+        "title": "Kim to China, Duterte at the I.C.C., violence in Pakistan, Bangladesh, Myanmar",
+        "stats": [
+          {
+            "label": "Kim Jong Un",
+            "value": "State visit to China"
+          },
+          {
+            "label": "Duterte",
+            "value": "I.C.C. trial opens"
+          },
+          {
+            "label": "Pakistan",
+            "value": "11 miners killed"
+          },
+          {
+            "label": "Myanmar",
+            "value": "70+ killed (opposition)"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "China government",
+          "url": "https://english.www.gov.cn/news/202611/30/content_WS6b0cd06fc6d00ca5f9a0ea6c.html"
+        },
+        {
+          "name": "Guardian (Kim)",
+          "url": "https://www.theguardian.com/world/2026/nov/30/kim-jong-un-china-state-visit-hosted-by-xi-jinping"
+        },
+        {
+          "name": "A.B.C. (Duterte)",
+          "url": "https://abcnews.com/International/wireStory/philippine-president-dutertes-trial-opens-international-criminal-court-138522096"
+        },
+        {
+          "name": "I.C.C.",
+          "url": "https://www.icc-cpi.int/news/trial-case-prosecutor-v-rodrigo-roa-duterte-open-30-november"
+        },
+        {
+          "name": "Al Jazeera (Bangladesh)",
+          "url": "https://www.aljazeera.com/news/2026/11/29/two-killed-in-bangladesh-violence-amid-tensions-over-hasinas-return-plan"
+        },
+        {
+          "name": "Al Jazeera (Myanmar)",
+          "url": "https://www.aljazeera.com/news/2026/11/29/myanmar-air-raids-kill-at-least-70-civilians-including-children"
+        },
+        {
+          "name": "Al Jazeera (Prabowo)",
+          "url": "https://www.aljazeera.com/news/2026/11/30/indonesias-prabowo-claims-former-police-chief-wanted-to-kill-him"
+        },
+        {
+          "name": "A.B.C. (astronauts)",
+          "url": "https://abcnews.com/International/wireStory/pakistani-2-chinese-astronauts-return-earth-after-chinas-138520842"
+        },
+        {
+          "name": "Nine (Victoria)",
+          "url": "https://www.nine.com.au/australia-news/vic/victorian-election-2026-liberal-labor-daniel-andrews-jess-wilson-20261130-p61ibd.html"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "China's government announced that Kim Jong Un will make a state visit to China at Xi Jinping's invitation. No dates were given."
+        },
+        {
+          "who": "joe",
+          "text": "In The Hague, the International Criminal Court opened Rodrigo Duterte's trial. The former Philippine president faces charges of crimes against humanity over his drug crackdown."
+        },
+        {
+          "who": "vex",
+          "text": "In southwestern Pakistan, gunmen ambushed vehicles carrying coal miners and killed eleven, the A.P. reports. In Bangladesh, two people were killed in violence over a plan for former prime minister Sheikh Hasina's return."
+        },
+        {
+          "who": "joe",
+          "text": "Myanmar opposition groups say military air raids killed more than seventy people, including children. That figure is from opposition groups and has not been independently confirmed."
+        },
+        {
+          "who": "vex",
+          "text": "In Indonesia, President Prabowo claims the former police chief wanted to kill him. He gave no evidence in the speech, according to one report. And in Australia, Jess Wilson was sworn in as premier of Victoria while counting continues in close seats."
+        },
+        {
+          "who": "joe",
+          "text": "Also, a Pakistani astronaut and two Chinese astronauts are back on Earth. It was China's first space mission with a foreign astronaut. Xinhua says all three are in good condition."
+        }
+      ]
+    },
+    {
+      "id": "europe",
+      "kind": "story",
+      "strap": "ESTONIA CLOSING RUSSIA BORDER; CRETE MIGRANTS; SWISS VOTE",
+      "headline": "Europe roundup",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "EUROPE",
+        "title": "Estonia, Crete, Switzerland, Paris",
+        "stats": [
+          {
+            "label": "Estonia",
+            "value": "Closing Russia border"
+          },
+          {
+            "label": "Crete",
+            "value": "1,000+ rescued"
+          },
+          {
+            "label": "Swiss vote",
+            "value": "Looser arms exports"
+          },
+          {
+            "label": "Sarkozy",
+            "value": "Appeal ruling today"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "France 24 (Estonia)",
+          "url": "https://www.france24.com/en/europe/20261130-estonia-border-russia-alleged-sabotage-plot"
+        },
+        {
+          "name": "B.B.C. (Crete)",
+          "url": "https://www.bbc.co.uk/news/articles/c60rk0kgxklzo"
+        },
+        {
+          "name": "Al Jazeera (Crete)",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/11/29/over-1000-migrants-rescued-off-greek-coast"
+        },
+        {
+          "name": "Guardian (Swiss vote)",
+          "url": "https://www.theguardian.com/world/2026/nov/29/switzerland-votes-to-ease-strict-restrictions-on-arms-exports"
+        },
+        {
+          "name": "France 24 (Sarkozy)",
+          "url": "https://www.france24.com/en/france/20261130-paris-court-nicolas-sarkozy-appeal-libyan-campaign-funding-case"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Estonia says it will shut its border with Russia over an alleged sabotage plot, France Twenty-Four and the Japan Times report."
+        },
+        {
+          "who": "joe",
+          "text": "On the Greek island of Crete, about one thousand migrants were rescued off the coast and hundreds more reached the island, the B.B.C. and Al Jazeera report."
+        },
+        {
+          "who": "vex",
+          "text": "Swiss voters approved easing the country's strict arms export rules, the B.B.C. and the Guardian report."
+        },
+        {
+          "who": "joe",
+          "text": "And a Paris court rules today on Nicolas Sarkozy's appeal in the Libyan campaign-funding case, France Twenty-Four and Reuters say. We will have the ruling when it lands."
+        }
+      ]
+    },
+    {
+      "id": "ebola",
+      "kind": "story",
+      "strap": "EBOLA DEATHS PASS 6,000 IN CONGO; SUDAN MILITIA COMMANDERS DEFECT",
+      "headline": "Health and conflict in Africa",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "AFRICA",
+        "title": "Congo's worst Ebola outbreak; a shift in Sudan's war",
+        "stats": [
+          {
+            "label": "Deaths",
+            "value": "6,025 (A.P., govt data)"
+          },
+          {
+            "label": "Cases",
+            "value": "12,254"
+          },
+          {
+            "label": "Obstacle",
+            "value": "Attacks, fighting"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/29/ebola-deaths-surpass-6000-in-dr-congos-worst-outbreak"
+        },
+        {
+          "name": "France 24",
+          "url": "https://www.france24.com/en/africa/20261130-ebola-death-toll-tops-6-000-dr-congo-worst-outbreak"
+        },
+        {
+          "name": "A.P. (Beni attack)",
+          "url": "https://apnews.com/article/ebola-congo-beni-attack-deaths-disease-outbreak-65c53256ebeb80fa1156072517622a4a"
+        },
+        {
+          "name": "A.B.C. / A.P. (Sudan)",
+          "url": "https://abcnews.com/International/wireStory/tide-shifts-sudans-war-commanders-defect-notorious-militia-138525555"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Ebola deaths have passed six thousand in the Democratic Republic of Congo, in its worst outbreak, Al Jazeera and France Twenty-Four report. A.P., citing government data, counts twelve thousand two hundred fifty-four cases and six thousand twenty-five deaths in the east."
+        },
+        {
+          "who": "joe",
+          "text": "A.P. says an attack on a health center in Beni and fighting in Ituri are slowing response teams."
+        },
+        {
+          "who": "vex",
+          "text": "In Sudan, the A.P. reports that commanders are defecting from a notorious militia, shifting the balance between rival forces. The A.P. gives no final outcome."
+        }
+      ]
+    },
+    {
+      "id": "uspol",
+      "kind": "story",
+      "strap": "HUANG TO CONGRESS; SENATE DEMOCRATS' LEADERSHIP CONTEST; COURT RULINGS",
+      "headline": "Washington this week",
+      "category": "POLITICS",
+      "status": "claim",
+      "graphic": {
+        "kicker": "WASHINGTON",
+        "title": "Nvidia's Huang, Schumer challenge, FCC ruling, Supreme Court",
+        "stats": [
+          {
+            "label": "Huang",
+            "value": "House Dec. 1, Senate Dec. 3"
+          },
+          {
+            "label": "Senate Dems",
+            "value": "Van Hollen vs. Schumer"
+          },
+          {
+            "label": "Supreme Court",
+            "value": "Will hear assault-weapons case"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "A.P. (Huang)",
+          "url": "https://apnews.com/article/nvidia-trump-affair-congress-jensen-huang-770bcfe4050976939bccb297a14ebb4b"
+        },
+        {
+          "name": "Senate Banking Committee",
+          "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
+        },
+        {
+          "name": "Guardian (Van Hollen)",
+          "url": "https://www.theguardian.com/us-news/2026/nov/29/chris-van-hollen-votes-senate-election"
+        },
+        {
+          "name": "Inquirer (Republicans)",
+          "url": "https://www.inquirer.com/politics/republican-party-maga-trump-future-midterms-vance-rubio-cruz-christie-20261129.html"
+        },
+        {
+          "name": "Inquirer / A.P. (Supreme Court)",
+          "url": "https://www.inquirer.com/wires/ap/ap-top-political-news-1244-am-est-20261130.html"
+        },
+        {
+          "name": "Al Jazeera (immigration video)",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/11/30/ice-agent-drags-man-out-of-shop-sprays-people-trying-to-intervene"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Nvidia chief executive Jensen Huang faces Congress this week. A.P. says he is scheduled for House interviews December first and a public Senate Banking hearing December third on export controls. The White House downplays the security risk."
+        },
+        {
+          "who": "joe",
+          "text": "Senate Democrats are preparing a secret-ballot leadership election. Chris Van Hollen is challenging Chuck Schumer for majority leader, the Guardian and the Washington Post report."
+        },
+        {
+          "who": "vex",
+          "text": "Perplexity's scout, citing news reports, says a federal judge blocked the F.C.C. from an early review of ABC's broadcast license, ruling the move likely violated the First Amendment. It also says the Supreme Court agreed to decide whether assault-weapons bans violate the Second Amendment."
+        },
+        {
+          "who": "joe",
+          "text": "The Washington Post says Republicans are split over the future of the MAGA movement after the midterms. Vice President Vance joined President Trump for a rare round of golf in Florida. And Al Jazeera shows video of immigration agents dragging a grocery worker out of a shop and spraying a co-worker. We have no agency statement."
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "kind": "story",
+      "strap": "TECH: JAGEX BREACH; CLAIMS ON TESLA-SPACEX AND CHARACTER.AI",
+      "headline": "Cyber and A.I. claims",
+      "category": "TECH",
+      "status": "claim",
+      "graphic": {
+        "kicker": "TECH",
+        "title": "RuneScape breach, plus unconfirmed A.I. business reports",
+        "stats": [
+          {
+            "label": "Jagex",
+            "value": "Millions of emails exposed"
+          },
+          {
+            "label": "Mergers, bankruptcies",
+            "value": "Unconfirmed"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "The Verge (Jagex)",
+          "url": "https://www.theverge.com/tech/1045947/runescape-breach"
+        },
+        {
+          "name": "hellobro.ai (unconfirmed)",
+          "url": "https://hellobro.ai/en/2026-11-30"
+        },
+        {
+          "name": "agenticfeeder (unconfirmed)",
+          "url": "https://agenticfeeder.com/digest/brief/"
+        },
+        {
+          "name": "apprised.news",
+          "url": "https://apprised.news/desk/tech/weekly/2026-11-30"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The Verge reports Jagex found unauthorized access to its systems. Millions of RuneScape player email addresses and possibly hashed passwords and authenticator information were exposed. Jagex says game and payment information were not."
+        },
+        {
+          "who": "joe",
+          "text": "Some reports are single-source. One aggregator says Tesla and SpaceX completed a three point four trillion dollar merger, and that SpaceX won approval for a million-satellite constellation. Another says Character.A.I. entered bankruptcy, and that OpenAI filed a countersuit against Apple. Treat all four as unconfirmed."
+        },
+        {
+          "who": "vex",
+          "text": "Microsoft reports A.I.-driven penetration tools used by multiple threat groups. And C.I.S.A. reportedly added eighteen actively exploited vulnerabilities to its catalog in seven days."
+        }
+      ]
+    },
+    {
+      "id": "markets",
+      "kind": "story",
+      "strap": "MARKETS: ASIA RALLIES; OPEC+ NO 2027 TARGETS; RATE-HIKE TALK",
+      "headline": "Money and oil",
+      "category": "MARKETS",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "MARKETS",
+        "title": "Asian stocks up, oil near ninety, central banks in focus",
+        "stats": [
+          {
+            "label": "Kospi",
+            "value": "+6.2%"
+          },
+          {
+            "label": "Brent",
+            "value": "about $91-92"
+          },
+          {
+            "label": "China factory index",
+            "value": "49.4"
+          },
+          {
+            "label": "Bitcoin",
+            "value": "about $59,570"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "A.P. (markets)",
+          "url": "https://apnews.com/article/stocks-markets-oil-8957deb2d799308d1aeada9f4f2dd158"
+        },
+        {
+          "name": "OPEC",
+          "url": "https://www.opec.org/pr-detail/628-29-november-2026.html"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-11-30/"
+        },
+        {
+          "name": "Reuters (B.O.J.)",
+          "url": "https://www.reuters.com/markets/us/boj-will-make-appropriate-rate-decision-including-next-meeting-ueda-says-2026-11-30/"
+        },
+        {
+          "name": "China N.B.S.",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965955.html"
+        },
+        {
+          "name": "Japan Times (Challenger)",
+          "url": "https://www.japantimes.co.jp/business/2026/11/30/companies/daiichi-life-challenger-bid-raise/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Asian shares rose. A.P. reports the Kospi up six point two percent, Japan's Nikkei up two point three, and Taiwan's Taiex up four point six. Brent crude was about ninety-two dollars, per A.P., and about ninety-one, per Reuters, after OPEC+ ended its meeting without 2027 production targets."
+        },
+        {
+          "who": "joe",
+          "text": "OPEC's own statement, an official record, says production levels will be decided at the next meeting on June sixth, 2027, or earlier if conditions allow. Reuters says Iraq held up a capacity assessment."
+        },
+        {
+          "who": "vex",
+          "text": "Reuters says markets price a near-certain Federal Reserve rate hike next week. Bank of Japan governor Kazuo Ueda signaled an appropriate decision in December, which strengthens expectations of a hike."
+        },
+        {
+          "who": "joe",
+          "text": "China's official factory index was forty-nine point four, still below fifty, which means contraction. Australia's Challenger got a revised takeover offer from a Daiichi Life unit. Bitcoin sits near fifty-nine thousand five hundred dollars, per Binance's page."
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "kind": "weather",
+      "strap": "WEST COAST STORMS; POST-THANKSGIVING TRAVEL; QUAKES",
+      "headline": "Weather and quakes",
+      "category": "WEATHER",
+      "status": "claim",
+      "graphic": {
+        "kicker": "WEATHER",
+        "title": "Flooding rain in the West, quakes in Alaska and Southern California",
+        "stats": [
+          {
+            "label": "West",
+            "value": "Flooding rain to midweek"
+          },
+          {
+            "label": "Alaska quake",
+            "value": "M7.4; warning downgraded"
+          },
+          {
+            "label": "L.A. airport damage",
+            "value": "One bulletin, unconfirmed"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "AccuWeather (West)",
+          "url": "https://www.accuweather.com/en/weather-forecasts/one-storm-after-another-to-drench-the-west-coast-through-midweek/1965983"
+        },
+        {
+          "name": "AccuWeather (East)",
+          "url": "https://www.accuweather.com/en/weather-news/drier-weather-to-return-to-the-east-after-post-thanksgiving-storm-but-wont-last-for-long/1966152"
+        },
+        {
+          "name": "Guardian (travel)",
+          "url": "https://www.theguardian.com/us-news/2026/nov/29/thanksgiving-travel-weekend"
+        },
+        {
+          "name": "Euronews (L.A. quake)",
+          "url": "https://www.euronews.com/video/2026/11/29/latest-news-bulletin-november-29-2026-evening"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "AccuWeather forecasts two West Coast storms through midweek, with flooding rain from Oregon to Southern California and four to eight inches possible in Southern California mountains. Gusts of thirty-five to forty-five miles an hour in northern California."
+        },
+        {
+          "who": "joe",
+          "text": "In the East, lingering rain could slow Monday's commute in New England. Millions are flying and driving home after Thanksgiving, with busy airports and foul weather, the Guardian and A.P. report."
+        },
+        {
+          "who": "vex",
+          "text": "Sunday, a magnitude seven point four earthquake struck southwestern Alaska. The U.S. Geological Survey revised it from seven point five. The tsunami warning was later downgraded, with no threat to the U.S. or Canadian Pacific coast."
+        },
+        {
+          "who": "joe",
+          "text": "A magnitude five quake shook Southern California on Sunday. One news bulletin reports shattered windows at Los Angeles airport and diverted flights. That detail comes from one bulletin, and we have not confirmed it."
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "kind": "sports",
+      "strap": "ARSENAL-CITY 2-2; FRANCE WINS NATIONS CHAMPIONSHIP; 49ERS COMEBACK",
+      "headline": "Sports",
+      "category": "SPORTS",
+      "status": "claim",
+      "graphic": {
+        "kicker": "SPORTS",
+        "title": "Weekend results",
+        "stats": [
+          {
+            "label": "Arsenal-City",
+            "value": "2-2"
+          },
+          {
+            "label": "49ers-Seahawks",
+            "value": "20-17"
+          },
+          {
+            "label": "Rugby",
+            "value": "France champions"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera (Arsenal)",
+          "url": "https://www.aljazeera.com/sports/2026/11/29/arsenal-survive-var-controversy-to-rescue-stormy-2-2-draw-with-man-city"
+        },
+        {
+          "name": "France 24 (rugby)",
+          "url": "https://www.france24.com/en/live-news/20261129-france-edge-springboks-in-nations-championship-final-thriller"
+        },
+        {
+          "name": "Japan Times (N.F.L.)",
+          "url": "https://www.japantimes.co.jp/sports/2026/11/30/more-sports/nfl-roundup-49ers-seahawks/"
+        },
+        {
+          "name": "N.B.C. (Juszczyk)",
+          "url": "https://www.nbcnews.com/sports/nfl/kyle-juszczyk-nick-emmanwori-comments-wife-49ers-seahawks-rcna611911"
+        },
+        {
+          "name": "Al Jazeera (Márquez)",
+          "url": "https://www.aljazeera.com/sports/2026/11/29/motogp-champion-marc-marquez-bows-out-with-second-place-finish-at-valencia"
+        },
+        {
+          "name": "Al Jazeera (Davis Cup)",
+          "url": "https://www.aljazeera.com/sports/2026/11/30/musetti-guides-italy-past-alcarazs-spain-to-fourth-straight-davis-cup-win"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Arsenal drew two-two with Manchester City after a VAR review kept Jurrien Timber's late equalizer. Al Jazeera says Arsenal stays six points clear."
+        },
+        {
+          "who": "joe",
+          "text": "France edged South Africa in a thriller to win the first Nations Championship, France Twenty-Four reports."
+        },
+        {
+          "who": "vex",
+          "text": "In the N.F.L., the 49ers beat the Seahawks twenty to seventeen as Mac Jones rallied from fourteen down. San Francisco's Kyle Juszczyk accuses Seattle's Nick Emmanwori of vulgar comments about his wife. That is Juszczyk's accusation."
+        },
+        {
+          "who": "joe",
+          "text": "Marc Márquez finished second in his final race at Valencia. Raul Fernandez won. Italy beat Spain in the Davis Cup, and Kimi Antonelli won the Qatar Grand Prix."
+        }
+      ]
+    },
+    {
+      "id": "quick",
+      "kind": "story",
+      "strap": "ALSO TODAY",
+      "headline": "Quick hits",
+      "category": "TODAY",
+      "status": "claim",
+      "graphic": {
+        "kicker": "ALSO TODAY",
+        "title": "Also today"
+      },
+      "sources": [
+        {
+          "name": "B.B.C. (Harry Styles)",
+          "url": "https://www.bbc.co.uk/news/articles/c6174pld80rko"
+        },
+        {
+          "name": "A.B.C. (Kenya)",
+          "url": "https://abcnews.com/International/wireStory/kenya-conservancy-chief-executive-arrested-elephant-tusks-lion-138514519"
+        },
+        {
+          "name": "C.N.B.C. (box office)",
+          "url": "https://www.cnbc.com/2026/11/29/hunger-games-thanksgiving-box-office-2026.html"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "India's government introduced a constitutional amendment bill and a delimitation bill in the Lok Sabha during a special sitting, India Today and Scroll report. The House was adjourned amid opposition protests."
+        },
+        {
+          "who": "joe",
+          "text": "A California airport may drop the John Wayne name after years of debate, Deadline and the New York Post report."
+        },
+        {
+          "who": "vex",
+          "text": "A Harry Styles fan was hospitalized after a fall from a balcony at a Melbourne concert, the B.B.C. and the Guardian report."
+        },
+        {
+          "who": "joe",
+          "text": "Chile arrested French runners for allegedly trespassing on the six-hundred-year-old Giant of Tarapacá artwork."
+        },
+        {
+          "who": "vex",
+          "text": "A Kenyan wildlife conservancy chief was arrested over elephant tusks and a lion skin, A.B.C. reports. And The Hunger Games led the Thanksgiving box office, with Disney's Hexed starting slow."
+        }
+      ]
+    },
+    {
+      "id": "wire",
+      "kind": "wire",
+      "strap": "LIVE WIRE",
+      "headline": "Live headlines from the wire",
+      "category": "WIRE",
+      "graphic": {
+        "kicker": "WIRE",
+        "title": "Live headlines"
+      },
+      "sources": null,
+      "lines": []
+    },
+    {
+      "id": "close",
+      "kind": "close",
+      "strap": "THAT'S HEARTBEAT NEWS",
+      "headline": "Sign-off",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "GOODNIGHT",
+        "title": "That's Heartbeat News"
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "That's Heartbeat News for Monday. A new show every day by morning. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. Spain has turned right, Iran says talks have stalled, and a foreign force is headed for Gaza. We will tell you what happened, and who said it. Take care of each other."
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "item": "Tomlin 'dumpster fire' remark; Tee Higgins inactive",
+      "source": "wire must-air list",
+      "why": "minor sports items; covered the headline results instead"
+    },
+    {
+      "item": "A-bomb survivor protests Japan's absence from nuclear arms ban talks",
+      "source": "japantimes",
+      "why": "single-outlet, no new nuclear development; safety word only"
+    },
+    {
+      "item": "Vance and Trump golf round in Florida",
+      "source": "AP, WaPo",
+      "why": "given one clause in the Washington segment"
+    },
+    {
+      "item": "Binance Hong Kong stock trading, Dolomite USD1 pool, Bitquery claim",
+      "source": "deepseek, kimi",
+      "why": "crypto-market items for traders; no firm news confirmed beyond a single analytics claim"
+    },
+    {
+      "item": "Afghanistan travel advisory",
+      "source": "statedepttraveladvisories",
+      "why": "standing advisory, no new event"
+    },
+    {
+      "item": "Ecuador local vote, Swiss VAT vote",
+      "source": "grok, kimi",
+      "why": "partial or uncertified counts; no certified result yet"
+    },
+    {
+      "item": "Myanmar Sunday air raids (earlier toll)",
+      "source": "wire",
+      "why": "folded into the Asia segment with the updated opposition figure"
+    }
+  ]
+}
