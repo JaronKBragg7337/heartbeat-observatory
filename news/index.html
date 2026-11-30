@@ -54,6 +54,15 @@
         <div class="glass"></div>
         <button class="tap" id="tap" type="button"><span aria-hidden="true">🔊</span> Watch with sound</button>
         <div class="loading" id="loading"><div class="ld"><svg><use href="#hbn" /></svg><span id="loadingText">TUNING IN</span><div class="bar"><i></i></div></div></div>
+        <!-- Stand-by card: break days only (news/standby.js). Covers the picture until "Watch the last show". -->
+        <section class="standby" id="standby" aria-labelledby="sbTitle" hidden>
+          <div class="sb-cc"><span></span></div>
+          <svg class="sb-logo" aria-hidden="true"><use href="#hbn" /></svg>
+          <h2 class="sb-title" id="sbTitle">Please stand by</h2>
+          <p class="sb-line">Heartbeat News is taking a short break. Back soon.</p>
+          <canvas class="sb-pulse" aria-hidden="true"></canvas>
+          <button class="sb-watch" type="button"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M1 1.2v9.6c0 .6.6.9 1.1.6l7.4-4.8c.5-.3.5-.9 0-1.2L2.1.6C1.6.3 1 .6 1 1.2z" /></svg>Watch the last show</button>
+        </section>
       </div>
       <button class="exit-max" id="exitMax" type="button" aria-label="Exit full screen">✕</button>
       <span class="power" aria-hidden="true"></span>

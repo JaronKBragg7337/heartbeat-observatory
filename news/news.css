@@ -88,6 +88,52 @@ button { font: inherit; color: inherit; }
 .tap.gone { display: none; }
 @keyframes tappulse { 50% { box-shadow: 0 10px 30px rgba(0,0,0,0.45), 0 0 0 12px rgba(225,29,46,0.08); } }
 
+/* ---- stand-by card (break days only, news/standby.js) ----
+   Our own card, not an alert: warm navy, cream words, an amber heartbeat line. No red bars, no crawl. On a phone held
+   upright the screen grows to fit the card (16:9 is too short for 15 px words), and goes back to 16:9 when it's dismissed. */
+.standby {
+  position: absolute; inset: 0; z-index: 13; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: calc(var(--u) * 6.2) calc(var(--u) * 4) calc(var(--u) * 4.2);
+  text-align: center; color: #f6ecd9; font-family: var(--sans);
+  background:
+    radial-gradient(70% 34% at 50% 72%, rgba(242, 180, 60, 0.13), transparent 72%),
+    linear-gradient(180deg, transparent 55%, rgba(74, 44, 18, 0.3)),
+    radial-gradient(130% 95% at 50% 16%, #182c5e 0%, #0c1836 52%, #070c1b 100%);
+}
+.standby[hidden] { display: none; }
+.sb-logo { flex: none; width: calc(var(--u) * 8.4); height: calc(var(--u) * 8.4); filter: drop-shadow(0 calc(var(--u) * 0.5) calc(var(--u) * 1.6) rgba(0, 0, 0, 0.45)); }
+.sb-title { margin: calc(var(--u) * 1.6) 0 0; font: 800 calc(var(--u) * 7.2)/0.95 var(--cond); letter-spacing: 0.035em; text-transform: uppercase; white-space: nowrap; color: #f6ecd9; text-shadow: 0 calc(var(--u) * 0.3) calc(var(--u) * 1.2) rgba(0, 0, 0, 0.35); }
+.sb-line { margin: calc(var(--u) * 1.1) 0 0; max-width: 34em; font: 500 max(15px, calc(var(--u) * 2.05))/1.4 var(--sans); color: #dccfb8; text-wrap: balance; }
+/* .screen canvas (the 3D picture) fills the screen; this one sits in the card's column instead */
+.standby .sb-pulse { position: relative; inset: auto; display: block; flex: 0 1 auto; width: calc(100% + var(--u) * 8); height: calc(var(--u) * 11); min-height: 40px; margin: calc(var(--u) * 1) calc(var(--u) * -4) 0; }
+.sb-watch {
+  flex: none; margin-top: calc(var(--u) * 1); display: inline-flex; align-items: center; justify-content: center; gap: 0.55em;
+  min-height: max(44px, calc(var(--u) * 5.6)); padding: 0 1.4em; border-radius: 999px; border: 1px solid #c9a46a;
+  background: #f4ead8; color: #3a2a18; font: 700 max(16px, calc(var(--u) * 2.1)) var(--sans); cursor: pointer;
+  box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 2.2) rgba(0, 0, 0, 0.35); touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.sb-watch:hover { background: #fbf3e4; }
+.sb-watch:active { transform: translateY(1px); }
+.sb-watch:focus-visible { outline: 3px solid #ffd58a; outline-offset: 3px; }
+.sb-watch svg { width: 0.72em; height: 0.86em; fill: currentColor; }
+/* Joe's and Vex's lines, in the show's own caption style (.cc), top of frame */
+.sb-cc { position: absolute; left: 50%; top: calc(var(--u) * 2); transform: translateX(-50%); width: 76%; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.25s; }
+.sb-cc.on { opacity: 1; }
+.sb-cc span { display: inline; background: rgba(0, 0, 0, 0.78); color: #fff; font-family: var(--sans); font-weight: 600; font-size: max(15px, calc(var(--u) * 1.75)); line-height: 1.5; padding: 0.12em 0.4em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sb-cc b { margin-right: 0.4em; font-family: var(--cond); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ffd58a; }
+@media (max-width: 640px) and (orientation: portrait) {
+  .screen.standby-up { aspect-ratio: auto; }
+  .standby { position: relative; inset: auto; padding: 50px 16px 18px; }
+  .sb-logo { width: 54px; height: 54px; }
+  .sb-title { margin-top: 10px; font-size: min(42px, 11vw); }   /* one line, down to a 320 px phone */
+  .sb-line { margin-top: 8px; font-size: 16px; }
+  .standby .sb-pulse { width: calc(100% + 32px); height: 74px; margin: 6px -16px 0; }
+  .sb-watch { margin-top: 8px; min-height: 50px; font-size: 17px; }
+  .sb-cc { top: 12px; width: calc(100% - 24px); }
+}
+@media (prefers-reduced-motion: reduce) { .sb-cc { transition: none; } }
+
 /* ---- broadcast graphics (all sizes in --u = 1% of the screen width) ---- */
 .gfx { position: absolute; inset: 0; z-index: 8; pointer-events: none; font-family: var(--cond); color: #fff; }
 
