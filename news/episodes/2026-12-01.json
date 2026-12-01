@@ -1,0 +1,1327 @@
+{
+  "date": "2026-12-01",
+  "title": "Heartbeat News — Tuesday, December 1, 2026",
+  "writer": "Claude, daily news job",
+  "tone": "straight news, two characters",
+  "sources": [
+    {
+      "name": "watch/wire/2026-12-01-top",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-01-top.md"
+    },
+    {
+      "name": "watch/claude/2026-12-01",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2026-12-01.md"
+    },
+    {
+      "name": "watch/codex/2026-12-01",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2026-12-01.md"
+    },
+    {
+      "name": "watch/deepseek/2026-12-01",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2026-12-01.md"
+    },
+    {
+      "name": "watch/perplexity/2026-12-01",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2026-12-01.md"
+    },
+    {
+      "name": "watch/grok/2026-12-01",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-01.md"
+    },
+    {
+      "name": "watch/grok/2026-12-01-gaps",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-01-gaps.md"
+    },
+    {
+      "name": "watch/kimi/2026-12-01",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-01.md"
+    },
+    {
+      "name": "watch/msi/2026-12-01",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/msi/2026-12-01.md"
+    },
+    {
+      "name": "watch/wire/2026-12-01",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-01.md"
+    }
+  ],
+  "ticker": [
+    "KIM JONG UN IN BEIJING ON FIRST CHINA STATE VISIT",
+    "CANADA: SUSPECTED A.I.-ENABLED INTRUSION, SITES MAY GO OFFLINE",
+    "JUDGE TEMPORARILY HALTS FORT HOOD SHOOTER'S EXECUTION",
+    "ISRAEL REPORTEDLY SOUGHT U.S. OK FOR IRAN STRIKES; IRAN DENIES",
+    "BRENT UP 1.7% TO $91.96 AS HORMUZ ATTACKS CONTINUE",
+    "ESTONIA CLOSES ALL ROAD CROSSINGS WITH RUSSIA",
+    "SANCHEZ QUITS AS SOCIALIST LEADER AND GIVES UP SEAT",
+    "ISRAEL APPROVES FIRST FOREIGN FORCE FOR GAZA",
+    "L.A. FLOOD WATCH AND EVACUATION WARNINGS",
+    "M6.8 QUAKE HITS CHIAPAS, MEXICO; NO DEATHS REPORTED",
+    "DUTERTE PLEADS NOT GUILTY AT I.C.C.",
+    "MLB NEARS SECOND LOCKOUT IN FIVE YEARS",
+    "NASDAQ +1.4%; WALL STREET EXPECTS FED HIKE",
+    "SUPREME COURT HEARS AR-15 BAN CASE WEDNESDAY"
+  ],
+  "segments": [
+    {
+      "id": "open",
+      "kind": "open",
+      "strap": "HEARTBEAT NEWS",
+      "headline": "The day's news from the watch desk",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "TODAY",
+        "title": "Kim in Beijing, Canada's cyber alert, a stay for Hasan",
+        "bullets": [
+          "Kim Jong Un in Beijing for a state visit",
+          "Canada: suspected A.I.-assisted network intrusion",
+          "Judge pauses Fort Hood shooter's execution",
+          "Iran, Hormuz and Gaza: what each side says",
+          "Los Angeles storm; Estonia shuts its border"
+        ]
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. It's Tuesday, December first. Kim Jong Un is in Beijing, and Canada says hackers using A.I. tools got into government networks."
+        },
+        {
+          "who": "vex",
+          "text": "A federal judge has paused the execution of the Fort Hood shooter. Iran, Israel and the United States are trading claims. And a big storm is bearing down on Los Angeles."
+        },
+        {
+          "who": "joe",
+          "text": "Plus Spain's next steps, Estonia's closed border, and a Nvidia boss on Capitol Hill. Let's go."
+        }
+      ]
+    },
+    {
+      "id": "kim",
+      "kind": "story",
+      "strap": "KIM JONG UN IN BEIJING ON FIRST STATE VISIT",
+      "headline": "The first state visit to China",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "NORTH KOREA",
+        "title": "Kim arrives in Beijing; talks with Xi expected",
+        "stats": [
+          {
+            "label": "Visit",
+            "value": "First state visit to China"
+          },
+          {
+            "label": "Length",
+            "value": "About two days"
+          },
+          {
+            "label": "With him",
+            "value": "Foreign Minister Choe Son Hui"
+          },
+          {
+            "label": "Status",
+            "value": "Claim: state media"
+          }
+        ],
+        "bullets": [
+          "Armoured-train arrival, per Al Jazeera",
+          "Talks and a banquet with Xi expected",
+          "A.P.: seeking more economic support"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit"
+        },
+        {
+          "name": "Japan Times",
+          "url": "https://www.japantimes.co.jp/news/2026/12/01/asia-pacific/politics/kim-jong-un-china-xi-visit/"
+        },
+        {
+          "name": "A.P.",
+          "url": "https://apnews.com/article/north-korea-china-kim-xi-trump-economy-282ecac29612502bdb2a1a3f167f2497"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "North Korean leader Kim Jong Un has arrived in Beijing for his first state visit to China."
+        },
+        {
+          "who": "joe",
+          "text": "Al Jazeera, citing Chinese and North Korean state media, says he came with Foreign Minister Choe Son Hui. He is expected to stay two days, with talks and a banquet hosted by Xi Jinping."
+        },
+        {
+          "who": "vex",
+          "text": "The Associated Press says he is expected to seek more economic support from Xi. That is the A.P.'s read of his aims. Neither government has said so."
+        },
+        {
+          "who": "joe",
+          "text": "Al Jazeera notes it is the first state visit by a North Korean leader to China since nineteen eighty-two. We will tell you what comes out of the talks, not what we guess."
+        }
+      ]
+    },
+    {
+      "id": "canada",
+      "kind": "story",
+      "strap": "CANADA: SUSPECTED A.I.-ENABLED HACK, SITES MAY GO OFFLINE",
+      "headline": "Government networks, A.I. tools",
+      "category": "TECH",
+      "status": "observed",
+      "graphic": {
+        "kicker": "CYBER",
+        "title": "Canada warns some public websites may go offline",
+        "stats": [
+          {
+            "label": "Detected",
+            "value": "Unauthorized network activity"
+          },
+          {
+            "label": "Tools",
+            "value": "Apparently A.I.-enabled"
+          },
+          {
+            "label": "Attacker",
+            "value": "Not named"
+          },
+          {
+            "label": "Data theft",
+            "value": "Not confirmed"
+          }
+        ],
+        "bullets": [
+          "Offline moves are precautionary, during patching",
+          "U.K.: A.I. tools enabled last week's pensions attack",
+          "U.K. says no evidence personal data was taken"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Government of Canada",
+          "url": "https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer"
+        },
+        {
+          "name": "Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/12/1/canada-says-some-websites-may-go-offline-amid-ai-enabled-cyberattacks"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Canada's government says it has detected unauthorized activity on its digital networks, apparently involving A.I.-enabled tools."
+        },
+        {
+          "who": "joe",
+          "text": "It warns some public websites and services may be taken offline for a while. It says that would be a precaution while security patches go in."
+        },
+        {
+          "who": "vex",
+          "text": "The statement names no attacker and reports no confirmed theft of data."
+        },
+        {
+          "who": "joe",
+          "text": "Britain has a similar story. The British prime minister told a committee that last week's attack on the pensions department was likely carried out with A.I. tools. The B.B.C. reports there was no evidence personal data was taken, and that more A.I.-assisted attacks were reported this month than in the previous six months combined. Downing Street said he spoke with Anthropic and Google DeepMind."
+        }
+      ]
+    },
+    {
+      "id": "hasan",
+      "kind": "story",
+      "strap": "JUDGE PAUSES EXECUTION OF FORT HOOD SHOOTER",
+      "headline": "Nidal Hasan's firing squad is on hold",
+      "category": "U.S. LAW",
+      "status": "claim",
+      "graphic": {
+        "kicker": "COURTS",
+        "title": "Federal judge temporarily halts Hasan execution",
+        "stats": [
+          {
+            "label": "Case",
+            "value": "Nidal Hasan, Fort Hood"
+          },
+          {
+            "label": "Method",
+            "value": "Firing squad"
+          },
+          {
+            "label": "Order",
+            "value": "Temporary pause"
+          },
+          {
+            "label": "Status",
+            "value": "Claim: headlines only"
+          }
+        ],
+        "bullets": [
+          "Reported by B.B.C. and the Guardian",
+          "Details of the order not in our captures",
+          "Trump approved a firing squad in October"
+        ]
+      },
+      "sources": [
+        {
+          "name": "B.B.C.",
+          "url": "https://www.bbc.co.uk/news/articles/cw30gv1myq3vo"
+        },
+        {
+          "name": "Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/nov/30/federal-judge-pauses-firing-squad-execution-fort-hood-shooter"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "A U.S. federal judge has temporarily halted the execution of Nidal Hasan, the Fort Hood shooter. The B.B.C. and the Guardian both report it."
+        },
+        {
+          "who": "joe",
+          "text": "We only have the headlines on this one. Our own check found President Trump's October approval of a firing squad, but not the judge's order itself. So treat the details as reported, not confirmed."
+        },
+        {
+          "who": "vex",
+          "text": "The pause is described as temporary. We have no date for a ruling."
+        }
+      ]
+    },
+    {
+      "id": "iran",
+      "kind": "story",
+      "strap": "IRAN, U.S. AND ISRAEL: CLAIMS ON CHEMICAL WEAPONS",
+      "headline": "Strikes sought, authorization withheld",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "IRAN",
+        "title": "Israel asked, Trump reportedly said wait; Iran denies",
+        "stats": [
+          {
+            "label": "Report",
+            "value": "Israel sought U.S. approval for strikes"
+          },
+          {
+            "label": "Reported",
+            "value": "Trump withheld authorization"
+          },
+          {
+            "label": "Iran",
+            "value": "Denies chemical or biological arms"
+          },
+          {
+            "label": "Source",
+            "value": "Iran International; one outlet"
+          }
+        ],
+        "bullets": [
+          "Single-outlet report; claim, not confirmed",
+          "Iran's navy: new maritime actions coming",
+          "Starlink gear: Iran says 'lawful spoils'",
+          "SpaceX calls the military-use report false"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Iran International",
+          "url": "https://www.iranintl.news/en/202612016142"
+        },
+        {
+          "name": "Al Jazeera live",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/1/iran-war-live-gas-facility-hit-in-saudi-arabia-houthis-claim-attack"
+        },
+        {
+          "name": "CBS News",
+          "url": "https://www.cbsnews.com/news/iran-starlink-war-us-elon-musk-spacex-denies-trump-says-possible/"
+        },
+        {
+          "name": "France 24",
+          "url": "https://www.france24.com/en/video/20261130-spacex-says-report-iran-used-starlink-to-attack-us-forces-is-patently-false"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Iran International reports that Israel asked Washington to approve renewed strikes on Iran over alleged chemical-weapons development. It says Trump questioned how urgent the threat was and did not authorize them. That is one outlet, so it is a claim."
+        },
+        {
+          "who": "joe",
+          "text": "Iran rejects the allegation. Its officials say it is not developing biological or chemical weapons."
+        },
+        {
+          "who": "vex",
+          "text": "Iran's navy commander says Tehran will soon take new maritime actions against what he calls a U.S. blockade."
+        },
+        {
+          "who": "joe",
+          "text": "On Starlink: Iran calls seized satellite gear 'lawful spoils' and does not address reports it was used militarily. SpaceX calls the claim that Iran used Starlink to attack U.S. forces 'patently false'. CBS and France twenty-four carry both."
+        }
+      ]
+    },
+    {
+      "id": "gulf",
+      "kind": "story",
+      "strap": "HORMUZ ATTACKS LIFT OIL; HOUTHIS HIT SAUDI GAS SITE",
+      "headline": "Oil up on Hormuz risk",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "GULF",
+        "title": "Brent rises as shipping attacks continue",
+        "stats": [
+          {
+            "label": "Brent",
+            "value": "$91.96, up 1.7%"
+          },
+          {
+            "label": "Saudi site",
+            "value": "Khamis Mushait gas facility"
+          },
+          {
+            "label": "Damage",
+            "value": "Limited fire, no injuries"
+          },
+          {
+            "label": "Yemen",
+            "value": "370,000 displaced"
+          }
+        ],
+        "bullets": [
+          "Saudi coalition: drone caused limited fire",
+          "Houthis claim the attack",
+          "Regional report: more Iranian attacks near Hormuz",
+          "Japan-Kuwait: bigger crude stockpile deal"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/1/houthis-attack-saudi-gas-station-as-fighting-in-yemen-displaces-370000"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/01/iran-trump-war-hormuz-oil-.html"
+        },
+        {
+          "name": "Offshore Energy",
+          "url": "https://energynews.oedigital.com/refined-products/2026/12/01/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern"
+        },
+        {
+          "name": "Kimi capture",
+          "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-01.md"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Saudi Arabia's coalition says a Houthi drone hit a gas facility at Khamis Mushait. It reports a limited fire, no injuries and no operational impact. The Houthis say they launched the attack."
+        },
+        {
+          "who": "joe",
+          "text": "Al Jazeera adds that fighting in Yemen has displaced three hundred seventy thousand people."
+        },
+        {
+          "who": "vex",
+          "text": "Brent crude rose one point seven percent to ninety-one dollars and ninety-six cents, as attacks on Hormuz shipping outweighed worries about oversupply."
+        },
+        {
+          "who": "joe",
+          "text": "And Japan and Kuwait agreed to expand joint crude stockpiling to about four million barrels, with Japan first in line in an emergency."
+        }
+      ]
+    },
+    {
+      "id": "gaza",
+      "kind": "story",
+      "strap": "GAZA: FOREIGN FORCE APPROVED; WAR CABINET POLITICS STALL",
+      "headline": "A pilot force, and a coalition deadlock",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "GAZA",
+        "title": "Israel clears first foreign force; Eisenkot talks with Trump",
+        "stats": [
+          {
+            "label": "Force",
+            "value": "Pilot stabilisation force"
+          },
+          {
+            "label": "Named so far",
+            "value": "Uganda, Morocco (reported)"
+          },
+          {
+            "label": "Norway",
+            "value": "Ceasefire 'extremely fragile'"
+          },
+          {
+            "label": "Coalition",
+            "value": "Talks stalled"
+          }
+        ],
+        "bullets": [
+          "Israel approves force to 'disarm Hamas'",
+          "Board of Peace officials brief Trump",
+          "Envoy: Israel must stop strikes; Hamas must stop using hospitals",
+          "Netanyahu courts Eisenkot; no deal"
+        ]
+      },
+      "sources": [
+        {
+          "name": "France 24",
+          "url": "https://www.france24.com/en/middle-east/20261130-board-of-peace-officials-brief-trump-as-israel-approves-international-stabilisation-force-in-gaza"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/30/israel-clears-stabilisation-force-to-enter-gaza-what-happens-next"
+        },
+        {
+          "name": "Times of Israel",
+          "url": "https://www.timesofisrael.com/top-board-of-peace-envoy-israel-must-stop-gaza-airstrikes-hamas-must-stop-using-hospitals/"
+        },
+        {
+          "name": "Al Jazeera, Eisenkot",
+          "url": "https://www.aljazeera.com/news/2026/11/30/how-israels-rotating-pm-plan-might-work-as-netanyahu-courts-eisenkot"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Israel has approved a first international stabilisation force for Gaza. Al Jazeera frames its job as disarming Hamas. Board of Peace officials briefed President Trump."
+        },
+        {
+          "who": "joe",
+          "text": "Uganda and Morocco have reportedly been named for the force. A Board of Peace envoy told Israel to stop its Gaza airstrikes and told Hamas to stop using hospitals."
+        },
+        {
+          "who": "vex",
+          "text": "Norway's foreign minister says the ceasefire remains extremely fragile."
+        },
+        {
+          "who": "joe",
+          "text": "At home, Israel's Benny Eisenkot spoke with Trump as Netanyahu tries to form a government. Reports say a rotating prime minister plan is on the table. There is no agreement."
+        }
+      ]
+    },
+    {
+      "id": "ukraine",
+      "kind": "story",
+      "strap": "UKRAINE: ENERGY STRIKES, KYIV TALKS, PRESS CURBS",
+      "headline": "Six regions hit; no breakthrough",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "UKRAINE",
+        "title": "Russia hits energy sites as EU, NATO officials meet in Kyiv",
+        "stats": [
+          {
+            "label": "Regions hit",
+            "value": "Six, per Ukraine"
+          },
+          {
+            "label": "Outages",
+            "value": "Nine regions (reported)"
+          },
+          {
+            "label": "Zaporizhzhia",
+            "value": "11 wounded Monday; 1 killed Tuesday"
+          },
+          {
+            "label": "Children taken",
+            "value": "Up to 38,601 (Yale)"
+          }
+        ],
+        "bullets": [
+          "Zelenskyy: possible missile strike on Kyiv",
+          "Ukraine ready to compromise; Putin is not",
+          "Merz warns Ukraine against widening the war",
+          "Press group criticises Ukraine's curbs on reporting strikes"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Kimi capture (A.P. report)",
+          "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-01.md"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/11/30/ukraine-says-it-is-ready-to-compromise-but-russias-putin-is-not"
+        },
+        {
+          "name": "France 24",
+          "url": "https://www.france24.com/en/europe/20261130-german-chancellor-merz-warns-ukraine-against-expanding-the-war-with-russia"
+        },
+        {
+          "name": "B.B.C.",
+          "url": "https://www.bbc.co.uk/news/articles/cmdx1rn4yypro"
+        },
+        {
+          "name": "Grok blind-spot check",
+          "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-01-gaps.md"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Ukraine says Russian strikes damaged energy infrastructure in six regions overnight. Perplexity's scout reports outages in nine. Ukraine's account and Russia's battlefield claims are not independently verified."
+        },
+        {
+          "who": "joe",
+          "text": "In Zaporizhzhia, a drone and glide-bomb attack wounded eleven people on Monday. Early today, a strike on a residential building there reportedly killed one man. Zelenskyy has warned of a possible Russian missile strike on Kyiv and other cities."
+        },
+        {
+          "who": "vex",
+          "text": "EU officials and NATO's top commander met Ukrainian officials in Kyiv on security guarantees. No breakthrough was announced."
+        },
+        {
+          "who": "joe",
+          "text": "Ukraine says it is ready to compromise and that Putin is not. Germany's Merz warned Kyiv against expanding the war. A press-freedom group criticised Ukraine's limits on reporting Russian strikes."
+        },
+        {
+          "who": "vex",
+          "text": "One more figure. Yale's Humanitarian Research Lab, as reported by CNN, puts the number of children taken from Ukraine to Russia and occupied Crimea at as many as thirty-eight thousand six hundred one, and says the true number is likely higher."
+        }
+      ]
+    },
+    {
+      "id": "europe",
+      "kind": "story",
+      "strap": "ESTONIA CLOSES RUSSIA BORDER; SPAIN AFTER SÁNCHEZ",
+      "headline": "Europe: a shut border and a shifting government",
+      "category": "EUROPE",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "EUROPE",
+        "title": "Estonia seals road crossings; Sánchez quits as leader",
+        "stats": [
+          {
+            "label": "Estonia",
+            "value": "4 crossings closed"
+          },
+          {
+            "label": "Review",
+            "value": "After six months"
+          },
+          {
+            "label": "Spain PP+Vox",
+            "value": "186 seats (provisional)"
+          },
+          {
+            "label": "Cortes meet",
+            "value": "Dec. 23"
+          }
+        ],
+        "bullets": [
+          "Estonia: no foot or vehicle crossings, no exceptions",
+          "Sánchez quits as Socialist leader and gives up seat",
+          "Formal Spanish count starts Dec. 4",
+          "Sarkozy loses appeal; Hassan convicted"
+        ]
+      },
+      "sources": [
+        {
+          "name": "NBC News",
+          "url": "https://www.nbcnews.com/world/europe/estonia-shuts-border-russia-europe-toughens-response-kremlin-aggressio-rcna611926"
+        },
+        {
+          "name": "Estonian Police",
+          "url": "https://www.politsei.ee/en/news/the-road-border-crossings-between-estonia-and-russia-will-be-closed"
+        },
+        {
+          "name": "B.B.C.",
+          "url": "https://www.bbc.co.uk/news/articles/cmly52nyq0ldo"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/11/30/pedro-sanchez-quits-as-spains-socialist-party-leader"
+        },
+        {
+          "name": "El Constitucional (seats)",
+          "url": "https://www.elconstitucional.es/en/ecm/find/results-general-elections-2026-seats-of-each-party_10919_102.html"
+        },
+        {
+          "name": "Al Jazeera, Sarkozy",
+          "url": "https://www.aljazeera.com/news/2026/11/30/french-court-rejects-sarkozys-appeal-in-libya-financing-case"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Estonia has closed its road crossings with Russia from today: Narva, Koidula, Luhamaa and Saatse. Police say no foot or vehicle crossings. It is indefinite, with a review after six months."
+        },
+        {
+          "who": "joe",
+          "text": "Estonia's interior minister said there would be no exceptions. Europe is toughening its response to Moscow."
+        },
+        {
+          "who": "vex",
+          "text": "In Spain, Pedro Sánchez has quit as Socialist Party leader and surrendered his parliamentary seat after the election defeat, reports the B.B.C. and Al Jazeera."
+        },
+        {
+          "who": "joe",
+          "text": "Provisional counts give the People's Party one thirty-two seats and Vox fifty-two, so a bloc of one eighty-six with the small U.P.N. The Socialists have one sixteen. The formal count starts December fourth and the new parliament meets December twenty-third."
+        },
+        {
+          "who": "vex",
+          "text": "In France, a court rejected Nicolas Sarkozy's appeal in the Libya financing case. His five-year term stands, and he will go to the top court. Separately, M.E.P. Rima Hassan was convicted of glorifying terrorism over a social media post."
+        }
+      ]
+    },
+    {
+      "id": "hasansyria",
+      "kind": "story",
+      "strap": "SYRIAN GENERAL ARRESTED IN LEBANON; DUTERTE PLEADS",
+      "headline": "Two accountability cases",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "JUSTICE",
+        "title": "Arrest in Beirut; Duterte's trial opens at the I.C.C.",
+        "stats": [
+          {
+            "label": "Duterte plea",
+            "value": "Not guilty, all three counts"
+          },
+          {
+            "label": "Duterte period",
+            "value": "2011 to 2019"
+          },
+          {
+            "label": "Witnesses",
+            "value": "Five before Dec. 18 recess"
+          },
+          {
+            "label": "Syria",
+            "value": "General arrested in Lebanon"
+          }
+        ],
+        "bullets": [
+          "Wanted for crimes against humanity",
+          "Reuters: Assad adviser wanted over 2013 chemical attacks",
+          "Not confirmed to be the same man",
+          "Duterte presumed innocent"
+        ]
+      },
+      "sources": [
+        {
+          "name": "B.B.C.",
+          "url": "https://www.bbc.co.uk/news/articles/cmly74nvjglzo"
+        },
+        {
+          "name": "N.P.R.",
+          "url": "https://www.npr.org/2026/11/30/nx-s1-6058220/syria-general-hassan-arrest-austin-tice"
+        },
+        {
+          "name": "International Criminal Court",
+          "url": "https://www.icc-cpi.int/news/duterte-trial-opens-international-criminal-court"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/30/ex-philippine-leader-rodrigo-duterte-on-icc-trial-what-should-we-expect"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "A former Syrian general wanted for crimes against humanity has been arrested in Lebanon, per the B.B.C. and N.P.R. A Reuters headline says an Assad adviser wanted over the twenty thirteen chemical attacks was arrested in Beirut. We have not confirmed they are one person."
+        },
+        {
+          "who": "joe",
+          "text": "At the International Criminal Court, Rodrigo Duterte pleaded not guilty to all three counts of crimes against humanity over killings in the Philippines drug war between twenty eleven and twenty nineteen."
+        },
+        {
+          "who": "vex",
+          "text": "The court says he is presumed innocent. Prosecutors began opening statements, with five witnesses expected before the December eighteenth recess."
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "kind": "story",
+      "strap": "HUANG BEFORE CONGRESS; ANTHROPIC AND MODEL NEWS",
+      "headline": "Nvidia, export controls and A.I. safety",
+      "category": "TECH",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "TECH",
+        "title": "Nvidia's Huang faces China questions; Amodei urges brakes",
+        "stats": [
+          {
+            "label": "Huang",
+            "value": "Closed House interview, 9 a.m. E.T."
+          },
+          {
+            "label": "Senate hearing",
+            "value": "Dec. 3"
+          },
+          {
+            "label": "Nvidia",
+            "value": "New chip-tracking tool"
+          },
+          {
+            "label": "Israel",
+            "value": "200,000+ GPUs planned"
+          }
+        ],
+        "bullets": [
+          "Questions over an alleged China spy",
+          "Fleet Intelligence tool verifies chip location",
+          "Amodei again calls for an A.I. slowdown",
+          "Anthropic: next model delayed to January"
+        ]
+      },
+      "sources": [
+        {
+          "name": "B.B.C.",
+          "url": "https://www.bbc.co.uk/news/articles/cv5y1l4k1gwdo"
+        },
+        {
+          "name": "Guardian",
+          "url": "https://www.theguardian.com/technology/2026/nov/30/nvidia-jensen-huang-house-panels"
+        },
+        {
+          "name": "NVIDIA",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1046511/anthropic-ceo-dario-amodei-ai-slowdown"
+        },
+        {
+          "name": "A.P., Anthropic",
+          "url": "https://apnews.com/article/anthropic-encryption-cryptography-lattice-88c9148acb39fb23fc344f0f53cd1596"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Nvidia's Jensen Huang faces national-security questions from Congress over an alleged China spy. The House committee notice lists a closed interview this morning. It records no testimony yet. A Senate export-control hearing is on December third."
+        },
+        {
+          "who": "joe",
+          "text": "Nvidia announced a tool called Fleet Intelligence that lets customers verify a chip's identity and location, a response to export-control worries."
+        },
+        {
+          "who": "vex",
+          "text": "Anthropic's C.E.O. Dario Amodei is again calling for someone to put the brakes on A.I., per The Verge. The A.P. reports he said the next model's pretraining slipped from November to January."
+        },
+        {
+          "who": "joe",
+          "text": "Also from the A.P.: Anthropic says its models found a theoretical algorithm for problems behind post-quantum encryption standards. The company says it does not affect security deployed today, and outside cryptographers reviewed it."
+        }
+      ]
+    },
+    {
+      "id": "uspol",
+      "kind": "story",
+      "strap": "U.S.: CHINA WARNING, BOAT STRIKE, ICE VIDEO, COURT",
+      "headline": "Washington and the courts",
+      "category": "U.S.",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "UNITED STATES",
+        "title": "China risk warning, a Caribbean strike and the Supreme Court",
+        "stats": [
+          {
+            "label": "Boat strike",
+            "value": "Six killed"
+          },
+          {
+            "label": "Supreme Court",
+            "value": "AR-15 arguments Dec. 2"
+          },
+          {
+            "label": "Shutdown deadline",
+            "value": "Dec. 11"
+          },
+          {
+            "label": "Senate Dems",
+            "value": "Leader vote Dec. 1"
+          }
+        ],
+        "bullets": [
+          "State, Homeland Security, U.S.T.R. warn of China decrees",
+          "Judge halts planned Maryland ICE detention center",
+          "Witness says ICE dragged man from grocery store",
+          "Van Hollen challenges Schumer"
+        ]
+      },
+      "sources": [
+        {
+          "name": "State Department",
+          "url": "https://www.state.gov/releases/office-of-the-spokesman/2026/11/united-states-warns-of-heightened-risks-for-american-businesses-operating-in-china/"
+        },
+        {
+          "name": "Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/nov/30/us-military-caribbean-boat-strike"
+        },
+        {
+          "name": "Guardian, ICE",
+          "url": "https://www.theguardian.com/us-news/2026/nov/30/ice-dragged-man-california"
+        },
+        {
+          "name": "A.P.",
+          "url": "https://apnews.com/article/schumer-van-hollen-senate-democrats-cd7901af20eab71fd9a282c3a7d665c4"
+        },
+        {
+          "name": "A.P., Supreme Court",
+          "url": "https://apnews.com/article/5d49d292fa11694f31e006229b9d51c9"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The State Department, Homeland Security and the trade representative warned U.S. companies about China. They say six State Council decrees create risks, including penalties for complying with U.S. sanctions, exit bans and forced technology transfer."
+        },
+        {
+          "who": "joe",
+          "text": "The U.S. military says it killed six people in its latest strike on an alleged drug boat in the Caribbean."
+        },
+        {
+          "who": "vex",
+          "text": "The Supreme Court hears arguments tomorrow on whether state and local assault-weapons bans violate the Second Amendment. Senate Democrats meet today to choose between Chuck Schumer and Chris Van Hollen as leader. Congress also faces a December eleventh shutdown deadline."
+        },
+        {
+          "who": "joe",
+          "text": "A witness told the Guardian an I.C.E. agent dragged a man out of a California grocery store like a dog. That is the witness's account. And a judge has halted plans for an I.C.E. detention center in Maryland."
+        }
+      ]
+    },
+    {
+      "id": "markets",
+      "kind": "story",
+      "strap": "MARKETS: A.I. RALLY, OIL UP, FED HIKE EXPECTED",
+      "headline": "Stocks, oil and yields",
+      "category": "MARKETS",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "MARKETS",
+        "title": "Nasdaq up on chips; a Fed hike is priced in",
+        "stats": [
+          {
+            "label": "Nasdaq",
+            "value": "+1.4% Monday"
+          },
+          {
+            "label": "Brent",
+            "value": "$91.96"
+          },
+          {
+            "label": "10-year yield",
+            "value": "About 4.97%"
+          },
+          {
+            "label": "S. Korea exports",
+            "value": "Record $121.6 billion"
+          }
+        ],
+        "bullets": [
+          "Wall Street mostly expects a Fed hike next week",
+          "Korean chip exports up about 259%",
+          "Dangote refinery lists in Africa's largest I.P.O.",
+          "Congo suspends cobalt exports"
+        ]
+      },
+      "sources": [
+        {
+          "name": "A.P.",
+          "url": "https://apnews.com/article/stock-markets-ai-earnings-oil-8350c15ef1bf5669e44ec0e4163d64f9"
+        },
+        {
+          "name": "Yonhap",
+          "url": "https://en.yna.co.kr/view/AEN20261201002851320"
+        },
+        {
+          "name": "Offshore Energy",
+          "url": "https://energynews.oedigital.com/energy-markets/2026/12/01/asia-tech-shares-edge-higher-dollar-supported-with-ai-fed-risks-in-focus"
+        },
+        {
+          "name": "Reuters via Yahoo",
+          "url": "https://malaysia.news.yahoo.com/asia-stocks-pause-dollar-supported-020339209.html"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The Nasdaq rose one point four percent Monday on Broadcom and Micron gains. The S&P five hundred rose point six. The two-year Treasury yield climbed to four point seven six percent."
+        },
+        {
+          "who": "joe",
+          "text": "The A.P. says Wall Street mostly expects the Fed to hike rates next week. Bitcoin sat near fifty-nine thousand dollars."
+        },
+        {
+          "who": "vex",
+          "text": "South Korea's November exports nearly doubled to a record one hundred twenty-one point six billion dollars. Chip exports jumped about two hundred fifty-nine percent."
+        },
+        {
+          "who": "joe",
+          "text": "In Africa, the Dangote refinery listed its shares after the continent's largest I.P.O. And Congo says it is suspending cobalt exports until further notice, per one outlet; no tonnage was given."
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "kind": "weather",
+      "strap": "LOS ANGELES STORM: EVACUATION WARNINGS AND FLOOD WATCH",
+      "headline": "A powerful storm hits Southern California",
+      "category": "WEATHER",
+      "status": "observed",
+      "graphic": {
+        "kicker": "WEATHER",
+        "title": "Flood watch, evacuation warnings in L.A.",
+        "stats": [
+          {
+            "label": "Flood watch",
+            "value": "Late Monday through Tuesday"
+          },
+          {
+            "label": "Counties",
+            "value": "L.A., Ventura, S. Santa Barbara"
+          },
+          {
+            "label": "Evacuations",
+            "value": "Burn-scar homes"
+          },
+          {
+            "label": "Impacts",
+            "value": "Dune premiere, Universal closed"
+          }
+        ],
+        "bullets": [
+          "Few hundred homeowners told to leave 2025 fire areas",
+          "More residents warned to be ready",
+          "Magnitude 6.8 quake hit southern Mexico",
+          "No deaths reported in Mexico"
+        ]
+      },
+      "sources": [
+        {
+          "name": "N.W.S. Los Angeles",
+          "url": "https://forecast.weather.gov/showsigwx.php?firewxzone=CAZ373"
+        },
+        {
+          "name": "A.P.",
+          "url": "https://apnews.com/article/california-weather-storm-rains-los-angeles-26eaeee8b38d9e61d6b90cce7aee36b5"
+        },
+        {
+          "name": "Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/nov/30/los-angeles-california-storm-remote-work"
+        },
+        {
+          "name": "A.P., Mexico",
+          "url": "https://apnews.com/article/mexico-earthquake-quake-southern-c15263eb16ace908046101ae5d461cb0"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The National Weather Service has a flood watch for Los Angeles, Ventura and southern Santa Barbara counties, from late Monday through Tuesday."
+        },
+        {
+          "who": "joe",
+          "text": "The A.P. says a few hundred homeowners in neighborhoods scarred by the twenty twenty-five fires were ordered to evacuate. Officials warned more residents to be ready. The storm pushed back a movie premiere and closed Universal Studios Hollywood today."
+        },
+        {
+          "who": "vex",
+          "text": "In Mexico, a magnitude six point eight earthquake struck Chiapas. It was felt as far as Mexico City and Guatemala. Authorities reported no deaths or major damage."
+        },
+        {
+          "who": "joe",
+          "text": "And a record ten days in November ran more than two degrees Celsius above pre-industrial levels, according to TIME, citing Copernicus data."
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "kind": "sports",
+      "strap": "SPORTS: MLB LOCKOUT LOOMS; CHESS FINAL; CRICKET DRAW",
+      "headline": "MLB nears a second lockout",
+      "category": "SPORTS",
+      "status": "claim",
+      "graphic": {
+        "kicker": "SPORTS",
+        "title": "Baseball labor talks, chess and cricket",
+        "stats": [
+          {
+            "label": "MLB",
+            "value": "Possible lockout"
+          },
+          {
+            "label": "Free agents",
+            "value": "41 of 183 signed"
+          },
+          {
+            "label": "Chess",
+            "value": "Sindarov 3, Gukesh 2"
+          },
+          {
+            "label": "Cricket",
+            "value": "N.Z.-India series 0-0"
+          }
+        ],
+        "bullets": [
+          "A.P.: deals worth over $1.6B so far",
+          "Chess final runs through Dec. 12",
+          "Rain ends second Test in a draw",
+          "Pacers at Cavaliers tonight"
+        ]
+      },
+      "sources": [
+        {
+          "name": "A.P.",
+          "url": "https://apnews.com/article/mlb-lockout-e3e1c00b94422a3f1352d00229ecee55"
+        },
+        {
+          "name": "Al Jazeera, chess",
+          "url": "https://www.aljazeera.com/sports/2026/11/30/javokhir-sindarov-leads-gukesh-dommaraju-in-world-chess-championship-final"
+        },
+        {
+          "name": "Al Jazeera, cricket",
+          "url": "https://www.aljazeera.com/sports/2026/12/1/new-zealand-india-series-drawn-as-rain-washes-out-second-test"
+        },
+        {
+          "name": "N.B.A. injury report",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_01_00AM.pdf"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The A.P. says Major League Baseball is nearing its second lockout in five years. Forty-one of one hundred eighty-three eligible free agents had deals by Monday evening, worth more than one point six billion dollars."
+        },
+        {
+          "who": "joe",
+          "text": "In Geneva, Javokhir Sindarov leads defending champion Gukesh Dommaraju three to two after game five of the fourteen-game world championship."
+        },
+        {
+          "who": "vex",
+          "text": "Rain ended the second New Zealand-India Test in a draw. The series finished nil-nil."
+        },
+        {
+          "who": "joe",
+          "text": "And tonight, the N.B.A. injury report has Tyrese Haliburton probable for the Pacers in Cleveland."
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "kind": "story",
+      "strap": "HEALTH AND WORLD WATCH: EBOLA, MYANMAR, INDIA",
+      "headline": "Outbreaks, a bombing campaign and a crash",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "WORLD WATCH",
+        "title": "Ebola trial begins; U.N. alarmed by Myanmar strikes",
+        "stats": [
+          {
+            "label": "Ebola cases",
+            "value": "12,254 (D.R.C.)"
+          },
+          {
+            "label": "Ebola deaths",
+            "value": "6,025"
+          },
+          {
+            "label": "Myanmar",
+            "value": "About 80 reportedly killed"
+          },
+          {
+            "label": "India crash",
+            "value": "26 dead"
+          }
+        ],
+        "bullets": [
+          "First vaccinations of contacts in Bunia",
+          "Efficacy results hoped for January",
+          "U.N. rights chief: Myanmar still bombing civilians",
+          "India: truck overturns onto bus"
+        ]
+      },
+      "sources": [
+        {
+          "name": "RTÉ / AFP",
+          "url": "https://www.rte.ie/news/world/2026/1130/1601223-ebola-vaccine-trial/"
+        },
+        {
+          "name": "Grok blind-spot check (U.N. statement)",
+          "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-01-gaps.md"
+        },
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/local/salt-lake-city/2026/11/30/utah-measles-outbreak-new-epicenter-pennsylvania"
+        },
+        {
+          "name": "Perplexity scout",
+          "url": "https://www.10things.news/p/10-things-global-news-1st-december-21e"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "In the Democratic Republic of Congo, officials began vaccinating contacts with a candidate Ebola vaccine in Bunia. The first phase covers two hundred volunteers. Cases stand at twelve thousand two hundred fifty-four, with six thousand twenty-five deaths. No vaccine is yet approved for this strain."
+        },
+        {
+          "who": "joe",
+          "text": "The U.N. human rights chief, Volker Türk, said he is appalled that Myanmar's military is still bombing civilians after the World Court's genocide finding. He says about eighty civilians have reportedly been killed since last Thursday."
+        },
+        {
+          "who": "vex",
+          "text": "In India, a truck overturned onto a bus in Madhya Pradesh, killing at least twenty-six people."
+        },
+        {
+          "who": "joe",
+          "text": "Back in the States, Axios reports measles is surging, with Pennsylvania the new epicenter. The C.D.C. director says vaccination protects Americans."
+        }
+      ]
+    },
+    {
+      "id": "quick",
+      "kind": "story",
+      "strap": "ALSO TODAY",
+      "headline": "Quick hits",
+      "category": "TODAY",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "ALSO TODAY",
+        "title": "The rest of the news",
+        "stats": [
+          {
+            "label": "Chile",
+            "value": "14 French athletes arrested"
+          },
+          {
+            "label": "Japan",
+            "value": "New I.C.C. judge chosen"
+          },
+          {
+            "label": "Dune premiere",
+            "value": "Pushed one day"
+          },
+          {
+            "label": "Trailer",
+            "value": "Star Wars: Starfighter"
+          }
+        ],
+        "bullets": [
+          "Chile charges athletes over geoglyph trespass",
+          "Melania Trump unveils White House Christmas",
+          "Retired Israeli generals shield Palestinians",
+          "Somalia drone campaign claim"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/1/french-athletes-face-charges-over-trespassing-on-chilean-geoglyph-site"
+        },
+        {
+          "name": "White House",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/11/first-lady-melania-trump-unveils-america-in-bloom-a-white-house-christmas-of-american-independence/"
+        },
+        {
+          "name": "B.B.C.",
+          "url": "https://www.bbc.co.uk/news/articles/cv5y1pzre737o"
+        },
+        {
+          "name": "Guardian, Starfighter",
+          "url": "https://www.theguardian.com/film/2026/nov/30/star-wars-starfighter-ryan-gosling"
+        },
+        {
+          "name": "Anadolu",
+          "url": "https://h.aa.com.tr/en/world/morning-briefing-dec-1-2026/4143449"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Quick hits. Chile arrested fourteen French athletes over trespassing on a famous geoglyph site."
+        },
+        {
+          "who": "joe",
+          "text": "The first lady unveiled the White House Christmas theme, called America in Bloom. The B.B.C. profiles retired Israeli generals trying to shield Palestinians from settler attacks. And Ryan Gosling stars in the first trailer for Star Wars: Starfighter."
+        },
+        {
+          "who": "vex",
+          "text": "One claim from Anadolu's briefing: the U.S. and the U.A.E. allegedly coordinated a covert drone campaign in northern Somalia that reportedly killed civilians. It is a claim, from one report."
+        },
+        {
+          "who": "joe",
+          "text": "Also, Israel's military prosecution is seeking the death penalty for a Palestinian prisoner, the first time, per France twenty-four. And in Victoria, Australia, the Liberal-National coalition is projected to win government."
+        }
+      ]
+    },
+    {
+      "id": "wire",
+      "kind": "wire",
+      "strap": "LIVE WIRE",
+      "headline": "Live headlines from the wire",
+      "category": "WIRE",
+      "graphic": {
+        "kicker": "WIRE",
+        "title": "Live headlines"
+      },
+      "sources": null,
+      "lines": []
+    },
+    {
+      "id": "close",
+      "kind": "close",
+      "strap": "THAT'S HEARTBEAT NEWS",
+      "headline": "Sign-off",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "GOODBYE",
+        "title": "That's Heartbeat News"
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "That's Heartbeat News for Tuesday. A new show every day by morning. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. Kim is in Beijing, Canada is watching its networks, and a storm is closing in on Los Angeles. We will tell you what happened, and who said it. Take care of each other."
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "item": "Cyber Monday and Apple Product Red shopping items",
+      "source": "msi, verge, nbc",
+      "why": "shopping and deals"
+    },
+    {
+      "item": "NATO and Gulf partners CBRN cooperation",
+      "source": "nato.int",
+      "why": "single-outlet, headline only; safety words only, no new threat"
+    },
+    {
+      "item": "Spain election count and Sánchez's earlier defeat",
+      "source": "wire top",
+      "why": "aired yesterday; only the new resignation was covered"
+    },
+    {
+      "item": "Bitcoin ETF flows, Dolomite USD1 pool, Tata/AirAsia deals, Binance Hong Kong launch",
+      "source": "codex, kimi",
+      "why": "trader-domain items, small; not covered on air"
+    },
+    {
+      "item": "Louis Vuitton C.E.O. change, Lindblad buyout, Mistral Clipstral",
+      "source": "perplexity, codex",
+      "why": "minor business items, no segment room"
+    },
+    {
+      "item": "Victoria, N.Z. coalition talks, India parliament expansion vote, Siang dam protests",
+      "source": "kimi",
+      "why": "regional items; Victoria mentioned in quick hits only"
+    }
+  ]
+}
