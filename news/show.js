@@ -2,6 +2,7 @@
 // and hands each line to the voices. Tunes in mid-show like a real channel: where the loop is depends on the clock.
 import { createNewsroom } from "/news/studio3d.js";
 import { VoiceBox, silentLevel, sentences, DEFAULT_SETTINGS } from "/news/voices.js";
+import { createStandby } from "/news/standby.js";
 
 const SUPABASE_URL = "https://ygjpnvrwhkrowkrskftk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Y-duV64ayMMEvVwMs5PWuw_6kvzbOrN";
@@ -24,6 +25,14 @@ let paused = false;
 let pendingEp = null;
 let lastSegIndex = -1;
 let hideTimers = [];
+// Stand-by card (break days only, news/standby.js): covers the player when the page opens, until "Watch the last show".
+// While it is up the show keeps running quietly behind it, and Sound on plays the card's own two lines instead.
+const standby = createStandby({
+  voice,
+  embed: document.documentElement.classList.contains("embed"),
+  onSound: (on) => soundLabel(on),
+  onDismiss: (soundWanted) => { soundLabel(mode === "sound"); if (soundWanted) soundOn(); },   // still inside the tap
+});
 
 function esc(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
 function words(s) { return String(s).trim().split(/\s+/).filter(Boolean).length; }
@@ -380,6 +389,7 @@ function updateNotice() {
   if (!btn || !panel || !ep || !ep.date) return;
   const c = showClock(), notes = [];
   const onBreak = !!(brk && brk.date === c.today && ep.date < c.today && !todayIsReady);
+  standby.update(onBreak);
   if (onBreak) notes.push({ t: "The news is taking a short break", b: `${esc(brk.note || "The news is taking a short break - back soon.")} Until then, the show from ${longDate(ep.date)} keeps playing.` });
   else if (ep.date < c.today) {
     const which = ep.date === c.yesterday ? "yesterday's show" : "an older show";
@@ -447,13 +457,17 @@ function frame() {
 }
 
 // ---- sound, CC, fullscreen, debug ---------------------------------------------------------------------------------
+function soundLabel(on) {
+  $("soundLabel").textContent = on ? "Sound on — tap to mute" : "Sound off — tap to listen";
+  $("soundBtn").classList.toggle("primary", !on);
+}
 function setMode(m) {
   mode = m;
-  $("soundLabel").textContent = m === "sound" ? "Sound on — tap to mute" : "Sound off — tap to listen";
-  $("soundBtn").classList.toggle("primary", m !== "sound");
+  soundLabel(m === "sound");
   $("tap").classList.toggle("gone", m === "sound");
 }
 function soundOn() {
+  if (standby.up) return standby.sound(true);
   const rv = document.getElementById("rv");
   if (rv) { rv.muted = false; rv.play().catch(() => {}); $("tap").style.display = "none"; return; }   // rendered episode: its own soundtrack
   voice.unlock();
@@ -461,14 +475,14 @@ function soundOn() {
   // Restart the current line with voice (from the top of the line, not the story).
   if (cur) { const i = cur.i; const keepSeg = lastSegIndex; startItem(i); lastSegIndex = keepSeg; cur.speechAt = now() + 0.15; }
 }
-function soundOff() { setMode("silent"); voice.cancel(); if (cur) { cur.soundStart = 0; cur.speechAt = now(); cur.spoken = false; } }
+function soundOff() { if (standby.up) return standby.sound(false); setMode("silent"); voice.cancel(); if (cur) { cur.soundStart = 0; cur.speechAt = now(); cur.spoken = false; } }
 $("tap").addEventListener("click", soundOn);
 // The TV remote (TV page, phone TV app, Loft wall) reaches in here: sound on from its tap, and the room's volume.
 window.HBTVSound = {
-  on() { const rv = document.getElementById("rv"); if (rv) { rv.muted = false; rv.play().catch(() => {}); $("tap").style.display = "none"; return; } if (mode !== "sound") soundOn(); },
+  on() { if (standby.up) return standby.dismiss({ sound: true }); const rv = document.getElementById("rv"); if (rv) { rv.muted = false; rv.play().catch(() => {}); $("tap").style.display = "none"; return; } if (mode !== "sound") soundOn(); },
   volume(v) { voice.setVolume(v); const rv = document.getElementById("rv"); if (rv) rv.volume = v; },
 };
-$("soundBtn").addEventListener("click", () => (mode === "sound" ? soundOff() : soundOn()));
+$("soundBtn").addEventListener("click", () => (standby.up ? standby.sound(!standby.soundOn) : mode === "sound" ? soundOff() : soundOn()));
 $("ccBtn").addEventListener("click", () => { ccOn = !ccOn; $("ccBtn").setAttribute("aria-pressed", String(ccOn)); $("cc").classList.toggle("off", !ccOn); });
 function isFs() { return document.fullscreenElement || document.webkitFullscreenElement; }
 $("fsBtn").addEventListener("click", async () => {
