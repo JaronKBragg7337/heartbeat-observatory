@@ -380,7 +380,10 @@ let todayIsReady = false, noticeKey = null;
 // login limit) the MSI writer publishes /news/break.json = {"date": "<that day>", "note": "..."} instead of an episode. On that
 // day the last show keeps playing and the Heads up note says the news is on a short break. Any other day it is ignored, so the
 // next morning's show clears it by itself.
-let brk = null;
+let brk = null, srcNote = null;
+async function loadSourcesNote(d) {   // {"date", "level": "none"|"standin"|"out", "kept"}; missing file = nothing to say
+  try { const r = await timeout(fetch(`${SUPABASE_URL}/storage/v1/object/public/news-video/sources-${d}.json`, { cache: "no-cache" }), 4000); return r.ok ? await r.json() : null; } catch (e) { return null; }
+}
 async function loadBreak() {
   try { const r = await timeout(fetch("/news/break.json", { cache: "no-store" }), 4000); return r.ok ? await r.json() : null; } catch (e) { return null; }
 }
@@ -401,13 +404,21 @@ function updateNotice() {
   if (w && !/^claude/i.test(w)) {
     notes.push({ t: "Written by a backup AI", b: `Claude usually writes Heartbeat News. The ${longDate(ep.date)} show was written by ${esc(w.split(",")[0])} instead, because Claude's writer didn't run that morning. It worked from the same sources, listed under "Every story, every source".` });
   }
+  // 12/2/2026 (Jaron): when Kimi's Eastern Hemisphere desk is out, say so under the video. The MSI writes
+  // news-video/sources-<date>.json at 3:45 AM (watch repo collectors/sources_notice.py). The words live here, not in the file.
+  if (srcNote && srcNote.date === ep.date && srcNote.level === "out") {
+    notes.push({ open: true, t: "Current error: part of the world is missing", b: `Kimi, the AI that covers Asia, the Middle East, Russia, Africa and Oceania for this show, is out for now. So the ${longDate(ep.date)} show was built from sources found by our American AIs, and it may miss news from that side of the world. This clears by itself when Kimi is back.` });
+  } else if (srcNote && srcNote.date === ep.date && srcNote.level === "standin") {
+    const kept = Number(srcNote.kept) > 0 ? ` (${Number(srcNote.kept)} kept)` : "";
+    notes.push({ t: "A stand-in covered the Eastern desk", b: `Kimi usually covers Asia, the Middle East, Russia, Africa and Oceania for this show. For the ${longDate(ep.date)} show, DeepSeek stood in, searching local-language sources with its own search engine. A script opened every link and kept only stories dated in the last two days${kept}. It is not Kimi's own view.` });
+  }
   const key = JSON.stringify(notes);
   if (key === noticeKey) return;
   noticeKey = key;
   btn.hidden = !notes.length;
   $("noticeLabel").textContent = notes.length > 1 ? `Heads up (${notes.length})` : "Heads up";
   panel.innerHTML = notes.map((n) => `<h3>${n.t}</h3><p>${n.b}</p>`).join("");
-  if (onBreak) { panel.hidden = false; btn.setAttribute("aria-expanded", "true"); }   // a break is shown open, not behind a tap
+  if (onBreak || notes.some((n) => n.open)) { panel.hidden = false; btn.setAttribute("aria-expanded", "true"); }   // a break or a missing desk is shown open, not behind a tap
   if (!notes.length) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); }
 }
 $("noticeBtn").addEventListener("click", () => { const p = $("noticePanel"); p.hidden = !p.hidden; $("noticeBtn").setAttribute("aria-expanded", String(!p.hidden)); });
@@ -660,6 +671,7 @@ async function boot() {
   // The rendered (Unreal) episode, when the MSI has made today's: play the video instead of drawing the studio live.
   const rendered = await renderedFor(ep.date);
   if (rendered && rendered.date !== ep.date) { try { ep = await loadEpisode(rendered.date); } catch (e) {} }   // yesterday's words with yesterday's video
+  loadSourcesNote(ep.date).then((n) => { srcNote = n; updateNotice(); });   // never holds up the show
   if (rendered) {
     updateNotice();
     // Playing an older filmed show: look for today's every 10 minutes so the notice can say "today's is up now, reload".
