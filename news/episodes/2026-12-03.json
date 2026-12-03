@@ -1,0 +1,1591 @@
+{
+ "date": "2026-12-03",
+ "title": "Heartbeat News — Thursday, December 3, 2026",
+ "writer": "Claude, daily news job",
+ "tone": "straight news, two characters",
+ "sources": [
+  {
+   "name": "watch/wire/2026-12-03-top",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-03-top.md"
+  },
+  {
+   "name": "watch/claude/2026-12-03",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2026-12-03.md"
+  },
+  {
+   "name": "watch/codex/2026-12-03",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2026-12-03.md"
+  },
+  {
+   "name": "watch/deepseek/2026-12-03",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2026-12-03.md"
+  },
+  {
+   "name": "watch/perplexity/2026-12-03",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2026-12-03.md"
+  },
+  {
+   "name": "watch/grok/2026-12-03",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-03.md"
+  },
+  {
+   "name": "watch/grok/2026-12-03-gaps",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-03-gaps.md"
+  },
+  {
+   "name": "watch/kimi/2026-12-03",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-03.md"
+  },
+  {
+   "name": "watch/msi/2026-12-03",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/msi/2026-12-03.md"
+  },
+  {
+   "name": "watch/wire/2026-12-03",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-03.md"
+  }
+ ],
+ "ticker": [
+  "IRAN SAYS TANKERS HIT MINES; BRENT NEAR $95.70",
+  "IRAN'S ARMY CHIEF THREATENS REGIONAL OIL TERMINALS",
+  "SAUDI: HOUTHI MISSILE DEBRIS HITS RIYADH TOWER, 4 HURT",
+  "RUSSIAN STRIKES KILL AT LEAST 25 ACROSS UKRAINE",
+  "BENNETT'S LAWMAKERS BREAK AWAY TO TALK WITH EISENKOT",
+  "NVIDIA'S TOP LAWYER CONTRADICTED HUANG, LAWMAKERS SAY",
+  "HUANG LISTED FOR SENATE BANKING HEARING AT 10 A.M. ET",
+  "SENATE PASSES EPSTEIN FILES BILL; GOES TO TRUMP",
+  "FED HIKE BETS AT 91%; DOLLAR AT HIGHEST SINCE MARCH 2025",
+  "BITCOIN BELOW $60,000; 10 DAYS OF ETF OUTFLOWS",
+  "HASAN EXECUTION CLEARED; ARMY SETS DEC. 5",
+  "SUPREME COURT SEEMS SPLIT ON AR-15 BANS",
+  "SOCAL STORM: 3 DEAD, I-710 CLOSED",
+  "N.S.A.: MOVE TO POST-QUANTUM ENCRYPTION",
+  "100+ FEARED DEAD IN MIGRANT BOAT OFF MAURITANIA"
+ ],
+ "segments": [
+  {
+   "id": "open",
+   "kind": "open",
+   "strap": "HEARTBEAT NEWS",
+   "headline": "The day's news from the watch desk",
+   "category": "TODAY",
+   "graphic": {
+    "kicker": "TODAY",
+    "title": "Gulf attacks, Kyiv toll, Nvidia hearing",
+    "bullets": [
+     "Iran, the Gulf, and what each side says",
+     "Russian strikes kill at least 25 in Ukraine",
+     "Nvidia's lawyer and Jensen Huang",
+     "Fed hike bets, bitcoin, and a record in London",
+     "Storm deaths in Southern California"
+    ]
+   },
+   "sources": null,
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. It's Thursday, December third. Attacks on Gulf shipping are rising, and Saudi Arabia says Houthi missile debris hit a tower in Riyadh."
+    },
+    {
+     "who": "vex",
+     "text": "Russia's strikes on Ukraine killed at least twenty-five people. Nvidia's top lawyer is in a fight with his own chief executive, and Wall Street is bracing for an interest rate hike."
+    },
+    {
+     "who": "joe",
+     "text": "Plus the Israeli coalition scramble, a deadly California storm, and a lot more. Let's go."
+    }
+   ]
+  },
+  {
+   "id": "iran",
+   "kind": "story",
+   "strap": "GULF SHIPPING UNDER ATTACK; IRAN THREATENS ENERGY HUBS",
+   "headline": "Hormuz, the mines, and the threats",
+   "category": "WORLD",
+   "status": "claim",
+   "graphic": {
+    "kicker": "IRAN WAR",
+    "title": "Tankers, mines and threats",
+    "stats": [
+     {
+      "label": "Brent",
+      "value": "About $95.70"
+     },
+     {
+      "label": "Iran's claim",
+      "value": "Five tankers hit mines"
+     },
+     {
+      "label": "Verified",
+      "value": "Not independently"
+     },
+     {
+      "label": "Fed hike odds",
+      "value": "91% next week"
+     }
+    ],
+    "bullets": [
+     "Iran's army chief threatens regional oil terminals",
+     "Trump reportedly says U.S. no longer needs a deal",
+     "Gas carrier hit by unknown projectile",
+     "Most of this is claims from each side"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera live blog",
+     "url": "https://www.aljazeera.com/news/liveblog/2026/12/3/iran-war-live-tehran-threatens-to-hit-regional-energy-hubs-if-attacked?update=5209563"
+    },
+    {
+     "name": "C.N.B.C.",
+     "url": "https://www.cnbc.com/2026/12/03/iran-war-trump-hormuz-oil-.html"
+    },
+    {
+     "name": "Reuters via StreetInsider, tanker fire",
+     "url": "https://www.streetinsider.com/Reuters/Iran%2Bsays%2Btanker%2Bcatches%2Bfire%2Bafter%2Bhitting%2Bsea%2Bmine%2Bin%2BStrait%2Bof%2BHormuz/27423590.html"
+    },
+    {
+     "name": "Xinhua, Iran's chief of staff",
+     "url": "https://english.news.cn/20261202/a8b7b134c9574de6a8b2757e00fa70a1/c.html"
+    },
+    {
+     "name": "Oil price report",
+     "url": "https://energynews.oedigital.com/oil-gas/2026/12/03/oil-rises-for-third-day-as-gulf-shipping-attacks-increase-supply-worries"
+    },
+    {
+     "name": "Yalibnan live updates",
+     "url": "https://yalibnan.com/2026/12/03/live-updates-iran-vows-to-break-stalemate-as-trump-says-u-s-no-longer-needs-a-deal/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Attacks on Gulf shipping are rising. Iran's navy says a tanker caught fire after hitting a sea mine in the Strait of Hormuz. Iran's Revolutionary Guards say two more tankers hit mines, which would make five. None of that has been independently verified."
+    },
+    {
+     "who": "joe",
+     "text": "Brent crude rose toward ninety-five dollars and seventy cents a barrel, up for a third day. A shipping monitor, quoted by a London market report, also describes a gas carrier struck by an unknown projectile while leaving the Gulf. The crew was reported safe."
+    },
+    {
+     "who": "vex",
+     "text": "Here is what each side is saying. Iran's armed forces chief of staff, Ali Abdollahi, warned on state television that if Iran's energy sites are hit, Iran will leave no infrastructure standing in West Asia, and said Hormuz need not even be closed because nothing would be left to pass."
+    },
+    {
+     "who": "joe",
+     "text": "On the American side, a live-updates page reports President Trump says the United States no longer needs a deal. C.N.B.C. reports Tehran threatens to hit regional energy hubs if it is attacked. Those are statements, not events."
+    },
+    {
+     "who": "vex",
+     "text": "Markets are pricing in more pain. Dealers see a ninety-one percent chance the Federal Reserve raises rates next week, and the dollar is at its highest since March twenty twenty-five."
+    }
+   ]
+  },
+  {
+   "id": "yemen",
+   "kind": "story",
+   "strap": "SAUDI: HOUTHI DEBRIS HITS RIYADH TOWER, FOUR HURT",
+   "headline": "Riyadh, the Houthis, and U.S. alerts",
+   "category": "WORLD",
+   "status": "claim",
+   "graphic": {
+    "kicker": "YEMEN / SAUDI",
+    "title": "Missile debris hits Riyadh office tower",
+    "stats": [
+     {
+      "label": "Injured",
+      "value": "Four, per Saudi authorities"
+     },
+     {
+      "label": "Cause",
+      "value": "Intercepted Houthi missile debris"
+     },
+     {
+      "label": "Yemen gov't claim",
+      "value": "109 Houthi fighters killed"
+     },
+     {
+      "label": "Deal",
+      "value": "Saudi-Qatar defense pact"
+     }
+    ],
+    "bullets": [
+     "Saudi and Houthis accuse each other of strikes",
+     "U.S. embassies urge vigilance",
+     "Houthi-linked media: chemical factory struck",
+     "Aramco plant damage: unconfirmed"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower"
+    },
+    {
+     "name": "France 24 live",
+     "url": "https://www.france24.com/en/middle-east/20261203-live-saudi-arabia-and-houthi-rebels-accuse-each-other-of-missile-strikes"
+    },
+    {
+     "name": "U.S. Mission to Saudi Arabia",
+     "url": "https://sa.usembassy.gov/security-alert-u-s-mission-to-saudi-arabia-december-2-2026/"
+    },
+    {
+     "name": "Al Jazeera live blog",
+     "url": "https://www.aljazeera.com/news/liveblog/2026/12/3/iran-war-live-tehran-threatens-to-hit-regional-energy-hubs-if-attacked?update=5209563"
+    },
+    {
+     "name": "Reuters via Express Tribune",
+     "url": "https://tribune.com.pk/story/2643615/riyadh-doha-sign-defence-pact"
+    }
+   ],
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Saudi authorities say intercepted Houthi missile debris hit an office tower in Riyadh and injured four people. France Twenty-Four reports Saudi Arabia and the Houthis are accusing each other of missile strikes."
+    },
+    {
+     "who": "vex",
+     "text": "Media linked to the Houthis report two air strikes on a paint and chemical factory in Yemen's Taiziyah district. That is one outlet's report of a claim. A Yemeni government statement says Saudi-backed forces killed one hundred nine Houthi fighters in recent attacks. That is also a claim."
+    },
+    {
+     "who": "joe",
+     "text": "The U.S. embassy in Bahrain and the U.S. mission to Saudi Arabia have both issued security alerts, urging Americans in the region to be extra careful. Separately, satellite images reported by a Russian outlet show fires at an Aramco gas plant. Aramco has not confirmed damage."
+    },
+    {
+     "who": "vex",
+     "text": "And Saudi Arabia and Qatar signed a defense cooperation agreement. The Saudi defense minister announced it. No details were given."
+    }
+   ]
+  },
+  {
+   "id": "ukraine",
+   "kind": "story",
+   "strap": "RUSSIAN STRIKES KILL AT LEAST 25 IN UKRAINE",
+   "headline": "Kyiv, Kharkiv, and the West's argument",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "UKRAINE",
+    "title": "A deadly day across Ukraine",
+    "stats": [
+     {
+      "label": "Killed",
+      "value": "At least 25, per officials"
+     },
+     {
+      "label": "Kyiv",
+      "value": "At least 10 dead"
+     },
+     {
+      "label": "Kharkiv bus station",
+      "value": "6 dead"
+     },
+     {
+      "label": "Russia says",
+      "value": "Hit energy, logistics"
+     }
+    ],
+    "bullets": [
+     "German embassy facade damaged",
+     "Opera orchestra member killed",
+     "Germany rejects shooting down Russian missiles",
+     "Rubio warns of spillover"
+    ]
+   },
+   "sources": [
+    {
+     "name": "B.B.C.",
+     "url": "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo"
+    },
+    {
+     "name": "Al Jazeera, Kharkiv",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/2/several-people-killed-in-russian-strike-on-ukraine-bus-station"
+    },
+    {
+     "name": "Guardian, Germany and NATO",
+     "url": "https://www.theguardian.com/world/2026/dec/02/germany-rejects-call-nato-shoot-down-russian-missiles-over-ukraine"
+    },
+    {
+     "name": "Al Jazeera, Rubio",
+     "url": "https://www.aljazeera.com/news/2026/12/2/rubio-warns-of-growing-russia-ukraine-war-spillover-threats"
+    },
+    {
+     "name": "A.P., shadow fleet",
+     "url": "https://apnews.com/article/russia-shadow-fleet-eu-naval-mission-boards-85685e976ee3fc38d3708a6cd98d1af2"
+    },
+    {
+     "name": "Guardian, Patriots (via wire list)",
+     "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-03-top.md"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Russian drone and missile strikes killed at least twenty-five people across Ukraine, according to Ukrainian officials quoted by the B.B.C. At least ten died in Kyiv. Six died at a bus station in Kharkiv. Counts differ by outlet and have been rising."
+    },
+    {
+     "who": "joe",
+     "text": "The German embassy in Kyiv had its facade damaged. Germany says no one there was hurt. The National Opera says an orchestra member, Oleksandr Melnyk, was killed. Germany's foreign minister said of Putin, quote, this man doesn't want to negotiate. He wants to keep bombing."
+    },
+    {
+     "who": "vex",
+     "text": "Russia's defense ministry gave a different account. It says it struck energy and logistics sites in Sumy and Odesa, and a cargo ship in the Black Sea it says carried dual-use cargo. It did not mention Kyiv or Kharkiv. It also says it shot down eight hundred fifty-two Ukrainian drones overnight."
+    },
+    {
+     "who": "joe",
+     "text": "At a NATO meeting in Brussels, Germany rejected calls to shoot Russian missiles down over Ukraine. Secretary of State Rubio warned the war could spread beyond Ukraine. Zelensky is demanding more sanctions."
+    },
+    {
+     "who": "vex",
+     "text": "Ukraine is also asking for more air defenses. The Guardian and Arab News report sixty Patriot interceptors are waiting on Pentagon approval."
+    },
+    {
+     "who": "joe",
+     "text": "At sea, an E.U. naval force boarded the tanker Soufia One off Oman. A.P. says it found the ship had no flag and let it go. The E.U.'s foreign policy chief says the bloc is tightening the net on Russia's shadow fleet."
+    }
+   ]
+  },
+  {
+   "id": "israelpol",
+   "kind": "story",
+   "strap": "BENNETT RULES OUT ARAB-BACKED GOVERNMENT; HIS MPs BREAK AWAY",
+   "headline": "Israel's coalition scramble",
+   "category": "WORLD",
+   "status": "claim",
+   "graphic": {
+    "kicker": "ISRAEL",
+    "title": "Who gets to form the next government?",
+    "stats": [
+     {
+      "label": "Bennett",
+      "value": "Rules out Joint List support"
+     },
+     {
+      "label": "His lawmakers",
+      "value": "Opening separate Eisenkot talks"
+     },
+     {
+      "label": "U.T.J.",
+      "value": "Rejects enlistment terms"
+     },
+     {
+      "label": "Status",
+      "value": "Reports, not a deal"
+     }
+    ],
+    "bullets": [
+     "Rabbis stall ultra-Orthodox talks",
+     "Pope condemns attacks on West Bank churches",
+     "Israel warns of Chanukah threats abroad"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/3/israels-bennett-rejects-an-eisenkot-government-backed-by-arab-led-parties"
+    },
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/en/middle-east/20261203-israeli-mps-break-from-leader-naftali-bennett-to-enter-coalition-talks-with-eisenkot"
+    },
+    {
+     "name": "Times of Israel",
+     "url": "https://www.timesofisrael.com/after-his-break-from-eisenkot-where-does-bennett-go-from-here-where-does-israel/"
+    },
+    {
+     "name": "Times of Israel, Pope Leo",
+     "url": "https://www.timesofisrael.com/pope-leo-decries-racist-church-attacks-urges-religious-freedom-for-palestinians/"
+    },
+    {
+     "name": "Cleveland Jewish News / J.N.S.",
+     "url": "https://www.clevelandjewishnews.com/jns/israel-national-security-council-says-terrorist-elements-may-target-chanukah-events/article_f617ace7-89f5-50b6-9958-5eba7ee3577a.html"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Israel's coalition math got messier. Al Jazeera reports Naftali Bennett rejects any Eisenkot government backed by Arab-led parties, and set enlistment terms the ultra-Orthodox United Torah Judaism party rejects."
+    },
+    {
+     "who": "joe",
+     "text": "Then France Twenty-Four reports a revolt. Israeli lawmakers from Bennett's own party are breaking from him to enter coalition talks with Eisenkot. Haaretz reports rabbis are stalling Eisenkot's talks with United Torah Judaism."
+    },
+    {
+     "who": "vex",
+     "text": "Away from the politics, Pope Leo condemned Israeli settler attacks on West Bank churches as racist and anti-Christian. Israel's National Security Council warns that terrorist elements may target Israelis and Jewish people at Chanukah events abroad."
+    }
+   ]
+  },
+  {
+   "id": "mideast",
+   "kind": "story",
+   "strap": "SYRIA CLEARED FOR U.S. MILITARY AID; LEBANON EXTRADITES GENERAL",
+   "headline": "Syria, Lebanon, and Sudan",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "MIDDLE EAST",
+    "title": "Syria, Lebanon, Sudan",
+    "stats": [
+     {
+      "label": "Syria",
+      "value": "Eligible for U.S. military aid"
+     },
+     {
+      "label": "Lebanon",
+      "value": "Extradites Syrian general to France"
+     },
+     {
+      "label": "U.A.E.",
+      "value": "Quits Sudan mediation group"
+     },
+     {
+      "label": "U.K.",
+      "value": "Two arrested, Iran link"
+     }
+    ],
+    "bullets": [
+     "Syrian general wanted over 2013 chemical attacks",
+     "Hezbollah backers protest arms court referral",
+     "Syrian foreign ministry welcomes the move"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera, Syria",
+     "url": "https://www.aljazeera.com/news/2026/12/2/trump-administration-clears-syria-to-receive-military-assistance"
+    },
+    {
+     "name": "Guardian, Lebanon",
+     "url": "https://www.theguardian.com/world/2026/dec/02/syria-general-arrested-france-chemical-attacks-2013-bassam-al-hassan"
+    },
+    {
+     "name": "D.W., U.A.E. and Sudan",
+     "url": "https://amp.dw.com/en/uae-pulls-out-of-sudan-quad-mediation-group/a-80115079"
+    },
+    {
+     "name": "Al Jazeera, U.K. arrests",
+     "url": "https://www.aljazeera.com/news/2026/12/2/uk-police-arrest-two-on-suspicion-of-aiding-iranian-intelligence"
+    }
+   ],
+   "lines": [
+    {
+     "who": "joe",
+     "text": "President Trump formally declared Syria eligible to receive U.S. military assistance. Al Jazeera and the Times of Israel call it the latest step toward normalizing ties. Syria's foreign ministry welcomed it."
+    },
+    {
+     "who": "vex",
+     "text": "Lebanon extradited Syrian general Bassam al-Hassan to France, over the two thousand thirteen chemical attacks. The Guardian and Al Jazeera report it."
+    },
+    {
+     "who": "joe",
+     "text": "The United Arab Emirates pulled out of the Sudan mediation group it shared with the U.S., Saudi Arabia and Egypt, saying the members could not find consensus."
+    },
+    {
+     "who": "vex",
+     "text": "And British police arrested two people in a London suburb on suspicion of helping Iranian intelligence. They have not been charged."
+    }
+   ]
+  },
+  {
+   "id": "kim",
+   "kind": "story",
+   "strap": "KIM TOURS TIANJIN; CHINA TESTED AN ORBITING WEAPON",
+   "headline": "China, North Korea, and space",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "CHINA / KOREA",
+    "title": "Kim's China trip, and a space weapon",
+    "stats": [
+     {
+      "label": "Kim visit",
+      "value": "Day three, Tianjin"
+     },
+     {
+      "label": "Pentagon",
+      "value": "Confirms China space-weapon test"
+     },
+     {
+      "label": "Cambodia",
+      "value": "Seizes 3 ships, N. Korean cargo"
+     },
+     {
+      "label": "S. Korea",
+      "value": "Court upholds 5-year term"
+     }
+    ],
+    "bullets": [
+     "Details of Xi-Kim 'understanding' undisclosed",
+     "China, N. Korea vow closer economic ties",
+     "Ex-first lady's sentence upheld",
+     "Cambodia cites U.N. sanctions"
+    ]
+   },
+   "sources": [
+    {
+     "name": "C.N.A.",
+     "url": "https://www.channelnewsasia.com/east-asia/north-korea-kim-jong-un-tour-tianjin-china-visit-6600351"
+    },
+    {
+     "name": "N.B.C. News",
+     "url": "https://www.nbcnews.com/world/asia/kim-jong-un-china-xi-tea-tianjin-cooperation-north-korea-nuclear-trump-rcna612323"
+    },
+    {
+     "name": "C.B.S. News, space weapon",
+     "url": "https://www.cbsnews.com/news/china-test-space-weapon-trump-beijing-us-russia-race-militarize-space/"
+    },
+    {
+     "name": "Newscura, Cambodia",
+     "url": "https://newscura.com/global/timeline/2026-12-03"
+    },
+    {
+     "name": "Japan Times, S. Korea court",
+     "url": "https://www.japantimes.co.jp/news/2026/12/03/asia-pacific/crime-legal/south-korea-court-first-lady-gifts/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Kim Jong Un wrapped up a China state visit with a tour of Tianjin. North Korean state media says he toured a city-planning exhibition and the port, and met Xi Jinping again. Chinese and North Korean readouts vow closer economic ties. The details of their, quote, common understanding, have not been disclosed."
+    },
+    {
+     "who": "joe",
+     "text": "C.B.S. reports China tested an orbiting weapon, and a roundup reports the Pentagon confirmed it. Beijing's account was not in what we read."
+    },
+    {
+     "who": "vex",
+     "text": "Cambodia says it seized three vessels carrying North Korean cargo, in alleged violation of U.N. sanctions."
+    },
+    {
+     "who": "joe",
+     "text": "And South Korea's top court upheld a five-year prison term for a former first lady in a jobs-for-gifts case."
+    }
+   ]
+  },
+  {
+   "id": "nvidia",
+   "kind": "story",
+   "strap": "NVIDIA'S TOP LAWYER CONTRADICTED HUANG, LAWMAKERS SAY",
+   "headline": "Jensen Huang, Tim Teter, and Capitol Hill",
+   "category": "TECH",
+   "status": "claim",
+   "graphic": {
+    "kicker": "NVIDIA",
+    "title": "A lawyer, a C.E.O., and Congress",
+    "stats": [
+     {
+      "label": "Nvidia stock",
+      "value": "Down 2.5% Wednesday"
+     },
+     {
+      "label": "Today",
+      "value": "Huang at Senate Banking, 10 a.m."
+     },
+     {
+      "label": "Lutnick",
+      "value": "Dec. 17 Senate interview"
+     },
+     {
+      "label": "Status",
+      "value": "Lawmakers' claims"
+     }
+    ],
+    "bullets": [
+     "Lawmakers: Teter contradicted Huang",
+     "Alleged Chinese asset asked Huang for a job",
+     "Huang denies sharing secrets",
+     "Chip smuggling to China in question"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Guardian",
+     "url": "https://www.theguardian.com/technology/2026/dec/02/nvidia-tim-teter-jenson-huang"
+    },
+    {
+     "name": "Al Jazeera, takeaways",
+     "url": "https://www.aljazeera.com/news/2026/12/2/nvidias-huang-denies-sharing-secrets-key-takeaways-from-congress-hearing"
+    },
+    {
+     "name": "Senate Banking schedule",
+     "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
+    },
+    {
+     "name": "C.N.B.C., Lutnick",
+     "url": "https://www.cnbc.com/2026/12/02/howard-lutnick-nvidia-china-senate-banking.html"
+    },
+    {
+     "name": "A.P., Nvidia shares",
+     "url": "https://apnews.com/article/jensen-huang-nvidia-congress-e590c3898a1126c8bdd5f3ecacbaf9df"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Nvidia's top lawyer, Tim Teter, contradicted chief executive Jensen Huang in testimony, according to U.S. lawmakers quoted by the Guardian and Al Jazeera. Those are the lawmakers' claims. Nvidia's account was not in what we read, apart from Huang denying he shared secrets."
+    },
+    {
+     "who": "joe",
+     "text": "A lawmaker also said an alleged Chinese asset, Alice Huang, asked Jensen Huang for a job. That too is the lawmaker's claim. Huang denies sharing secrets."
+    },
+    {
+     "who": "vex",
+     "text": "A.P. says Nvidia shares fell two and a half percent Wednesday. The Senate Banking Committee's schedule lists Huang for an open hearing at ten this morning, Eastern. As of our last look, it had not started."
+    },
+    {
+     "who": "joe",
+     "text": "Commerce Secretary Howard Lutnick will sit for a transcribed interview with the committee on December seventeenth, C.N.B.C. and Politico report. The White House calls it a rescheduled appearance."
+    }
+   ]
+  },
+  {
+   "id": "congress",
+   "kind": "story",
+   "strap": "EPSTEIN FILES BILL GOES TO TRUMP; PERMITTING BILL SIGNING TODAY",
+   "headline": "Washington",
+   "category": "POLITICS",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "WASHINGTON",
+    "title": "Epstein bill, permitting bill, Hegseth reports",
+    "stats": [
+     {
+      "label": "Epstein bill",
+      "value": "Senate passed; to Trump"
+     },
+     {
+      "label": "Permitting bill",
+      "value": "House 249-176"
+     },
+     {
+      "label": "Signing",
+      "value": "Trump, Thursday"
+     },
+     {
+      "label": "Senate vote",
+      "value": "Judge confirmed 51-46"
+     }
+    ],
+    "bullets": [
+     "Hegseth exit chatter reported",
+     "Schumer re-elected Democratic leader",
+     "Sanders calls A.I. a 'national emergency'",
+     "I.C.E. training 'ineffective,' watchdog says"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Guardian, Epstein bill",
+     "url": "https://www.theguardian.com/us-news/2026/dec/02/senate-pass-epstein-files-transparency-act-ii"
+    },
+    {
+     "name": "A.P., Epstein bill",
+     "url": "https://apnews.com/article/jeffrey-epstein-files-congress-sue-states-victims-74696c454ff70edffadb6aaa49aa5200"
+    },
+    {
+     "name": "Yahoo News, permitting bill",
+     "url": "https://www.yahoo.com/news/politics/articles/trump-gets-something-celebrate-during-163257889.html"
+    },
+    {
+     "name": "Anadolu, Hegseth report",
+     "url": "https://www.aa.com.tr/en/americas/trump-asks-allies-about-possible-replacements-for-hegseth-report/4146058"
+    },
+    {
+     "name": "Guardian, Sanders",
+     "url": "https://www.theguardian.com/us-news/2026/dec/02/ai-national-emergency-bernie-sanders-senate-speech"
+    },
+    {
+     "name": "Guardian, I.C.E.",
+     "url": "https://www.theguardian.com/us-news/2026/dec/02/ice-watchdog-training-hiring"
+    },
+    {
+     "name": "Election News Desk, Domenico",
+     "url": "https://www.electionnewsdesk.com/2026/12/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The Senate passed the Epstein files bill by voice vote, A.P. reports. It lets state attorneys general and victims sue to compel release of unredacted records, and it now goes to President Trump."
+    },
+    {
+     "who": "joe",
+     "text": "Trump is expected to sign the energy permitting bill today, a White House official says. The House passed it two hundred forty-nine to one hundred seventy-six."
+    },
+    {
+     "who": "vex",
+     "text": "Anadolu and Yahoo report that Trump has been asking allies about possible replacements for Defense Secretary Pete Hegseth. That is a report, and the White House position was not in our sources."
+    },
+    {
+     "who": "joe",
+     "text": "Chuck Schumer was re-elected Democratic leader, and A.P. reports Trump called to congratulate him. The Senate also confirmed Daniel Domenico to the Tenth Circuit, fifty-one to forty-six."
+    },
+    {
+     "who": "vex",
+     "text": "Senator Bernie Sanders called artificial intelligence a national emergency in a Senate speech. And a federal watchdog found immigration agents' training was ineffective after cuts made during a hiring spree."
+    }
+   ]
+  },
+  {
+   "id": "courts",
+   "kind": "story",
+   "strap": "HASAN EXECUTION CLEARED; SUPREME COURT SPLIT ON AR-15 BANS",
+   "headline": "The courts",
+   "category": "LAW",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "COURTS",
+    "title": "Executions, rifles, and Maine",
+    "stats": [
+     {
+      "label": "Hasan",
+      "value": "Appeals court clears execution"
+     },
+     {
+      "label": "New date",
+      "value": "Dec. 5, per A.P."
+     },
+     {
+      "label": "Rifle bans",
+      "value": "Court seemed split"
+     },
+     {
+      "label": "Maine",
+      "value": "Judge rejects U.S. case"
+     }
+    ],
+    "bullets": [
+     "Headlines conflict on a pause",
+     "Supreme Court stay application filed",
+     "Ruling expected months from now",
+     "Transgender athletes case dismissed"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P., Hasan",
+     "url": "https://apnews.com/article/fort-hood-nidal-hasan-army-execution-shooter-19bcc80c8319ee53f42fb07ae51068c5"
+    },
+    {
+     "name": "Supreme Court docket, Hasan stay application",
+     "url": "https://www.supremecourt.gov/DocketPDF/26/26A785/434434/20261202232715993_2026.12.02%20Hasan%20Supreme%20Court%20Stay%20App.pdf"
+    },
+    {
+     "name": "N.B.C. News, rifle bans",
+     "url": "https://www.nbcnews.com/politics/supreme-court/supreme-court-hears-major-gun-cases-challenging-bans-ar-15s-rcna610289"
+    },
+    {
+     "name": "B.B.C., rifle bans",
+     "url": "https://www.bbc.co.uk/news/articles/c3174x15x75wo"
+    },
+    {
+     "name": "Al Jazeera, Maine",
+     "url": "https://www.aljazeera.com/news/2026/12/3/judge-dismisses-trump-administration-transgender-sports-case-against-maine"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A federal appeals court cleared the way for the Army to execute Nidal Hasan, the former Army major who killed thirteen people at Fort Hood in two thousand nine. A.P. reports the Army moved the date from December third to December fifth."
+    },
+    {
+     "who": "joe",
+     "text": "One headline in our sources said a judge had paused the execution this week. Another said the appeals court overturned the delay. We could not reconcile them. A Supreme Court stay application has been filed."
+    },
+    {
+     "who": "vex",
+     "text": "The Supreme Court heard arguments on state bans on A.R. fifteen style rifles. N.B.C. says the conservative justices appeared skeptical of the bans. The B.B.C. and Times of Israel say the court seemed split. A ruling is expected next year."
+    },
+    {
+     "who": "joe",
+     "text": "And a federal judge rejected the Trump administration's case against Maine over transgender athletes, Al Jazeera reports."
+    }
+   ]
+  },
+  {
+   "id": "markets",
+   "kind": "story",
+   "strap": "DOLLAR AT 2025 HIGH AS FED HIKE BETS GROW; BITCOIN SLIPS",
+   "headline": "Markets",
+   "category": "BUSINESS",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "MARKETS",
+    "title": "Rate-hike bets, a record in London",
+    "stats": [
+     {
+      "label": "Fed hike odds",
+      "value": "91% next week"
+     },
+     {
+      "label": "Dow",
+      "value": "+0.6% Wed"
+     },
+     {
+      "label": "Bitcoin",
+      "value": "About $60,000"
+     },
+     {
+      "label": "FTSE 100",
+      "value": "Record close, 10,924"
+     }
+    ],
+    "bullets": [
+     "ADP: 76,000 jobs; October revised down",
+     "Nikkei up sixth day straight",
+     "Yen at 161.5, four-month low",
+     "Salesforce raises forecast"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Reuters, global markets",
+     "url": "https://www.reuters.com/world/americas/global-markets-view-europe-2026-12-03/"
+    },
+    {
+     "name": "A.P., Wall Street",
+     "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-c1173ba9d2de1ad739902e9b68c62b5e"
+    },
+    {
+     "name": "ADP report",
+     "url": "https://www.prnewswire.com/news-releases/adp-national-employment-report-private-sector-employment-increased-by-76-000-jobs-in-november-302955374.html"
+    },
+    {
+     "name": "CoinDesk, bitcoin",
+     "url": "https://www.coindesk.com/markets/2026/12/02/spot-bitcoin-etf-outflow-streak-hits-10-days-as-price-rebound-fades"
+    },
+    {
+     "name": "AJ Bell, London close",
+     "url": "https://www.ajbell.co.uk/news/articles/late-market-roundup-ftse-100-record-close-new-york-underwhelms"
+    },
+    {
+     "name": "N.H.K., yen",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261203de85370"
+    },
+    {
+     "name": "Reuters via Marketscreener, Salesforce",
+     "url": "https://in.marketscreener.com/news/european-morning-briefing-investors-weigh-concerns-around-ai-trade-ce7851ddd981fe25"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Markets are bracing. Reuters says traders price a ninety-one percent chance of a quarter-point Federal Reserve hike next week, and the dollar is at its highest since March twenty twenty-five. On Wednesday the Dow rose six tenths of a percent, the S&P was nearly flat, and the Nasdaq fell four tenths."
+    },
+    {
+     "who": "joe",
+     "text": "ADP says private employers added seventy-six thousand jobs in November, and revised October down from eighty-six thousand to sixty-seven thousand."
+    },
+    {
+     "who": "vex",
+     "text": "Bitcoin slipped below sixty thousand dollars in Asia. U.S. spot bitcoin funds have now had ten straight days of outflows, including three hundred fourteen million dollars on December first."
+    },
+    {
+     "who": "joe",
+     "text": "London's FTSE one hundred hit a record close of ten thousand nine hundred twenty-four. Japan's Nikkei rose for a sixth day, to sixty-one thousand six hundred. N.H.K. reports Japan's finance minister is arranging a call with Treasury Secretary Bessent as the yen hit one sixty-one point five per dollar."
+    },
+    {
+     "who": "vex",
+     "text": "Salesforce raised its full-year revenue forecast after third-quarter revenue of eleven point six three billion dollars. And Indonesia's rupiah hit a record low against the dollar on Wednesday, AFP reports."
+    }
+   ]
+  },
+  {
+   "id": "aicyber",
+   "kind": "story",
+   "strap": "N.S.A.: START MOVING TO POST-QUANTUM ENCRYPTION",
+   "headline": "A.I., cyber, and encryption",
+   "category": "TECH",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "CYBER / A.I.",
+    "title": "Encryption warnings and new models",
+    "stats": [
+     {
+      "label": "N.S.A.",
+      "value": "Accelerate post-quantum switch"
+     },
+     {
+      "label": "White House",
+      "value": "No immediate widespread threat"
+     },
+     {
+      "label": "U.K.",
+      "value": "Universal Credit back online"
+     },
+     {
+      "label": "Google",
+      "value": "Gemini 4 Live launched"
+     }
+    ],
+    "bullets": [
+     "Tech firms urge advanced encryption soon",
+     "C.I.S.A.: attackers using agentic A.I.",
+     "Amazon 'Ergo' model reported",
+     "DWP page says cyber attack, not A.I."
+    ]
+   },
+   "sources": [
+    {
+     "name": "N.S.A.",
+     "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+    },
+    {
+     "name": "White House statement",
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf"
+    },
+    {
+     "name": "Guardian, tech statement",
+     "url": "https://www.theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption"
+    },
+    {
+     "name": "D.W.P. notice",
+     "url": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services"
+    },
+    {
+     "name": "Guardian, Universal Credit",
+     "url": "https://www.theguardian.com/technology/2026/dec/02/universal-credit-online-platform-dwp-hack-ai-cyber-attack"
+    },
+    {
+     "name": "Google, Gemini 4 Live",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    },
+    {
+     "name": "Explorineer daily brief",
+     "url": "https://explorineer.com/en/brief/2026-12-03"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The National Security Agency advised owners of national-security systems to speed up the move to post-quantum cryptography. A White House statement says recent A.I. advances do not pose an immediate, widespread threat to current encryption."
+    },
+    {
+     "who": "joe",
+     "text": "The Guardian reports a joint statement from major tech companies, including OpenAI, Anthropic, Microsoft, Google and Apple, urging a switch to advanced encryption as soon as possible."
+    },
+    {
+     "who": "vex",
+     "text": "An aggregator brief says C.I.S.A. warned attackers are using agentic A.I. tools against U.S. government systems. We have not seen the C.I.S.A. notice itself."
+    },
+    {
+     "who": "joe",
+     "text": "In Britain, Universal Credit's online platform is back, six days after a cyber attack on the Department for Work and Pensions. The Guardian's headline calls it A.I.-enabled. The department's own notice says cyber attack and does not mention A.I."
+    },
+    {
+     "who": "vex",
+     "text": "Google announced Gemini four Live and Live Translate, a faster voice model with live translation in more than seventy languages."
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "kind": "weather",
+   "strap": "SOCAL STORM: THREE DEAD, I-710 CLOSED",
+   "headline": "Southern California flooding",
+   "category": "WEATHER",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "WEATHER",
+    "title": "Record rain, floods, and a climate marker",
+    "stats": [
+     {
+      "label": "Deaths",
+      "value": "3, S. Calif. and Tijuana"
+     },
+     {
+      "label": "Long Beach rain",
+      "value": "4.06 inches"
+     },
+     {
+      "label": "Near Thousand Oaks",
+      "value": "More than 10 inches"
+     },
+     {
+      "label": "November global temp",
+      "value": "+2.05°C vs. pre-industrial"
+     }
+    ],
+    "bullets": [
+     "Interstate 710 stayed closed",
+     "More rain forecast",
+     "Copernicus: first monthly average above 2°C"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P., storm",
+     "url": "https://apnews.com/article/california-storm-flooding-rain-mudslides-rescue-0fada453289aad9c384c1b22c89a9b1a"
+    },
+    {
+     "name": "A.P., Copernicus",
+     "url": "https://apnews.com/article/november-heat-climate-change-warming-el-nino-f5329672cbf8c7b881f7ec31d4137597"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A.P. reports three deaths across Southern California and Tijuana in the flooding. Record rainfall hit the region, four point oh six inches in Long Beach and more than ten inches near Thousand Oaks. Interstate seven-ten, a major route from the L.A.-Long Beach port area, stayed closed, and more rain is forecast."
+    },
+    {
+     "who": "joe",
+     "text": "On the bigger weather picture, A.P., citing Copernicus data, says November's global average temperature was more than two point oh five degrees Celsius above the pre-industrial average. That is a first for a monthly average."
+    }
+   ]
+  },
+  {
+   "id": "us",
+   "kind": "story",
+   "strap": "N.J. OFFICER KILLED; FORD RECALLS 704,000 SUVS",
+   "headline": "Around the country",
+   "category": "TODAY",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "U.S. NEWS",
+    "title": "Around the country",
+    "stats": [
+     {
+      "label": "New Jersey",
+      "value": "Officer killed, suspect held"
+     },
+     {
+      "label": "Ford",
+      "value": "704,000 SUVs recalled"
+     },
+     {
+      "label": "Food rules",
+      "value": "Ultraprocessed definition proposed"
+     },
+     {
+      "label": "Iowa",
+      "value": "No toxic dust after detonation"
+     }
+    ],
+    "bullets": [
+     "Nolan Wells' parents want federal probe",
+     "Plane hits home near Dallas",
+     "N.C. bear poaching charges",
+     "Nick Reiner to sue psychiatrist"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Guardian, New Jersey",
+     "url": "https://www.theguardian.com/us-news/2026/dec/02/manahawkin-stafford-new-jersey-shooting"
+    },
+    {
+     "name": "Al Jazeera, Ford",
+     "url": "https://www.aljazeera.com/news/2026/12/2/us-carmaker-ford-recalls-nearly-800000-suvs-over-carbon-monoxide-risk"
+    },
+    {
+     "name": "C.N.B.C., ultraprocessed food",
+     "url": "https://www.cnbc.com/2026/12/02/ultraprocessed-foods-federal-definition.html"
+    },
+    {
+     "name": "Guardian, Iowa",
+     "url": "https://www.theguardian.com/us-news/2026/dec/02/iowa-lead-detonation-toxicity-testing"
+    },
+    {
+     "name": "Guardian, Nolan Wells",
+     "url": "https://www.theguardian.com/us-news/2026/dec/02/nolan-wells-death-mississippi"
+    },
+    {
+     "name": "N.B.C. News, Reiner",
+     "url": "https://www.nbcnews.com/news/us-news/nick-reiner-file-malpractice-suit-psychiatrist-alleges-medical-care-le-rcna612449"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A police officer was shot and killed and several other people were injured in Barnegat Township, in Ocean County, New Jersey. A suspect is in custody, according to headlines from the B.B.C. and the Guardian. Details beyond that were not in our sources."
+    },
+    {
+     "who": "joe",
+     "text": "Ford is recalling about seven hundred four thousand U.S. SUVs over carbon monoxide leaks. Two deaths are linked to the problem, per Al Jazeera and A.P."
+    },
+    {
+     "who": "vex",
+     "text": "The Trump administration proposed a federal definition of ultraprocessed food, along with changes to school meals."
+    },
+    {
+     "who": "joe",
+     "text": "In Iowa, an independent testing team says an Army detonation of lead azide left no toxic dust, backing the E.P.A.'s findings."
+    },
+    {
+     "who": "vex",
+     "text": "In Mississippi, lawmakers and the parents of Nolan Wells renewed their push for an investigation into the teen's death. A small plane crashed into a home southeast of Dallas, A.P. reports. Nick Reiner plans to sue a psychiatrist, alleging medical care led to the killing of his parents."
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "kind": "story",
+   "strap": "100+ FEARED DEAD OFF MAURITANIA; 122 BODIES IN CAPE TOWN",
+   "headline": "Africa, Asia, and the Americas",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Disasters and investigations",
+    "stats": [
+     {
+      "label": "Mauritania",
+      "value": "100+ feared dead, migrant boat"
+     },
+     {
+      "label": "Cape Town",
+      "value": "122 bodies, probe"
+     },
+     {
+      "label": "Papua",
+      "value": "17 dead after protests"
+     },
+     {
+      "label": "Pakistan",
+      "value": "Bomb kills 4, 3 children"
+     }
+    ],
+    "bullets": [
+     "Paraguay ex-first lady charged",
+     "Philippines: Ressa testifies at I.C.C.",
+     "Nepal declares missing flood victims dead",
+     "Hasina won't give return date"
+    ]
+   },
+   "sources": [
+    {
+     "name": "B.B.C., Mauritania",
+     "url": "https://www.bbc.co.uk/news/videos/cqy80jm9497go"
+    },
+    {
+     "name": "France 24, Mauritania",
+     "url": "https://www.france24.com/en/africa/20261202-at-least-100-dead-as-migrant-boat-attempts-crossing-to-europe-from-senegal"
+    },
+    {
+     "name": "B.B.C., Cape Town",
+     "url": "https://www.bbc.co.uk/news/articles/ck7v2mqd93mgo"
+    },
+    {
+     "name": "Guardian, Papua",
+     "url": "https://www.theguardian.com/world/2026/dec/03/indonesia-deadly-riots-papua-independence-anniversary"
+    },
+    {
+     "name": "Al Jazeera, Pakistan",
+     "url": "https://www.aljazeera.com/news/2026/12/2/roadside-bombing-kills-schoolchildren-in-northwest-pakistan"
+    },
+    {
+     "name": "Al Jazeera, Paraguay",
+     "url": "https://www.aljazeera.com/news/2026/12/2/ex-first-lady-of-paraguay-charged-over-alleged-money-laundering-scheme"
+    },
+    {
+     "name": "Japan Times, Ressa",
+     "url": "https://www.japantimes.co.jp/news/2026/12/03/asia-pacific/crime-legal/nobel-ressa-duterte-killings-icc/"
+    },
+    {
+     "name": "B.B.C., Nepal",
+     "url": "https://www.bbc.co.uk/news/articles/crvg2xldnkk8o"
+    },
+    {
+     "name": "A.B.C. News, Hasina",
+     "url": "https://abcnews.com/International/wireStory/hasina-return-delayed-bangladeshs-government-insists-extradition-138624777"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "More than one hundred people are feared dead after a migrant boat incident off Mauritania, involving passengers from Senegal. The B.B.C. and France Twenty-Four report it."
+    },
+    {
+     "who": "joe",
+     "text": "In South Africa, police are investigating after one hundred twenty-two bodies were found in Cape Town. The B.B.C. ties it to a funeral-parlor fraud investigation. Thirty have been identified."
+    },
+    {
+     "who": "vex",
+     "text": "In Indonesia's Papua region, clashes after independence-anniversary protests left seventeen people dead, the Guardian and A.B.C. report."
+    },
+    {
+     "who": "joe",
+     "text": "A roadside bomb killed four people in northwest Pakistan, at least three of them children, Al Jazeera reports."
+    },
+    {
+     "who": "vex",
+     "text": "Paraguay charged its former first lady with laundering three hundred fifty thousand dollars in cash used to furnish a summer home. Nobel winner Ressa gave tearful testimony about Duterte's drug-war killings at the I.C.C. Nepal declared thousands missing in August floods dead, clearing the way for closure."
+    },
+    {
+     "who": "joe",
+     "text": "And Bangladesh's former leader Sheikh Hasina will no longer say when she plans to return, citing fear of sabotage."
+    }
+   ]
+  },
+  {
+   "id": "europe",
+   "kind": "story",
+   "strap": "HARRY AND MEGHAN DENIED POLICE PROTECTION; SPAIN PLOT DENIED",
+   "headline": "Europe and the U.K.",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "EUROPE",
+    "title": "From London to Madrid",
+    "stats": [
+     {
+      "label": "U.K.",
+      "value": "Harry, Meghan denied protection"
+     },
+     {
+      "label": "Spain",
+      "value": "Sánchez denies plot role"
+     },
+     {
+      "label": "R.A.F. Molesworth",
+      "value": "Alert over, no C.B.R.N. threat"
+     },
+     {
+      "label": "Chile",
+      "value": "French runners fined, freed"
+     }
+    ],
+    "bullets": [
+     "Suspicious package, U.K. base, all clear",
+     "Spanish corruption-probe plot allegation",
+     "Runners trespassed at Indigenous monument"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Guardian, Prince Harry",
+     "url": "https://www.theguardian.com/uk-news/2026/dec/02/prince-harry-denied-taxpayer-funded-uk-police-protection-duke-sussex"
+    },
+    {
+     "name": "Guardian, Sánchez",
+     "url": "https://www.theguardian.com/world/2026/dec/02/pedro-sanchez-denies-role-in-alleged-plot-targeting-corruption-investigations"
+    },
+    {
+     "name": "Q Radio, R.A.F. Molesworth",
+     "url": "https://www.qradio.com/news/q-radio-national-news/suspicious-package-at-raf-molesworth-posed-no-explosive-or-biological-threat-says-mod/"
+    },
+    {
+     "name": "B.B.C., Chile",
+     "url": "https://www.bbc.co.uk/news/articles/cqkg7dpwe4dgo"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A scare at R.A.F. Molesworth, in England, is over. The Ministry of Defence says a suspicious package posed no explosive, chemical, biological, radiological or nuclear threat, and the alert ended."
+    },
+    {
+     "who": "joe",
+     "text": "Prince Harry and Meghan were denied special police protection in the U.K., the Guardian and N.B.C. report."
+    },
+    {
+     "who": "vex",
+     "text": "Spain's prime minister, Pedro Sánchez, denies any role in an alleged plot targeting corruption investigations."
+    },
+    {
+     "who": "joe",
+     "text": "And in Chile, two French runners who trespassed at an Indigenous monument were fined, banned, and freed."
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "kind": "story",
+   "strap": "GAIA RELEASES 2.8 BILLION-OBJECT STAR MAP",
+   "headline": "Science and health",
+   "category": "HEALTH",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "SCIENCE / HEALTH",
+    "title": "A star map, and a covid variant",
+    "stats": [
+     {
+      "label": "Gaia release",
+      "value": "2.8 billion objects"
+     },
+     {
+      "label": "Observations",
+      "value": "About 1.5 trillion"
+     },
+     {
+      "label": "Covid variant",
+      "value": "PJ.2.1 spreading"
+     },
+     {
+      "label": "W.H.O. risk",
+      "value": "Low, low confidence"
+     }
+    ],
+    "bullets": [
+     "C.D.C. activity still low, per Axios",
+     "Variant is 'Perijove'"
+    ]
+   },
+   "sources": [
+    {
+     "name": "E.S.A., Gaia",
+     "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
+    },
+    {
+     "name": "Axios, covid variant",
+     "url": "https://www.axios.com/2026/12/02/covid-variant-symptoms-perijove-pj21"
+    },
+    {
+     "name": "W.H.O. risk evaluation",
+     "url": "https://www.who.int/publications/m/item/risk-evaluation-for-sars-cov-2-variant-under-monitoring--pj.2.1"
+    }
+   ],
+   "lines": [
+    {
+     "who": "joe",
+     "text": "The European Space Agency released its fourth Gaia data set. It covers about two point eight billion stars and other objects, with roughly one and a half trillion observations. That is a big map."
+    },
+    {
+     "who": "vex",
+     "text": "Axios reports a covid variant, P.J. two point one, nicknamed Perijove, is spreading. It says C.D.C. activity remains low. The W.H.O. rates the global risk as low, with low confidence."
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "kind": "sports",
+   "strap": "NEWCASTLE BEAT MAN UNITED 2-1; HAKIMI WINS AGAIN",
+   "headline": "Sports",
+   "category": "SPORTS",
+   "status": "observed",
+   "graphic": {
+    "kicker": "SPORTS",
+    "title": "Premier League, African awards, F1 finale",
+    "stats": [
+     {
+      "label": "Newcastle-Man United",
+      "value": "2-1"
+     },
+     {
+      "label": "Pochettino",
+      "value": "3 straight league losses"
+     },
+     {
+      "label": "African Player of Year",
+      "value": "Hakimi, Chawinga"
+     },
+     {
+      "label": "F1",
+      "value": "McLaren-Red Bull title fight"
+     }
+    ],
+    "bullets": [
+     "First United manager in 105 years to start 0-3",
+     "Hakimi wins second straight",
+     "Abu Dhabi finale decides it"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera, Newcastle",
+     "url": "https://www.aljazeera.com/sports/2026/12/2/newcastle-beat-manchester-united-2-1-as-premier-league-relegation-woe-grows"
+    },
+    {
+     "name": "Dawn",
+     "url": "https://www.dawn.com/news/2048709/pochettino-becomes-first-manchester-united-manager-in-105-years-to-lose-opening-three-league-game"
+    },
+    {
+     "name": "Al Jazeera, African awards",
+     "url": "https://www.aljazeera.com/sports/2026/12/2/achraf-hakimi-temwa-chawinga-win-2026-african-player-of-the-year-awards"
+    },
+    {
+     "name": "Japan Times, F1",
+     "url": "https://www.japantimes.co.jp/sports/2026/12/03/more-sports/mclaren-red-bull-finale/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Newcastle beat Manchester United two to one. Pochettino becomes the first United manager in one hundred five years to lose his first three league games."
+    },
+    {
+     "who": "joe",
+     "text": "Achraf Hakimi and Temwa Chawinga won the African Player of the Year awards. It is Hakimi's second in a row."
+    },
+    {
+     "who": "vex",
+     "text": "In Formula One, McLaren and Red Bull head into Abu Dhabi for a title showdown, with tension inside Ferrari too."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "kind": "story",
+   "strap": "ALSO TODAY",
+   "headline": "Quick hits",
+   "category": "TODAY",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "ALSO TODAY",
+    "title": "The rest of the news",
+    "stats": [
+     {
+      "label": "Culture",
+      "value": "Bad Bunny tops Spotify Wrapped"
+     },
+     {
+      "label": "Pardon",
+      "value": "Joe Louis, posthumously"
+     },
+     {
+      "label": "Media",
+      "value": "Business Insider cuts 25%"
+     },
+     {
+      "label": "Twitch",
+      "value": "C.E.O. to step down"
+     }
+    ],
+    "bullets": [
+     "Los Angeles wildlife crossing",
+     "UNESCO: Palestinian bread",
+     "Dangote shares fall 10% again",
+     "Game Informer vault up for auction"
+    ]
+   },
+   "sources": [
+    {
+     "name": "N.B.C. News, Spotify",
+     "url": "https://www.nbcnews.com/pop-culture/music/spotify-wrapped-2026-new-features-top-artists-rcna612100"
+    },
+    {
+     "name": "Guardian, Joe Louis",
+     "url": "https://www.theguardian.com/sport/2026/dec/02/trump-pardons-joe-louis"
+    },
+    {
+     "name": "Al Jazeera, Business Insider",
+     "url": "https://www.aljazeera.com/economy/2026/12/2/business-insider-cuts-a-quarter-of-its-staff-in-major-layoffs"
+    },
+    {
+     "name": "C.N.B.C., Twitch",
+     "url": "https://www.cnbc.com/2026/12/02/amazons-twitch-ceo-to-step-down-from-livestreamer.html"
+    },
+    {
+     "name": "Guardian, wildlife crossing",
+     "url": "https://www.theguardian.com/us-news/2026/dec/02/los-angeles-bridge-wildlife-crossing"
+    },
+    {
+     "name": "A.B.C. News, UNESCO",
+     "url": "https://abcnews.com/International/wireStory/unesco-recognizes-palestinian-bread-intangible-world-heritage-138599708"
+    },
+    {
+     "name": "Reuters, Dangote",
+     "url": "https://www.reuters.com/business/energy/nigerias-dangote-oil-refinery-shares-slip-day-after-listing-stockbrokers-say-2026-12-02/"
+    },
+    {
+     "name": "The Verge, Game Informer",
+     "url": "https://www.theverge.com/games/1049178/gamestop-game-informer-vault-auction"
+    }
+   ],
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Quick hits. Spotify Wrapped is out. Bad Bunny is the most-streamed artist for a fifth time. Millions of people are about to learn how many times they played the same song."
+    },
+    {
+     "who": "vex",
+     "text": "President Trump posthumously pardoned boxing legend Joe Louis over a tax debt. Amazon's Twitch chief executive, Dan Clancy, plans to leave after nearly four years. Business Insider will cut a quarter of its staff, as A.I. reshapes web traffic."
+    },
+    {
+     "who": "joe",
+     "text": "Near Los Angeles, the world's largest wildlife crossing is open over a freeway, so animals can roam safely. UNESCO recognized Palestinian bread as intangible world heritage."
+    },
+    {
+     "who": "vex",
+     "text": "Shares in Nigeria's Dangote refinery fell ten percent on their second trading day after a record I.P.O., but still closed about eight percent above the offer price. And GameStop is auctioning off the entire Game Informer vault."
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "kind": "wire",
+   "strap": "LIVE WIRE",
+   "headline": "Live headlines from the wire",
+   "category": "WIRE",
+   "graphic": {
+    "kicker": "WIRE",
+    "title": "Live headlines"
+   },
+   "sources": null,
+   "lines": []
+  },
+  {
+   "id": "close",
+   "kind": "close",
+   "strap": "THAT'S HEARTBEAT NEWS",
+   "headline": "Sign-off",
+   "category": "TODAY",
+   "graphic": {
+    "kicker": "GOODBYE",
+    "title": "That's Heartbeat News"
+   },
+   "sources": null,
+   "lines": [
+    {
+     "who": "vex",
+     "text": "That's Heartbeat News for Thursday. A new show every day by morning. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. Ships are burning near Hormuz, Ukraine is counting its dead, and Washington is waiting on a hearing. We will tell you what happened, and who said it. Take care of each other."
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "item": "Iran rial record low (kimi, 12/1 item) and Kuwait drone probe follow-ups",
+   "source": "grok, kimi",
+   "why": "aired earlier in the week; only today's new Iran items aired"
+  },
+  {
+   "item": "Michael Caine tributes, Warren Buffett follow-ups",
+   "source": "wire top list",
+   "why": "aired yesterday; nothing new in today's captures"
+  },
+  {
+   "item": "MLB lockout, chess world championship, NBA injury report",
+   "source": "wire/codex",
+   "why": "aired yesterday or injury-report detail only"
+  },
+  {
+   "item": "iPhone Duo hinge repairs, Google Meet 'Capturing' badge, Xbox achievement stacking",
+   "source": "codex/msi (The Verge)",
+   "why": "headline-only product items"
+  },
+  {
+   "item": "Character.AI account-data auction, A.I. agent targeting Perplexity credentials",
+   "source": "perplexity",
+   "why": "single aggregator-site claims with no primary source to name"
+  },
+  {
+   "item": "Nvidia and SpaceX 'Kyber Galaxy' orbital data center",
+   "source": "perplexity",
+   "why": "single aggregator-site item, no primary source"
+  },
+  {
+   "item": "Rockefeller Center tree lighting guide, Tennessee House election results page",
+   "source": "wire top list",
+   "why": "service pieces, not news"
+  },
+  {
+   "item": "Gold Fields' revised Northern Star proposal; Prabowo's plan to cut state firms to about 70",
+   "source": "grok gaps",
+   "why": "non-binding corporate proposal (no board view yet); Indonesian state-firm plan is a single-outlet claim; rupiah record low did air in Markets"
+  },
+  {
+   "item": "Mississippi Supreme Court district map; Kenya SIM-swap ruling; India FIU fine on Kraken; UAE agentic A.I. strategy; Rapidus 2nm delay",
+   "source": "codex, kimi",
+   "why": "regional or niche; held for room, not essential today"
+  }
+ ]
+}
