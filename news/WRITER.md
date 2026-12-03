@@ -18,7 +18,7 @@ at the next story break; until then it keeps looping the last show.
    Africa. Same weight as the rest; on air "from the Meridian desk". Added 10/18 after every desk missed the 10/17 France riots.
    `perplexity/D.md` is the **Perplexity scout** (3:10 AM, live web search, every line has its own source). Added 11/5 after a
    spot-check found it had 4 stories every desk missed, including a major-outlet WMD report two days running. Same weight as the rest.
-   `wire/D.md` is the **rolling wire** (added 11/5): an hourly, deduplicated list of new stories from ~20 free feeds plus a Perplexity
+   `wire/D.md` is the **rolling wire** (added 11/5): an hourly, deduplicated list of new stories from ~30 free Western feeds and, since 12/2/2026, 68 Eastern Hemisphere feeds (Xinhua, Caixin, Cailian, SCMP, NHK, Kyodo, Yonhap, BOJ, RBI, PIB, Dawn, Al Arabiya, TASS, Interfax, AllAfrica and more, in their own languages, state media labeled; they sit under `## East - <region>` and matter most on days Kimi's First Light desk is a stand-in or missing) plus a Perplexity
    question every 3 hours, each item stamped with when the wire first saw it. Also read yesterday's `wire/` file, but only items first
    seen after 06:00 yesterday (after the last show). It exists because one night the internet dropped and most desks never wrote: if the
    desks are thin or missing, build the show from the wire. Same labels and weight as the captures; its safety-word items go to Satya separately.
