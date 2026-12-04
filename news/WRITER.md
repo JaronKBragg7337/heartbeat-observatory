@@ -32,6 +32,12 @@ at the next story break; until then it keeps looping the last show.
    (Jaron's rule): do not cut MUST AIR stories to keep the length. The honesty rules do not change: label claims as claims, use the
    sources on each line, invent nothing. If you judge a MUST AIR story truly unfit for air, list it in `skipped` with the reason. The
    8:20 AM missed-story check compares the episode with this same list and buzzes Jaron about any MUST AIR story missing.
+   **`stories/LEDGER.md` is the show's long memory** (added 12/4/2026 after Jaron asked that nothing already established be
+   treated as new or as a claim). Read it before writing. When an item touches a ledger story: keep its labels (a fact the
+   ledger lists as Confirmed stays confirmed, even if today's source only 'says' it); add one short line of backstory when it
+   helps the viewer (for example, 'Huang, who resigned in November after disclosing an affair and was reinstated on November
+   23, ...'); say plainly what is new today versus already known. Never call an already-confirmed fact a claim. If today's
+   desks contradict the ledger, report the new fact and say it changes the earlier picture.
    If none of them exist for `D`, stop: write nothing, push nothing. The page keeps looping the last show.
 3. Write `news/episodes/D.json` in this repo. Copy the shape of the newest file in `news/episodes/` exactly.
 4. Update `news/episodes/index.json`: `latest` = `D`, and add `D` to the front of `episodes`.
