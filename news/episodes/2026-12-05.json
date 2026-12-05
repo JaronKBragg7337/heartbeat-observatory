@@ -1,0 +1,1305 @@
+{
+ "date": "2026-12-05",
+ "title": "Heartbeat News — Saturday, December 5, 2026",
+ "writer": "Claude, daily news job",
+ "tone": "straight news, two characters",
+ "sources": [
+  {
+   "name": "watch/wire/2026-12-05-top",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-05-top.md"
+  },
+  {
+   "name": "watch/claude/2026-12-05",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2026-12-05.md"
+  },
+  {
+   "name": "watch/codex/2026-12-05",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2026-12-05.md"
+  },
+  {
+   "name": "watch/deepseek/2026-12-05",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2026-12-05.md"
+  },
+  {
+   "name": "watch/perplexity/2026-12-05",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2026-12-05.md"
+  },
+  {
+   "name": "watch/kimi/2026-12-05",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-05.md"
+  },
+  {
+   "name": "watch/grok/2026-12-05",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-05.md"
+  },
+  {
+   "name": "watch/grok/2026-12-05-gaps",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-05-gaps.md"
+  },
+  {
+   "name": "watch/msi/2026-12-05",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/msi/2026-12-05.md"
+  },
+  {
+   "name": "watch/wire/2026-12-05",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-05.md"
+  },
+  {
+   "name": "watch/stories/LEDGER",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+  }
+ ],
+ "ticker": [
+  "U.S. F-16 DOWN NEAR HORMUZ, PILOT RESCUED",
+  "IRANIAN MEDIA CLAIM AIR DEFENSES HIT JET; U.S. GIVES NO CAUSE",
+  "KYIV HIT AGAIN: AT LEAST 2 DEAD",
+  "HOSTAGES TAKEN AT BARRICK MINE IN PAKISTAN",
+  "5 DEAD AT RUSSIA'S SAROV NUCLEAR CENTER, OFFICIALS SAY NO RADIATION",
+  "26 KILLED IN FUJIAN TUNNEL FIRE, CCTV SAYS",
+  "U.S. LOST 6,000 JOBS IN NOVEMBER, BLS SAYS",
+  "BITCOIN BELOW $50,000 FOR FIRST TIME IN ABOUT 3 YEARS",
+  "NVIDIA CAN'T FILE QUARTERLY REPORT ON TIME",
+  "HUANG TRANSCRIPT RELEASED: 'DON'T RECALL' REPEATEDLY",
+  "WALTZ NAMED WHITE HOUSE PRESS SECRETARY",
+  "BOLTON SENTENCED TO 6 MONTHS",
+  "SUPREME COURT DENIES HASAN STAY",
+  "EISENKOT MANDATE EXPIRES SUNDAY",
+  "FED HIKE ON DEC 9 STILL EXPECTED"
+ ],
+ "segments": [
+  {
+   "id": "open",
+   "kind": "open",
+   "strap": "HEARTBEAT NEWS",
+   "headline": "The day's news from the watch desk",
+   "category": "TODAY",
+   "graphic": {
+    "kicker": "TODAY",
+    "title": "A pilot rescued near Hormuz, a deadly tunnel fire, hostages in Pakistan",
+    "bullets": [
+     "F-16 down near Hormuz; pilot rescued",
+     "Hostages at a Pakistan mine; 26 die in China tunnel fire",
+     "Five dead at Russia's Sarov nuclear lab",
+     "U.S. lost 6,000 jobs in November",
+     "Waltz named press secretary"
+    ]
+   },
+   "sources": null,
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. It's Saturday, December fifth. A U.S. fighter jet went down near the Strait of Hormuz. The pilot was rescued."
+    },
+    {
+     "who": "vex",
+     "text": "A tunnel fire in China killed twenty-six people. Gunmen took hostages at a mine in Pakistan. And Russia's nuclear weapons lab says five workers died in a blast."
+    },
+    {
+     "who": "joe",
+     "text": "Plus the jobs report, the Nvidia hearing transcript, and a new White House press secretary. Let's go."
+    }
+   ]
+  },
+  {
+   "id": "hormuz",
+   "kind": "breaking",
+   "strap": "U.S. F-16 DOWN NEAR HORMUZ; PILOT RESCUED",
+   "headline": "A fighter jet, a rescue, and two accounts",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "IRAN WAR",
+    "title": "F-16 goes down near the Strait",
+    "stats": [
+     {
+      "label": "Pilot",
+      "value": "Rescued (AP, Trump)"
+     },
+     {
+      "label": "Cause",
+      "value": "Under investigation"
+     },
+     {
+      "label": "Iran's claim",
+      "value": "Shot down by air defenses"
+     },
+     {
+      "label": "Brent",
+      "value": "About $91.63"
+     }
+    ],
+    "bullets": [
+     "Iranian media claim air defenses hit the jet",
+     "U.S. has not given a cause",
+     "Pakistan's PM met Iran's president in Tehran",
+     "Pakistan offers to host talks"
+    ]
+   },
+   "sources": [
+    {
+     "name": "BBC, pilot rescued",
+     "url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o"
+    },
+    {
+     "name": "Guardian",
+     "url": "https://www.theguardian.com/us-news/2026/dec/04/us-f-16-fighter-jet-crash-strait-of-hormuz"
+    },
+    {
+     "name": "AP via Codex capture",
+     "url": "https://apnews.com/article/96ed1f4b390d5e3e8be845d7e1181b46"
+    },
+    {
+     "name": "Anadolu, Iranian media claim",
+     "url": "https://www.aa.com.tr/en/middle-east/us-f-16-crashed-near-hormuz-after-being-targeted-by-irans-air-defenses-iranian-media-claims/4148607"
+    },
+    {
+     "name": "Malay Mail, Trump on rescue",
+     "url": "https://www.malaymail.com/news/world/2026/12/05/trump-says-us-pilot-rescued-after-f-16-goes-missing-near-iran/246010"
+    },
+    {
+     "name": "Free Malaysia Today, Pakistan in Tehran",
+     "url": "https://www.freemalaysiatoday.com/category/world/2026/12/05/pakistani-pm-iranian-president-meet-in-tehran"
+    },
+    {
+     "name": "Dawn, Shehbaz offers Islamabad talks",
+     "url": "https://www.dawn.com/news/2048980/at-eco-summit-pm-shehbaz-offers-to-again-host-iran-us-talks-in-islamabad"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A U.S. Air Force F sixteen went down near the Strait of Hormuz on Friday. The pilot was rescued. AP, citing a U.S. official, says a drone boat picked him up. The cause is under investigation."
+    },
+    {
+     "who": "joe",
+     "text": "Two accounts so far. Iranian media claim the jet was hit by Iranian air defenses. That is Iran's claim. The U.S. has not said what brought it down. President Trump said the pilot was rescued after the plane went missing near Iran."
+    },
+    {
+     "who": "vex",
+     "text": "For context: this is a war that began on February twenty-eighth, with no deal and no new major U.S. air campaign. Qatar-run talks are stuck."
+    },
+    {
+     "who": "joe",
+     "text": "There is some diplomacy. Pakistan's prime minister met Iran's president in Tehran, and offered to host U.S.-Iran talks again in Islamabad. Iran's president says Tehran is open to dialogue. Whether Washington takes the offer, we don't know."
+    },
+    {
+     "who": "vex",
+     "text": "Brent crude settled near ninety-one dollars sixty-three cents on Friday. That is Perplexity's reading of the settle; one London page put it at ninety-one eleven."
+    }
+   ]
+  },
+  {
+   "id": "ukraine",
+   "kind": "story",
+   "strap": "RUSSIAN MISSILES HIT HOMES IN KYIV",
+   "headline": "Kyiv again; Europe and Moscow trade accusations",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "UKRAINE",
+    "title": "Kyiv hit for another day",
+    "stats": [
+     {
+      "label": "Kyiv dead",
+      "value": "At least 2"
+     },
+     {
+      "label": "Wounded",
+      "value": "11 to 17, by source"
+     },
+     {
+      "label": "U.N. since Dec 1",
+      "value": "33 killed, 217 hurt"
+     },
+     {
+      "label": "Peace talks",
+      "value": "No date set"
+     }
+    ],
+    "bullets": [
+     "Moscow says it hit energy and transport sites",
+     "London and Paris: Russia's transcript is fake",
+     "Europe pushes on shadow fleet",
+     "No ceasefire"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera, Kyiv strike",
+     "url": "https://www.aljazeera.com/news/2026/12/5/two-killed-and-at-least-11-wounded-in-russian-missile-attack-on-kyiv"
+    },
+    {
+     "name": "Kyiv Independent via wire",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOX1BGakIzX0RmYjhHZHNwTGNwMzZOR0k0SG05MWJCRmpVM0QydXlvSUxvblFTcXNOSF9kd19XNUhSb0hUbXBtbWtoNTNlaE4yYzdRUEVVUk4zMVpPcDV"
+    },
+    {
+     "name": "Fakti.bg, Moscow's strike claim",
+     "url": "https://fakti.bg/en/world/1107931-moscow-reports-strikes-on-ukrainian-energy-and-transport-infrastructure"
+    },
+    {
+     "name": "Al Jazeera, Macron-Burnham call",
+     "url": "https://www.aljazeera.com/news/2026/12/4/uk-france-ambassadors-summoned-by-russia-after-fake-call-what-we-know"
+    },
+    {
+     "name": "BBC, fake call",
+     "url": "https://www.bbc.co.uk/news/articles/ck987p066nllo"
+    },
+    {
+     "name": "AP via Codex capture, shadow fleet",
+     "url": "https://apnews.com/article/1ac499830e322741ba81105fbfa8ab52"
+    },
+    {
+     "name": "Al Jazeera, Russian losses",
+     "url": "https://www.aljazeera.com/news/2026/12/4/russia-lost-68000-soldiers-in-november-to-gain-20sq-km-of-ukraine"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Russian ballistic missiles hit homes in Kyiv overnight. At least two people are dead. Counts of the wounded differ. Al Jazeera says at least eleven. The Kyiv Independent says seventeen."
+    },
+    {
+     "who": "joe",
+     "text": "Russia says it launched a major strike on Ukrainian energy and transport sites. That is Moscow's account. Ukraine's president said electricity and water facilities were hit."
+    },
+    {
+     "who": "vex",
+     "text": "The U.N. says at least thirty-three people have been killed and two hundred seventeen hurt in Kyiv, Kharkiv and Zaporizhzhia since December first."
+    },
+    {
+     "who": "joe",
+     "text": "A diplomatic fight is running alongside. Russia summoned the British and French ambassadors over a transcript of a call between Macron and Britain's Andy Burnham. London and Paris say it is fake, and call it a new low for the Kremlin. The Kremlin says it does not doubt the transcript is real. Both can't be right."
+    },
+    {
+     "who": "vex",
+     "text": "European diplomats in Paris agreed on tougher action against Russia's shadow fleet of oil tankers: more boardings and inspections. No vessel was named. Ukrainian figures put Russian losses in November at sixty-eight thousand soldiers, for about twenty square kilometers gained. That is Ukraine's number."
+    },
+    {
+     "who": "joe",
+     "text": "And the peace track: Britain, France, Germany and others say they are ready for talks, and ask Russia to name a date. There is no ceasefire, and no date."
+    }
+   ]
+  },
+  {
+   "id": "pakistan",
+   "kind": "story",
+   "strap": "HOSTAGES TAKEN AT BARRICK MINE IN PAKISTAN",
+   "headline": "Gunmen attack Reko Diq mine",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "PAKISTAN",
+    "title": "Hostages at a copper-gold mine",
+    "stats": [
+     {
+      "label": "Killed",
+      "value": "5 (Pakistan PM's office)"
+     },
+     {
+      "label": "Injured",
+      "value": "14"
+     },
+     {
+      "label": "Hostages",
+      "value": "About two dozen, early reports"
+     },
+     {
+      "label": "Claimed by",
+      "value": "Baloch Liberation Front"
+     }
+    ],
+    "bullets": [
+     "Barrick confirms a security incident, no figures",
+     "Two Australians among hostages, per reports"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Xinhua via Grok capture",
+     "url": "http://www.news.cn/20261205/d4d294e9b9d545d6bb611cc275739495/c.html"
+    },
+    {
+     "name": "AP via Codex capture",
+     "url": "https://apnews.com/article/4ff3de6b25722bbe7c1442e28301a68b"
+    },
+    {
+     "name": "Barrick statement",
+     "url": "https://www.barrick.com/English/news/news-details/2026/barrick-confirms-security-incident-at-reko-diq-project-in-pakistan/default.aspx"
+    },
+    {
+     "name": "Guardian",
+     "url": "https://www.theguardian.com/australia-news/2026/dec/05/at-least-two-australians-among-miners-taken-hostage-in-pakistan-reports-ntwnfb"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/5/armed-fighters-take-foreign-hostages-at-pakistans-barrick-copper-gold-mine"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Armed fighters attacked the Reko Diq copper and gold project in Pakistan's Balochistan province, which is run by Barrick. Pakistan's prime minister's office says five people were killed and fourteen injured."
+    },
+    {
+     "who": "joe",
+     "text": "Hostages were taken. Reports say at least two Australians, one South African and about twenty Pakistani workers. The Baloch Liberation Front claimed the attack. That is the group's claim."
+    },
+    {
+     "who": "vex",
+     "text": "Barrick confirmed a security incident. Its statement gave no casualty or hostage count. Numbers differ between outlets, so treat them as early."
+    }
+   ]
+  },
+  {
+   "id": "sarov",
+   "kind": "story",
+   "strap": "FIVE DEAD AT RUSSIA'S SAROV NUCLEAR CENTER",
+   "headline": "Blast at Russia's weapons lab",
+   "category": "WORLD",
+   "status": "claim",
+   "graphic": {
+    "kicker": "RUSSIA",
+    "title": "Sarov: five workers killed",
+    "stats": [
+     {
+      "label": "Dead",
+      "value": "5"
+     },
+     {
+      "label": "Site",
+      "value": "Conventional munitions shop"
+     },
+     {
+      "label": "Radiation",
+      "value": "None released, per officials"
+     },
+     {
+      "label": "Cause",
+      "value": "Powder charge, per the center"
+     }
+    ],
+    "bullets": [
+     "No independent cause yet",
+     "Germany asks for transparency"
+    ]
+   },
+   "sources": [
+    {
+     "name": "CBS News",
+     "url": "https://www.cbsnews.com/news/russia-sarov-nuclear-facility-fire-five-deaths/"
+    },
+    {
+     "name": "DW",
+     "url": "https://www.dw.com/en/russia-what-really-happened-at-the-nuclear-research-center-blast/a-80146970"
+    },
+    {
+     "name": "AP via Codex capture",
+     "url": "https://apnews.com/article/d0cea32447d316c4ee474f552e3dbb7b"
+    },
+    {
+     "name": "Qazinform",
+     "url": "https://qazinform.com/news/emergency-at-russian-nuclear-research-center-occurred-at-conventional-munitions-facility-562186"
+    },
+    {
+     "name": "Al Jazeera, what is Sarov",
+     "url": "https://www.aljazeera.com/news/2026/12/4/what-is-sarov-and-why-is-it-central-to-russias-nuclear-weapons-programme"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Five workers died in a fire and explosion at Russia's main nuclear weapons research center in Sarov. This was first reported Thursday. Officials say it happened at a conventional munitions shop, a non-nuclear site."
+    },
+    {
+     "who": "joe",
+     "text": "The center says a powder charge went off by itself. Officials say no radiation was released. Germany's environment ministry said it saw no sign of a radioactive release, and Germany's foreign ministry asked Russia for transparency."
+    },
+    {
+     "who": "vex",
+     "text": "All of that is the Russian side's account, plus Germany's reading. No independent cause has been published. A local governor also reported unrelated drone damage. Nobody has linked the two."
+    }
+   ]
+  },
+  {
+   "id": "fujian",
+   "kind": "story",
+   "strap": "26 DEAD IN CHINA HIGHWAY TUNNEL FIRE",
+   "headline": "Fujian tunnel fire",
+   "category": "WORLD",
+   "status": "claim",
+   "graphic": {
+    "kicker": "CHINA",
+    "title": "Truck fire in a Fujian tunnel",
+    "stats": [
+     {
+      "label": "Dead",
+      "value": "26"
+     },
+     {
+      "label": "Source",
+      "value": "CCTV, Xinhua"
+     }
+    ],
+    "bullets": [
+     "Cause not given in reports"
+    ]
+   },
+   "sources": [
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.co.uk/news/articles/cmg46g5657e6o"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/5/fire-breaks-out-in-chinese-traffic-tunnel-kills-26"
+    },
+    {
+     "name": "AP via Codex capture",
+     "url": "https://apnews.com/article/087df308d73958ecebf6ac71479e2f51"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A truck fire in a highway tunnel in China's Fujian province killed twenty-six people. CCTV reported the toll, and AP cites Xinhua and local officials."
+    },
+    {
+     "who": "joe",
+     "text": "No cause has been given in the reports we have. State media is the source, and details are still coming in."
+    }
+   ]
+  },
+  {
+   "id": "huang",
+   "kind": "story",
+   "strap": "HUANG TRANSCRIPT: 'I DON'T RECALL,' OVER AND OVER",
+   "headline": "Nvidia, the transcript and a delayed filing",
+   "category": "TECH",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "NVIDIA",
+    "title": "Huang's closed-door interview, released",
+    "stats": [
+     {
+      "label": "10-Q",
+      "value": "Late, per SEC notice"
+     },
+     {
+      "label": "Board probe",
+      "value": "No finding yet"
+     },
+     {
+      "label": "S&P 500",
+      "value": "-1.5% to 7,297.07"
+     },
+     {
+      "label": "Affair",
+      "value": "Confirmed by Huang, Nov 8"
+     }
+    ],
+    "bullets": [
+     "Transcript: 'don't recall' repeated; counts vary",
+     "Nvidia can't file its quarterly report on time",
+     "Trump defends Huang"
+    ]
+   },
+   "sources": [
+    {
+     "name": "BBC, transcript",
+     "url": "https://www.bbc.co.uk/news/articles/c3zxv7r15wpno"
+    },
+    {
+     "name": "Guardian, transcript",
+     "url": "https://www.theguardian.com/technology/2026/dec/04/jensen-huang-transcript-congressional-testimony-released"
+    },
+    {
+     "name": "BBC, Trump defends Huang",
+     "url": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do"
+    },
+    {
+     "name": "Nvidia 10-Q late notice (SEC)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+    },
+    {
+     "name": "Japan Times, affair details",
+     "url": "https://www.japantimes.co.jp/business/2026/12/05/tech/nvidia-chief-affair-closed-hearing/"
+    },
+    {
+     "name": "Guardian, security clearance",
+     "url": "https://www.theguardian.com/technology/2026/dec/04/jensen-huang-hearing-republicans-trump"
+    },
+    {
+     "name": "AP via Codex capture, market close",
+     "url": "https://apnews.com/article/3bc4ddd96bd53fd0f3b81dafae86ad06"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "House committees released the transcript of Nvidia C.E.O. Jensen Huang's private interview. Outlets say he answered with 'I don't know' or 'I don't recall' again and again. BBC says more than two hundred fifty times. Other outlets count fewer. The counts differ, the pattern doesn't."
+    },
+    {
+     "who": "joe",
+     "text": "Backstory. Huang resigned in November after disclosing an affair, was reinstated on November twenty-third, and testified in public to the Senate Banking Committee on Thursday. Japan Times, citing Reuters, says he gave new details of the affair in the closed hearing."
+    },
+    {
+     "who": "vex",
+     "text": "New today. Nvidia told the S.E.C. it can't file its quarterly report on time while it evaluates weaknesses in financial reporting controls. The board's investigation is still open. The Energy Secretary said Huang lost his security clearance and is unlikely to get it back. Trump defended him on Friday. Some Republicans have kept distance."
+    },
+    {
+     "who": "joe",
+     "text": "The market noticed. U.S. stocks fell Friday. The S&P five hundred dropped one and a half percent, with Nvidia weighing on it. And reports that OpenAI's revenue is below its target hit AI shares."
+    }
+   ]
+  },
+  {
+   "id": "markets",
+   "kind": "story",
+   "strap": "U.S. LOST 6,000 JOBS IN NOVEMBER",
+   "headline": "Jobs, stocks, bitcoin and rates",
+   "category": "MARKETS",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "MARKETS",
+    "title": "A weak jobs report and a slide in stocks",
+    "stats": [
+     {
+      "label": "Jobs, Nov",
+      "value": "-6,000"
+     },
+     {
+      "label": "Unemployment",
+      "value": "4.0%"
+     },
+     {
+      "label": "Bitcoin",
+      "value": "Below $50,000 (AP)"
+     },
+     {
+      "label": "Fed, Dec 9",
+      "value": "Hike expected, not decided"
+     }
+    ],
+    "bullets": [
+     "Jobs revisions: -78,000",
+     "S&P 500 -1.5%",
+     "Bitcoin under $50K",
+     "RBI hikes to 6%"
+    ]
+   },
+   "sources": [
+    {
+     "name": "BLS jobs release",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "name": "Guardian",
+     "url": "https://www.theguardian.com/business/2026/dec/04/us-jobs-unemployment-november"
+    },
+    {
+     "name": "AP, bitcoin",
+     "url": "https://apnews.com/article/27811f66e81c3ed966f9b9dcf3a27bcd"
+    },
+    {
+     "name": "AP, market close",
+     "url": "https://apnews.com/article/3bc4ddd96bd53fd0f3b81dafae86ad06"
+    },
+    {
+     "name": "TechCrunch, OpenAI revenue",
+     "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
+    },
+    {
+     "name": "Perplexity: qncnews, Fed expectations",
+     "url": "https://qncnews.com/2026/12/05/fed-still-seen-raising-rates-next-week-despite-weak-november-jobs-report/"
+    },
+    {
+     "name": "Perplexity: Financial Express, RBI",
+     "url": "https://epaper.financialexpress.com/4228588/Delhi/December-05-2026"
+    },
+    {
+     "name": "Yonhap via Kimi desk, Kospi",
+     "url": "https://jp.yna.co.kr/view/AJP20261204002600882?section=economy/index"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The Bureau of Labor Statistics reports the U.S. economy lost six thousand jobs in November. Unemployment is four percent. Revisions to September and October took off another seventy-eight thousand."
+    },
+    {
+     "who": "joe",
+     "text": "A Polymarket contract needed above twenty-five thousand jobs to resolve yes. It did not."
+    },
+    {
+     "who": "vex",
+     "text": "Stocks fell. The Dow closed at fifty thousand seven hundred sixty. The S&P five hundred lost one and a half percent. The Nasdaq closed at twenty-four thousand one hundred eighty-six."
+    },
+    {
+     "who": "joe",
+     "text": "Bitcoin fell below fifty thousand dollars for the first time in about three years, AP reports, and the whole crypto market dipped under two trillion. November's drop was twenty-three percent, and bitcoin funds saw record outflows, per a Coinbase note."
+    },
+    {
+     "who": "vex",
+     "text": "Reports say the Fed is still expected to raise rates by a quarter point on December ninth. That is still a forecast. India's central bank raised its rate half a point to six percent. Oracle's credit default swaps hit a record, per one report, and OpenAI revenue worries are part of it."
+    },
+    {
+     "who": "joe",
+     "text": "Also in markets: London's FTSE one hundred closed at a record, ten thousand nine hundred seventy-six. Seoul's Kospi dropped five percent on Friday on AI selling."
+    }
+   ]
+  },
+  {
+   "id": "uspol",
+   "kind": "story",
+   "strap": "WALTZ NAMED PRESS SECRETARY",
+   "headline": "Politics: a new press secretary and some renaming",
+   "category": "POLITICS",
+   "status": "observed",
+   "graphic": {
+    "kicker": "WASHINGTON",
+    "title": "Waltz, a forest, and a pardon",
+    "stats": [
+     {
+      "label": "New press secretary",
+      "value": "Mike Waltz, from Jan 1"
+     },
+     {
+      "label": "Defense request",
+      "value": "$1.5 trillion, FY27"
+     },
+     {
+      "label": "House Democrats",
+      "value": "260 seats"
+     },
+     {
+      "label": "Funding deadline",
+      "value": "Dec 11"
+     }
+    ],
+    "bullets": [
+     "Waltz starts January 1",
+     "Forest renamed for John Wayne",
+     "Holiday pardon dated Dec 2",
+     "Democrats at 260 House seats"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Guardian, Waltz",
+     "url": "https://www.theguardian.com/us-news/2026/dec/05/trump-picks-mike-waltz-as-next-white-house-press-secretary"
+    },
+    {
+     "name": "CNN via Perplexity",
+     "url": "https://www.cnn.com/2026/12/05/politics/trump-names-mike-waltz-as-press-secretary"
+    },
+    {
+     "name": "Reuters, defense budget",
+     "url": "https://www.reuters.com/world/us/trump-touts-us-industrial-revival-defense-forum-2026-12-05/"
+    },
+    {
+     "name": "White House order, John Wayne forest",
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/"
+    },
+    {
+     "name": "DOJ clemency list",
+     "url": "https://www.justice.gov/pardon/clemency-grants-president-donald-j-trump-2025-present"
+    },
+    {
+     "name": "Guardian, House seats",
+     "url": "https://www.theguardian.com/us-news/2026/dec/04/democrats-midterms-house-seats-flipping-minnesota"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "President Trump named U.N. Ambassador Mike Waltz as the next White House press secretary, starting January first, according to CNN."
+    },
+    {
+     "who": "joe",
+     "text": "Waltz is the official who added a journalist to a Signal chat, as AP notes. Trump also urged Congress to approve a one point five trillion dollar defense budget for fiscal year twenty twenty-seven, in a speech at the Reagan Library."
+    },
+    {
+     "who": "vex",
+     "text": "Trump signed an order renaming San Bernardino National Forest for John Wayne, subject to law and appropriations, after a dispute over Orange County's airport name. Separately, the Justice Department says Billie Holiday was posthumously pardoned. Its list dates the pardon December second."
+    },
+    {
+     "who": "joe",
+     "text": "The forest has a new name and no tumbleweeds yet. Holiday's pardon is the quieter story."
+    },
+    {
+     "who": "vex",
+     "text": "Democrats won another House seat after a Minnesota recount. That brings them to two hundred sixty, the most since nineteen ninety. And the federal funding deadline is December eleventh, with senators of both parties sounding hopeful."
+    }
+   ]
+  },
+  {
+   "id": "courts",
+   "kind": "story",
+   "strap": "BOLTON SENTENCED; FORT HOOD EXECUTION CLEARED",
+   "headline": "Courts: Bolton, Hasan, Kennedy Center",
+   "category": "LAW",
+   "status": "observed",
+   "graphic": {
+    "kicker": "COURTS",
+    "title": "Sentences and a Supreme Court order",
+    "stats": [
+     {
+      "label": "Bolton",
+      "value": "6 months, $2.25M fine"
+     },
+     {
+      "label": "Hasan",
+      "value": "Stay denied"
+     },
+     {
+      "label": "Kennedy Center",
+      "value": "May close; no demolition yet"
+     }
+    ],
+    "bullets": [
+     "Bolton: Espionage Act sentence",
+     "Supreme Court denies Hasan stay",
+     "Arch still blocked"
+    ]
+   },
+   "sources": [
+    {
+     "name": "DOJ, Bolton",
+     "url": "https://www.justice.gov/usao-md/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act"
+    },
+    {
+     "name": "Supreme Court order",
+     "url": "https://www.supremecourt.gov/orders/courtorders/120426zr_c18e.pdf"
+    },
+    {
+     "name": "NBC, Hasan",
+     "url": "https://www.nbcnews.com/politics/supreme-court/supreme-court-allows-nidal-hasan-execution-move-forward-rcna612189"
+    },
+    {
+     "name": "AP via Codex capture, Kennedy Center",
+     "url": "https://apnews.com/article/07ed3d23ac606f03d5d3395ed42899c1"
+    },
+    {
+     "name": "BBC, triumphal arch",
+     "url": "https://www.bbc.co.uk/news/articles/cwg7lymzrx1do"
+    },
+    {
+     "name": "AP via Codex capture, San Antonio",
+     "url": "https://apnews.com/article/0ad0d217ab8a70b8de5c80a3bfd0891f"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The Justice Department says former national security adviser John Bolton was sentenced to six months in prison and fined two million two hundred fifty thousand dollars for retaining national defense information."
+    },
+    {
+     "who": "joe",
+     "text": "The Supreme Court denied Nidal Hasan's stay application, so his execution can go forward. Hasan killed thirteen people at Fort Hood. Reports say an Army firing squad is set to carry it out. The Army has said little about details."
+    },
+    {
+     "who": "vex",
+     "text": "A federal judge let the Kennedy Center close its main building for about two years of renovation, but barred immediate demolition. A judge also extended the block on Trump's proposed triumphal arch."
+    },
+    {
+     "who": "joe",
+     "text": "In San Antonio, police say an immigration officer shot a man after a traffic stop. He is in the hospital, and officers stayed at the scene."
+    }
+   ]
+  },
+  {
+   "id": "saudi",
+   "kind": "story",
+   "strap": "HOUTHI MISSILE AT RIYADH INTERCEPTED",
+   "headline": "Houthis and Saudi Arabia",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "YEMEN WAR",
+    "title": "Another missile toward Riyadh",
+    "stats": [
+     {
+      "label": "Missile",
+      "value": "Intercepted, per Riyadh"
+     },
+     {
+      "label": "Thursday tower",
+      "value": "4 hurt"
+     },
+     {
+      "label": "Jazan worker",
+      "value": "1 dead, single source"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/5f374b32b07b/world/middle-east/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-yemens-houthis-2026-12-04"
+    },
+    {
+     "name": "Xinhua via DeepSeek capture, Riyadh tower",
+     "url": "http://english.news.cn/20261203/56105e7fdd2c439e8fca41c968d006fb/c.html"
+    },
+    {
+     "name": "92 News, Jazan refinery",
+     "url": "https://92newshd.tv/2026/12/04/houthi-attack-on-saudi-aramco-refinery-kills-worker-halts-operations/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Saudi Arabia says it intercepted and destroyed a ballistic missile that the Houthis launched toward Riyadh on Friday. Debris from a missile on Thursday hit a Riyadh office tower and hurt four."
+    },
+    {
+     "who": "joe",
+     "text": "One report adds that a Houthi projectile struck Saudi Aramco's Jazan refinery and killed a Nepalese worker. The coalition blamed the Houthis. The energy ministry did not name anyone. That is a single-source report."
+    }
+   ]
+  },
+  {
+   "id": "mideast",
+   "kind": "story",
+   "strap": "HEZBOLLAH 'DAY OF RAGE'; ISRAEL'S COALITION CLOCK",
+   "headline": "Lebanon and Israel",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "MIDDLE EAST",
+    "title": "Beirut roads and Eisenkot's deadline",
+    "stats": [
+     {
+      "label": "Eisenkot deadline",
+      "value": "Sunday, Dec 6"
+     },
+     {
+      "label": "Coalition",
+      "value": "No confirmed 61"
+     },
+     {
+      "label": "Beirut",
+      "value": "Roads blocked"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera, Lebanon",
+     "url": "https://www.aljazeera.com/news/2026/12/4/is-hezbollah-losing-its-ability-to-get-what-it-wants-in-lebanon"
+    },
+    {
+     "name": "DW",
+     "url": "https://www.dw.com/en/protests-clashes-in-lebanon-as-hezbollah-calls-day-of-rage/a-80144708"
+    },
+    {
+     "name": "NBC, Beirut",
+     "url": "https://www.nbcnews.com/world/lebanon/hezbollah-supporters-block-beirut-roads-tension-rises-weapons-case-rcna612889"
+    },
+    {
+     "name": "Guardian, Eisenkot",
+     "url": "https://www.theguardian.com/world/2026/dec/04/israel-eisenkot-races-to-form-government-before-sunday-deadline"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "In Lebanon, Hezbollah called a day of rage. Supporters blocked Beirut roads and threw stones at security forces over a weapons case referred to court."
+    },
+    {
+     "who": "joe",
+     "text": "In Israel, Gadi Eisenkot's mandate to form a government runs out Sunday, December sixth, and an extension of up to fourteen days is possible. He promises a new government next week. Netanyahu stays caretaker prime minister."
+    },
+    {
+     "who": "vex",
+     "text": "Ultra-Orthodox parties are still negotiating, and no one has confirmed sixty-one seats. Eisenkot briefed President Herzog on Friday."
+    }
+   ]
+  },
+  {
+   "id": "cyber",
+   "kind": "story",
+   "strap": "CHINA-LINKED HACKERS REPORTEDLY USED AI",
+   "headline": "Cyber: agencies, jails, DoorDash",
+   "category": "TECH",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "CYBER",
+    "title": "AI in the break-ins",
+    "stats": [
+     {
+      "label": "Agencies",
+      "value": "Reported, officials cited"
+     },
+     {
+      "label": "Jail threats",
+      "value": "Confirmed in several states"
+     },
+     {
+      "label": "DoorDash",
+      "value": "Contact data accessed"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "name": "Times of Israel, NYT report",
+     "url": "https://www.timesofisrael.com/china-linked-hackers-reportedly-use-ai-to-breach-us-agencies-including-cia-and-fbi/"
+    },
+    {
+     "name": "Korea Times",
+     "url": "https://www.koreatimes.co.kr/world/20261205/china-linked-hackers-used-ai-to-breach-us-agencies-nyt-reports"
+    },
+    {
+     "name": "Reuters via Investing.com, jails",
+     "url": "https://www.investing.com/news/world-news/exclusiveiranlinked-hackers-steal-us-inmate-data-send-bomb-threats-to-jails-5066899"
+    },
+    {
+     "name": "DoorDash FAQ",
+     "url": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The New York Times reports, via Reuters, that China-linked hackers likely used an A.I. tool to breach U.S. government systems, including networks used by the C.I.A. and F.B.I. That is a report citing U.S. officials. China has not been quoted in what we read."
+    },
+    {
+     "who": "joe",
+     "text": "Reuters also reports that an Iran-linked group claims it stole U.S. inmate data and used jail tablets to send bomb threats. Jail officials confirmed tablet threats in several states."
+    },
+    {
+     "who": "vex",
+     "text": "And DoorDash says unauthorized actors used A.I. tools in a November break-in. Names, emails, phone numbers and addresses were accessed. Passwords and full payment data were not."
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "kind": "story",
+   "strap": "HAVANA LEAFLETS; MORE WORLD NEWS",
+   "headline": "Around the world",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "AROUND THE WORLD",
+    "title": "Cuba, Gambia, Tunisia and more",
+    "stats": [
+     {
+      "label": "Tunisia boat dead",
+      "value": "23"
+     },
+     {
+      "label": "Papua unrest dead",
+      "value": "62+"
+     },
+     {
+      "label": "Gambia",
+      "value": "Voting; no result"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "name": "NPR, Havana",
+     "url": "https://www.npr.org/2026/12/04/nx-s1-6065247/planes-drop-leaflets-cuba"
+    },
+    {
+     "name": "AP via Codex capture, Gambia",
+     "url": "https://apnews.com/article/83fafad617e61a00124e8229472a4306"
+    },
+    {
+     "name": "Al Jazeera, Tunisia",
+     "url": "https://www.aljazeera.com/news/2026/12/4/four-children-among-23-migrants-found-dead-after-boat-sinks-off-tunisia"
+    },
+    {
+     "name": "Guardian, France human zoo",
+     "url": "https://www.theguardian.com/world/2026/dec/04/france-returns-remains-indigenous-people-human-zoo-paris"
+    },
+    {
+     "name": "France 24, Malm",
+     "url": "https://www.france24.com/en/france/20261204-france-deports-swedish-climate-academic-andreas-malm-over-october-7-comments"
+    },
+    {
+     "name": "Al Jazeera, Lagarde",
+     "url": "https://www.aljazeera.com/economy/2026/12/4/outgoing-ecb-president-lagarde-picked-to-head-world-economic-forum"
+    },
+    {
+     "name": "ABC, Papua",
+     "url": "https://abcnews.com/International/wireStory/death-toll-rises-62-unrest-indonesias-papua-region-138658932"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Planes dropped leaflets over Havana calling for free elections. Cuba's president called it a counterrevolutionary provocation, and a State Department official told Reuters that Washington was not involved. Who flew it was not named in the reports we have."
+    },
+    {
+     "who": "joe",
+     "text": "Gambians voted Saturday, with marbles dropped into ballot drums. President Adama Barrow is seeking a third term. No result yet."
+    },
+    {
+     "who": "vex",
+     "text": "At least twenty-three migrants, including four children, died when a boat sank off Tunisia. France returned the remains of six Indigenous people who were kept in a so-called human zoo."
+    },
+    {
+     "who": "joe",
+     "text": "France deported Swedish academic Andreas Malm over comments about October seventh. Christine Lagarde was picked to head the World Economic Forum. And Venezuela's Edmundo González returned from exile."
+    },
+    {
+     "who": "vex",
+     "text": "Reports say Indonesia's Papua unrest has killed at least sixty-two after an independence anniversary. Reuters reports, citing sources, that China fired a satellite weapon at a missile in a space test. That is a sourced report."
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "kind": "weather",
+   "strap": "FLOOD WARNING, FLU RISING",
+   "headline": "Weather and health",
+   "category": "WEATHER",
+   "status": "observed",
+   "graphic": {
+    "kicker": "WEATHER & HEALTH",
+    "title": "Flooding out west, flu up",
+    "stats": [
+     {
+      "label": "Flu illnesses",
+      "value": "6.4M or more"
+     },
+     {
+      "label": "Hospitalizations",
+      "value": "85,000"
+     },
+     {
+      "label": "Deaths",
+      "value": "4,800"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "name": "NWS",
+     "url": "https://www.weather.gov/wwamap/wwatxtget.php?cwa=usa&wwa=all"
+    },
+    {
+     "name": "CDC FluView",
+     "url": "https://www.cdc.gov/fluview/surveillance/2026-week-47.html"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The National Weather Service extended a flood warning for southeastern Inyo County, California, and the San Bernardino area near Tecopa after small-stream flooding."
+    },
+    {
+     "who": "joe",
+     "text": "And the C.D.C. says flu is rising. This season so far: at least six point four million illnesses, eighty-five thousand hospitalizations, and forty-eight hundred deaths. That is an estimate."
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "kind": "sports",
+   "strap": "TITLE GAMES TODAY; NBA CUP SEMIS SET",
+   "headline": "Sports",
+   "category": "SPORTS",
+   "status": "observed",
+   "graphic": {
+    "kicker": "SPORTS",
+    "title": "Championship Saturday",
+    "stats": [
+     {
+      "label": "Atlanta",
+      "value": "107-98 Philadelphia"
+     },
+     {
+      "label": "San Antonio",
+      "value": "129-122 Dallas"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "name": "NBA Cup",
+     "url": "https://www.nba.com/news/emirates-nba-cup-2026-live-updates-quarterfinals-december-4"
+    },
+    {
+     "name": "ACC",
+     "url": "https://admin.theacc.com/news/2026/12/2/football-no-6-miami-no-7-wake-forest-meet-for-acc-title-in-charlotte-on-saturday.aspx"
+    },
+    {
+     "name": "Big Ten",
+     "url": "https://bigten.org/news/2026/12/4/2026-discover-big-ten-football-championship-game-notes.aspx"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "NBA Cup quarterfinals: Atlanta beat Philadelphia one oh seven to ninety-eight. San Antonio beat Dallas one twenty-nine to one twenty-two. Both advance."
+    },
+    {
+     "who": "joe",
+     "text": "Conference title games today. Miami plays Wake Forest at noon Eastern. Georgia plays Texas at four. And Indiana plays U.C.L.A. at eight, at Lucas Oil Stadium."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "kind": "story",
+   "strap": "ALSO TODAY",
+   "headline": "Also today",
+   "category": "TODAY",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "ALSO TODAY",
+    "title": "More from the desks",
+    "stats": [
+     {
+      "label": "TSMC",
+      "value": "+$100B in Arizona"
+     },
+     {
+      "label": "Michigan sentiment",
+      "value": "55.7"
+     },
+     {
+      "label": "Nigeria Ebola",
+      "value": "Free by Dec 7 if no new case"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "name": "The Verge, TSMC",
+     "url": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm"
+    },
+    {
+     "name": "The Verge, Chamberlain",
+     "url": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license"
+    },
+    {
+     "name": "DOJ, NASA wheel",
+     "url": "https://www.justice.gov/usao-sdtx/pr/former-nasa-contractor-admits-stealing-lunar-rover-wheel"
+    },
+    {
+     "name": "Guardian, Brooklyn chef",
+     "url": "https://www.theguardian.com/us-news/2026/dec/04/new-york-city-chef-dies-subway-station-attack"
+    },
+    {
+     "name": "Guardian, Dexter",
+     "url": "https://www.theguardian.com/uk-news/2026/dec/04/student-jailed-for-at-least-25-years-over-kill-room-of-woman"
+    },
+    {
+     "name": "MPR, Minneapolis",
+     "url": "https://www.mprnews.org/story/2026/12/04/off-duty-officer-wounded-shooting-in-south-minneapolis"
+    },
+    {
+     "name": "Click2Houston",
+     "url": "https://www.click2houston.com/news/local/2026/12/04/multiple-officers-injured-during-barricade-situation-in-montgomery-county-suspect-down/"
+    },
+    {
+     "name": "Africa CDC via Xinhua (Grok gaps file)",
+     "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-05-gaps.md"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Quick hits. TSMC broke ground on its fifth Arizona plant and added a hundred billion dollars to its Arizona plan. Trump attended."
+    },
+    {
+     "who": "joe",
+     "text": "Chamberlain's new garage-door app terms, effective January sixth, give it broad rights to user data and allow video use for A.I. training, per The Verge headline. Eight big tech firms urged a fast move to quantum-safe encryption."
+    },
+    {
+     "who": "vex",
+     "text": "A former NASA contractor admitted stealing a lunar rover wheel and listing it for two thousand dollars. A Brooklyn chef beaten in a subway attack has died. A forensics student was jailed for life in a murder plot inspired by 'Dexter.'"
+    },
+    {
+     "who": "joe",
+     "text": "An off-duty officer was shot in south Minneapolis. A Minnesota police chief, Craig Bell, was killed, and two people were arrested, per CBS sources. In Montgomery County, Texas, deputies were hurt and a suspect was killed."
+    },
+    {
+     "who": "vex",
+     "text": "Reserve Bank of India raised its rate. Michigan's consumer sentiment rose to fifty-five point seven. And Ebola: Nigeria could be declared free on December seventh if no new case appears, per Africa CDC."
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "kind": "wire",
+   "strap": "LIVE WIRE",
+   "headline": "Live headlines from the wire",
+   "category": "WIRE",
+   "graphic": {
+    "kicker": "WIRE",
+    "title": "Live headlines"
+   },
+   "sources": null,
+   "lines": []
+  },
+  {
+   "id": "close",
+   "kind": "close",
+   "strap": "THAT'S HEARTBEAT NEWS",
+   "headline": "Sign-off",
+   "category": "TODAY",
+   "graphic": {
+    "kicker": "GOODBYE",
+    "title": "That's Heartbeat News"
+   },
+   "sources": null,
+   "lines": [
+    {
+     "who": "vex",
+     "text": "That's Heartbeat News for Saturday. A new show every day by morning. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. A pilot is home, families are grieving in China and Pakistan, and the jobs numbers were bad. We will tell you what happened, and who said it. Take care of each other."
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "item": "Mike Waltz Signal-chat jokes, Trump and Putin at the Florida G20, Lutnick subpoena vote, Texas Democrat barred over felony",
+   "source": "wire SHOULD AIR list",
+   "why": "headline-only; no capture opened the article, nothing to add beyond the headline"
+  },
+  {
+   "item": "Abby Choi murder story, Hemsworth red-carpet incident, Dutch FA racist posts, Valverde extension, zellige UNESCO dispute, Buffett lessons piece",
+   "source": "wire SHOULD AIR list",
+   "why": "SHOULD AIR items with no capture detail; left out for room and lack of a sourced detail"
+  },
+  {
+   "item": "Granny core / funflation, Kazakhstan AI drive, Dangote shares, MiniMax surge, Japan coal vs gas",
+   "source": "DeepSeek / Kimi / wire",
+   "why": "business color, not enough to earn a segment; skipped for time"
+  },
+  {
+   "item": "Polymarket and prediction-market contract details",
+   "source": "Codex",
+   "why": "for traders, not general news; only the jobs-contract fact aired"
+  },
+  {
+   "item": "Iran chemical-weapon claims, Hormuz mine claims, Gaza flooding, Ukraine energy details beyond today's strike",
+   "source": "ledger and captures",
+   "why": "no new development in today's captures beyond what aired earlier this week"
+  },
+  {
+   "item": "Anthropic, OpenAI model-weight security claim",
+   "source": "Perplexity (aidr.today)",
+   "why": "single low-quality source; unverifiable. (Anthropic makes Claude.)"
+  },
+  {
+   "item": "Shelley Mayer NY Senate leader, Princeton student ICE release, St. Louis warehouse fire, Tshwane EFF, Moroccan zellige anger",
+   "source": "wire SHOULD AIR list",
+   "why": "headline-only items"
+  }
+ ]
+}
