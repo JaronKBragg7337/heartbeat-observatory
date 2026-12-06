@@ -16,3 +16,11 @@ Applies to every page under `/admin/` (Steering, Control Room, Sapling, and anyt
 4. **Match the page's look** (Sapling warm brown/cream, Control and Steering dark).
 5. Build new admin pages this way from the start; reference implementations: `admin/sapling/index.html` (static
    tabs) and `admin/control/index.html` (tabs generated from data).
+
+## Every admin, not one account (Jaron, Sat 12/5/2026 8:35 PM)
+Admin-only abilities must work for EVERY admin account, through the admin role (`is_admin()`), never because the
+account is Jaron's main one. He keeps two extra admin accounts on purpose (last signed in 6/7 and 10/2) to check this,
+and he compares a signed-out view with a signed-in one to see what is admin-only. His words: "for admin abilities
+others don't have I like to ensure it's for all admins and not just my account specifically so later when others
+join the team it's not catching things up." His main account may still see a few things other admins don't.
+When building any admin page: test it with a second admin account and with no account signed in.
