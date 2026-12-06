@@ -64,6 +64,7 @@ createServer(async (req, res) => {
   } catch (err) {
     res.writeHead(500, { 'content-type': 'text/plain' }).end(String(err));
   }
-}).listen(PORT, () => {
+// 12/5/2026: this machine only (127.0.0.1), not every network the PC is on. HOST=0.0.0.0 opens it up on purpose.
+}).listen(PORT, process.env.HOST || '127.0.0.1', () => {
   console.log(`The Cosmos — dev server on http://localhost:${PORT}/`);
 });
