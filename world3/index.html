@@ -388,7 +388,7 @@ window.HB_WORLD3 = true;
 // Resource completions and finished build stages, never a timer-driven estimate.
 window.HBLoading = (() => {
   let completed = 0, current = 0;
-  const total = 36;
+  const total = 37;
   function show(p, message) {
     current = Math.max(current, p);
     const percent = Math.round(current * 100);
@@ -459,7 +459,8 @@ try { localStorage.setItem("ashgrove-seen", "1"); } catch (_) {}
 <script defer src="town/world/streets.js?v=1" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="town/world/bootstrap.js?v=2" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="cinema.js?v=2026-11-05-placemap" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
-<script defer src="eastside.js?v=2026-11-05-clean" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
+<script defer src="roofs.js?v=2026-12-09-4" onload="HBLoading.resource()" onerror="HBLoading.resource()"></script>
+<script defer src="eastside.js?v=2026-12-09-roofs2" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="town/render/main.js?v=2026-10-28-visitors" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="/shell/shell.js?v=2026-11-05-clean" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="destinations.js?v=2026-11-05-placemap" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>

@@ -1,0 +1,195 @@
+{
+ "note": "Made by world3/roofs/build/roof_params.mjs from world3/eastside.js. Do not edit by hand.",
+ "frontX": 290,
+ "pitch": 0.62,
+ "porch": {
+  "out": 2.4,
+  "half": 2.4,
+  "postX": 2.3,
+  "postHalf": 2.2,
+  "postTop": 2.92
+ },
+ "buildings": [
+  {
+   "id": "ASH-ARCADE",
+   "x0": 290,
+   "d": 11,
+   "z0": 107.5,
+   "z1": 120.5,
+   "h": 4.6,
+   "wall": [
+    0.7,
+    0.3,
+    0.26
+   ],
+   "wallMat": "brick",
+   "trim": [
+    0.95,
+    0.93,
+    0.88
+   ],
+   "roof": [
+    0.3,
+    0.32,
+    0.3
+   ],
+   "mast": false,
+   "kind": "shingle",
+   "chimney": {
+    "side": 1,
+    "along": 0.7,
+    "off": 1.7
+   }
+  },
+  {
+   "id": "ASH-GAZETTE",
+   "x0": 290,
+   "d": 10,
+   "z0": 123.5,
+   "z1": 135.5,
+   "h": 4.4,
+   "wall": [
+    0.93,
+    0.92,
+    0.88
+   ],
+   "wallMat": "siding",
+   "trim": [
+    0.2,
+    0.3,
+    0.24
+   ],
+   "roof": [
+    0.26,
+    0.28,
+    0.3
+   ],
+   "mast": false,
+   "kind": "shingle",
+   "chimney": {
+    "side": -1,
+    "along": 0.64,
+    "off": 1.5
+   }
+  },
+  {
+   "id": "ASH-TV",
+   "x0": 290,
+   "d": 11,
+   "z0": 138.5,
+   "z1": 151.5,
+   "h": 5,
+   "wall": [
+    0.55,
+    0.66,
+    0.74
+   ],
+   "wallMat": "siding",
+   "trim": [
+    0.96,
+    0.96,
+    0.94
+   ],
+   "roof": [
+    0.24,
+    0.26,
+    0.3
+   ],
+   "mast": true,
+   "kind": "shingle"
+  },
+  {
+   "id": "ASH-STUDIO",
+   "x0": 290,
+   "d": 10,
+   "z0": 154.5,
+   "z1": 166,
+   "h": 4.4,
+   "wall": [
+    0.36,
+    0.36,
+    0.38
+   ],
+   "wallMat": "siding",
+   "trim": [
+    0.92,
+    0.9,
+    0.86
+   ],
+   "roof": [
+    0.2,
+    0.2,
+    0.22
+   ],
+   "mast": false,
+   "kind": "metal",
+   "flue": {
+    "side": 1,
+    "along": 0.72,
+    "off": 1.3
+   }
+  },
+  {
+   "id": "ASH-SPARKS",
+   "x0": 290,
+   "d": 10,
+   "z0": 183,
+   "z1": 195,
+   "h": 4.8,
+   "wall": [
+    0.96,
+    0.95,
+    0.91
+   ],
+   "wallMat": "siding",
+   "trim": [
+    0.8,
+    0.64,
+    0.28
+   ],
+   "roof": [
+    0.22,
+    0.26,
+    0.4
+   ],
+   "mast": false,
+   "kind": "shingle",
+   "chimney": {
+    "side": -1,
+    "along": 0.72,
+    "off": 1.6
+   }
+  },
+  {
+   "id": "ASH-PROJECTS",
+   "x0": 290,
+   "d": 10,
+   "z0": 30.5,
+   "z1": 41,
+   "h": 4.4,
+   "wall": [
+    0.62,
+    0.7,
+    0.52
+   ],
+   "wallMat": "siding",
+   "trim": [
+    0.96,
+    0.95,
+    0.9
+   ],
+   "roof": [
+    0.28,
+    0.3,
+    0.26
+   ],
+   "mast": false,
+   "kind": "shingle",
+   "flue": {
+    "side": -1,
+    "along": 0.66,
+    "off": 1.4
+   }
+  }
+ ]
+}

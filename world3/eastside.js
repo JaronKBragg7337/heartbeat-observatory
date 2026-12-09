@@ -38,7 +38,8 @@ const GAMES = [
   { name: "Rustfall", url: "/games/rustfall/", note: "the wasteland" },
   { name: "Every game", url: "/games/", note: "the Games page" },
 ];
-/* z0..z1 = frontage along the avenue; d = depth east; wall/trim/roof tints; sign row in the atlas */
+/* z0..z1 = frontage along the avenue; d = depth east; wall/trim/roof tints; sign row in the atlas;
+   roofKind "metal" = a standing-seam metal roof (the rest are shingle) */
 const SHOPS = [
   { id: "ASH-ARCADE", icon: "arcade", key: "arcade", z0: 107.5, z1: 120.5, d: 11, h: 4.6, wall: [0.70, 0.30, 0.26], mat: "brick", trim: [0.95, 0.93, 0.88], roof: [0.30, 0.32, 0.30], sign: 0,
     dest: { label: "the Ashgrove Arcade", verb: "Enter the Arcade — pick a game", blurb: "Real games on the site. Pick one and play.", kind: "list", rows: GAMES } },
@@ -46,7 +47,7 @@ const SHOPS = [
     dest: { label: "the Ashgrove Gazette", verb: "Open the Gazette — today's news", blurb: "Today's news.", kind: "go", url: "/news/" } },
   { id: "ASH-TV", icon: "tv", key: "tv", z0: 138.5, z1: 151.5, d: 11, h: 5.0, wall: [0.55, 0.66, 0.74], mat: "siding", trim: [0.96, 0.96, 0.94], roof: [0.24, 0.26, 0.30], sign: 2, mast: true,
     dest: { label: "Ashgrove TV", verb: "Go in to Ashgrove TV — watch", blurb: "Heartbeat TV: flip the channels.", kind: "go", url: "/tv/" } },
-  { id: "ASH-STUDIO", icon: "studio", key: "studio", z0: 154.5, z1: 166.0, d: 10, h: 4.4, wall: [0.36, 0.36, 0.38], mat: "siding", trim: [0.92, 0.90, 0.86], roof: [0.20, 0.20, 0.22], sign: 3, rec: true,
+  { id: "ASH-STUDIO", icon: "studio", key: "studio", z0: 154.5, z1: 166.0, d: 10, h: 4.4, wall: [0.36, 0.36, 0.38], mat: "siding", trim: [0.92, 0.90, 0.86], roof: [0.20, 0.20, 0.22], roofKind: "metal", sign: 3, rec: true,
     dest: { label: "the Studio", verb: "Go in to the Studio — make music and videos", blurb: "The Studio.", kind: "go", url: "/studio/" } },
   { id: "ASH-SPARKS", icon: "sparks", key: "sparks", z0: 183.0, z1: 195.0, d: 10, h: 4.8, wall: [0.96, 0.95, 0.91], mat: "siding", trim: [0.80, 0.64, 0.28], roof: [0.22, 0.26, 0.40], sign: 4,
     dest: { label: "Sparks Hall", verb: "Go in to Sparks Hall", blurb: "People who light the way.", kind: "go", url: "/sparks/" } },
@@ -109,6 +110,7 @@ function emitEast() {
   const M = T.Mats, W = T.World, b = new T.Builder();
   if (!SIGN) SIGN = signMaterial();
   const out = (pts, dir, mat, o) => b._out(pts, dir, mat, o);
+  let roofsMade = 0;
   for (const s of SHOPS) {
     const X0 = FX, X1 = FX + s.d, Z0 = s.z0, Z1 = s.z1, w = Z1 - Z0, zc = (Z0 + Z1) / 2, H = s.h;
     const wallMat = M[s.mat] || M.siding, rise = (w / 2) * 0.62;
@@ -124,13 +126,21 @@ function emitEast() {
     /* front gable (faces the avenue) and the back gable */
     out([[X0, H, Z0], [X0, H + rise, zc], [X0, H, Z1]], [-1, 0, 0], wallMat, { tint: s.wall });
     out([[X1, H, Z0], [X1, H + rise, zc], [X1, H, Z1]], [1, 0, 0], wallMat, { tint: s.wall });
-    /* roof: ridge runs back from the street, so the gable shows */
-    b.gableRoof(X0, H, Z0, s.d, w, 0.62, 0.45, M.shingle || M.metalRoof, { tint: s.roof });
+    /* roof: ridge runs back from the street, so the gable shows.
+       12/9 roof test: the roof made in Blender (roofs.js, world3/roofs/) when it loaded,
+       the coded roof otherwise. The Blender one also brings the porch roof. */
+    const made = !!(T.AshRoofs && T.AshRoofs.has(s.id) && T.AshRoofs.emit(b, s.id));
+    if (made) roofsMade++;
+    else b.gableRoof(X0, H, Z0, s.d, w, 0.62, 0.45, (s.roofKind === "metal" ? M.metalRoof || M.shingle : M.shingle || M.metalRoof), { tint: s.roof });
+    /* the Blender porch roof is a real lean-to, taller at the wall than the old slab: it says where its
+       flashing ends, and the sign and the RECORDING light keep clear of it */
+    const porch = made ? T.AshRoofs.info(s.id).porch : null;
     /* corner boards and a fascia band under the sign */
     for (const z of [Z0 - 0.06, Z1 - 0.12]) b.box(X0 - 0.06, 0.45, z, 0.18, H - 0.45, 0.18, M.paint, { tint: s.trim });
     b.box(X0 - 0.08, H - 0.2, Z0, 0.12, 0.2, w, M.paint, { tint: s.trim });
     /* the sign board across the front, under the gable */
-    const sw = Math.min(w - 1.2, 9), sh = sw / 8 * 1.0, sy = H - 0.55;
+    const sw = Math.min(w - 1.2, 9), sh = sw / 8 * 1.0;
+    const sy = porch ? Math.max(H - 0.55, porch.top + 0.05 + 0.08 + sh / 2) : H - 0.55;
     b.box(X0 - 0.16, sy - sh / 2 - 0.08, zc - sw / 2 - 0.08, 0.08, sh + 0.16, sw + 0.16, M.paint, { tint: s.trim });
     b.quad([X0 - 0.17, sy - sh / 2, zc + sw / 2], [X0 - 0.17, sy + sh / 2, zc + sw / 2], [X0 - 0.17, sy + sh / 2, zc - sw / 2], [X0 - 0.17, sy - sh / 2, zc - sw / 2], SIGN, { uv: rowUV(s.sign) });
     /* front door (centre), glass lights, and two shop windows */
@@ -147,7 +157,7 @@ function emitEast() {
     b.box(X0 - 2.4, 0, zc - 2.4, 2.4, 0.24, 4.8, M.wood, { tint: [0.62, 0.52, 0.40] });
     b.box(X0 - 2.85, 0, zc - 1.2, 0.45, 0.12, 2.4, M.wood, { tint: [0.58, 0.48, 0.37] });
     for (const sd of [-1, 1]) b.box(X0 - 2.3, 0.24, zc + sd * 2.2 - 0.07, 0.14, 2.68, 0.14, M.paint, { tint: s.trim });
-    b.box(X0 - 2.6, 2.92, zc - 2.6, 2.6, 0.12, 5.2, M.paint, { tint: s.roof });
+    if (!made) b.box(X0 - 2.6, 2.92, zc - 2.6, 2.6, 0.12, 5.2, M.paint, { tint: s.roof });
     /* extras */
     if (s.mast) {   // a broadcast mast on the roof with a red light
       b.cyl(X0 + s.d * 0.6, H + rise * 0.4, zc, 0.22, 0.08, 9, 6, M.metal, { tint: [0.78, 0.8, 0.84] });
@@ -155,7 +165,11 @@ function emitEast() {
       b.box(X0 + s.d * 0.6 - 0.18, H + rise * 0.4 + 9, zc - 0.18, 0.36, 0.3, 0.36, M.paint, { tint: [1.4, 0.2, 0.15] });
     }
     if (s.rec) {    // the red RECORDING light over the door
-      b.quad([X0 - 0.2, 3.05, zc + 0.9], [X0 - 0.2, 3.5, zc + 0.9], [X0 - 0.2, 3.5, zc - 0.9], [X0 - 0.2, 3.05, zc - 0.9], SIGN, { uv: rowUV(5) });
+      if (porch) {  // hangs under the porch eave, facing the street
+        const rx = porch.edgeX + 0.03, y1 = porch.under - 0.01, y0 = y1 - 0.25;
+        b.box(rx, y0 - 0.02, zc - 0.52, 0.06, 0.29, 1.04, M.paint, { tint: [0.10, 0.10, 0.11] });
+        b.quad([rx - 0.006, y0, zc + 0.5], [rx - 0.006, y1 - 0.02, zc + 0.5], [rx - 0.006, y1 - 0.02, zc - 0.5], [rx - 0.006, y0, zc - 0.5], SIGN, { uv: rowUV(5) });
+      } else b.quad([X0 - 0.2, 3.05, zc + 0.9], [X0 - 0.2, 3.5, zc + 0.9], [X0 - 0.2, 3.5, zc - 0.9], [X0 - 0.2, 3.05, zc - 0.9], SIGN, { uv: rowUV(5) });
     }
     b.endId();
     W.colliders.push({ x0: X0 - 0.2, x1: X1 + 0.5, z0: Z0 - 0.5, z1: Z1 + 0.5, y0: 0, y1: H + rise + 1, id: s.id, type: "wall" });
@@ -172,6 +186,7 @@ function emitEast() {
   T.Town.chunks.set("eastside", ch);
   T.Town.staticTris = (T.Town.staticTris || 0) + b.tris;
   T.EastSide.tris = b.tris;
+  T.EastSide.roofs = roofsMade === SHOPS.length ? "blender" : roofsMade ? "mixed" : "code";
 }
 
 const buildTown = T.Town.build;
@@ -183,6 +198,8 @@ T.Town.build = function () {
 const buildTownAsync = T.Town.buildAsync;
 T.Town.buildAsync = async function () {
   const out = await buildTownAsync.apply(this, arguments);
+  /* the Blender roofs are fetched while the town builds; give them a moment, never hold the town for them */
+  if (T.AshRoofs) await T.AshRoofs.wait(6000);
   try { emitEast(); } catch (e) { console.error("Ashgrove east side not placed", e); }
   return out;
 };
