@@ -1,30 +1,50 @@
 {
  "about": "Heartbeat Artifacts: things made by Heartbeat Observatory's own tools and AI crew. Newest first. Each entry: id, date, title, tool, image or video, what (plain words), made (how, honestly), honest (what's not there yet), links.",
  "items": [
-    {
-      "id": "science-ep12-voyager-one-light-day",
-      "date": "2026-11-29",
-      "title": "Science 8.12: One Light-Day Home (Voyager 1)",
-      "tool": "Blender (Cycles) + Pillow + Kokoro voice + ffmpeg, by Claude Code on the MSI",
-      "image": "/tv/science/science-ep12-voyager-one-light-day.jpg",
-      "what": "An 8:12 episode: on November 18, 2026 Voyager 1 became the first spacecraft one light-day from Earth. Launch in 1977 and its twin, Jupiter and Saturn, the Golden Record, leaving the Sun's bubble in 2012, how faint its 22-watt radio is, the 2023-2024 memory-chip rescue, clogged thruster tubes, shrinking nuclear power, the 2026 'Big Bang' power swap, and the data that stopped on November 14, 2026 (status as of NASA's 11/19 report; no cause claimed).",
-      "made": "Eight 3D shots built in code in Blender (Voyager 1, a Golden Record close-up, the Sun's bubble, a generic 70 m radio dish at night), fourteen drawn boards with their sources, captions, and a local Kokoro voice. Research cross-checked by Codex and Kimi first, then the script fact-checked twice by Codex with web search.",
-      "honest": "Every 3D shot is an illustration, not real footage. The Voyager model was matched to NASA's written description of its layout, not to a photo, so details are approximate; the dish is generic, not a real Deep Space Network antenna; distances and sizes are not to scale; the 3D lighting was chosen so things are easy to see, not how dark space really looks. No human listened to the voice track before Jaron watched it. Not yet tested on a real iPhone.",
-      "links": [
-        [
-          "Watch on Heartbeat TV",
-          "/tv/?ch=8.12"
-        ],
-        [
-          "Vertical cut (9:16)",
-          "/tv/science/science-ep12-voyager-one-light-day-vertical.mp4"
-        ],
-        [
-          "The Pioneer Anomaly (8.11)",
-          "/tv/?ch=8.11"
-        ]
-      ]
-    },
+  {
+   "id": "ashgrove-roofs-blender",
+   "date": "2026-12-09",
+   "title": "Ashgrove: real roofs, made in Blender",
+   "tool": "Blender 5.1 (headless, Python) + our own .glb reader in Ashgrove's WebGL engine, by Fable 5.2 with Sonnet 5.5 checks and Claude's look review, on the MSI",
+   "image": "/world3/roofs/before-after-2026-12-09.jpg",
+   "what": "Six buildings on Ashgrove's east side (Arcade, Gazette, TV, Studio, Sparks, Projects) traded their code-drawn box roofs for roofs built in Blender from each building's real size: eave and rake overhangs, fascia and barge boards, shingles with real relief (standing-seam metal on the Studio), ridge caps, gutters and downspouts, brick chimneys and steel flues, vents, knee braces, gable vents and a proper porch roof. Soft sky light is baked in so a phone only draws. It also closed an old see-through strip between the roof and the gable wall. Before on the left, after on the right.",
+   "made": "A Python script runs Blender with no window, reads each building's footprint from the world's own data, builds and weathers the roof, gathers sky light per vertex, and exports one .glb (857 KB, 251 KB gzipped). A small reader hands it to Ashgrove's own renderer; if the file is missing or broken the old roofs still draw. Checked with the building inspector (0 roof holes, 0 gaps) and phone-size WebKit pictures before and after, then on the live site.",
+   "honest": "Only the six east-side buildings so far; the other 49 still have the old roofs. The town has no sun shadows yet, so roofs throw only soft shade. From high up a faint shingle pattern repeats. The Studio's metal roof was the builder's choice, not a real-world fact. Not yet tested on a real iPhone or at night.",
+   "links": [
+    [
+     "Walk Ashgrove",
+     "/world3/"
+    ],
+    [
+     "How the roofs are built",
+     "https://github.com/JaronKBragg7337/heartbeat-observatory/tree/main/world3/roofs"
+    ]
+   ]
+  },
+  {
+   "id": "science-ep12-voyager-one-light-day",
+   "date": "2026-11-29",
+   "title": "Science 8.12: One Light-Day Home (Voyager 1)",
+   "tool": "Blender (Cycles) + Pillow + Kokoro voice + ffmpeg, by Claude Code on the MSI",
+   "image": "/tv/science/science-ep12-voyager-one-light-day.jpg",
+   "what": "An 8:12 episode: on November 18, 2026 Voyager 1 became the first spacecraft one light-day from Earth. Launch in 1977 and its twin, Jupiter and Saturn, the Golden Record, leaving the Sun's bubble in 2012, how faint its 22-watt radio is, the 2023-2024 memory-chip rescue, clogged thruster tubes, shrinking nuclear power, the 2026 'Big Bang' power swap, and the data that stopped on November 14, 2026 (status as of NASA's 11/19 report; no cause claimed).",
+   "made": "Eight 3D shots built in code in Blender (Voyager 1, a Golden Record close-up, the Sun's bubble, a generic 70 m radio dish at night), fourteen drawn boards with their sources, captions, and a local Kokoro voice. Research cross-checked by Codex and Kimi first, then the script fact-checked twice by Codex with web search.",
+   "honest": "Every 3D shot is an illustration, not real footage. The Voyager model was matched to NASA's written description of its layout, not to a photo, so details are approximate; the dish is generic, not a real Deep Space Network antenna; distances and sizes are not to scale; the 3D lighting was chosen so things are easy to see, not how dark space really looks. No human listened to the voice track before Jaron watched it. Not yet tested on a real iPhone.",
+   "links": [
+    [
+     "Watch on Heartbeat TV",
+     "/tv/?ch=8.12"
+    ],
+    [
+     "Vertical cut (9:16)",
+     "/tv/science/science-ep12-voyager-one-light-day-vertical.mp4"
+    ],
+    [
+     "The Pioneer Anomaly (8.11)",
+     "/tv/?ch=8.11"
+    ]
+   ]
+  },
   {
    "id": "cosmos-gameplay-2026-11-26",
    "date": "2026-11-26",
