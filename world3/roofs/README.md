@@ -214,6 +214,9 @@ roofing grid, and long strips a few centimetres wide (standing-seam ribs, caps, 
 - `town/render/main.js`: when the camera is above 5 m the per-building roof meshes are drawn before the rest
   of the town instead of after. From above a roof hides the ceilings and wall tops under it, and drawn first
   the graphics card skips shading those. This helps coded roofs just as much; at street level nothing changes.
+  Not pixel-identical (12/9 pre-ship check): where two surfaces sit at exactly the same depth (eave, soffit,
+  chimney-base and parapet edges) the winner can flip, changing 1-3 px clusters, up to about 0.03% of the
+  pixels on a phone view (0.11% on a desktop high view). Judged invisible at phone size and kept for the speed.
 
 Main (ab54d12b) against this branch, headless WebKit 393 x 852 at 2x on the MSI, milliseconds for one frame
 (`burst.mjs`, mean of 3 rounds):
