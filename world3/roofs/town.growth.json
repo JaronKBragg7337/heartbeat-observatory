@@ -1,0 +1,174 @@
+{
+ "note": "Made by world3/roofs/build/growth_params.mjs: the houses the town grows in its first 6 years, read out of the page. Do not edit by hand.",
+ "years": 6,
+ "buildings": [
+  {
+   "id": "B50",
+   "key": "townhouse",
+   "label": "Townhouse",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.75,
+   "w": 7.6,
+   "d": 11,
+   "wx": 164.4,
+   "wz": 65.8,
+   "c": 0,
+   "s": 1,
+   "floorY": 0.55,
+   "wallTop": 5.735,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.58,
+    0.46,
+    0.42
+   ],
+   "trim": [
+    0.96,
+    0.95,
+    0.92
+   ],
+   "wall": [
+    0.96,
+    0.92,
+    0.88
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.8,
+    "y": 2.9
+   },
+   "sig": "townhouse|164.4|65.8|0|1|5.735|0.58/0.46/0.42"
+  },
+  {
+   "id": "B51",
+   "key": "townhouse",
+   "label": "Townhouse",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.75,
+   "w": 7.6,
+   "d": 11,
+   "wx": 203.6,
+   "wz": 58.2,
+   "c": 0,
+   "s": -1,
+   "floorY": 0.55,
+   "wallTop": 5.735,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    0.88,
+    0.86,
+    0.8
+   ],
+   "wall": [
+    0.92,
+    0.86,
+    0.82
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.8,
+    "y": 2.9
+   },
+   "sig": "townhouse|203.6|58.2|0|-1|5.735|0.55/0.5/0.46"
+  },
+  {
+   "id": "B52",
+   "key": "townhouse",
+   "label": "Townhouse",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.75,
+   "w": 7.6,
+   "d": 11,
+   "wx": 228.4,
+   "wz": 65.8,
+   "c": 0,
+   "s": 1,
+   "floorY": 0.55,
+   "wallTop": 5.735,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    1,
+    1,
+    1
+   ],
+   "wall": [
+    0.92,
+    0.86,
+    0.82
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.8,
+    "y": 2.9
+   },
+   "sig": "townhouse|228.4|65.8|0|1|5.735|0.55/0.5/0.46"
+  },
+  {
+   "id": "B53",
+   "key": "townhouse",
+   "label": "Townhouse",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.75,
+   "w": 7.6,
+   "d": 11,
+   "wx": 267.6,
+   "wz": 58.2,
+   "c": 0,
+   "s": -1,
+   "floorY": 0.55,
+   "wallTop": 5.735,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    1,
+    1,
+    1
+   ],
+   "wall": [
+    0.92,
+    0.86,
+    0.82
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.8,
+    "y": 2.9
+   },
+   "sig": "townhouse|267.6|58.2|0|-1|5.735|0.55/0.5/0.46"
+  }
+ ]
+}

@@ -95,6 +95,111 @@ texture is used, so there is nothing to credit. Everything here is CC0 like the 
 
 ## Not there yet
 
-- Only the east-side row. The 49 town buildings still have coded roofs.
+- (12/9 later: the 49 town buildings have Blender roofs now, see Part 2 below.)
 - The town's shader has no sun shadows, so the roof does not throw a hard shadow; the wall shade is soft sky shade only.
 - Checked in Playwright WebKit at 393 x 852 on the MSI, not on a real iPhone.
+
+---
+
+# Part 2: the town's own buildings (12/9/2026, later the same day)
+
+The 49 founding buildings under `world3/town/` (and the 4 houses the town grows later) get Blender roofs too.
+One second file, `ashgrove_town_roofs.glb`, one roof per building, each built from that building's own data
+(footprint, where it stands, which way it faces, wall-top height, roof kind, pitch, colours).
+
+## What each kind gets
+
+Every roof keeps the exact top planes the coded roof had, so the town's own gable walls, chimneys, steeple
+and cupola still meet it, and the building inspector's roof numbers cannot move.
+
+- **gable** (30): roofing with a visible edge, barge boards up the rakes, fascia, boxed soffits with a return at
+  each corner, ridge cap, gutters both eaves with a downspout each, a plumbing vent, box vents, a louvred vent
+  high in each gable end, lead where the brick stack comes through. Farmhouses: standing-seam metal with real ribs.
+- **hip** (9): four planes, hip caps and a ridge cap, fascia, soffit and gutter all round, two downspouts.
+- **shed** (4): low eave with gutter, a board along the high edge, barge boards. The diner's pitch is too low
+  for shingles (under 2 in 12), so it gets standing-seam metal.
+- **flat** (5): a cap-sheet membrane (its own small picture) with dirt along the parapet and where water stands,
+  a cant strip up the parapet, a cove under the oversailing parapet so it reads as a cornice, two scuppers
+  with conductor heads and downspouts down the back wall, pipe vents; shops get a rooftop unit and a hatch,
+  the Modern houses a skylight.
+- **gambrel** (the barn): standing-seam metal, flashing at the break, trim up the end walls, a louvred ventilator on the ridge.
+- **small roofs**: porch roofs (on one-storey houses they run on up into the main roof, so there is no slot
+  behind them), door hoods, the two porticos (the library's is taller than its eave, so it runs back into
+  the main roof as a cross gable), the chapel's spire, the A-frames' lower planes.
+- **dormers**: the Cape Cods' data says three dormers; the coded ones sit hidden under the roof plane. Blender
+  builds three real ones on the front slope (wall, window, cheeks, their own little roof).
+- **light and weather**: the same per-vertex sky-light gather as part 1, the same soft wall shade under the
+  eaves, the same faint streaks, damp eave band and a little green on the side away from the sun. A steep
+  slope turned from the town's sun went near black under its thin sky light, so those planes are lifted.
+
+The colours use the same value range as the east row, so the town reads as one place.
+
+## Files (part 2)
+
+| file | what |
+|---|---|
+| `ashgrove_town_roofs.glb` | 53 roofs in town coordinates, about 0.9 MB, about 27,000 triangles (336 to 886 a roof, median 480) |
+| `roof_membrane.jpg` | 256 x 256 flat-roof cap sheet (19 KB), made with numbers only |
+| `town.params.json` | the 49 founding buildings as the town generator makes them |
+| `town.growth.json` | the 4 houses the town grows later (B50 to B53), read out of the real page with the clock set ahead |
+| `build/params_of.mjs` | the one function that reads a building's roof data (used by both of the next two) |
+| `build/town_params.mjs` | step 1: town generator (no browser) -> `town.params.json` |
+| `build/growth_params.mjs` | step 1b: the page, clock years ahead, cut off from the network -> `town.growth.json` |
+| `build/roofs_town.py` | step 2: Blender builds the roofs. Uses `roofs.py` as its toolbox (same soup, light, writer) |
+| `build/perf.mjs` | mean draw cost at the same camera spots on two servers in turn |
+| `build/webkit.mjs` | phone-size WebKit for the newer scripts |
+
+`shots.mjs` takes the town's camera spots with `ROOF_SET=town`; `fallback_check.mjs` now checks the town too (11 cases).
+
+## Rebuild (part 2)
+
+```bash
+node world3/roofs/build/town_params.mjs
+node world3/roofs/build/growth_params.mjs http://127.0.0.1:8772 6      # only when the town's growth rules change
+"C:/Program Files/Blender Foundation/Blender 5.1/blender" -b --factory-startup --python world3/roofs/build/roofs_town.py -- C:/Users/lilli/Projects/ashgrove-roofs-work/town tex
+ROOF_SET=town node world3/roofs/build/shots.mjs http://127.0.0.1:8772 AFTER C:/Users/lilli/Projects/ashgrove-roofs-work/town/shots
+node world3/roofs/build/fallback_check.mjs http://127.0.0.1:8772
+node world3/roofs/build/perf.mjs http://127.0.0.1:8771 http://127.0.0.1:8772
+node tools/inspector/inspect.js ashgrove
+```
+
+The Blender step takes about 5 seconds. After a rebuild bump `TOWN_VER` in `../roofs.js`, the `?v=` on the
+`roofs.js` script tag and on the preload line in `../index.html`.
+
+## How it reaches the phone (part 2)
+
+Each face in the file says which of the town's meshes it goes into:
+
+- `rf` the roofing: the building's own roof mesh (the one the x-ray camera lifts off). One material.
+- `b` boards, soffits, wall shade: the town chunk, in materials the chunk already has. The wall shade rides in
+  the town's own contact-shadow material (a place along the blob's radius gives any shade), so it adds no draw call.
+- `dt` gutters, downspouts, vents, and every long thin strip (roof edges, ribs, undersides of boards): the
+  chunk's detail mesh, drawn near buildings only.
+
+A coded roof was two draw calls a building (roofing + soffit paint); a Blender roof is one. In the 19 camera
+spots the draw calls went down by 0 to 25.
+
+`roofs.js` starts fetching the file at page load (a preload line in `index.html`) and the town's first build
+waits up to 5 s for it. A roof is used only on the building it was made for: same type, place, facing, wall
+height and roof colour (its signature). Anything else (a house the file does not know, a missing, broken or
+slow file, `?roofs=code`) draws the coded roof, building by building.
+
+## Roof check (part 2)
+
+The building inspector now loads the same file the page does and measures the Blender roofs
+(`tools/inspector/ashgrove.js`; its summary says how many roofs were Blender and how many coded):
+49 of 49 Blender, 0 roof holes, 0 roof gaps, and nothing else changed (60 clipping pairs before and after:
+they are furniture). `world3/town/tools/baseline.js --check` and `tools/growth.js` still pass.
+
+## Not there yet (part 2)
+
+- The town's shader still has no sun shadows.
+- Cost, measured in headless WebKit at 393 x 852 on the MSI, not on a real iPhone: draw calls down, triangles
+  within 2 % either way, frame time the same within that harness's noise, but the timed readback of one
+  frame is 0 to about 2 ms slower at the roof-heavy spots (it moves in steps of about 1.8 ms there, so the true
+  cost is somewhere under one step). A real iPhone check is the open item.
+- The bay window roof under the Victorians' porch, the school's bell cupola roof and the park gazebo keep
+  their coded roofs. `world3/town/index.html` (the town on its own page) does not load `roofs.js`.
+- If the town's growth rules change, B50+ may land somewhere else; those houses then draw coded roofs until
+  `growth_params.mjs` and the Blender step are run again.
+- With a Blender roof the barn and the diner are metal; their coded fallback is still shingle.

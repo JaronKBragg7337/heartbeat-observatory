@@ -68,7 +68,7 @@ function boot(opts) {
     location: { search: "" }, URLSearchParams,
     document: { createElement: () => ({ getContext: () => null, width: 0, height: 0 }) },
     addEventListener: () => {}, requestAnimationFrame: () => 0, setTimeout,
-    Float32Array, Uint32Array, Uint16Array, Uint8Array, Proxy, Object, Array, Map, Set,
+    Float32Array, Uint32Array, Uint16Array, Uint8Array, Proxy, Object, Array, Map, Set, TextDecoder,
     Error, String, Number, Boolean, isNaN, parseInt, parseFloat, Infinity, NaN, undefined,
   };
   sandbox.window = sandbox; sandbox.globalThis = sandbox;
@@ -87,7 +87,7 @@ function boot(opts) {
   const quad0 = T.Builder.prototype.quad;
   const A = [0, 0, 0], B = [0, 0, 0], Cc = [0, 0, 0], Dd = [0, 0, 0];
   T.Builder.prototype.quad = function (a, b, c, d, mat, o) {
-    if (rec.cur) {
+    if (rec.cur && !this._dry) {        // _dry: a scratch builder nobody draws (the coded roof, when a Blender roof replaces it)
       const s = rec.soups.get(rec.cur.id) || (rec.soups.set(rec.cur.id, new Soup()), rec.soups.get(rec.cur.id));
       const id = this._cur ? this._cur.id : "";
       const type = this._cur ? this._cur.type : "part";
@@ -109,6 +109,30 @@ function boot(opts) {
     rec.inRoof = true;
     try { return roof0.apply(this, arguments); } finally { rec.inRoof = false; }
   };
+
+  /* The roofs made in Blender (world3/roofs.js + world3/roofs/ashgrove_town_roofs.glb), the same way the
+     page gets them: where one exists for a building it replaces the coded roofing, and its triangles go
+     into the soup here, so what is measured is what is drawn. Roofing ("rf") is tagged roof; boards,
+     gutters and the rest are trim. No file (or opts.noRoofs) = the coded roofs are measured, as before. */
+  const glb = path.join(REPO, "world3", "roofs", "ashgrove_town_roofs.glb");
+  if (!(opts && opts.noRoofs) && !(opts && opts.renderDir) && fs.existsSync(glb)) {
+    vm.runInContext(fs.readFileSync(path.join(REPO, "world3", "roofs.js"), "utf8"), ctx, { filename: "roofs.js" });
+    const buf = fs.readFileSync(glb);
+    T.AshRoofs.loadTownSync(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
+    const emit0 = T.AshRoofs.emitTown;
+    T.AshRoofs.emitTown = function (B) {
+      const n = emit0.apply(this, arguments);
+      const roof = T.AshRoofs.town.roofs.get(B.id);
+      const s = rec.soups.get(B.id) || (rec.soups.set(B.id, new Soup()), rec.soups.get(B.id));
+      for (const p of roof.prims) {
+        if (p.mat.extras && p.mat.extras.shade) continue;                 // the wall shade is a film, not a part
+        const tag = { phase: "ext", roof: p.to === "rf", type: p.to === "rf" ? "roof" : "trim", id: `${B.id}-K01`, mat: p.mat.name };
+        const v = (i) => [p.pos[i * 3], p.pos[i * 3 + 1], p.pos[i * 3 + 2]];
+        for (let i = 0; i < p.idx.length; i += 3) s.add(v(p.idx[i]), v(p.idx[i + 1]), v(p.idx[i + 2]), tag);
+      }
+      return n;
+    };
+  }
 
   T.Town.build(20260804);
   for (const b of T.Town.buildings) {
@@ -365,7 +389,7 @@ function inspect(opts) {
   const buildings = [];
   for (const b of T.Town.buildings) {
     const soup = soups.get(b.id) || new Soup();
-    const r = { id: b.id, key: b.key, label: b.def.label, roofType: b.def.roof, levels: b.plan.levels.length,
+    const r = { id: b.id, key: b.key, label: b.def.label, roofType: b.def.roof, roofMadeIn: b.ash ? "Blender" : "code", levels: b.plan.levels.length,
                 tris: soup.count, issues: b.issues.map((i) => `${i.sev}: ${i.id} ${i.msg}`) };
     r.roof = checkRoof(T, b, soup);
     r.stairs = checkStairs(T, b, soup);

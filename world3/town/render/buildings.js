@@ -311,6 +311,10 @@ Building.prototype.emitExterior = function (b, dt) {
   /* the roof gets its own mesh so the inspection camera can lift it off */
   const rf = (this._rf = new T.Builder());
   rf.push(this.wx, 0, this.wz, this.yaw);
+  /* 12/9 roofs, part 2: is there a roof made in Blender for exactly this building (world3/roofs.js)?
+     If so it replaces the coded roofing, fascia, soffits, gutters and the small porch / hood roofs;
+     walls, gable ends, chimney and everything else stay as they are. If not, nothing below changes. */
+  this.ash = !!(T.AshRoofs && T.AshRoofs.townHas && T.AshRoofs.townHas(this));
 
   /* ---- foundation + slab -------------------------------------------- */
   b.id(`${this.id}-FND`, "foundation");
@@ -502,7 +506,10 @@ Building.prototype.emitRoof = function (b, dt, topY) {
   const To = { tint: t.trim, bevel: 0.01 };
   const over = C.eaveOver, pitch = def.pitch || 0.5;
   const wallTop = topY;
-  const rf = this._rf || b;               // roof planes live in their own mesh
+  const ash = this.ash;
+  /* with a Blender roof the coded roof still runs, into a builder nobody keeps: it hands back the same
+     numbers (R) the chimney and the gable walls hang off, and draws nothing */
+  const rf = ash ? T.AshRoofs.scratch() : (this._rf || b);               // roof planes live in their own mesh
   rf.id(`${this.id}-K01`, "roof");
   let R = null;
 
@@ -573,15 +580,17 @@ Building.prototype.emitRoof = function (b, dt, topY) {
       b._out([[gx, wallTop, def.d / 2], [gx, gA, def.d / 2], [gx, gE, def.d], [gx, wallTop, def.d]], [dir, 0, 0], gw, go);
     }
     /* rake boards down both slopes of both ends, plus the gable vent */
-    for (const [x, dir] of [[-0.02, -1], [def.w - 0.14, 1]])
+    if (!ash) for (const [x, dir] of [[-0.02, -1], [def.w - 0.14, 1]])
       for (const zEnd of [-over, def.d + over]) {
         b._out([[x, wallTop, zEnd], [x, wallTop + rise + over * pitch, def.d / 2],
                 [x + 0.16, wallTop + rise + over * pitch, def.d / 2], [x + 0.16, wallTop, zEnd]],
                [dir, 0.35, 0], trimMat, To);
       }
-    dt.id(`${this.id}-GV`, "vent");
-    D.vent(dt, def.w / 2 - 0.28, wallTop + rise * 0.35, -0.03, 0.56, 0.42, trimMat, t.trim);
-    dt.endId();
+    if (!ash) {                 // (this one hangs in front of the eave-side wall, through the roof slope; a Blender roof puts vents in the gable ends)
+      dt.id(`${this.id}-GV`, "vent");
+      D.vent(dt, def.w / 2 - 0.28, wallTop + rise * 0.35, -0.03, 0.56, 0.42, trimMat, t.trim);
+      dt.endId();
+    }
     /* ridge cap */
     rf.box(R.X0, R.ridgeY - 0.03, R.cz - 0.09, R.X1 - R.X0, 0.07, 0.18, roofMat, { tint: [t.roof[0] * .9, t.roof[1] * .9, t.roof[2] * .9] });
   }
@@ -589,7 +598,7 @@ Building.prototype.emitRoof = function (b, dt, topY) {
   this.roofInfo = R;
 
   /* ---- fascia, soffit, gutters, downspouts --------------------------- */
-  if (def.roof !== "flat") {
+  if (def.roof !== "flat" && !ash) {
     b.id(`${this.id}-FSC`, "trim");
     const eave = R.eaveY !== undefined ? R.eaveY : wallTop;
     for (const z of [R.Z0, R.Z1 - C.fascia * 0.55]) {
@@ -641,6 +650,9 @@ Building.prototype.emitRoof = function (b, dt, topY) {
       b.endId();
     }
   }
+  /* the Blender roof: roofing into this building's own roof mesh, boards and soffits into the chunk,
+     gutters and vents into the chunk's detail mesh */
+  if (ash) T.AshRoofs.emitTown(this, b, dt, this._rf);
 };
 
 /* ----------------------------------------------------------------- porch - */
@@ -681,7 +693,8 @@ Building.prototype.emitPorch = function (b, dt, p) {
     }
   }
   /* porch roof — shallow shed tucked under the eave */
-  const pr = b.shedRoof(x0 - 0.35, deckY + postH, -dep - 0.35, w + 0.70, dep + 0.45, 0.22, 0.0,
+  const pr = this.ash ? { X0: x0 - 0.35, X1: x0 + w + 0.35, Z0: -dep - 0.35, lo: deckY + postH }      // the Blender roof brings the porch roof
+           : b.shedRoof(x0 - 0.35, deckY + postH, -dep - 0.35, w + 0.70, dep + 0.45, 0.22, 0.0,
                         M()[def.roofMat || "shingle"], { tint: t.roof, uvOff: this.uvOff });
   b.box(pr.X0, pr.lo - 0.20, pr.Z0, pr.X1 - pr.X0, 0.20, 0.10, trimMat, { tint: t.trim, bevel: 0.01 });
   dt.id(`${this.id}-PGT`, "gutter");
@@ -705,7 +718,7 @@ Building.prototype.emitStoop = function (b, dt) {
   /* small roof over the door */
   if (this.def.hood !== false) {
     b.id(`${this.id}-HOOD`, "canopy");
-    b.shedRoof(dr.x - 1.15, this.floorY + 2.35, -1.15, 2.30, 1.20, 0.30, 0.0, M()[this.def.roofMat || "shingle"], { tint: this.tint.roof });
+    if (!this.ash) b.shedRoof(dr.x - 1.15, this.floorY + 2.35, -1.15, 2.30, 1.20, 0.30, 0.0, M()[this.def.roofMat || "shingle"], { tint: this.tint.roof });
     for (const sx of [dr.x - 1.05, dr.x + 0.95]) {
       b.box(sx, this.floorY + 2.05, -1.05, 0.10, 0.34, 1.00, M().paint, { tint: this.tint.trim, bevel: 0.008 });
       D.bolt(b, sx + 0.05, this.floorY + 2.12, -0.02, 0.012, M().metal);

@@ -1,0 +1,2079 @@
+{
+ "note": "Made by world3/roofs/build/town_params.mjs from the town generator (seed 20260804). Do not edit by hand.",
+ "seed": 20260804,
+ "buildings": [
+  {
+   "id": "B01",
+   "key": "townHall",
+   "label": "Town Hall",
+   "roof": "hip",
+   "kind": "shingle",
+   "pitch": 0.55,
+   "w": 18,
+   "d": 13,
+   "wx": 124.05,
+   "wz": 112.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.6,
+   "wallTop": 7.005,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    1,
+    1,
+    1
+   ],
+   "wall": [
+    0.94,
+    0.9,
+    0.86
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": true,
+   "com": true,
+   "hood": {
+    "x": 9,
+    "y": 2.95
+   },
+   "portico": true,
+   "sig": "townHall|124.05|112.4|1|0|7.005|0.55/0.5/0.46"
+  },
+  {
+   "id": "B02",
+   "key": "fireStn",
+   "label": "Fire Station",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.5,
+   "w": 14,
+   "d": 13,
+   "wx": 127,
+   "wz": 163.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.2,
+   "wallTop": 3.25,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.48,
+    0.48,
+    0.5
+   ],
+   "trim": [
+    0.88,
+    0.86,
+    0.8
+   ],
+   "wall": [
+    0.8,
+    0.52,
+    0.46
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": true,
+   "com": true,
+   "hood": {
+    "x": 4.864,
+    "y": 2.55
+   },
+   "sig": "fireStn|127|163.6|-1|0|3.25|0.48/0.48/0.5"
+  },
+  {
+   "id": "B03",
+   "key": "diner",
+   "label": "Diner",
+   "roof": "shed",
+   "kind": "metal",
+   "pitch": 0.16,
+   "w": 14,
+   "d": 9,
+   "wx": 173.6,
+   "wz": 87.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.18,
+   "wallTop": 3.23,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.58,
+    0.46,
+    0.42
+   ],
+   "trim": [
+    1,
+    1,
+    1
+   ],
+   "wall": [
+    0.92,
+    0.92,
+    0.92
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": true,
+   "hood": {
+    "x": 7,
+    "y": 2.53
+   },
+   "awning": true,
+   "sig": "diner|173.6|87.6|-1|0|3.23|0.58/0.46/0.42"
+  },
+  {
+   "id": "B04",
+   "key": "church",
+   "label": "Chapel",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 1.25,
+   "w": 12,
+   "d": 20,
+   "wx": 108.6,
+   "wz": 163.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.5,
+   "wallTop": 3.55,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    1,
+    1,
+    1
+   ],
+   "wall": [
+    0.97,
+    0.97,
+    0.95
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": true,
+   "com": true,
+   "hood": {
+    "x": 6,
+    "y": 2.85
+   },
+   "steeple": true,
+   "sig": "church|108.6|163.6|-1|0|3.55|0.55/0.5/0.46"
+  },
+  {
+   "id": "B05",
+   "key": "library",
+   "label": "Library",
+   "roof": "hip",
+   "kind": "shingle",
+   "pitch": 0.5,
+   "w": 15,
+   "d": 12,
+   "wx": 144.9,
+   "wz": 163.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.55,
+   "wallTop": 3.6,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.48,
+    0.48,
+    0.5
+   ],
+   "trim": [
+    0.96,
+    0.95,
+    0.92
+   ],
+   "wall": [
+    0.9,
+    0.86,
+    0.8
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": true,
+   "com": true,
+   "hood": {
+    "x": 4.24,
+    "y": 2.9
+   },
+   "portico": true,
+   "sig": "library|144.9|163.6|-1|0|3.6|0.48/0.48/0.5"
+  },
+  {
+   "id": "B06",
+   "key": "clinic",
+   "label": "Clinic",
+   "roof": "hip",
+   "kind": "shingle",
+   "pitch": 0.45,
+   "w": 13,
+   "d": 10,
+   "wx": 160.1,
+   "wz": 36.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.25,
+   "wallTop": 3.3,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.58,
+    0.46,
+    0.42
+   ],
+   "trim": [
+    1,
+    1,
+    1
+   ],
+   "wall": [
+    0.94,
+    0.95,
+    0.94
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": true,
+   "hood": {
+    "x": 3.684,
+    "y": 2.6
+   },
+   "sig": "clinic|160.1|36.4|1|0|3.3|0.58/0.46/0.42"
+  },
+  {
+   "id": "B07",
+   "key": "school",
+   "label": "Schoolhouse",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.65,
+   "w": 20,
+   "d": 12,
+   "wx": 96.95,
+   "wz": 112.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.55,
+   "wallTop": 3.6,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.4,
+    0.44,
+    0.48
+   ],
+   "trim": [
+    0.24,
+    0.26,
+    0.28
+   ],
+   "wall": [
+    0.86,
+    0.72,
+    0.66
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": true,
+   "com": true,
+   "hood": {
+    "x": 10,
+    "y": 2.9
+   },
+   "bell": true,
+   "sig": "school|96.95|112.4|1|0|3.6|0.4/0.44/0.48"
+  },
+  {
+   "id": "B08",
+   "key": "store",
+   "label": "General Store",
+   "roof": "flat",
+   "kind": "membrane",
+   "pitch": 0.5,
+   "w": 13,
+   "d": 12,
+   "wx": 190.5,
+   "wz": 163.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.18,
+   "wallTop": 3.23,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    0.24,
+    0.26,
+    0.28
+   ],
+   "wall": [
+    0.88,
+    0.8,
+    0.72
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": true,
+   "hood": {
+    "x": 6.5,
+    "y": 2.53
+   },
+   "awning": true,
+   "sig": "store|190.5|163.6|-1|0|3.23|0.55/0.5/0.46"
+  },
+  {
+   "id": "B09",
+   "key": "barn",
+   "label": "Barn",
+   "roof": "gambrel",
+   "kind": "metal",
+   "pitch": 0.5,
+   "w": 14,
+   "d": 11,
+   "wx": 258.4,
+   "wz": 36.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.2,
+   "wallTop": 3.25,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.4,
+    0.44,
+    0.48
+   ],
+   "trim": [
+    0.96,
+    0.95,
+    0.92
+   ],
+   "wall": [
+    0.62,
+    0.24,
+    0.2
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": true,
+   "com": true,
+   "hood": {
+    "x": 7,
+    "y": 2.55
+   },
+   "sig": "barn|258.4|36.4|1|0|3.25|0.4/0.44/0.48"
+  },
+  {
+   "id": "B10",
+   "key": "postOffice",
+   "label": "Post Office",
+   "roof": "flat",
+   "kind": "membrane",
+   "pitch": 0.5,
+   "w": 12,
+   "d": 10,
+   "wx": 224.6,
+   "wz": 36.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.22,
+   "wallTop": 3.27,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.62,
+    0.63,
+    0.66
+   ],
+   "trim": [
+    0.88,
+    0.86,
+    0.8
+   ],
+   "wall": [
+    0.86,
+    0.84,
+    0.8
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": true,
+   "hood": {
+    "x": 6,
+    "y": 2.57
+   },
+   "sig": "postOffice|224.6|36.4|1|0|3.27|0.62/0.63/0.66"
+  },
+  {
+   "id": "B11",
+   "key": "cottage",
+   "label": "Cottage",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.9,
+   "w": 8.8,
+   "d": 7.6,
+   "wx": 100.4,
+   "wz": 66.4,
+   "c": 0,
+   "s": 1,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.48,
+    0.48,
+    0.5
+   ],
+   "trim": [
+    0.3,
+    0.34,
+    0.38
+   ],
+   "wall": [
+    0.94,
+    0.93,
+    0.9
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 2.706,
+    "y": 2.8
+   },
+   "sig": "cottage|100.4|66.4|0|1|2.89|0.48/0.48/0.5"
+  },
+  {
+   "id": "B12",
+   "key": "tudor",
+   "label": "Tudor",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 1.1,
+   "w": 11.8,
+   "d": 10.4,
+   "wx": 172.5,
+   "wz": 163.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.4,
+    0.44,
+    0.48
+   ],
+   "trim": [
+    0.3,
+    0.34,
+    0.38
+   ],
+   "wall": [
+    0.92,
+    0.88,
+    0.86
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.852,
+    "y": 2.8
+   },
+   "sig": "tudor|172.5|163.6|-1|0|5.635|0.4/0.44/0.48"
+  },
+  {
+   "id": "B13",
+   "key": "ranch",
+   "label": "Ranch",
+   "roof": "hip",
+   "kind": "shingle",
+   "pitch": 0.42,
+   "w": 15.2,
+   "d": 9.8,
+   "wx": 273,
+   "wz": 87.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.4,
+    0.44,
+    0.48
+   ],
+   "trim": [
+    1,
+    1,
+    1
+   ],
+   "wall": [
+    0.94,
+    0.93,
+    0.9
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.635,
+    "y": 2.8
+   },
+   "sig": "ranch|273|87.6|-1|0|2.89|0.4/0.44/0.48"
+  },
+  {
+   "id": "B14",
+   "key": "cottage",
+   "label": "Cottage",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.9,
+   "w": 8.8,
+   "d": 7.6,
+   "wx": 139.6,
+   "wz": 57.6,
+   "c": 0,
+   "s": -1,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.62,
+    0.63,
+    0.66
+   ],
+   "trim": [
+    0.88,
+    0.86,
+    0.8
+   ],
+   "wall": [
+    0.9,
+    0.8,
+    0.7
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 2.706,
+    "y": 2.8
+   },
+   "sig": "cottage|139.6|57.6|0|-1|2.89|0.62/0.63/0.66"
+  },
+  {
+   "id": "B15",
+   "key": "tudor",
+   "label": "Tudor",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 1.1,
+   "w": 11.8,
+   "d": 10.4,
+   "wx": 195.5,
+   "wz": 112.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.62,
+    0.63,
+    0.66
+   ],
+   "trim": [
+    0.24,
+    0.26,
+    0.28
+   ],
+   "wall": [
+    0.98,
+    0.94,
+    0.92
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.852,
+    "y": 2.8
+   },
+   "sig": "tudor|195.5|112.4|1|0|5.635|0.62/0.63/0.66"
+  },
+  {
+   "id": "B16",
+   "key": "duplex",
+   "label": "Duplex",
+   "roof": "hip",
+   "kind": "shingle",
+   "pitch": 0.4,
+   "w": 16.8,
+   "d": 9.8,
+   "wx": 175.6,
+   "wz": 112.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.58,
+    0.46,
+    0.42
+   ],
+   "trim": [
+    0.3,
+    0.34,
+    0.38
+   ],
+   "wall": [
+    0.9,
+    0.8,
+    0.7
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 2.567,
+    "y": 2.8
+   },
+   "sig": "duplex|175.6|112.4|1|0|2.89|0.58/0.46/0.42"
+  },
+  {
+   "id": "B17",
+   "key": "duplex",
+   "label": "Duplex",
+   "roof": "hip",
+   "kind": "shingle",
+   "pitch": 0.4,
+   "w": 16.8,
+   "d": 9.8,
+   "wx": 175.6,
+   "wz": 36.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.4,
+    0.44,
+    0.48
+   ],
+   "trim": [
+    0.88,
+    0.86,
+    0.8
+   ],
+   "wall": [
+    0.94,
+    0.93,
+    0.9
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 2.567,
+    "y": 2.8
+   },
+   "sig": "duplex|175.6|36.4|1|0|2.89|0.4/0.44/0.48"
+  },
+  {
+   "id": "B18",
+   "key": "duplex",
+   "label": "Duplex",
+   "roof": "hip",
+   "kind": "shingle",
+   "pitch": 0.4,
+   "w": 16.8,
+   "d": 9.8,
+   "wx": 192.4,
+   "wz": 87.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    0.96,
+    0.95,
+    0.92
+   ],
+   "wall": [
+    0.9,
+    0.8,
+    0.7
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 2.567,
+    "y": 2.8
+   },
+   "sig": "duplex|192.4|87.6|-1|0|2.89|0.55/0.5/0.46"
+  },
+  {
+   "id": "B19",
+   "key": "cottage",
+   "label": "Cottage",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.9,
+   "w": 8.8,
+   "d": 7.6,
+   "wx": 75.6,
+   "wz": 57.6,
+   "c": 0,
+   "s": -1,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.62,
+    0.63,
+    0.66
+   ],
+   "trim": [
+    0.24,
+    0.26,
+    0.28
+   ],
+   "wall": [
+    0.94,
+    0.93,
+    0.9
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 2.706,
+    "y": 2.8
+   },
+   "sig": "cottage|75.6|57.6|0|-1|2.89|0.62/0.63/0.66"
+  },
+  {
+   "id": "B20",
+   "key": "ranch",
+   "label": "Ranch",
+   "roof": "hip",
+   "kind": "shingle",
+   "pitch": 0.42,
+   "w": 15.2,
+   "d": 9.8,
+   "wx": 257.8,
+   "wz": 112.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.58,
+    0.46,
+    0.42
+   ],
+   "trim": [
+    0.96,
+    0.95,
+    0.92
+   ],
+   "wall": [
+    0.9,
+    0.8,
+    0.7
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.635,
+    "y": 2.8
+   },
+   "sig": "ranch|257.8|112.4|1|0|2.89|0.58/0.46/0.42"
+  },
+  {
+   "id": "B21",
+   "key": "ranch",
+   "label": "Ranch",
+   "roof": "hip",
+   "kind": "shingle",
+   "pitch": 0.42,
+   "w": 15.2,
+   "d": 9.8,
+   "wx": 273,
+   "wz": 163.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    1,
+    1,
+    1
+   ],
+   "wall": [
+    0.94,
+    0.93,
+    0.9
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.635,
+    "y": 2.8
+   },
+   "sig": "ranch|273|163.6|-1|0|2.89|0.55/0.5/0.46"
+  },
+  {
+   "id": "B22",
+   "key": "colonial",
+   "label": "Colonial",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.7,
+   "w": 12.2,
+   "d": 9.2,
+   "wx": 224.5,
+   "wz": 112.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.62,
+    0.63,
+    0.66
+   ],
+   "trim": [
+    1,
+    1,
+    1
+   ],
+   "wall": [
+    0.9,
+    0.8,
+    0.7
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.98,
+    "y": 2.8
+   },
+   "sig": "colonial|224.5|112.4|1|0|5.635|0.62/0.63/0.66"
+  },
+  {
+   "id": "B23",
+   "key": "colonial",
+   "label": "Colonial",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.7,
+   "w": 12.2,
+   "d": 9.2,
+   "wx": 236.7,
+   "wz": 87.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.62,
+    0.63,
+    0.66
+   ],
+   "trim": [
+    0.3,
+    0.34,
+    0.38
+   ],
+   "wall": [
+    0.74,
+    0.78,
+    0.68
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.98,
+    "y": 2.8
+   },
+   "sig": "colonial|236.7|87.6|-1|0|5.635|0.62/0.63/0.66"
+  },
+  {
+   "id": "B24",
+   "key": "tudor",
+   "label": "Tudor",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 1.1,
+   "w": 11.8,
+   "d": 10.4,
+   "wx": 207.3,
+   "wz": 163.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    0.88,
+    0.86,
+    0.8
+   ],
+   "wall": [
+    0.98,
+    0.94,
+    0.92
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.852,
+    "y": 2.8
+   },
+   "sig": "tudor|207.3|163.6|-1|0|5.635|0.55/0.5/0.46"
+  },
+  {
+   "id": "B25",
+   "key": "colonial",
+   "label": "Colonial",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.7,
+   "w": 12.2,
+   "d": 9.2,
+   "wx": 236.7,
+   "wz": 163.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.4,
+    0.44,
+    0.48
+   ],
+   "trim": [
+    0.24,
+    0.26,
+    0.28
+   ],
+   "wall": [
+    0.62,
+    0.66,
+    0.62
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.98,
+    "y": 2.8
+   },
+   "sig": "colonial|236.7|163.6|-1|0|5.635|0.4/0.44/0.48"
+  },
+  {
+   "id": "B26",
+   "key": "farmhouse",
+   "label": "Farmhouse",
+   "roof": "gable",
+   "kind": "metal",
+   "pitch": 0.8,
+   "w": 13,
+   "d": 10.4,
+   "wx": 32.1,
+   "wz": 35.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.58,
+    0.46,
+    0.42
+   ],
+   "trim": [
+    0.24,
+    0.26,
+    0.28
+   ],
+   "wall": [
+    0.8,
+    0.84,
+    0.86
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "porch": {
+    "x0": 0,
+    "w": 13,
+    "dep": 2.6,
+    "deckY": 0.41,
+    "postH": 2.42
+   },
+   "sig": "farmhouse|32.1|35.4|1|0|5.635|0.58/0.46/0.42"
+  },
+  {
+   "id": "B27",
+   "key": "bungalow",
+   "label": "Bungalow",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.62,
+   "w": 11.6,
+   "d": 12.2,
+   "wx": 61.8,
+   "wz": 88.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.62,
+    0.63,
+    0.66
+   ],
+   "trim": [
+    1,
+    1,
+    1
+   ],
+   "wall": [
+    0.62,
+    0.66,
+    0.62
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "porch": {
+    "x0": 0,
+    "w": 11.6,
+    "dep": 2.4,
+    "deckY": 0.41,
+    "postH": 2.42
+   },
+   "sig": "bungalow|61.8|88.6|-1|0|2.89|0.62/0.63/0.66"
+  },
+  {
+   "id": "B28",
+   "key": "bungalow",
+   "label": "Bungalow",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.62,
+   "w": 11.6,
+   "d": 12.2,
+   "wx": 96.8,
+   "wz": 35.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.48,
+    0.48,
+    0.5
+   ],
+   "trim": [
+    0.88,
+    0.86,
+    0.8
+   ],
+   "wall": [
+    0.94,
+    0.93,
+    0.9
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "porch": {
+    "x0": 0,
+    "w": 11.6,
+    "dep": 2.4,
+    "deckY": 0.41,
+    "postH": 2.42
+   },
+   "sig": "bungalow|96.8|35.4|1|0|2.89|0.48/0.48/0.5"
+  },
+  {
+   "id": "B29",
+   "key": "bungalow",
+   "label": "Bungalow",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.62,
+   "w": 11.6,
+   "d": 12.2,
+   "wx": 50.2,
+   "wz": 35.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.4,
+    0.44,
+    0.48
+   ],
+   "trim": [
+    0.24,
+    0.26,
+    0.28
+   ],
+   "wall": [
+    0.62,
+    0.66,
+    0.62
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "porch": {
+    "x0": 0,
+    "w": 11.6,
+    "dep": 2.4,
+    "deckY": 0.41,
+    "postH": 2.42
+   },
+   "sig": "bungalow|50.2|35.4|1|0|2.89|0.4/0.44/0.48"
+  },
+  {
+   "id": "B30",
+   "key": "farmhouse",
+   "label": "Farmhouse",
+   "roof": "gable",
+   "kind": "metal",
+   "pitch": 0.8,
+   "w": 13,
+   "d": 10.4,
+   "wx": 66.9,
+   "wz": 35.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    0.88,
+    0.86,
+    0.8
+   ],
+   "wall": [
+    0.8,
+    0.84,
+    0.86
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "porch": {
+    "x0": 0,
+    "w": 13,
+    "dep": 2.6,
+    "deckY": 0.41,
+    "postH": 2.42
+   },
+   "sig": "farmhouse|66.9|35.4|1|0|5.635|0.55/0.5/0.46"
+  },
+  {
+   "id": "B31",
+   "key": "aFrame",
+   "label": "A-Frame",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 1.65,
+   "w": 9.2,
+   "d": 10.6,
+   "wx": 252.6,
+   "wz": 87.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.55,
+   "wallTop": 2.99,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.48,
+    0.48,
+    0.5
+   ],
+   "trim": [
+    0.96,
+    0.95,
+    0.92
+   ],
+   "wall": [
+    0.66,
+    0.52,
+    0.38
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "aframe": true,
+   "sig": "aFrame|252.6|87.6|-1|0|2.99|0.48/0.48/0.5"
+  },
+  {
+   "id": "B32",
+   "key": "modern",
+   "label": "Modern",
+   "roof": "flat",
+   "kind": "membrane",
+   "pitch": 0.5,
+   "w": 13.4,
+   "d": 9.8,
+   "wx": 144.1,
+   "wz": 87.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.18,
+   "wallTop": 5.365,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.62,
+    0.63,
+    0.66
+   ],
+   "trim": [
+    0.22,
+    0.22,
+    0.24
+   ],
+   "wall": [
+    0.86,
+    0.86,
+    0.84
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "sig": "modern|144.1|87.6|-1|0|5.365|0.62/0.63/0.66"
+  },
+  {
+   "id": "B33",
+   "key": "modern",
+   "label": "Modern",
+   "roof": "flat",
+   "kind": "membrane",
+   "pitch": 0.5,
+   "w": 13.4,
+   "d": 9.8,
+   "wx": 130.7,
+   "wz": 36.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.18,
+   "wallTop": 5.365,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.4,
+    0.44,
+    0.48
+   ],
+   "trim": [
+    0.22,
+    0.22,
+    0.24
+   ],
+   "wall": [
+    0.62,
+    0.6,
+    0.58
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "sig": "modern|130.7|36.4|1|0|5.365|0.4/0.44/0.48"
+  },
+  {
+   "id": "B34",
+   "key": "farmhouse",
+   "label": "Farmhouse",
+   "roof": "gable",
+   "kind": "metal",
+   "pitch": 0.8,
+   "w": 13,
+   "d": 10.4,
+   "wx": 45.1,
+   "wz": 88.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.4,
+    0.44,
+    0.48
+   ],
+   "trim": [
+    0.88,
+    0.86,
+    0.8
+   ],
+   "wall": [
+    0.94,
+    0.93,
+    0.9
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "porch": {
+    "x0": 0,
+    "w": 13,
+    "dep": 2.6,
+    "deckY": 0.41,
+    "postH": 2.42
+   },
+   "sig": "farmhouse|45.1|88.6|-1|0|5.635|0.4/0.44/0.48"
+  },
+  {
+   "id": "B35",
+   "key": "modern",
+   "label": "Modern",
+   "roof": "flat",
+   "kind": "membrane",
+   "pitch": 0.5,
+   "w": 13.4,
+   "d": 9.8,
+   "wx": 80.1,
+   "wz": 87.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.18,
+   "wallTop": 5.365,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    0.22,
+    0.22,
+    0.24
+   ],
+   "wall": [
+    0.62,
+    0.6,
+    0.58
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "sig": "modern|80.1|87.6|-1|0|5.365|0.55/0.5/0.46"
+  },
+  {
+   "id": "B36",
+   "key": "aFrame",
+   "label": "A-Frame",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 1.65,
+   "w": 9.2,
+   "d": 10.6,
+   "wx": 243.4,
+   "wz": 36.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.55,
+   "wallTop": 2.99,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.62,
+    0.63,
+    0.66
+   ],
+   "trim": [
+    0.24,
+    0.26,
+    0.28
+   ],
+   "wall": [
+    0.78,
+    0.62,
+    0.44
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "aframe": true,
+   "sig": "aFrame|243.4|36.4|1|0|2.99|0.62/0.63/0.66"
+  },
+  {
+   "id": "B37",
+   "key": "aFrame",
+   "label": "A-Frame",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 1.65,
+   "w": 9.2,
+   "d": 10.6,
+   "wx": 243.4,
+   "wz": 112.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.55,
+   "wallTop": 2.99,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    0.96,
+    0.95,
+    0.92
+   ],
+   "wall": [
+    0.66,
+    0.52,
+    0.38
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "aframe": true,
+   "sig": "aFrame|243.4|112.4|1|0|2.99|0.55/0.5/0.46"
+  },
+  {
+   "id": "B38",
+   "key": "townhouse",
+   "label": "Townhouse",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.75,
+   "w": 7.6,
+   "d": 11,
+   "wx": 36.4,
+   "wz": 65.8,
+   "c": 0,
+   "s": 1,
+   "floorY": 0.55,
+   "wallTop": 5.735,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.4,
+    0.44,
+    0.48
+   ],
+   "trim": [
+    0.96,
+    0.95,
+    0.92
+   ],
+   "wall": [
+    0.96,
+    0.92,
+    0.88
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.8,
+    "y": 2.9
+   },
+   "sig": "townhouse|36.4|65.8|0|1|5.735|0.4/0.44/0.48"
+  },
+  {
+   "id": "B39",
+   "key": "capeCod",
+   "label": "Cape Cod",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.95,
+   "w": 11,
+   "d": 8.6,
+   "wx": 164.4,
+   "wz": 143.5,
+   "c": 0,
+   "s": 1,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.58,
+    0.46,
+    0.42
+   ],
+   "trim": [
+    0.3,
+    0.34,
+    0.38
+   ],
+   "wall": [
+    0.88,
+    0.85,
+    0.74
+   ],
+   "chimney": true,
+   "dormers": 3,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.579,
+    "y": 2.8
+   },
+   "sig": "capeCod|164.4|143.5|0|1|5.635|0.58/0.46/0.42"
+  },
+  {
+   "id": "B40",
+   "key": "capeCod",
+   "label": "Cape Cod",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.95,
+   "w": 11,
+   "d": 8.6,
+   "wx": 203.6,
+   "wz": 132.5,
+   "c": 0,
+   "s": -1,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.48,
+    0.48,
+    0.5
+   ],
+   "trim": [
+    0.96,
+    0.95,
+    0.92
+   ],
+   "wall": [
+    0.72,
+    0.62,
+    0.56
+   ],
+   "chimney": true,
+   "dormers": 3,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.579,
+    "y": 2.8
+   },
+   "sig": "capeCod|203.6|132.5|0|-1|5.635|0.48/0.48/0.5"
+  },
+  {
+   "id": "B41",
+   "key": "townhouse",
+   "label": "Townhouse",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.75,
+   "w": 7.6,
+   "d": 11,
+   "wx": 228.4,
+   "wz": 141.8,
+   "c": 0,
+   "s": 1,
+   "floorY": 0.55,
+   "wallTop": 5.735,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    0.88,
+    0.86,
+    0.8
+   ],
+   "wall": [
+    0.92,
+    0.86,
+    0.82
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.8,
+    "y": 2.9
+   },
+   "sig": "townhouse|228.4|141.8|0|1|5.735|0.55/0.5/0.46"
+  },
+  {
+   "id": "B42",
+   "key": "capeCod",
+   "label": "Cape Cod",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.95,
+   "w": 11,
+   "d": 8.6,
+   "wx": 253.5,
+   "wz": 163.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.4,
+    0.44,
+    0.48
+   ],
+   "trim": [
+    1,
+    1,
+    1
+   ],
+   "wall": [
+    0.62,
+    0.66,
+    0.62
+   ],
+   "chimney": true,
+   "dormers": 3,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.579,
+    "y": 2.8
+   },
+   "sig": "capeCod|253.5|163.6|-1|0|5.635|0.4/0.44/0.48"
+  },
+  {
+   "id": "B43",
+   "key": "victorian",
+   "label": "Victorian",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 1.05,
+   "w": 10.8,
+   "d": 11.6,
+   "wx": 161.2,
+   "wz": 111.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.4,
+    0.44,
+    0.48
+   ],
+   "trim": [
+    0.88,
+    0.86,
+    0.8
+   ],
+   "wall": [
+    0.86,
+    0.74,
+    0.78
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "porch": {
+    "x0": 0,
+    "w": 10.8,
+    "dep": 2.2,
+    "deckY": 0.41,
+    "postH": 2.42
+   },
+   "bay": true,
+   "sig": "victorian|161.2|111.4|1|0|5.635|0.4/0.44/0.48"
+  },
+  {
+   "id": "B44",
+   "key": "victorian",
+   "label": "Victorian",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 1.05,
+   "w": 10.8,
+   "d": 11.6,
+   "wx": 206.8,
+   "wz": 88.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.62,
+    0.63,
+    0.66
+   ],
+   "trim": [
+    0.96,
+    0.95,
+    0.92
+   ],
+   "wall": [
+    0.72,
+    0.66,
+    0.78
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "porch": {
+    "x0": 0,
+    "w": 10.8,
+    "dep": 2.2,
+    "deckY": 0.41,
+    "postH": 2.42
+   },
+   "bay": true,
+   "sig": "victorian|206.8|88.6|-1|0|5.635|0.62/0.63/0.66"
+  },
+  {
+   "id": "B45",
+   "key": "townhouse",
+   "label": "Townhouse",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 0.75,
+   "w": 7.6,
+   "d": 11,
+   "wx": 267.6,
+   "wz": 134.2,
+   "c": 0,
+   "s": -1,
+   "floorY": 0.55,
+   "wallTop": 5.735,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.62,
+    0.63,
+    0.66
+   ],
+   "trim": [
+    0.88,
+    0.86,
+    0.8
+   ],
+   "wall": [
+    0.92,
+    0.86,
+    0.82
+   ],
+   "chimney": false,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.8,
+    "y": 2.9
+   },
+   "sig": "townhouse|267.6|134.2|0|-1|5.735|0.62/0.63/0.66"
+  },
+  {
+   "id": "B46",
+   "key": "victorian",
+   "label": "Victorian",
+   "roof": "gable",
+   "kind": "shingle",
+   "pitch": 1.05,
+   "w": 10.8,
+   "d": 11.6,
+   "wx": 196,
+   "wz": 35.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 5.635,
+   "levels": 2,
+   "over": 0.45,
+   "roofTint": [
+    0.58,
+    0.46,
+    0.42
+   ],
+   "trim": [
+    1,
+    1,
+    1
+   ],
+   "wall": [
+    0.72,
+    0.66,
+    0.78
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "porch": {
+    "x0": 0,
+    "w": 10.8,
+    "dep": 2.2,
+    "deckY": 0.41,
+    "postH": 2.42
+   },
+   "bay": true,
+   "sig": "victorian|196|35.4|1|0|5.635|0.58/0.46/0.42"
+  },
+  {
+   "id": "B47",
+   "key": "splitLevel",
+   "label": "Split Level",
+   "roof": "shed",
+   "kind": "shingle",
+   "pitch": 0.34,
+   "w": 13.6,
+   "d": 10,
+   "wx": 126.8,
+   "wz": 87.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.55,
+    0.5,
+    0.46
+   ],
+   "trim": [
+    0.3,
+    0.34,
+    0.38
+   ],
+   "wall": [
+    0.8,
+    0.84,
+    0.86
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.261,
+    "y": 2.8
+   },
+   "sig": "splitLevel|126.8|87.6|-1|0|2.89|0.55/0.5/0.46"
+  },
+  {
+   "id": "B48",
+   "key": "splitLevel",
+   "label": "Split Level",
+   "roof": "shed",
+   "kind": "shingle",
+   "pitch": 0.34,
+   "w": 13.6,
+   "d": 10,
+   "wx": 109.4,
+   "wz": 87.6,
+   "c": -1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.48,
+    0.48,
+    0.5
+   ],
+   "trim": [
+    1,
+    1,
+    1
+   ],
+   "wall": [
+    0.9,
+    0.8,
+    0.7
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.261,
+    "y": 2.8
+   },
+   "sig": "splitLevel|109.4|87.6|-1|0|2.89|0.48/0.48/0.5"
+  },
+  {
+   "id": "B49",
+   "key": "splitLevel",
+   "label": "Split Level",
+   "roof": "shed",
+   "kind": "shingle",
+   "pitch": 0.34,
+   "w": 13.6,
+   "d": 10,
+   "wx": 113.2,
+   "wz": 36.4,
+   "c": 1,
+   "s": 0,
+   "floorY": 0.45,
+   "wallTop": 2.89,
+   "levels": 1,
+   "over": 0.45,
+   "roofTint": [
+    0.48,
+    0.48,
+    0.5
+   ],
+   "trim": [
+    0.88,
+    0.86,
+    0.8
+   ],
+   "wall": [
+    0.94,
+    0.93,
+    0.9
+   ],
+   "chimney": true,
+   "dormers": 0,
+   "noAC": false,
+   "com": false,
+   "hood": {
+    "x": 3.261,
+    "y": 2.8
+   },
+   "sig": "splitLevel|113.2|36.4|1|0|2.89|0.48/0.48/0.5"
+  }
+ ]
+}

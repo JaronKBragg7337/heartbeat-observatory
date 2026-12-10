@@ -30,7 +30,7 @@ const OUT = opt("--out") || path.join(__dirname, "reports", world);
 function mdBuilding(b, rules) {
   const L = [];
   L.push(`# ${b.id} ${b.label}`, "");
-  L.push(`Type \`${b.key}\`, ${b.levels} storey(s), ${b.roofType} roof, ${b.tris} triangles measured.`, "");
+  L.push(`Type \`${b.key}\`, ${b.levels} storey(s), ${b.roofType} roof${b.roofMadeIn ? ` (made in ${b.roofMadeIn})` : ""}, ${b.tris} triangles measured.`, "");
   L.push(b.score.ok ? "**PASS**: nothing measured out of tolerance." : "**PROBLEMS**", "");
   for (const p of b.score.problems) L.push(`- ${p}`);
   L.push("", "## Roof closure", "");
@@ -67,6 +67,7 @@ function mdSummary(r) {
   L.push("| measure | count |", "|---|---|");
   L.push(`| buildings | ${r.buildings.length} |`);
   L.push(`| buildings with no problem | ${r.buildings.filter((b) => b.score.ok).length} |`);
+  if (r.buildings.some((b) => b.roofMadeIn)) L.push(`| roofs measured | ${r.buildings.filter((b) => b.roofMadeIn === "Blender").length} made in Blender, ${r.buildings.filter((b) => b.roofMadeIn !== "Blender").length} coded |`);
   L.push(`| roof holes (from the sky) | ${t((b) => b.roof.holes.length)} (${t((b) => b.roof.holeAreaM2).toFixed(2)} m²) |`);
   L.push(`| roof gaps (from the side) | ${t((b) => b.roof.gaps.length)} (${t((b) => b.roof.gapAreaM2).toFixed(2)} m²) |`);
   L.push(`| stairs with no landing at the first step | ${t((b) => b.stairs.filter((s) => s.footLandingM < r.rules.landingMin).length)} of ${t((b) => b.stairs.length)} |`);

@@ -23,16 +23,22 @@ for (const kit of [null, ...kits.slice().reverse()]) {
   try { browser = await pw.webkit.launch(kit ? { headless: true, executablePath: join(browsers, kit, 'Playwright.exe') } : { headless: true }); break; } catch { /* next */ }
 }
 if (!browser) { console.log('NOT RUN: no WebKit build started'); process.exit(2); }
+/* last column, part 2: do the town's buildings get their Blender roofs ('all') or their coded ones ('none')? */
 const CASES = [
-  ['normal', '', null, 'blender'],
-  ['?roofs=code', 'roofs=code', null, 'code'],
-  ['glb missing', '', (r) => /ashgrove_roofs\.glb/.test(r.request().url()) ? r.fulfill({ status: 404, body: 'no' }) : r.continue(), 'code'],
-  ['glb garbage', '', (r) => /ashgrove_roofs\.glb/.test(r.request().url()) ? r.fulfill({ status: 200, body: 'this is not a roof' }) : r.continue(), 'code'],
-  ['picture missing', '', (r) => /roof_shingle\.jpg/.test(r.request().url()) ? r.fulfill({ status: 404, body: 'no' }) : r.continue(), 'code'],
-  ['glb never answers', '', (r) => /ashgrove_roofs\.glb/.test(r.request().url()) ? new Promise(() => {}) : r.continue(), 'code'],
+  ['normal', '', null, 'blender', 'all'],
+  ['?roofs=code', 'roofs=code', null, 'code', 'none'],
+  ['town glb missing', '', (r) => /ashgrove_town_roofs\.glb/.test(r.request().url()) ? r.fulfill({ status: 404, body: 'no' }) : r.continue(), 'blender', 'none'],
+  ['town glb garbage', '', (r) => /ashgrove_town_roofs\.glb/.test(r.request().url()) ? r.fulfill({ status: 200, body: 'this is not a roof' }) : r.continue(), 'blender', 'none'],
+  ['town glb cut short', '', async (r) => { if (!/ashgrove_town_roofs\.glb/.test(r.request().url())) return r.continue(); const f = await r.fetch(); r.fulfill({ status: 200, body: (await f.body()).subarray(0, 300000) }); }, 'blender', 'none'],
+  ['membrane picture missing', '', (r) => /roof_membrane\.jpg/.test(r.request().url()) ? r.fulfill({ status: 404, body: 'no' }) : r.continue(), 'blender', 'none'],
+  ['town glb never answers', '', (r) => /ashgrove_town_roofs\.glb/.test(r.request().url()) ? new Promise(() => {}) : r.continue(), 'blender', 'none'],
+  ['glb missing', '', (r) => /ashgrove_roofs\.glb/.test(r.request().url()) ? r.fulfill({ status: 404, body: 'no' }) : r.continue(), 'code', 'all'],
+  ['glb garbage', '', (r) => /ashgrove_roofs\.glb/.test(r.request().url()) ? r.fulfill({ status: 200, body: 'this is not a roof' }) : r.continue(), 'code', 'all'],
+  ['picture missing', '', (r) => /roof_shingle\.jpg/.test(r.request().url()) ? r.fulfill({ status: 404, body: 'no' }) : r.continue(), 'code', 'none'],
+  ['glb never answers', '', (r) => /ashgrove_roofs\.glb/.test(r.request().url()) ? new Promise(() => {}) : r.continue(), 'code', 'all'],
 ];
 let bad = 0;
-for (const [name, query, route, want] of CASES) {
+for (const [name, query, route, want, wantTown] of CASES) {
   const context = await browser.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const page = await context.newPage();
   const errors = [];
@@ -45,9 +51,13 @@ for (const [name, query, route, want] of CASES) {
     await page.waitForFunction(() => window.TOWN && TOWN.Town && TOWN.Town.chunks && TOWN.Town.chunks.get('eastside') && TOWN.EastSide.roofs, null, { timeout: 120000 });
     got = await page.evaluate(() => TOWN.EastSide.roofs + ' (' + TOWN.EastSide.tris + ' tris, loader: ' + TOWN.AshRoofs.state + ')');
   } catch (e) { errors.push(String(e).split('\n')[0]); }
-  const ok = got.startsWith(want) && !errors.length;
+  let town = { made: -1, coded: -1, state: '?' };
+  try { town = await page.evaluate(() => ({ made: TOWN.AshRoofs.town.made, coded: TOWN.AshRoofs.town.coded, state: TOWN.AshRoofs.town.state })); } catch { /* shows as -1 */ }
+  const townOk = wantTown === 'all' ? town.made >= 49 && town.coded === 0 : town.made === 0 && town.coded >= 49;
+  got += `; town ${town.made} Blender, ${town.coded} coded (${town.state})`;
+  const ok = got.startsWith(want) && townOk && !errors.length;
   if (!ok) bad++;
-  console.log((ok ? 'ok   ' : 'FAIL ') + name.padEnd(20) + got + '  ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s' + (errors.length ? '  page errors: ' + JSON.stringify(errors) : ''));
+  console.log((ok ? 'ok   ' : 'FAIL ') + name.padEnd(26) + got + '  ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s' + (errors.length ? '  page errors: ' + JSON.stringify(errors) : ''));
   await context.close();
 }
 await browser.close();

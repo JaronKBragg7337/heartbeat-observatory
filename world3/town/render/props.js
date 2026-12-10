@@ -65,7 +65,7 @@ T.Extras = function (b, dt, B) {
     b.box(cx + 0.0, y + 2.31, 0.4, 1.60, 0.14, 1.60, paint, { tint: t.trim, bevel: 0.012 });
     /* spire */
     const sy = y + 2.45, sx = cx + 0.80, sz = 1.2;
-    for (let i = 0; i < 4; i++) {
+    if (!B.ash) for (let i = 0; i < 4; i++) {      // (a Blender roof brings the spire's roofing: world3/roofs.js)
       const a0 = i * Math.PI / 2, a1 = a0 + Math.PI / 2, R = 0.78;
       b.tri([sx + Math.cos(a0) * R, sy, sz + Math.sin(a0) * R], [sx, sy + 3.4, sz],
             [sx + Math.cos(a1) * R, sy, sz + Math.sin(a1) * R], M().shingle, { tint: [t.roof[0] * .8, t.roof[1] * .8, t.roof[2] * .8] });
@@ -95,8 +95,10 @@ T.Extras = function (b, dt, B) {
     const py = y + 4.75;
     b.tri([x0 - 0.3, py, -dep - 0.1], [x0 + w / 2, py + 1.5, -dep - 0.1], [x0 + w + 0.3, py, -dep - 0.1], paint, { tint: [.97, .97, .95] });
     b.tri([x0 + w + 0.3, py, 0], [x0 + w / 2, py + 1.5, 0], [x0 - 0.3, py, 0], paint, { tint: [.95, .95, .93] });
-    b.quad([x0 - 0.3, py, -dep - 0.1], [x0 + w / 2, py + 1.5, -dep - 0.1], [x0 + w / 2, py + 1.5, 0], [x0 - 0.3, py, 0], M().shingle, { tint: t.roof });
-    b.quad([x0 + w / 2, py + 1.5, -dep - 0.1], [x0 + w + 0.3, py, -dep - 0.1], [x0 + w + 0.3, py, 0], [x0 + w / 2, py + 1.5, 0], M().shingle, { tint: t.roof });
+    if (!B.ash) {                                  // (a Blender roof brings the portico's roofing)
+      b.quad([x0 - 0.3, py, -dep - 0.1], [x0 + w / 2, py + 1.5, -dep - 0.1], [x0 + w / 2, py + 1.5, 0], [x0 - 0.3, py, 0], M().shingle, { tint: t.roof });
+      b.quad([x0 + w / 2, py + 1.5, -dep - 0.1], [x0 + w + 0.3, py, -dep - 0.1], [x0 + w + 0.3, py, 0], [x0 + w / 2, py + 1.5, 0], M().shingle, { tint: t.roof });
+    }
     b.endId();
     B.emitSteps(b, def.w / 2 - 1.4, -dep - 0.05, 2.8, y);
   }
@@ -161,7 +163,7 @@ T.Extras = function (b, dt, B) {
   if (def.aframe) {
     b.id(`${B.id}-AFR`, "roof");
     const h = B.top + def.d * 0.82;
-    for (const sgn of [-1, 1]) {
+    if (!B.ash) for (const sgn of [-1, 1]) {       // (a Blender roof brings these two planes)
       const z = def.d / 2 + sgn * (def.d / 2 + 0.5);
       b.quad([-0.5, -0.05, z], [-0.5, h, def.d / 2], [def.w + 0.5, h, def.d / 2], [def.w + 0.5, -0.05, z],
              M().shingle, { tint: t.roof, uvOff: B.uvOff });

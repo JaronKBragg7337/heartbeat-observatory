@@ -14,7 +14,7 @@ const QUERY = process.env.ROOF_QUERY || '';
 fs.mkdirSync(OUT, { recursive: true });
 
 // name: [eye], [look-at]
-export const SPOTS = {
+const EAST = {
   street: [[275.0, 1.7, 113.5], [292, 5.0, 131]],        // on the avenue, looking up the row
   front: [[276.5, 1.7, 129.5], [291, 4.6, 129.5]],       // in front of the Gazette, phone at eye height
   threequarter: [[278.5, 6.5, 117.5], [295, 4.6, 130.5]],// three-quarter view of the Gazette
@@ -27,6 +27,30 @@ export const SPOTS = {
   back: [[313, 9, 152], [296, 5, 140]],                  // from behind the row
   recording: [[281, 2.2, 163.5], [290, 3.1, 160.2]],     // the Studio porch from the footway: sign, porch roof, RECORDING light
 };
+/* part 2, the 49 town buildings: ROOF_SET=town */
+const TOWN_SPOTS = {
+  square: [[146.5, 1.7, 101.0], [131, 7.5, 117.5]],      // street level on the main square: the town hall
+  civic: [[150.0, 1.7, 178.5], [133, 5.5, 158.5]],       // street level, the square's south side: library, fire station, chapel beyond
+  houses: [[187.0, 1.7, 104.0], [207, 6.0, 115.5]],     // street level, a street of houses (both sides)
+  hip34: [[170.5, 7.0, 102.5], [184, 4.2, 117.5]],       // three-quarter view of a hip roof (a duplex)
+  flat34: [[197.5, 9.5, 173.0], [184, 4.0, 157.5]],      // three-quarter view of a flat roof (the General Store)
+  high: [[168, 78, 196], [165, 0, 104]],                 // high over the town
+  eave: [[97.0, 2.2, 61.5], [102.5, 3.3, 68.5]],         // close on a cottage eave and gutter
+  chapel: [[122.5, 5.0, 181.5], [103, 7.5, 152]],        // the chapel: steep gable, spire
+  capecod: [[152.5, 5.5, 136.0], [168.5, 6.0, 148.5]],   // Cape Cod: dormers
+  farm: [[25.5, 5.0, 22.5], [38.5, 6.0, 40.5]],          // farmhouse: standing-seam metal, porch roof
+  barn: [[249.5, 5.5, 23.5], [265, 5.5, 42]],            // the barn: gambrel
+  aframe: [[238.0, 3.5, 100.5], [248.5, 5.5, 117.5]],    // an A-frame: steep roof turned from the sun
+  modern: [[150.5, 13.0, 99.5], [137.5, 5.0, 83]],       // a Modern house: flat roof seen from above
+  split: [[120.5, 6.0, 101.5], [119.5, 4.0, 82]],        // split levels: shed roofs
+  diner: [[180.5, 6.5, 100.5], [167, 3.5, 83]],          // the diner: low metal shed roof
+  bungalow: [[45.5, 3.2, 98.5], [56.5, 3.6, 86]],        // a bungalow: the porch roof running up into the main roof
+  join: [[251.0, 21.0, 164.0], [292, 3.0, 136]],         // where the town meets the east-side row (part 1): one place?
+  growth: [[156.0, 8.0, 52.0], [168, 5.5, 62]],          // a house the town grew after it was founded (B50)
+  back: [[214.0, 14.0, 140.0], [188, 3.0, 122]],         // back yards: hips and gables from behind
+};
+const SET = process.env.ROOF_SET === 'town' ? 'town' : 'east';
+export const SPOTS = SET === 'town' ? TOWN_SPOTS : EAST;
 const only = (process.env.ROOF_SPOTS || '').split(',').filter(Boolean);
 
 let pw = null;
@@ -53,7 +77,9 @@ page.on('response', (r) => { if (r.status() >= 400) failed.push(r.status() + ' '
 await page.goto(`${base}/world3/?${QUERY}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.waitForFunction(() => window.TOWN && TOWN.Town && TOWN.Town.chunks && TOWN.Town.chunks.get('eastside') && TOWN.Player && TOWN.Player.pos, null, { timeout: 180000 });
 await page.waitForTimeout(+(process.env.ROOF_SETTLE || 5000));
-const info = await page.evaluate(() => ({ roofs: (TOWN.EastSide && TOWN.EastSide.roofs) || 'code', eastTris: TOWN.EastSide && TOWN.EastSide.tris, mobile: TOWN.mobile }));
+const info = await page.evaluate(() => ({ roofs: (TOWN.EastSide && TOWN.EastSide.roofs) || 'code', eastTris: TOWN.EastSide && TOWN.EastSide.tris, mobile: TOWN.mobile,
+  town: (TOWN.AshRoofs && TOWN.AshRoofs.town) ? { state: TOWN.AshRoofs.town.state, made: TOWN.AshRoofs.town.made, tris: TOWN.AshRoofs.town.tris, bytes: TOWN.AshRoofs.town.bytes } : 'code',
+  staticTris: TOWN.Town.staticTris, buildings: TOWN.Town.buildings.length }));
 // hide the page furniture so the picture is the world
 await page.addStyleTag({ content: '#load,.hud,#touch,#labels,[class*="hb-"],[id^="hb"],#bMenu{display:none!important}' }).catch(() => {});
 const results = {};

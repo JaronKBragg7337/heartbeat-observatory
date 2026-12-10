@@ -177,6 +177,38 @@ def metal(path, size=256, seed=5):
         out_img.save()
     print("wrote %s  %.0f KB" % (path, os.path.getsize(path) / 1024))
 
+def membrane(path, size=256, seed=9):
+    """roof_membrane.jpg, 256 x 256, covers 2 m x 2 m of flat roof: a granule-surfaced cap sheet laid in
+    1 m rolls, with the lap lines, a little mottling and scuffing. Made with numbers only. Near-white on
+    purpose, like the other two: the colour comes from the vertex colours in the .glb. Part 2 (the town)."""
+    rs = np.random.RandomState(seed)
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32) / size * math.tau
+    v = np.full((size, size), 0.80, dtype=np.float32)
+    for kx, ky, a in ((1, 1, 0.022), (2, 1, 0.016), (1, 3, 0.014), (3, 2, 0.012), (5, 4, 0.008)):      # slow mottling, periodic
+        v += a * np.sin(kx * xx + rs.uniform(0, math.tau)) * np.sin(ky * yy + rs.uniform(0, math.tau))
+    v += rs.normal(0, 0.030, (size, size)).astype(np.float32)                                          # granules
+    lap = size // 2                                                                                    # a lap every metre
+    for r0 in (0, lap):
+        j = int(rs.randint(-2, 3))
+        v[(r0 + j) % size, :] *= 0.80; v[(r0 + j + 1) % size, :] *= 0.88                               # the shadow under the lap
+        v[(r0 + j - 1) % size, :] *= 1.05                                                              # the lifted edge
+        v[(r0 + j + 2) % size, :] *= 0.95
+    end = int(size * 0.37)                                                                             # one end lap in each roll, staggered
+    v[2:lap - 2, end] *= 0.84; v[2:lap - 2, end + 1] *= 1.04
+    end2 = int(size * 0.81)
+    v[lap + 2:size - 2, end2] *= 0.84; v[lap + 2:size - 2, end2 + 1] *= 1.04
+    img = np.zeros((size, size, 3), dtype=np.float32)
+    img[:, :, 0] = v * 1.005; img[:, :, 1] = v; img[:, :, 2] = v * 0.99
+    px = np.ones((size, size, 4), dtype=np.float32); px[:, :, :3] = np.clip(img, 0, 1)
+    out_img = bpy.data.images.new("roof_membrane", size, size, alpha=False)
+    out_img.pixels = px.reshape(-1).tolist()
+    out_img.filepath_raw = path; out_img.file_format = "JPEG"
+    try:
+        out_img.save(quality=88)
+    except TypeError:
+        out_img.save()
+    print("wrote %s  %.0f KB" % (path, os.path.getsize(path) / 1024))
+
 def make_all(root, work, tile, tile_u=None):
     shingle(os.path.join(root, "roof_shingle.jpg"), work, tile, tile_u=tile_u)
     metal(os.path.join(root, "roof_metal.jpg"))

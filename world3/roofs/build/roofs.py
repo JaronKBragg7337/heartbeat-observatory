@@ -37,6 +37,8 @@ FACES = []            # dict(b, p, n, mat, c, uv, weld, ns)
 OCCL = []             # (points, albedo) extra things that only block / bounce light
 CUR = [None]
 DETAIL = [False]     # small parts (gutters, braces, vents): they do not throw the broad wall shade
+TO = [None]           # part 2 (the town): which of the town's meshes a face goes into: "rf" roof, "b" chunk, "dt" chunk detail
+XF = [None]           # part 2: a function local point -> town point (the town's buildings are authored at their own origin)
 
 def v3(a): return Vector(a)
 
@@ -56,7 +58,12 @@ def face(pts, mat, col, uv=None, hint=None, weld=False, ns=None, wfn=None):
         if ns: ns = list(reversed(ns))
     if wfn:
         cols = [tuple(c * m for c, m in zip(cc, wfn(p))) for cc, p in zip(cols, pts)]
-    FACES.append(dict(b=CUR[0], p=pts, n=n, mat=mat, c=cols, uv=uv, weld=weld, ns=ns, detail=DETAIL[0]))
+    if XF[0]:
+        pts = [XF[0](q) for q in pts]
+        o = XF[0](Vector((0, 0, 0)))
+        n = XF[0](n) - o
+        if ns: ns = [XF[0](v3(q)) - o for q in ns]
+    FACES.append(dict(b=CUR[0], p=pts, n=n, mat=mat, c=cols, uv=uv, weld=weld, ns=ns, detail=DETAIL[0], to=TO[0]))
 
 def prism(c, mat, col, skip="", wfn=None, uvfn=None):
     """Eight corners c[i][j][k] (i: along, j: across, k: up). skip: any of -i +i -j +j -k +k."""
@@ -499,6 +506,8 @@ def hemi_dirs(n):
         out.append((r * math.cos(th), r * math.sin(th), math.sqrt(1 - u)))
     return out
 DIRS = hemi_dirs(96)
+GROUND = [(150, -50, 450, 350)]     # x0, z0, x1, z1 of the ground the light bounces off
+DIRS_SMALL = [None]                 # part 2: fewer rays for the many small unwelded parts (None = the same 96)
 
 def bake_light():
     t0 = time.time()
@@ -512,17 +521,18 @@ def bake_light():
             c = f["c"][0]; add(f["p"], min(0.85, (sum(c) / 3 * 0.8) ** 2 + 0.02))
         for pts, a, _lid in OCCL:
             add(pts, a)
-        add([(150, 0, -50), (450, 0, -50), (450, 0, 350), (150, 0, 350)], 0.24)          # the ground: grass, paths
+        gx0, gz0, gx1, gz1 = GROUND[0]
+        add([(gx0, 0, gz0), (gx1, 0, gz0), (gx1, 0, gz1), (gx0, 0, gz1)], 0.24)          # the ground: grass, paths
         return BVHTree.FromPolygons(verts, polys, all_triangles=False, epsilon=0.0), albedo, fnor
     ALL = tree(lambda f: True)
     BIG = tree(lambda f: not f["detail"])
     GROUND_E = 1.9      # what the ground sends back up: sky plus sun on it, on a clear day
-    def gather(ctx, pnt, n):
+    def gather(ctx, pnt, n, dirs=DIRS):
         bvh, albedo, fnor = ctx
         up = Vector((0, 1, 0)) if abs(n.y) < 0.95 else Vector((1, 0, 0))
         t = up.cross(n); t.normalize(); b = n.cross(t)
         e = 0.0
-        for dx, dy, dz in DIRS:
+        for dx, dy, dz in dirs:
             d = t * dx + b * dy + n * dz
             hit = bvh.ray_cast(pnt, d, 9.0)
             if hit[0] is None:
@@ -534,14 +544,14 @@ def bake_light():
                 ein = (0.5 + 0.5 * hn.y) * (GROUND_E if hn.y > 0.9 else 1.0) + (0.5 - 0.5 * hn.y) * 0.24 * GROUND_E
                 near = min(1.0, hit[3] / 0.6)             # tight corners trap the bounce too
                 e += albedo[i] * ein * (0.35 + 0.65 * near)
-        e /= len(DIRS)
+        e /= len(dirs)
         e0 = (0.5 + 0.5 * n.y) + (0.5 - 0.5 * n.y) * 0.24 * GROUND_E    # the same surface with nothing around it
         return max(0.0, min(1.0, e / e0))
     nrays = 0; cache = {}
     for f in FACES:
         pts = f["p"]; cen = sum(pts, Vector((0, 0, 0))) / len(pts)
         shade = f["mat"] == "wallShade"
-        ctx = BIG if shade else ALL
+        ctx = BIG if shade or f.get("soft") else ALL     # soft (part 2): the town's coarse roofing grids ignore small things standing on them
         ao = []
         for i, pnt in enumerate(pts):
             n = f["ns"][i] if f["ns"] else f["n"]
@@ -553,7 +563,8 @@ def bake_light():
                     # number, and open wall is exactly "no shade": the film never adds a tone of its own there
                 ao.append(cache[key])
             else:
-                ao.append(gather(ctx, pnt + (cen - pnt) * 0.14 + f["n"] * 0.012, n)); nrays += len(DIRS)
+                ds = DIRS_SMALL[0] or DIRS
+                ao.append(gather(ctx, pnt + (cen - pnt) * 0.14 + f["n"] * 0.012, n, ds)); nrays += len(ds)
         f["ao"] = ao
     print("light: %d rays, %.1f s" % (nrays, time.time() - t0))
 
@@ -628,9 +639,13 @@ MATS = {
     "wallShade": dict(decal=True, floor=0.42),     # alpha of each vertex = how much sky light reaches the wall there
 }
 
-def write_glb(path, infos):
+def write_glb(path, infos, mats=None, compact=False, extras=None):
+    """mats / compact / extras are for part 2 (the town): its own material table; a smaller file (no
+    normals: every town face is flat and the page works them out; pictures' uv as shorts; faces split
+    by which town mesh they go into); and what each roof says about itself."""
+    MATS_ = mats or MATS
     bin_ = bytearray(); views = []; accs = []; meshes = []; nodes = []
-    matnames = list(MATS.keys())
+    matnames = list(MATS_.keys())
     def view(data, target=None, stride=None):
         while len(bin_) % 4: bin_.append(0)
         v = dict(buffer=0, byteOffset=len(bin_), byteLength=len(data))
@@ -648,13 +663,17 @@ def write_glb(path, infos):
                     lo[k] = min(lo[k], q[k]); hi[k] = max(hi[k], q[k])
         size = hi - lo
         prims = []; nv_all = 0; nt_all = 0
-        for mi, mn in enumerate(matnames):
-            mf = [f for f in fs if f["mat"] == mn]
+        for mi, mn, to in [(i, m, t) for i, m in enumerate(matnames) for t in ((None, "rf", "b", "dt") if compact else (None,))]:
+            mf = [f for f in fs if f["mat"] == mn and f.get("to") == to]
             if mn == "wallShade":                          # open wall needs no film: only the shaded parts are drawn (less blending for the phone)
                 mf = [f for f in mf if min(f["ao"]) < 0.996]
             if not mf: continue
             MAT_TRIS[mn] = MAT_TRIS.get(mn, 0) + sum(len(f["p"]) - 2 for f in mf)
             index = {}; P = bytearray(); N = bytearray(); U = bytearray(); C = bytearray(); idx = []
+            own_uv = "texture" in MATS_[mn]
+            if compact and own_uv:
+                us = [u for f in mf for u, _v in f["uv"]]; vs_ = [v for f in mf for _u, v in f["uv"]]
+                uvr = (min(us), min(vs_), max(1e-6, max(us) - min(us)), max(1e-6, max(vs_) - min(vs_)))
             for f in mf:
                 ids = []
                 for i, q in enumerate(f["p"]):
@@ -671,27 +690,36 @@ def write_glb(path, infos):
                     j = index.get(key)
                     if j is None:
                         j = len(index); index[key] = j
-                        P += struct.pack("<3Hxx", *qp); N += struct.pack("<3bx", *qn)
-                        U += struct.pack("<2f", uv[0], 1.0 - uv[1]); C += struct.pack("<4B", *col)
+                        P += struct.pack("<3Hxx", *qp); C += struct.pack("<4B", *col)
+                        if not compact:
+                            N += struct.pack("<3bx", *qn); U += struct.pack("<2f", uv[0], 1.0 - uv[1])
+                        elif own_uv:
+                            U += struct.pack("<2H", round((uv[0] - uvr[0]) / uvr[2] * 65535), round((uv[1] - uvr[1]) / uvr[3] * 65535))
                     ids.append(j)
                 idx += [ids[0], ids[1], ids[2]]
                 if len(ids) == 4: idx += [ids[0], ids[2], ids[3]]
             nv = len(index); assert nv < 65536
             a = {}
             accs.append(dict(bufferView=view(P, 34962, 8), componentType=5123, normalized=True, count=nv, type="VEC3", min=[0, 0, 0], max=[1, 1, 1])); a["POSITION"] = len(accs) - 1
-            accs.append(dict(bufferView=view(N, 34962, 4), componentType=5120, normalized=True, count=nv, type="VEC3")); a["NORMAL"] = len(accs) - 1
-            accs.append(dict(bufferView=view(U, 34962), componentType=5126, count=nv, type="VEC2")); a["TEXCOORD_0"] = len(accs) - 1
+            if not compact:
+                accs.append(dict(bufferView=view(N, 34962, 4), componentType=5120, normalized=True, count=nv, type="VEC3")); a["NORMAL"] = len(accs) - 1
+                accs.append(dict(bufferView=view(U, 34962), componentType=5126, count=nv, type="VEC2")); a["TEXCOORD_0"] = len(accs) - 1
+            elif own_uv:
+                accs.append(dict(bufferView=view(U, 34962, 4), componentType=5123, normalized=True, count=nv, type="VEC2")); a["TEXCOORD_0"] = len(accs) - 1
             accs.append(dict(bufferView=view(C, 34962), componentType=5121, normalized=True, count=nv, type="VEC4")); a["COLOR_0"] = len(accs) - 1
             accs.append(dict(bufferView=view(struct.pack("<%dH" % len(idx), *idx), 34963), componentType=5123, count=len(idx), type="SCALAR"))
             prims.append(dict(attributes=a, indices=len(accs) - 1, material=mi))
+            if compact:
+                prims[-1]["extras"] = dict(to=to or "b")
+                if own_uv: prims[-1]["extras"]["uv"] = [round(v, 6) for v in uvr]
             nv_all += nv; nt_all += len(idx) // 3
         meshes.append(dict(name=bid + "-roof", primitives=prims))
         nodes.append(dict(name=bid, mesh=len(meshes) - 1, translation=[lo.x, lo.y, lo.z], scale=[size.x, size.y, size.z],
-                          extras=dict(ridge=round(info["ridge"], 3), eave=round(info["eave"], 3), porch=info["porch"])))
+                          extras=extras(info) if extras else dict(ridge=round(info["ridge"], 3), eave=round(info["eave"], 3), porch=info["porch"])))
         stats[bid] = (nv_all, nt_all)
     images = []; textures = []; materials = []
     for mn in matnames:
-        m = MATS[mn]; g = dict(name=mn, extras=m, pbrMetallicRoughness=dict(roughnessFactor=m.get("rough", 0.9), metallicFactor=m.get("metal", 0.0)))
+        m = MATS_[mn]; g = dict(name=mn, extras=m, pbrMetallicRoughness=dict(roughnessFactor=m.get("rough", 0.9), metallicFactor=m.get("metal", 0.0)))
         if m.get("decal"):
             g["alphaMode"] = "BLEND"; g["pbrMetallicRoughness"]["baseColorFactor"] = [0, 0, 0, 0.0]
         if "texture" in m:
@@ -713,6 +741,7 @@ def write_glb(path, infos):
         fh.write(struct.pack("<I4s", len(bin_), b"BIN\0")); fh.write(bin_)
     for k, (nv, nt) in stats.items():
         print("  %-13s %5d vertices %5d triangles" % (k, nv, nt))
+    write_glb.stats = stats
     print("  triangles by material:", ", ".join("%s %d" % kv for kv in MAT_TRIS.items()))
     print("wrote %s  %.1f KB  (%d triangles)" % (path, total / 1024, sum(t for _, t in stats.values())))
 
@@ -755,4 +784,5 @@ def main():
     print("done in %.1f s" % (time.time() - t0))
     if bad: sys.exit(3)
 
-main()
+if __name__ == "__main__":      # part 2 (roofs_town.py) uses this file as its toolbox and runs its own main
+    main()
