@@ -428,15 +428,30 @@ try { localStorage.setItem("ashgrove-seen", "1"); } catch (_) {}
 
 })();
 </script>
-<!-- the town's Blender roofs (roofs.js) are wanted before the town is built: start fetching them now -->
-<link rel="preload" href="roofs/ashgrove_town_roofs.glb?v=2026-12-09-t1" as="fetch" crossorigin="anonymous">
+<!-- the town's Blender roofs (roofs.js) are wanted before the town is built: start fetching them now.
+     One fetch, handed to roofs.js (a <link rel="preload"> was not reused by Safari, so the file came down twice).
+     The version here must be TOWN_VER in roofs.js; if they differ roofs.js simply fetches its own. -->
+<script>
+(function () {
+  try {
+    if (typeof fetch !== "function" || new URLSearchParams(location.search).get("roofs") === "code") return;
+    var ver = "2026-12-09-t2";
+    var buf = fetch("roofs/ashgrove_town_roofs.glb?v=" + ver).then(function (r) {
+      if (!r.ok) throw new Error("town roofs file " + r.status);
+      return r.arrayBuffer();
+    });
+    buf.catch(function () {});          // roofs.js reports a failure; this only keeps it from being an unhandled one
+    window.__ashTownRoofs = { ver: ver, buf: buf };
+  } catch (e) {}
+})();
+</script>
 <script defer src="town/render/core.js?v=8" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="town/render/textures.js?v=8" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="town/render/geom.js?v=8" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="town/render/plan.js?v=2026-11-05-inspector" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="town/render/furniture.js?v=8" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="town/render/buildings.js?v=2026-12-09-roofs" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
-<script defer src="town/render/props.js?v=2026-12-09-roofs" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
+<script defer src="town/render/props.js?v=2026-12-09-roofs2" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="town/render/town.js?v=2026-11-05-inspector" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="town/render/settings.js?v=1" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="town/render/player.js?v=20261030-9" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
@@ -461,9 +476,9 @@ try { localStorage.setItem("ashgrove-seen", "1"); } catch (_) {}
 <script defer src="town/world/streets.js?v=1" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="town/world/bootstrap.js?v=2" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="cinema.js?v=2026-11-05-placemap" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
-<script defer src="roofs.js?v=2026-12-09-t1" onload="HBLoading.resource()" onerror="HBLoading.resource()"></script>
+<script defer src="roofs.js?v=2026-12-09-t2" onload="HBLoading.resource()" onerror="HBLoading.resource()"></script>
 <script defer src="eastside.js?v=2026-12-09-roofs2" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
-<script defer src="town/render/main.js?v=2026-10-28-visitors" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
+<script defer src="town/render/main.js?v=2026-12-09-roofs-first" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="/shell/shell.js?v=2026-11-05-clean" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="destinations.js?v=2026-11-05-placemap" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="main.js?v=2026-11-05-clean" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>

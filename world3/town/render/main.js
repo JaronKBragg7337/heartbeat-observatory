@@ -211,6 +211,20 @@ function frame(ts) {
   gl.uniform1f(prog.u.uOpacity, 1);
   setLamps(ex, ey, ez);
 
+  /* roofs are a separate mesh per building so x-ray can drop them. When the camera is above the eaves they are
+     drawn FIRST: from up there a roof hides the ceilings, wall tops and soffits under it, and the graphics card
+     then skips shading those (12/9, world3/roofs/build/burst.mjs: 0.5 to 2.9 ms a frame less from over the town).
+     At street level the walls hide most of the roofs instead, so there the roofs still go after the walls. */
+  const roofsFirst = ey > 5;
+  const drawRoofs = () => {
+    if (T.Cam.xray) return;
+    for (const b of W.buildings) {
+      if (!b.roofMesh || b.roofMesh.empty) continue;
+      if (!T.aabbVisible(planes, b.roofMesh.bounds)) continue;
+      drawMesh(b.roofMesh, identity, false);
+    }
+  };
+  if (roofsFirst) drawRoofs();
   const visChunks = [];
   for (const ch of T.Town.chunks.values()) {
     if (!ch.mesh || ch.mesh.empty) continue;
@@ -222,14 +236,7 @@ function frame(ts) {
     const cx = (ch.bounds[0] + ch.bounds[3]) / 2, cz = (ch.bounds[2] + ch.bounds[5]) / 2;
     if (Math.hypot(cx - ex, cz - ez) < T.Q.detailDist) drawMesh(ch.detailMesh, identity, false);
   }
-  /* roofs are a separate mesh per building so x-ray can drop them */
-  if (!T.Cam.xray) {
-    for (const b of W.buildings) {
-      if (!b.roofMesh || b.roofMesh.empty) continue;
-      if (!T.aabbVisible(planes, b.roofMesh.bounds)) continue;
-      drawMesh(b.roofMesh, identity, false);
-    }
-  }
+  if (!roofsFirst) drawRoofs();
   const interiorRange = T.Cam.mode === "fps" ? 42 : 300;
   for (const b of liveInteriors) {
     if ((b.dist > interiorRange && b !== T.Cam.subject) || !b.interior) continue;

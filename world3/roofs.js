@@ -26,7 +26,7 @@ const T = window.TOWN;
 if (!T) return;
 
 const VER = "2026-12-09-4";
-const TOWN_VER = "2026-12-09-t1";
+const TOWN_VER = "2026-12-09-t2";
 const here = document.currentScript && document.currentScript.src;
 const BASE = here ? new URL("roofs/", here).href : "roofs/";
 const R = (T.AshRoofs = { state: "loading", roofs: new Map(), tris: 0, bytes: 0, error: null });
@@ -224,11 +224,18 @@ function emitPrim(b, p) {
    building (roofing + soffit paint), a Blender roof is one.
 
    A roof is used only when it was made for exactly the building that stands
-   there (same type, place, facing, wall height, roof colour: its signature).
-   A growth building, a moved one, a missing or broken file: that building
-   draws its coded roof, as before. ?roofs=code forces the coded roofs everywhere.
+   there (same type, place, facing, wall height, roof colour: its signature)
+   and the roof picture it needs arrived. A growth building, a moved one, a
+   missing or broken file: that building draws its coded roof, as before. A
+   missing picture only sends the roofs that use that picture back to code.
+   ?roofs=code forces the coded roofs everywhere.
+
+   The file is fetched ONCE: index.html starts the fetch in a small inline
+   script before the town's scripts load and hands it over as
+   window.__ashTownRoofs (a <link rel="preload"> was not reused by Safari's
+   fetch, so the 0.7 MB file came down twice).
    ========================================================================== */
-const Rt = (R.town = { state: "loading", roofs: new Map(), made: 0, coded: 0, tris: 0, bytes: 0, error: null });
+const Rt = (R.town = { state: "loading", roofs: new Map(), made: 0, coded: 0, tris: 0, bytes: 0, error: null, missing: [] });
 const r3 = (v) => Math.round(v * 1000) / 1000;
 function sigOf(B) {
   const L = B.plan.levels, top = L[L.length - 1].y + L[L.length - 1].ceilH;
@@ -239,11 +246,19 @@ function takeTown(buf) {
   Rt.roofs = g.roofs; Rt.bytes = buf.byteLength;
   return [...new Set(g.materials.map((m) => m.extras && m.extras.texture).filter(Boolean))];
 }
-Rt.ready = (off || !canFetch ? Promise.reject(new Error(off ? "off (?roofs=code)" : "no fetch")) : fetch(BASE + "ashgrove_town_roofs.glb?v=" + TOWN_VER).then((r) => {
-  if (!r.ok) throw new Error("town roofs file " + r.status);
-  return r.arrayBuffer();
-})).then(async (buf) => {
-  await Promise.all(takeTown(buf).map(loadImage));
+const early = window.__ashTownRoofs;      // the fetch index.html already started (same version only)
+Rt.ready = (off || !canFetch ? Promise.reject(new Error(off ? "off (?roofs=code)" : "no fetch"))
+  : early && early.ver === TOWN_VER && early.buf ? early.buf
+  : fetch(BASE + "ashgrove_town_roofs.glb?v=" + TOWN_VER).then((r) => {
+    if (!r.ok) throw new Error("town roofs file " + r.status);
+    return r.arrayBuffer();
+  })).then(async (buf) => {
+  /* a picture that does not arrive costs only the roofs that use it */
+  await Promise.all(takeTown(buf).map((name) => loadImage(name).catch(() => { Rt.missing.push(name); })));
+  if (Rt.missing.length) {
+    for (const roof of Rt.roofs.values()) roof.noPicture = roof.prims.some((p) => Rt.missing.includes((p.mat.extras || {}).texture));
+    console.warn("Ashgrove roofs: a roof picture did not load; the roofs that use it stay coded.", Rt.missing.join(", "));
+  }
   Rt.state = "ready";
 }).catch((e) => {
   Rt.roofs = new Map();
@@ -257,7 +272,7 @@ R.loadTownSync = function (buf) { takeTown(buf); Rt.state = "ready"; Rt.error = 
 R.townHas = function (B) {
   if (Rt.state !== "ready") return false;
   const roof = Rt.roofs.get(B.id);
-  return !!roof && roof.extras.sig === sigOf(B);
+  return !!roof && !roof.noPicture && roof.extras.sig === sigOf(B);
 };
 /* a builder the coded roof can draw into and nobody keeps: the coded roof calls still hand back the
    numbers the chimney and the rest of the building hang off, and nothing of it reaches the screen */

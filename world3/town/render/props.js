@@ -23,7 +23,7 @@ T.Extras = function (b, dt, B) {
     b.box(bx + 0.04, y + 0.68, bz - 0.06, 2.22, 0.09, 0.10, paint, { tint: t.trim, bevel: 0.008 });
     b.box(bx + 0.04, y + 2.05, bz - 0.06, 2.22, 0.09, 0.10, paint, { tint: t.trim, bevel: 0.008 });
     for (let i = 1; i < 3; i++) b.box(bx + i * 0.72, y + 0.75, bz - 0.05, 0.07, 1.30, 0.07, paint, { tint: t.trim, bevel: 0.005 });
-    b.hipRoof(bx - 0.1, y + 2.32, bz - 0.1, 2.50, 1.15, 0.55, 0.12, M().shingle, { tint: t.roof });
+    if (!B.ash) b.hipRoof(bx - 0.1, y + 2.32, bz - 0.1, 2.50, 1.15, 0.55, 0.12, M().shingle, { tint: t.roof });   // (a Blender roof brings the bay's little roof)
     b.box(bx - 0.05, y - 0.20, bz - 0.05, 2.40, 0.22, 1.05, M().concrete, { tint: [.85, .85, .83], bevel: 0.012 });
     b.endId();
     B.solid(bx, bz, bx + 2.3, bz + 0.95, 0, y + 2.3, `${B.id}-BAY`, "bay");

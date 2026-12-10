@@ -177,6 +177,40 @@ def metal(path, size=256, seed=5):
         out_img.save()
     print("wrote %s  %.0f KB" % (path, os.path.getsize(path) / 1024))
 
+def metal_seam(path, w=512, h=256, seed=5, pans=4):
+    """roof_metal_seam.jpg, 512 x 256, covers 2 m x 2 m of roof: the same painted pan as roof_metal.jpg with the
+    standing seams drawn in, one every 0.5 m (a lit rib, its shadow beside it, a faint dip each side). Part 2
+    (the town): real ribs are long strips a few centimetres wide, and with anti-aliasing on every pixel such a
+    strip touches is shaded twice; near a farmhouse they cost about half a millisecond a frame. Drawn in the
+    picture they cost nothing. (Part 1's Studio keeps roof_metal.jpg and its real ribs.)"""
+    rs = np.random.RandomState(seed)
+    def periodic(n, octaves):
+        x = np.arange(n) / n * math.tau
+        out = np.zeros(n, dtype=np.float32)
+        for k in octaves:
+            out += rs.uniform(-1, 1) * np.sin(k * x + rs.uniform(0, math.tau)) / math.sqrt(k)
+        return out
+    streak = periodic(w, [3, 5, 8, 13, 21, 34, 55])
+    along = periodic(h, [1, 2, 3])
+    v = 0.80 + 0.030 * streak[None, :] + 0.022 * along[:, None]
+    v = v + rs.normal(0, 0.010, (h, w))
+    step = w // pans
+    for k in range(pans):
+        c = step // 2 + k * step                               # seams sit mid-way between the picture's quarter lines
+        for dx, m in ((-6, 0.96), (-5, 0.93), (-4, 1.12), (-3, 1.20), (-2, 1.20), (-1, 1.15), (0, 0.52), (1, 0.46), (2, 0.50), (3, 0.60), (4, 0.72), (5, 0.84), (6, 0.92), (7, 0.97)):
+            v[:, (c + dx) % w] *= m
+    img = np.zeros((h, w, 3), dtype=np.float32)
+    img[:, :, 0] = v * 0.995; img[:, :, 1] = v; img[:, :, 2] = v * 1.01
+    px = np.ones((h, w, 4), dtype=np.float32); px[:, :, :3] = np.clip(img, 0, 1)
+    out_img = bpy.data.images.new("roof_metal_seam", w, h, alpha=False)
+    out_img.pixels = px.reshape(-1).tolist()
+    out_img.filepath_raw = path; out_img.file_format = "JPEG"
+    try:
+        out_img.save(quality=90)
+    except TypeError:
+        out_img.save()
+    print("wrote %s  %.0f KB" % (path, os.path.getsize(path) / 1024))
+
 def membrane(path, size=256, seed=9):
     """roof_membrane.jpg, 256 x 256, covers 2 m x 2 m of flat roof: a granule-surfaced cap sheet laid in
     1 m rolls, with the lap lines, a little mottling and scuffing. Made with numbers only. Near-white on

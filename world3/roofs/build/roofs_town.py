@@ -7,7 +7,7 @@
 #
 # Reads  world3/roofs/town.params.json        (made by town_params.mjs from the town generator itself)
 #        world3/roofs/town.growth.json        (made by growth_params.mjs: the houses the town grows later)
-# Writes world3/roofs/ashgrove_town_roofs.glb (+ roof_membrane.jpg with `tex`)
+# Writes world3/roofs/ashgrove_town_roofs.glb (+ roof_membrane.jpg, roof_metal_seam.jpg with `tex`)
 #
 # This file is the town half of roofs.py (part 1, the east-side row) and uses it as its toolbox: the same
 # face soup, the same per-vertex sky-light gather, the same .glb writer, the same two roof pictures.
@@ -19,7 +19,8 @@
 # cannot move. Around those planes it gets what a real roof has: an edge you can see the thickness of,
 # fascia and barge boards, boxed soffits, ridge and hip caps, gutters and downspouts, vents, flashing.
 #
-# Phone budget: about 350 to 900 triangles a roof (part 1 spent 4,500), no normals and short uv in the file.
+# Phone budget: about 150 to 450 triangles a roof (part 1 spent 4,500), no normals and short uv in the file.
+# What costs on the phone is EDGES on screen, not triangles (4x anti-aliasing; see CELL below and the README's Cost section).
 # Authoring is in each building's own frame (x along the front, z back from the front wall, y up);
 # roofs.XF moves every face to its place in the town.
 import bpy, sys, os, json, math, random, time
@@ -36,6 +37,7 @@ PARAMS = json.load(open(os.path.join(ROOT, "town.params.json"), encoding="utf8")
 _g = os.path.join(ROOT, "town.growth.json")                 # the houses the town grows later (growth_params.mjs), roofed ahead of time
 GROWTH = json.load(open(_g, encoding="utf8"))["buildings"] if os.path.exists(_g) else []
 TILE, TILE_U = R.TILE, R.TILE_U
+DORMER_TONE = 0.90   # a dormer's little roof against the big slope it stands on: a touch quieter, so from high up it reads as part of the roof
 OUT = os.path.join(ROOT, "ashgrove_town_roofs.glb")
 
 LIP = 0.03      # the roofing runs this far past the fascia / barge board
@@ -44,8 +46,14 @@ FD = 0.215      # fascia and barge boards hang this far below the roof top
 BT = 0.025      # board thickness
 SOFD = 0.19     # the boxed soffit sits this far under the wall top
 FILM = 0.03     # the wall shade floats this far off the wall
-CELL = 2.6      # metres between the roofing grid's corners (weathering and light live on the corners). Part 1 used 0.45;
-                # the town's 53 roofs are seen from far more often than from near, and a 2.6 m grid looks the same on a phone.
+CELL = 9.0      # metres between the roofing grid's corners (weathering and light live on the corners). Part 1 used 0.45.
+                # Why so coarse: the page draws with 4x anti-aliasing, and every pixel a triangle EDGE crosses is shaded
+                # once for each triangle that touches it. A 2.6 m grid cost 0.7 ms a frame from high over the town
+                # (burst.mjs; with anti-aliasing off it cost nothing). So: few, big triangles; a slope is 2 or 3 cells
+                # wide with one extra row at the eave for the damp band. The shingle picture carries the fine detail.
+# Standing seams: the town's metal roofs carry them in their picture (roof_metal_seam.jpg, one every 0.5 m), not as
+# real ribs: 60 ribs in view cost about half a millisecond a frame (edges again). roof_plane can still make real ones (seams=).
+FLAT_CELL = 4.0 # flat roofs keep a finer grid: the dirt along the parapet and the ponding at the scuppers live on it
 SUN = V((0.42, 0.72, 0.55)).normalized()            # the town's daytime sun (town/render/main.js)
 SUN_AWAY = V((-0.42, 0.0, -0.55)).normalized()      # the side of a roof it never reaches
 
@@ -56,11 +64,13 @@ def to(where, small=False):
 
 def town_roof_colour(t, kind):
     """The town's roof tints were tuned for its old near-black shingle picture. Keep the hue, set a
-    real roof value, the same range the east row uses, so the town reads as one place."""
+    real roof value, the same range the east row uses, so the town reads as one place.
+    (Shingle: the east row's roofs sit at 0.41 to 0.43 and are nearly grey. The town's darkest tint, the
+    blue slate on the Tudors and Colonials, was 0.376 and read navy next to them; now 0.42 to 0.48, hue halved.)"""
     m = max(t); hue = [c / m for c in t]; lum = sum(t) / 3
     if kind == "membrane": v, k = 0.47 + 0.22 * (lum - 0.52), 0.30
     elif kind == "metal":  v, k = 0.45 + 0.45 * (lum - 0.52), 0.85
-    else:                  v, k = 0.42 + 0.55 * (lum - 0.52), 0.65
+    else:                  v, k = 0.445 + 0.30 * (lum - 0.52), 0.50
     return [(1 + (h - 1) * k) * v for h in hue]
 
 # ----------------------------------------------------------------------------------------------
@@ -89,7 +99,7 @@ class Ctx:
         self.seed = self.rnd.random() * 40
         self.u_off = self.rnd.random()
         self.kind = B["kind"]; self.metal = self.kind == "metal"
-        self.RM = {"shingle": "roofShingle", "metal": "roofMetal", "membrane": "roofMembrane"}[self.kind]
+        self.RM = {"shingle": "roofShingle", "metal": "roofMetalSeam", "membrane": "roofMembrane"}[self.kind]
         self.TU = TILE_U if self.kind == "shingle" else TILE
         self.rc = town_roof_colour(B["roofTint"], self.kind)
         self.trim = B["trim"]
@@ -101,7 +111,7 @@ class Ctx:
         self.away = lambda n: max(0.0, V((c * n.x + s * n.z, 0.0, -s * n.x + c * n.z)).dot(SUN_AWAY))
         # The town's shader has a strong sun and a thin sky: a steep slope turned from the sun (the chapel,
         # the A-frames) went near black. Under a real sky it is plainly a roof, so those planes are lifted.
-        self.fill = lambda n: 1 + 0.55 * max(0.0, min(1.0, (0.25 - V((c * n.x + s * n.z, n.y, -s * n.x + c * n.z)).dot(SUN)) / 0.35))
+        self.fill = lambda n: 1 + 0.70 * max(0.0, min(1.0, (0.25 - V((c * n.x + s * n.z, n.y, -s * n.x + c * n.z)).dot(SUN)) / 0.35))
 
     def weather(self, n):
         """Colour multiplier for a point on the roofing: u along the eave, t = 0 at the top, 1 at the eave."""
@@ -119,7 +129,7 @@ class Ctx:
             return (m * (1 - g * 0.8), m * (1 + g * 0.5), m * (1 - g * 1.2))
         return f
 
-def roof_plane(C, e0, e1, r0, r1, cell=CELL, tone=1.0, seams=None, band=True, wfn=None, small=False):
+def roof_plane(C, e0, e1, r0, r1, cell=CELL, tone=1.0, seams=None, band=False, wfn=None, small=False):
     """One plane of roofing: eave e0 -> e1, top r0 -> r1 (r0 == r1 for a triangle). A welded grid, so the
     weathering and the light are smooth across it. Returns the plane's own frame for things that sit on it.
     small: a little roof standing on a bigger one (dormer, ventilator, spire): it throws no shade smear on the big grid."""
@@ -132,8 +142,8 @@ def roof_plane(C, e0, e1, r0, r1, cell=CELL, tone=1.0, seams=None, band=True, wf
     if n.y < 0: n = -n
     L = dv.dot(sdir); W = (e1 - e0).length
     tri = (r1 - r0).length < 1e-6
-    cols = max(2, round(W / cell))
-    if band and L > 1.2:                                     # one extra row near the eave: the damp dark band lives there
+    cols = max(1, round(W / cell))
+    if band and L > 1.2:                                     # one extra row near the eave for the damp dark band (off by default: see CELL)
         nr = max(1, round(L * 0.88 / cell))
         ts = [0.0, 0.12] + [0.12 + 0.88 * (k_ + 1) / nr for k_ in range(nr)]
     else:
@@ -183,7 +193,7 @@ def edge_face(C, a, b, drop, hint, tone=1.0):
 def cap_line(C, A, B, pl1, pl2, width=0.15, rise=0.028, tone=0.93):
     """A ridge or hip cap along A -> B where two planes meet: raised in the middle, lying down onto both
     planes. With the shingle picture turned a quarter, its courses become the lapped cap pieces."""
-    to("rf")
+    to("dt")                                                # a cap is a long strip 15 cm wide: near buildings only, like every other strip
     A, B = V(A), V(B)
     axis = (B - A).normalized(); Ln = (B - A).length
     up = (pl1["n"] + pl2["n"]).normalized()
@@ -197,11 +207,6 @@ def cap_line(C, A, B, pl1, pl2, width=0.15, rise=0.028, tone=0.93):
         wf = C.weather(pl["n"])
         cs = [tuple(c * m for c, m in zip(col, wf(p, 0.0, 0.0))) for p in q]
         face(q, C.RM, cs, uv=uv, hint=pl["n"])
-        # the little upstand at the cap's edge, so it reads as a separate piece
-        to("dt")
-        face([q[3], q[2], q[2] - pl["n"] * 0.02, q[3] - pl["n"] * 0.02], C.RM, mul(col, 0.8),
-             uv=[(0.1, 0.02), (0.3, 0.02), (0.3, 0.03), (0.1, 0.03)], hint=wdir)
-        to("rf")
 
 def eave_run(C, a0, a1, out, w0, w1, gutter=True, down=None, back=None, ext=BT, soffit=True):
     """Everything under one straight eave. a0 -> a1 is the roof's edge line at wall-top height, `out` points
@@ -214,10 +219,7 @@ def eave_run(C, a0, a1, out, w0, w1, gutter=True, down=None, back=None, ext=BT, 
     to("b")
     gr = R.grime(H - FD, H - 0.04, 0.14, C.seed)
     face([Y(f0, H - 0.04), Y(f1, H - 0.04), Y(f1, H - FD), Y(f0, H - FD)], "paint", trim, hint=out, wfn=gr)             # fascia
-    to("dt")
-    face([Y(f0, H - FD), Y(f1, H - FD), Y(f1 - out * BT, H - FD), Y(f0 - out * BT, H - FD)], "paint", mul(trim, 0.88), hint=(0, -1, 0))
-    if soffit:
-        face([Y(a0 - out * BT, H - FD), Y(a1 - out * BT, H - FD), Y(a1 - out * BT, H - SOFD), Y(a0 - out * BT, H - SOFD)], "paint", mul(trim, 0.9), hint=-out)
+    if soffit:                                              # (no faces for the board's 2.5 cm underside: thinner than a pixel, and edges cost)
         to("b")
         face([Y(a0 - out * BT, H - SOFD), Y(a1 - out * BT, H - SOFD), V((w1[0], H - SOFD, w1[1])), V((w0[0], H - SOFD, w0[1]))],
              "paint", C.soffit, hint=(0, -1, 0))
@@ -229,8 +231,6 @@ def eave_run(C, a0, a1, out, w0, w1, gutter=True, down=None, back=None, ext=BT, 
     face([Y(f0, yb), Y(f1, yb), Y(f1 + out * 0.085, yb), Y(f0 + out * 0.085, yb)], "paint", mul(g, 0.85), hint=(0, -1, 0))
     face([Y(f0 + out * 0.008, yt - 0.03), Y(f1 + out * 0.008, yt - 0.03), Y(f1 + out * 0.112, yt - 0.03), Y(f0 + out * 0.112, yt - 0.03)],
          "paint", mul(g, 0.5), hint=(0, 1, 0))                                                                               # inside the trough
-    face([Y(f0 + out * 0.118, yt), Y(f1 + out * 0.118, yt), Y(f1 + out * 0.118 - out * 0.02, yt), Y(f0 + out * 0.118 - out * 0.02, yt)],
-         "paint", mul(g, 1.03), hint=(0, 1, 0))                                                                              # the rolled front edge
     for p, dr in ((f0, -1), (f1, 1)):
         face([Y(p, yb), Y(p + out * 0.085, yb), Y(p + out * 0.118, yt), Y(p, yt)], "paint", g, hint=along * dr)
     if down is not None:
@@ -261,8 +261,8 @@ def film(C, p0, p1, outn, yt0, yt1, ybot):
     to("b")
     p0, p1, outn = V((p0[0], 0, p0[1])), V((p1[0], 0, p1[1])), V(outn)
     Ln = (p1 - p0).length
-    n = max(1, round(Ln / 2.4))
-    rows = (0.0, 0.16, 0.55, 1.5)
+    n = max(1, round(Ln / 6.0))                             # few, big triangles (see CELL): the shade is a smooth ramp anyway
+    rows = (0.0, 0.60)
     def pt(i, r):
         f_ = i / n
         base = lerp(p0, p1, f_) + outn * FILM
@@ -362,8 +362,12 @@ def dormer(C, xc, mainf):
         xe = xc + sg * (hw_ + ovd)
         e = [(xe, yeave, zr), (xe, yeave, zinv(yeave) + 0.03)]; r = [(xc, yr, zr), (xc, yr, zinv(yr) + 0.03)]
         if sg > 0: e.reverse(); r.reverse()
-        pl = roof_plane(C, e[0], e[1], r[0], r[1], cell=1.1, band=False, small=True)
+        pl = roof_plane(C, e[0], e[1], r[0], r[1], cell=CELL, band=False, small=True, tone=DORMER_TONE)
         pls.append(pl)
+        to("dt")                                                      # the valley where it runs into the main roof: a dark lead line
+        va, vb = V((xe, yeave + 0.012, zinv(yeave) + 0.03)), V((xc, yr + 0.012, zinv(yr) + 0.03))
+        vn = V((sg * 0.10, 0.0, 0.0))
+        face([va, vb, vb + vn, va + vn], "metal", [0.30, 0.31, 0.33], hint=(0, 1, -0.5))
         edge_face(C, (xe, yeave, zr), (xe, yeave, zinv(yeave)), EDGE, (sg, 0, 0))
         edge_face(C, (xe, yeave, zr), (xc, yr, zr), EDGE, (0, 0, -1))
         to("b", small=True)                                           # a barge board up the front, and the soffit behind it
@@ -381,9 +385,8 @@ def barge(C, xe, dx, xw, za, zb, top, soffit=True):
     trim = C.trim; xo = xe + dx * BT
     sp = R.speckle(0.06, 1.1, C.seed)
     face([(xo, top(za) - 0.035, za), (xo, top(zb) - 0.035, zb), (xo, top(zb) - FD, zb), (xo, top(za) - FD, za)], "paint", trim, hint=(dx, 0, 0), wfn=sp)
-    to("dt")
-    face([(xo, top(za) - FD, za), (xo, top(zb) - FD, zb), (xe, top(zb) - FD, zb), (xe, top(za) - FD, za)], "paint", mul(trim, 0.88), hint=(0, -1, 0))
     if soffit:
+        to("dt")
         face([(xe, top(za) - FD, za), (xe, top(zb) - FD, zb), (xe, top(zb) - 0.10, zb), (xe, top(za) - 0.10, za)], "paint", mul(trim, 0.9), hint=(-dx, 0, 0))
         to("b")
         face([(xe, top(za) - 0.10, za), (xe, top(zb) - 0.10, zb), (xw, top(zb) - 0.10, zb), (xw, top(za) - 0.10, za)], "paint", C.soffit, hint=(0, -1, 0))
@@ -402,7 +405,7 @@ def gable(C):
         ze = cz + sg * (hw + LIP); zf = cz + sg * hw; zw = 0.0 if sg < 0 else d
         e = [(X0r, top(ze), ze), (X1r, top(ze), ze)] if sg < 0 else [(X1r, top(ze), ze), (X0r, top(ze), ze)]
         r = [(X0r, ridgeY, cz), (X1r, ridgeY, cz)] if sg < 0 else [(X1r, ridgeY, cz), (X0r, ridgeY, cz)]
-        pl = roof_plane(C, e[0], e[1], r[0], r[1], seams=0.45 if C.metal else None)
+        pl = roof_plane(C, e[0], e[1], r[0], r[1], seams=None)
         planes.append(pl)
         edge_face(C, e[0], e[1], EDGE, (0, 0, sg))
         for xe, dx in ((X0r, -1), (X1r, 1)):
@@ -475,7 +478,7 @@ def shed(C):
     X0c, X1c, Z0c, Z1c = -over, w + over, -over, d + over
     X0r, X1r = X0c - LIP, X1c + LIP; zl, zh = Z0c - LIP, Z1c + LIP
     top = lambda z: H + (z + over) * p
-    pl = roof_plane(C, (X0r, top(zl), zl), (X1r, top(zl), zl), (X0r, top(zh), zh), (X1r, top(zh), zh), seams=0.45 if C.metal else None)
+    pl = roof_plane(C, (X0r, top(zl), zl), (X1r, top(zl), zl), (X0r, top(zh), zh), (X1r, top(zh), zh), seams=None)
     edge_face(C, (X0r, top(zl), zl), (X1r, top(zl), zl), EDGE, (0, 0, -1))
     edge_face(C, (X0r, top(zh), zh), (X1r, top(zh), zh), EDGE, (0, 0, 1))
     for xe, dx in ((X0r, -1), (X1r, 1)):
@@ -523,7 +526,7 @@ def flat(C):
             r = math.hypot(P.x - dxp, P.z - dzp)
             m *= 1 - 0.16 * max(0.0, 1 - r / 2.4)
         return (m, m, m * 1.01)
-    pl = roof_plane(C, (x0, ym, z0), (x1, ym, z0), (x0, ym, z1), (x1, ym, z1), cell=1.25, band=False, wfn=wf)
+    pl = roof_plane(C, (x0, ym, z0), (x1, ym, z0), (x0, ym, z1), (x1, ym, z1), cell=FLAT_CELL, band=False, wfn=wf)
     to("rf")                                                          # the membrane turns up the parapet: a cant strip all round
     cant = mul(C.rc, 0.74)
     ring_o = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]; cw = 0.17
@@ -601,8 +604,8 @@ def gambrel(C):
         zE, zM = cz + sg * hw, cz + sg * k; ze = zE + sg * LIP
         yl = H - LIP * s_lo
         xa, xb = (bx - GL, ex + GL) if sg < 0 else (ex + GL, bx - GL)
-        lo = roof_plane(C, (xa, yl, ze), (xb, yl, ze), (xa, y1, zM), (xb, y1, zM), seams=0.6)
-        hi = roof_plane(C, (xa, y1, zM), (xb, y1, zM), (xa, y2, cz), (xb, y2, cz), seams=0.6, band=False)
+        lo = roof_plane(C, (xa, yl, ze), (xb, yl, ze), (xa, y1, zM), (xb, y1, zM), seams=None)
+        hi = roof_plane(C, (xa, y1, zM), (xb, y1, zM), (xa, y2, cz), (xb, y2, cz), seams=None, band=False)
         planes[sg] = (lo, hi)
         edge_face(C, (xa, yl, ze), (xb, yl, ze), EDGE, (0, 0, sg))
         for xe, dx in ((bx - GL, -1), (ex + GL, 1)):
@@ -640,7 +643,7 @@ def gambrel(C):
     apex = (vx, yv + 0.62, cz)
     cs = [(vx - ov, yv - 0.04, cz - ov), (vx + ov, yv - 0.04, cz - ov), (vx + ov, yv - 0.04, cz + ov), (vx - ov, yv - 0.04, cz + ov)]
     for i in range(4):
-        roof_plane(C, cs[i], cs[(i + 1) % 4], apex, apex, cell=2.0, band=False, tone=0.96, small=True)
+        roof_plane(C, cs[i], cs[(i + 1) % 4], apex, apex, band=False, tone=0.96, small=True)
     to("b", small=True)
     face([cs[0], cs[1], cs[2], cs[3]], "paint", C.soffit, hint=(0, -1, 0))
     sof = H - SOFD
@@ -672,7 +675,7 @@ def porch_roof(C, main):
         z_end = lo_ + 0.02; meets = True
     zl = Z0p - LIP
     pl = roof_plane(C, (Xa - LIP, yp(zl), zl), (Xb + LIP, yp(zl), zl), (Xa - LIP, yp(z_end), z_end), (Xb + LIP, yp(z_end), z_end),
-                    seams=0.45 if C.metal else None, tone=0.97, small=meets)
+                    seams=None, tone=0.97, small=meets)
     edge_face(C, (Xa - LIP, yp(zl), zl), (Xb + LIP, yp(zl), zl), EDGE, (0, 0, -1))
     for xe, dx in ((Xa - LIP, -1), (Xb + LIP, 1)):
         edge_face(C, (xe, yp(zl), zl), (xe, yp(z_end), z_end), EDGE, (dx, 0, 0))
@@ -687,13 +690,26 @@ def porch_roof(C, main):
         face([(Xa, yp(0) - 0.01, -0.014), (Xb, yp(0) - 0.01, -0.014), (Xb, yp(0) + 0.09, -0.014), (Xa, yp(0) + 0.09, -0.014)], "metal", [0.33, 0.34, 0.36], hint=(0, 0, -1))
     return pl
 
+def bay_roof(C):
+    """The little hip roof on the Victorians' bay window, under the porch (the coded one used the old near-black picture)."""
+    B = C.B; bx = B["w"] * 0.62; y = B["floorY"] + 2.32
+    X0, X1, Z0, Z1 = bx - 0.22, bx + 2.52, -1.12, 0.27
+    dd = Z1 - Z0; yr = y + dd / 2 * 0.55; cz = (Z0 + Z1) / 2; inset = dd / 2
+    Ra, Rb = (X0 + inset, yr, cz), (X1 - inset, yr, cz)
+    kw = dict(band=False, tone=0.92, small=True)
+    roof_plane(C, (X0, y, Z0), (X1, y, Z0), Ra, Rb, **kw)
+    roof_plane(C, (X0, y, Z1), (X0, y, Z0), Ra, Ra, **kw)
+    roof_plane(C, (X1, y, Z0), (X1, y, Z1), Rb, Rb, **kw)
+    to("b", small=True)
+    face([(X0, y - 0.02, Z0), (X1, y - 0.02, Z0), (X1, y - 0.02, 0.0), (X0, y - 0.02, 0.0)], "paint", C.soffit, hint=(0, -1, 0))
+
 def hood(C):
     """The little canopy over a front door."""
     B = C.B; hx, hy = B["hood"]["x"], B["hood"]["y"]
     q = 0.30; Z0h = -1.15
     yp = lambda z: hy + (z - Z0h) * q
     xa, xb = hx - 1.15, hx + 1.15; zl = Z0h - 0.02
-    roof_plane(C, (xa, yp(zl), zl), (xb, yp(zl), zl), (xa, yp(0.05), 0.05), (xb, yp(0.05), 0.05), cell=1.3, band=False, tone=0.97)
+    roof_plane(C, (xa, yp(zl), zl), (xb, yp(zl), zl), (xa, yp(0.05), 0.05), (xb, yp(0.05), 0.05), band=False, tone=0.97)
     edge_face(C, (xa, yp(zl), zl), (xb, yp(zl), zl), 0.05, (0, 0, -1))
     for xe, dx in ((xa, -1), (xb, 1)):
         edge_face(C, (xe, yp(zl), zl), (xe, yp(0.0), 0.0), 0.05, (dx, 0, 0))
@@ -718,7 +734,7 @@ def portico(C, main):
         xe_ = xe + dx * LIP; ye_ = py - LIP * 1.5 / (xm - xl)
         e = [(xe_, ye_, zf), (xe_, ye_, zb_e)] if dx > 0 else [(xe_, ye_, zb_e), (xe_, ye_, zf)]
         r = [(xm, yr, zf), (xm, yr, zb_r)] if dx > 0 else [(xm, yr, zb_r), (xm, yr, zf)]
-        pl = roof_plane(C, e[0], e[1], r[0], r[1], cell=1.2, band=False)
+        pl = roof_plane(C, e[0], e[1], r[0], r[1], band=False)
         planes.append(pl)
         edge_face(C, e[0], e[1], EDGE, (dx, 0, 0))
         edge_face(C, (xe_, ye_, zf), (xm, yr, zf), 0.05, (0, 0, -1))
@@ -737,7 +753,7 @@ def spire(C):
     sy, sx, sz, Rr = y + 2.45, w / 2 - 0.1, 1.2, 0.78
     apex = (sx, sy + 3.4, sz)
     cs = [(sx + math.cos(i * math.pi / 2) * (Rr + 0.03), sy - 0.03, sz + math.sin(i * math.pi / 2) * (Rr + 0.03)) for i in range(4)]
-    pls = [roof_plane(C, cs[i], cs[(i + 1) % 4], apex, apex, cell=0.9, band=False, tone=0.88, small=True) for i in range(4)]
+    pls = [roof_plane(C, cs[i], cs[(i + 1) % 4], apex, apex, band=False, tone=0.88, small=True) for i in range(4)]
     for i in range(4):
         cap_line(C, cs[(i + 1) % 4], apex, pls[i], pls[(i + 1) % 4], width=0.07, rise=0.015, tone=0.80)
 
@@ -749,7 +765,7 @@ def aframe_skirts(C):
         z = cz + sg * (d / 2 + 0.5)
         e = [(-0.5, -0.05, z), (w + 0.5, -0.05, z)] if sg < 0 else [(w + 0.5, -0.05, z), (-0.5, -0.05, z)]
         r = [(-0.5, h, cz), (w + 0.5, h, cz)] if sg < 0 else [(w + 0.5, h, cz), (-0.5, h, cz)]
-        roof_plane(C, e[0], e[1], r[0], r[1], cell=2.3, tone=0.97)
+        roof_plane(C, e[0], e[1], r[0], r[1], tone=0.97)
         for xe, dx in ((-0.5, -1), (w + 0.5, 1)):
             edge_face(C, (xe, -0.05, z), (xe, h, cz), 0.06, (dx, 0, 0))
 
@@ -763,6 +779,7 @@ def build(B):
     main = dict(gable=gable, hip=hip, shed=shed, flat=flat, gambrel=gambrel)[B["roof"]](C)
     if B.get("porch"): porch_roof(C, main)
     if B.get("hood"): hood(C)
+    if B.get("bay"): bay_roof(C)
     if B.get("portico"): portico(C, main)
     if B.get("steeple"): spire(C)
     if B.get("aframe"): aframe_skirts(C)
@@ -776,7 +793,7 @@ def build(B):
 
 MATS = {
     "roofShingle": dict(texture="roof_shingle.jpg", tile=TILE, rough=0.62, metal=0.0),
-    "roofMetal": dict(texture="roof_metal.jpg", tile=TILE, rough=0.36, metal=0.30),
+    "roofMetalSeam": dict(texture="roof_metal_seam.jpg", tile=TILE, rough=0.36, metal=0.30),
     "roofMembrane": dict(texture="roof_membrane.jpg", tile=TILE, rough=0.85, metal=0.0),
     "paint": dict(town="paint"), "metal": dict(town="metal"), "glass": dict(town="glass"), "siding": dict(town="siding"),
     "wallShade": dict(town="shadowBlob", shade=True),     # goes into the town's own contact-shadow material: no new draw call
@@ -787,6 +804,7 @@ def main():
     if "tex" in sys.argv:
         import roof_tex
         roof_tex.membrane(os.path.join(ROOT, "roof_membrane.jpg"))
+        roof_tex.metal_seam(os.path.join(ROOT, "roof_metal_seam.jpg"))
     R.GROUND[0] = (-150, -150, 450, 350)
     R.DIRS_SMALL[0] = R.hemi_dirs(40)
     infos = [build(B) for B in PARAMS["buildings"] + GROWTH]
