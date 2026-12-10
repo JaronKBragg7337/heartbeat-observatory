@@ -134,12 +134,14 @@ function rampTexture(floor) {
   return tex;
 }
 function matFor(m) {
-  if (mats[m.name]) return mats[m.name];
-  const x = m.extras || {};
-  if (x.town) return (mats[m.name] = T.Mats[x.town] || T.Mats.paint);
-  if (x.decal) return (mats[m.name] = { tex: rampTexture(x.floor || 0.4), name: "ash_" + m.name, world: 1, rough: 1, metal: 0, decal: true });
+  // 12/9: key on the name AND the material's own settings. Both roof files have a "wallShade" (the town's is a
+  // shadow blob, the east row's a ramp decal); keyed by name alone, the town's won and the east row lost its shade.
+  const x = m.extras || {}, key = m.name + "|" + JSON.stringify(x);
+  if (mats[key]) return mats[key];
+  if (x.town) return (mats[key] = T.Mats[x.town] || T.Mats.paint);
+  if (x.decal) return (mats[key] = { tex: rampTexture(x.floor || 0.4), name: "ash_" + m.name, world: 1, rough: 1, metal: 0, decal: true });
   const img = images[x.texture] || { width: 1024 };       // (no picture only when the building inspector runs this file without a browser)
-  return (mats[m.name] = { tex: upload(img), name: "ash_" + m.name, world: x.tile || 2, rough: x.rough, metal: x.metal || 0, px: img.width, density: img.width / (x.tile || 2) });
+  return (mats[key] = { tex: upload(img), name: "ash_" + m.name, world: x.tile || 2, rough: x.rough, metal: x.metal || 0, px: img.width, density: img.width / (x.tile || 2) });
 }
 
 /* ------------------------------------------------------------------ load - */
