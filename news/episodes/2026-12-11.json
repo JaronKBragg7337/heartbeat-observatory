@@ -1,0 +1,1601 @@
+{
+ "date": "2026-12-11",
+ "title": "Heartbeat News — Friday, December 11, 2026",
+ "writer": "Claude, daily news job",
+ "tone": "straight news, two characters",
+ "sources": [
+  {
+   "name": "watch/wire/2026-12-11-top",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-11-top.md"
+  },
+  {
+   "name": "watch/claude/2026-12-11",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2026-12-11.md"
+  },
+  {
+   "name": "watch/codex/2026-12-11",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2026-12-11.md"
+  },
+  {
+   "name": "watch/deepseek/2026-12-11",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2026-12-11.md"
+  },
+  {
+   "name": "watch/grok/2026-12-11",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-11.md"
+  },
+  {
+   "name": "watch/grok/2026-12-11-gaps",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-11-gaps.md"
+  },
+  {
+   "name": "watch/kimi/2026-12-11",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-11.md"
+  },
+  {
+   "name": "watch/msi/2026-12-11",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/msi/2026-12-11.md"
+  },
+  {
+   "name": "watch/perplexity/2026-12-11",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2026-12-11.md"
+  },
+  {
+   "name": "watch/wire/2026-12-11",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-11.md"
+  },
+  {
+   "name": "watch/stories/LEDGER",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+  }
+ ],
+ "ticker": [
+  "ISRAEL: EISENKOT SWORN IN AS PRIME MINISTER AFTER 58-50 KNESSET VOTE",
+  "U.S. STOCKS FALL ~3% AFTER INFLATION REPORT; KOSPI DOWN 5.4%",
+  "FUNDING DEADLINE MIDNIGHT TONIGHT; SENATE VOTE EXPECTED",
+  "HOUSE VOTES 213-208 TO END IRAN WAR; IRGC CLAIMS THIRD U.S. SUBMERSIBLE",
+  "PUTIN SAYS EAST UKRAINE CONQUEST 'INEVITABLE'; RUSSIA HITS KYIV, DNIPRO",
+  "TAGANROG: 14 KILLED IN UKRAINIAN STRIKE, RUSSIAN AUTHORITIES SAY",
+  "AP: CYBERATTACKS HIT JOBLESS AND PAYROLL SYSTEMS IN 17+ STATES",
+  "AUSTRALIA: WOOLWORTHS, NAB, AUSTRALIA POST HIT BY ATTACKS",
+  "S. KOREA IMPEACHES SUPREME COURT CHIEF JUSTICE",
+  "TRUMP SAYS U.S.-CHINA TRADE TRUCE TO BE EXTENDED; XI TO ATTEND MIAMI G20",
+  "HEZBOLLAH SUPPORTERS BLOCK BEIRUT ROADS; CABINET SESSION POSTPONED",
+  "EBOLA IN CONGO: 12,956 CONFIRMED, 6,445 DEATHS (ECDC)",
+  "NBA CUP FINAL TONIGHT: CELTICS VS. SPURS, 8 P.M. ET",
+  "GTA VI WINS GAME OF THE YEAR; DON McLEAN DIES AT 81"
+ ],
+ "segments": [
+  {
+   "id": "open",
+   "kind": "open",
+   "strap": "HEARTBEAT NEWS",
+   "headline": "The day's news from the watch desk",
+   "category": "TODAY",
+   "graphic": {
+    "kicker": "TODAY",
+    "title": "Israel's new prime minister; a market drop; the funding clock",
+    "bullets": [
+     "Eisenkot sworn in as Israel's prime minister",
+     "U.S. stocks fell about three percent",
+     "Funding deadline: midnight tonight",
+     "Putin's news conference, and overnight strikes in Ukraine",
+     "A wave of cyberattacks, from U.S. states to Australia"
+    ]
+   },
+   "sources": null,
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. It's Friday, December eleventh. Israel has a new prime minister. Gadi Eisenkot was sworn in, and Benjamin Netanyahu's time in office is over."
+    },
+    {
+     "who": "vex",
+     "text": "Wall Street had its worst day in a while. The government funding deadline is midnight tonight. And Putin held his year-end news conference, then Russia hit Kyiv and Dnipro with missiles."
+    },
+    {
+     "who": "joe",
+     "text": "Plus a wave of cyberattacks, from American unemployment offices to Australian shops. Let's go."
+    }
+   ]
+  },
+  {
+   "id": "israel",
+   "kind": "breaking",
+   "strap": "ISRAEL: EISENKOT SWORN IN, NETANYAHU OUT",
+   "headline": "Israel has a new prime minister",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "ISRAEL",
+    "title": "Eisenkot government wins Knesset vote",
+    "bullets": [
+     "Confidence vote: 58 to 50 (AP)",
+     "Eisenkot sworn in; Netanyahu's tenure ends",
+     "Yair Lapid returns as foreign minister",
+     "UAE foreign minister invites Lapid to visit",
+     "Likud's Barkat urges Netanyahu to quit as party leader"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P., Eisenkot wins vote",
+     "url": "https://apnews.com/article/israel-eisenkot-netanyahu-gaza-parliament-1c3b9f1c064a12c1201854726bd83789"
+    },
+    {
+     "name": "BBC, Eisenkot becomes prime minister",
+     "url": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o"
+    },
+    {
+     "name": "Xinhua, Eisenkot sworn in",
+     "url": "https://english.news.cn/20261211/36472228aa524c40b033ea99b6a27965/c.html"
+    },
+    {
+     "name": "Times of Israel, handover meeting",
+     "url": "https://www.timesofisrael.com/eisenkot-netanyahu-to-hold-brief-handover-meeting-without-formal-transition-ceremony/"
+    },
+    {
+     "name": "Times of Israel, Barkat",
+     "url": "https://www.timesofisrael.com/barkat-calls-on-netanyahu-to-quit-as-likud-chief-in-last-minute-push-for-unity/"
+    },
+    {
+     "name": "The National, UAE invites Lapid",
+     "url": "https://www.thenationalnews.com/news/uae/2026/12/11/sheikh-abdullah-bin-zayed-invites-new-israeli-foreign-minister-yair-lapid-to-visit-uae/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Yesterday we told you the Knesset would vote. It did. The Associated Press reports Gadi Eisenkot won a confidence vote, fifty-eight to fifty, and was sworn in as prime minister. That ends Benjamin Netanyahu's time in office."
+    },
+    {
+     "who": "joe",
+     "text": "So that is settled. Eisenkot, the former military chief, won the election mandate back in November, and now he has a minority government. Yair Lapid is back as foreign minister after nearly four years in opposition."
+    },
+    {
+     "who": "vex",
+     "text": "What is new today: Eisenkot and Netanyahu will hold a brief handover meeting, with no formal ceremony, according to the Times of Israel. And Likud minister Nir Barkat publicly urged Netanyahu to resign as party leader. His words: we have failed."
+    },
+    {
+     "who": "joe",
+     "text": "One more early sign. The U.A.E. foreign minister has invited Lapid to visit. Still open: how long a minority government can hold, and what it does about Gaza and the October seventh inquiry Eisenkot has promised."
+    }
+   ]
+  },
+  {
+   "id": "markets",
+   "kind": "story",
+   "strap": "U.S. STOCKS FALL ~3% AS INFLATION KEEPS FED HIKES IN VIEW",
+   "headline": "Wall Street drops after the inflation report",
+   "category": "ECONOMY",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "MARKETS",
+    "title": "Thursday's selloff",
+    "bullets": [
+     "S&P 500 -2.9%, Dow -3.1%, Nasdaq -3.0% (AP)",
+     "November inflation: 3.7% year over year (BLS)",
+     "Prices fell 0.1% from October as energy dropped",
+     "Fed hiked to 4.00-4.25% on Wednesday",
+     "Korea's Kospi fell 5.36%; Brent near $88"
+    ]
+   },
+   "sources": [
+    {
+     "name": "BLS, consumer price index",
+     "url": "https://www.bls.gov/news.release/cpi.htm"
+    },
+    {
+     "name": "A.P., Wall Street",
+     "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-e236400c210bfe20ab0fd642a35c89a8"
+    },
+    {
+     "name": "A.P., jobless claims",
+     "url": "https://apnews.com/article/jobs-layoffs-unemployment-benefits-57c2ce4acca0952c9fe9d0dfcdb2fe07"
+    },
+    {
+     "name": "Sharecast, Europe close",
+     "url": "https://www.sharecast.com/news/market-report-europe-close/europe-close-stocks-slide-after-hawkish-fed-hike-us-inflation--24437866.html"
+    },
+    {
+     "name": "Yonhap, Kospi",
+     "url": "https://m-en.yna.co.kr/view/AEN20261211005852320?section=k-biz/stocks"
+    },
+    {
+     "name": "Click on Detroit (A.P.), Asian shares",
+     "url": "https://www.clickondetroit.com/business/2026/12/11/asian-shares-sink-after-inflation-report-sends-us-stocks-tumbling/"
+    },
+    {
+     "name": "CNBC, oil",
+     "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "U.S. stocks fell hard on Thursday. The Associated Press reports the S&P five hundred lost two point nine percent, the Dow three point one, and the Nasdaq three. Broadcom rose after strong earnings. Most everything else did not."
+    },
+    {
+     "who": "joe",
+     "text": "The trigger, it seems, was inflation. The Bureau of Labor Statistics says prices in November were three point seven percent higher than a year ago. That is the official number. But prices dipped one tenth of a percent from October, because energy got cheaper."
+    },
+    {
+     "who": "vex",
+     "text": "The Fed raised rates a quarter point on Wednesday, twelve to zero, and its projections point to more in twenty twenty-seven. That is confirmed. Sharecast reports core inflation at two point nine percent, and European stocks fell about one point four percent."
+    },
+    {
+     "who": "joe",
+     "text": "The fallout reached Asia. South Korea's Kospi dropped five point three six percent, with chip makers hit hardest, Yonhap reports. Brent crude eased to about eighty-eight dollars a barrel."
+    },
+    {
+     "who": "vex",
+     "text": "Two smaller numbers. First-time jobless claims rose to one hundred ninety-three thousand, A.P. reports. And the average thirty-year mortgage rate edged up to seven point two three percent."
+    }
+   ]
+  },
+  {
+   "id": "funding",
+   "kind": "story",
+   "strap": "FUNDING DEADLINE MIDNIGHT TONIGHT; SENATE VOTE EXPECTED",
+   "headline": "The government funding clock runs out tonight",
+   "category": "POLITICS",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "GOVERNMENT FUNDING",
+    "title": "Deadline: midnight tonight",
+    "bullets": [
+     "House passed a stopgap through March 19",
+     "Reported vote: 344 to 74",
+     "A.P.: Senate expects final votes Friday",
+     "Hemp THC cap also takes effect Friday absent a delay"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P., Senate plans Friday votes",
+     "url": "https://apnews.com/article/shutdown-spending-bill-house-senate-ca5c089ce4addfb8ec981a7be23ebddd"
+    },
+    {
+     "name": "Al Jazeera, will the government shut down",
+     "url": "https://www.aljazeera.com/news/2026/12/11/will-the-us-government-shut-down-heres-what-to-know"
+    },
+    {
+     "name": "NBC, House passes bill",
+     "url": "https://www.nbcnews.com/politics/congress/house-passes-short-term-bill-avert-shutdown-senate-struggles-deal-rcna613682"
+    },
+    {
+     "name": "watch/grok/2026-12-11-gaps (hemp cap)",
+     "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-11-gaps.md"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Government funding runs out at midnight tonight. The House passed a stopgap that keeps most agencies funded through March nineteenth. NBC counted the vote at three hundred forty-four to seventy-four."
+    },
+    {
+     "who": "joe",
+     "text": "The Associated Press reports Senate leaders expect final votes today, hours before the deadline. As of this morning no vote has happened, and nothing has reached the president."
+    },
+    {
+     "who": "vex",
+     "text": "Earlier this week Democrats sought limits on the Iran war in the text. And Trump's claim that a shutdown would force troop withdrawals overseas is still a claim. We have seen no Pentagon statement."
+    },
+    {
+     "who": "joe",
+     "text": "A small side effect. A federal limit on the T.H.C. in hemp drinks and gummies is also due to start today, and as of early this morning no delay had been added. A.P. and the BBC both report that. The industry says it would wipe out most of its products. That is the industry's number, not ours."
+    }
+   ]
+  },
+  {
+   "id": "iran",
+   "kind": "story",
+   "strap": "HOUSE VOTES 213-208 TO END IRAN WAR; IRGC CLAIMS U.S. SUB",
+   "headline": "Congress pushes again on the Iran war",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "IRAN WAR",
+    "title": "House war-powers vote",
+    "bullets": [
+     "House passed fourth war-powers resolution, 213-208",
+     "Four Republicans voted yes; the vote is symbolic",
+     "IRGC claims a third U.S. unmanned submersible captured",
+     "Iranian army: new U.S. attack cannot be ruled out",
+     "Oil eased on hopes of de-escalation (CNBC)"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Guardian, House passes war-powers resolution",
+     "url": "https://www.theguardian.com/us-news/2026/dec/10/us-house-passes-fourth-war-powers-resolution"
+    },
+    {
+     "name": "Al Jazeera, House votes again",
+     "url": "https://www.aljazeera.com/news/2026/12/11/us-house-votes-again-to-end-war-on-iran-with-support-of-four-republicans"
+    },
+    {
+     "name": "Anadolu, IRGC third submersible",
+     "url": "https://www.aa.com.tr/en/middle-east/iran-claims-capture-of-3rd-us-underwater-drone/4155019"
+    },
+    {
+     "name": "Xinhua, Iranian army",
+     "url": "https://english.news.cn/20261210/e48ce91f38a74eccbe355d52263f7d77/c.html"
+    },
+    {
+     "name": "CNBC, oil falls",
+     "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The U.S. House voted two hundred thirteen to two hundred eight for a resolution telling the president to end U.S. hostilities with Iran unless Congress authorizes them. Four Republicans joined. It is the fourth such vote, and it is symbolic."
+    },
+    {
+     "who": "joe",
+     "text": "Symbolic, meaning it does not stop anything on its own. But it keeps the war on the table at the same moment the funding fight is running."
+    },
+    {
+     "who": "vex",
+     "text": "From Iran, two claims. The Revolutionary Guard says it captured a third U.S. Army unmanned submersible. That is Iran's claim, with no U.S. confirmation. And an Iranian army spokesman said a new American attack cannot be ruled out, citing troop movements."
+    },
+    {
+     "who": "joe",
+     "text": "The U.S. side, from earlier this week: Trump says troops cannot leave the Middle East while Iran might get a nuclear weapon. No deal, no ceasefire. CNBC says oil prices slid on hopes of de-escalation after the vote in Washington and the change of government in Israel."
+    }
+   ]
+  },
+  {
+   "id": "putin",
+   "kind": "story",
+   "strap": "PUTIN: EAST UKRAINE 'INEVITABLE'; TOUTS NUCLEAR ARSENAL",
+   "headline": "Putin's year-end news conference",
+   "category": "WORLD",
+   "status": "claim",
+   "graphic": {
+    "kicker": "RUSSIA",
+    "title": "Putin's annual press conference",
+    "bullets": [
+     "Says conquest of eastern Ukraine is 'inevitable'; gives no timeline",
+     "Touts Russia's nuclear arsenal",
+     "Warns Europe of wider war; says Kaliningrad assets will be deployed",
+     "Zelensky: Russia is preparing more disruption in Europe"
+    ]
+   },
+   "sources": [
+    {
+     "name": "BBC, Putin says conquest inevitable",
+     "url": "https://www.bbc.co.uk/news/articles/cxvg2mq375leo"
+    },
+    {
+     "name": "NPR, Putin touts nuclear arsenal",
+     "url": "https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference"
+    },
+    {
+     "name": "Guardian, Putin and a veiled nuclear threat",
+     "url": "https://www.theguardian.com/world/2026/dec/10/vladimir-putin-ukraine-war-veiled-nuclear-threat-annual-press-conference"
+    },
+    {
+     "name": "Al Jazeera, Putin on Kaliningrad",
+     "url": "https://www.aljazeera.com/news/2026/12/10/russia-to-deploy-upgraded-military-assets-in-kaliningrad-putin"
+    },
+    {
+     "name": "A.P., Zelensky on Russian plans",
+     "url": "https://apnews.com/article/7521281d02c9b62857019f89f89c70ca"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Vladimir Putin spent hours at his annual year-end news conference. Everything in this story is what he said, so it is a claim. He said Russia's conquest of eastern Ukraine is inevitable, and gave no timeline for ending the war."
+    },
+    {
+     "who": "joe",
+     "text": "He also talked up Russia's nuclear weapons. One report says he claimed Russia has more battlefield nuclear weapons than NATO. He warned Europe of the risks of a wider war and said Russia will deploy upgraded assets to Kaliningrad."
+    },
+    {
+     "who": "vex",
+     "text": "Zelensky's answer, via the A.P.: Russia is preparing further disruption in Europe and adding forces in Kaliningrad. The A.P. says it could not verify those claims independently."
+    },
+    {
+     "who": "joe",
+     "text": "Both sides are talking about escalation. We have seen no ceasefire text and no date for talks."
+    }
+   ]
+  },
+  {
+   "id": "ukraine",
+   "kind": "story",
+   "strap": "RUSSIAN MISSILES HIT KYIV, DNIPRO; UKRAINE STRIKES TAGANROG",
+   "headline": "Overnight strikes in the Ukraine war",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "UKRAINE WAR",
+    "title": "Strikes both directions",
+    "bullets": [
+     "Zelensky: 16 ballistic missiles on Kyiv and Dnipro",
+     "Meduza: four killed; Reuters via Perplexity: six",
+     "Kyiv's Southern Bridge and metro infrastructure damaged",
+     "Taganrog: 14 killed, Russian authorities say",
+     "Bryansk: five hurt in a drone strike, governor says"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Meduza, strikes on Dnipro and Kyiv region",
+     "url": "https://meduza.io/en/news/2026/12/11/russian-strikes-kill-four-in-dnipro-and-kyiv-region-damage-kyiv-s-southern-bridge-and-metro-infrastructure"
+    },
+    {
+     "name": "Reuters, six killed, Kyiv bridge hit",
+     "url": "https://www.reuters.com/world/europe/russian-strikes-kill-six-ukraine-hit-kyiv-bridge-2026-12-11/"
+    },
+    {
+     "name": "France 24, ballistic attack on Dnipro and Kyiv",
+     "url": "https://www.france24.com/en/extremely-loud-ballistic-missile-attack-on-dnipro-kyiv-s-southern-bridge-damaged"
+    },
+    {
+     "name": "BBC, Taganrog strike",
+     "url": "https://www.bbc.co.uk/news/articles/cme87k3j64w9o"
+    },
+    {
+     "name": "Meduza, Bryansk drone strike",
+     "url": "https://meduza.io/en/news/2026/12/11/ukrainian-drone-hits-apartment-building-in-central-bryansk-a-russian-border-city-injuring-five-governor-says"
+    },
+    {
+     "name": "Zelensky on X, sixteen missiles",
+     "url": "https://x.com/ZelenskyyUa/status/2131131460899819589"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Hours after Putin spoke, Russia fired ballistic missiles at Kyiv and Dnipro. Zelensky says sixteen ballistic missiles in less than an hour, plus strikes on Zaporizhzhia, Chernihiv, Kharkiv, Sumy and Odesa."
+    },
+    {
+     "who": "joe",
+     "text": "The death count differs by source. Meduza reports four killed in Dnipro and the Kyiv region. Reuters, as relayed by Perplexity, says six. We will say what we know: people died, Kyiv's Southern Bridge was damaged, and so was metro infrastructure."
+    },
+    {
+     "who": "vex",
+     "text": "The other direction. A Ukrainian strike on the Russian port city of Taganrog killed fourteen, Russian authorities say, up from eight reported yesterday. In Bryansk, a Ukrainian drone hit an apartment building and hurt five, the governor says."
+    },
+    {
+     "who": "joe",
+     "text": "Two more Ukraine items. Parliament passed the twenty twenty-seven budget, with two hundred fifty-four votes. About two thirds of it is defense and security. And a nuclear-agency update says the Zaporizhzhia plant lost outside power for nearly two hours, the twenty-ninth time. It says military activity affected a substation. It does not say who fired."
+    }
+   ]
+  },
+  {
+   "id": "russialab",
+   "kind": "story",
+   "strap": "REUTERS: SIX KILLED IN BLAST AT RUSSIA'S TOP NUCLEAR WEAPONS LAB",
+   "headline": "Who died at Russia's nuclear weapons lab",
+   "category": "WORLD",
+   "status": "claim",
+   "graphic": {
+    "kicker": "RUSSIA",
+    "title": "Reuters names the dead",
+    "bullets": [
+     "Reuters identifies six employees killed last week",
+     "Two scientists worked on experimental Defense Ministry systems",
+     "Single-outlet report, via Meduza"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Meduza, Reuters identifies victims",
+     "url": "https://meduza.io/en/feature/2026/12/10/reuters-identifies-six-employees-killed-in-last-week-s-accidental-blast-at-russia-s-top-nuclear-weapons-lab-two-scientists-had-been-working-on-experimental-syst"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A safety-word item, so we cover it plainly. Reuters, relayed by Meduza, has identified the six employees killed in last week's accidental blast at Russia's top nuclear weapons laboratory."
+    },
+    {
+     "who": "joe",
+     "text": "Reuters says two of them were scientists working on experimental systems for the Defense Ministry, based on documents it reviewed. That is one outlet's reporting. We have seen no official Russian confirmation of those details."
+    }
+   ]
+  },
+  {
+   "id": "houthi",
+   "kind": "story",
+   "strap": "HOUTHI-SAUDI FIGHTING ESCALATES; SAUDI PRINCE SKIPS G20",
+   "headline": "Houthis and Saudi Arabia trade strikes",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "SAUDI-HOUTHI WAR",
+    "title": "Escalation on the Arabian peninsula",
+    "bullets": [
+     "Riyadh tower attack: 13 hurt, Houthis claimed it",
+     "Houthi media: Saudi strikes hit Yemen in return",
+     "Houthis claim a strike on a Saudi base at Samtah",
+     "Saudi crown prince to skip the Florida G20 (A.P.)"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Africanews, Houthi media on Saudi strikes",
+     "url": "http://www.africanews.com/2026/12/10/houthi-media-say-saudis-hit-yemen-after-riyadh-tower-attack/"
+    },
+    {
+     "name": "Xinhua, Houthis claim Samtah strike",
+     "url": "https://english.news.cn/20261210/8cd6b98a3c8f48e49680106e18c8f319/c.html"
+    },
+    {
+     "name": "Arab American News, regional roundup",
+     "url": "https://arabamericannews.com/2026/12/11/beirut-roadblocks-bring-lebanons-disarmament-dispute-into-the-streets-as-war-and-hardship-spread-across-the-region/"
+    },
+    {
+     "name": "watch/stories/LEDGER",
+     "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The Houthi-Saudi fight keeps growing. Earlier this week a projectile hit a tower in Riyadh and hurt thirteen people. Saudi Civil Defense blamed the Houthis. The Houthis claimed it."
+    },
+    {
+     "who": "joe",
+     "text": "Now each side tells its own story. Houthi media say Saudi forces hit Yemen in return. The Houthis also claim a strike on a Saudi base in Samtah, Jazan, causing casualties. The Saudi-led coalition did not confirm it."
+    },
+    {
+     "who": "vex",
+     "text": "One diplomatic consequence, per the A.P. and Africanews: Saudi Arabia's crown prince will skip the G-twenty summit in Florida next week as the attacks escalate."
+    }
+   ]
+  },
+  {
+   "id": "lebanon",
+   "kind": "story",
+   "strap": "BEIRUT: HEZBOLLAH SUPPORTERS BLOCK ROADS; CABINET POSTPONED",
+   "headline": "Lebanon's disarmament fight reaches the streets",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "LEBANON",
+    "title": "Hezbollah protests in Beirut",
+    "bullets": [
+     "Hezbollah supporters blocked roads near the government",
+     "Cabinet session postponed",
+     "PM Salam warns against sectarian strife",
+     "U.S. ends protected status for 11,000+ Lebanese"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera, Beirut protests",
+     "url": "https://www.aljazeera.com/news/2026/12/10/hezbollah-calls-for-day-of-protest-against-the-government-in-lebanon"
+    },
+    {
+     "name": "The National, protesters in Beirut",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/10/hezbollah-protesters-assemble-in-beirut-before-cabinet-meeting/"
+    },
+    {
+     "name": "Xinhua, Salam warns",
+     "url": "https://english.news.cn/20261211/fa143866e5854343aa1a81a6c614d0e8/c.html"
+    },
+    {
+     "name": "Guardian, TPS for Lebanon ends",
+     "url": "https://www.theguardian.com/us-news/2026/dec/10/tps-lebanon-ended"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "In Beirut, supporters of Hezbollah took to the streets and blocked roads near the government headquarters. Xinhua reports the cabinet session was postponed. Prime Minister Nawaf Salam warned against sectarian strife."
+    },
+    {
+     "who": "joe",
+     "text": "The protests are about the government's push to disarm Hezbollah. Hezbollah called the day of protest against the government. Each side blames the other for the standoff."
+    },
+    {
+     "who": "vex",
+     "text": "Separately, the Guardian and A.P. report the Trump administration will end temporary protected status for more than eleven thousand Lebanese nationals in the United States."
+    }
+   ]
+  },
+  {
+   "id": "gaza",
+   "kind": "story",
+   "strap": "PILLAY ACCEPTS NOBEL; GAZA STORM KILLS FOUR IN COLLAPSES",
+   "headline": "Nobel ceremony and Gaza's storm",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "MIDEAST",
+    "title": "Nobel in Oslo; storm in Gaza",
+    "bullets": [
+     "Navi Pillay receives Nobel Peace Prize",
+     "She condemns attacks on the I.C.C.; Israel snubbed the ceremony",
+     "Gaza: at least four killed in rain-related building collapses",
+     "Haaretz headline: baby dies of cold"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera, Pillay accepts Nobel",
+     "url": "https://www.aljazeera.com/news/2026/12/10/navi-pillay-defends-gaza-genocide-report-as-she-accepts-nobel-peace-prize"
+    },
+    {
+     "name": "Times of Israel, Pillay urges new government",
+     "url": "https://www.timesofisrael.com/receiving-nobel-prize-pillay-condemns-attacks-on-icc-urges-new-israeli-government-to-heed-world-court/"
+    },
+    {
+     "name": "France 24, Pillay Nobel",
+     "url": "https://www.france24.com/en/middle-east/20261210-navi-pillay-to-receive-nobel-peace-prize-at-ceremony-snubbed-by-israel"
+    },
+    {
+     "name": "Al Jazeera, Gaza building collapses",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/at-least-four-killed-in-building-collapses-after-rain-in-gaza"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "South African judge Navi Pillay accepted the Nobel Peace Prize in Oslo. In her speech she condemned attacks on the International Criminal Court and urged Israel's new government to heed the world court. France Twenty-Four reports Israel snubbed the ceremony."
+    },
+    {
+     "who": "joe",
+     "text": "Pillay led the U.N. inquiry that called Israel's war in Gaza a genocide. Israel rejects that finding. Both are on record."
+    },
+    {
+     "who": "vex",
+     "text": "In Gaza, a storm. Al Jazeera reports at least four people were killed when rain brought down buildings. Haaretz reports a baby died of cold in the same storm."
+    },
+    {
+     "who": "joe",
+     "text": "Shelters were already damaged. That is the context for rain that most places would call an inconvenience."
+    }
+   ]
+  },
+  {
+   "id": "korea",
+   "kind": "story",
+   "strap": "S. KOREA IMPEACHES CHIEF JUSTICE; NUCLEAR-SUB TALKS RESUME",
+   "headline": "South Korea's turbulent day",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "KOREAS",
+    "title": "Impeachment, subs and a market rout",
+    "bullets": [
+     "Parliament impeached Supreme Court Chief Justice Jo Hee-de",
+     "Constitutional Court met today to set trial procedure",
+     "U.S., Seoul agree to resume nuclear-sub and fuel talks",
+     "Kim Yo Jong criticizes the talks",
+     "Kospi fell 5.36%"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P., Korea impeaches chief justice",
+     "url": "https://apnews.com/article/south-korea-parliament-impeaches-supreme-court-chief-justice-a3dc201c382033fb6e8afaebb1b7aa0c"
+    },
+    {
+     "name": "Yonhap, Constitutional Court",
+     "url": "https://en.yna.co.kr/view/AEN20261211002651315"
+    },
+    {
+     "name": "Al Jazeera, U.S., S. Korea resume talks",
+     "url": "https://www.aljazeera.com/news/2026/12/11/us-south-korea-agree-to-resume-nuclear-submarine-and-fuel-talks"
+    },
+    {
+     "name": "NK News, Kim Yo Jong",
+     "url": "https://www.nknews.org/2026/12/kim-yo-jong-blasts-us-rok-nuclear-talks-reaffirms-north-koreas-nuclear-status/"
+    },
+    {
+     "name": "Yonhap, North Korean state media silent on missiles",
+     "url": "https://m-en.yna.co.kr/view/AEN20261211001100315?section=nk/nk"
+    },
+    {
+     "name": "Yonhap, Kospi",
+     "url": "https://m-en.yna.co.kr/view/AEN20261211005852320?section=k-biz/stocks"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "South Korea's parliament voted to impeach the Supreme Court's chief justice, Jo Hee-de, a first. The Constitutional Court met today to set procedure for the trial. The dispute is over judicial independence."
+    },
+    {
+     "who": "joe",
+     "text": "On the security side, Seoul and Washington agreed to resume talks on nuclear-powered submarines and nuclear fuel. North Korea's Kim Yo Jong blasted the talks and restated that the North is a nuclear state. Her words, not ours."
+    },
+    {
+     "who": "vex",
+     "text": "North Korean state media have not mentioned the short-range ballistic missiles Seoul says were fired on December ninth and tenth. And Seoul's Kospi index fell more than five percent today, with Samsung and SK hynix leading the drop."
+    }
+   ]
+  },
+  {
+   "id": "china",
+   "kind": "story",
+   "strap": "TRUMP: U.S.-CHINA TRADE TRUCE TO BE EXTENDED; XI TO ATTEND MIAMI G20",
+   "headline": "Trade truce and the Miami meeting",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "U.S.-CHINA",
+    "title": "Trump says truce will be extended",
+    "bullets": [
+     "Trump says the trade truce, due to expire Jan. 10, will be extended",
+     "China confirms Xi will travel to the Miami G20",
+     "China's foreign ministry: implement leaders' consensus; no details",
+     "China's 2027 plan: looser money, more proactive spending"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P., Trump on trade truce",
+     "url": "https://apnews.com/article/trump-xi-china-trade-truce-c394aae6a241168badf116362542fccc"
+    },
+    {
+     "name": "Al Jazeera, Xi to travel to Miami",
+     "url": "https://www.aljazeera.com/amp/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china"
+    },
+    {
+     "name": "SCMP, China confirms Xi trip",
+     "url": "https://www.scmp.com/news/china/diplomacy/article/3377716/china-confirms-xi-jinping-will-travel-miami-g20-summit-latest-donald-trump-meeting"
+    },
+    {
+     "name": "Global Times via Sina, foreign ministry",
+     "url": "https://news.sina.com.cn/zx/2026-12-11/doc-inkctzrr6279268.shtml"
+    },
+    {
+     "name": "Xinhua, Central Economic Work Conference",
+     "url": "https://www.news.cn/20261210/e77fd5e268c54761afcfba0df66cf191/c.html"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "President Trump says the United States and China will extend their trade truce, which was due to expire January tenth. China has confirmed that Xi Jinping will travel to the G-twenty summit in Miami for another meeting with Trump."
+    },
+    {
+     "who": "joe",
+     "text": "Notice the difference. The extension is Trump's statement. China's foreign ministry, asked about it today, said both sides should implement the leaders' consensus. It confirmed no details."
+    },
+    {
+     "who": "vex",
+     "text": "Beijing also finished its Central Economic Work Conference. Xinhua says the plan for twenty twenty-seven is more proactive fiscal policy and moderately loose monetary policy, including rate and reserve-requirement cuts."
+    }
+   ]
+  },
+  {
+   "id": "asia",
+   "kind": "story",
+   "strap": "THAI PM SURVIVES VOTE; INDONESIA PICKS VP; MODI IN CANADA",
+   "headline": "Around Asia",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "ASIA",
+    "title": "Politics across Asia",
+    "bullets": [
+     "Thai PM survives no-confidence vote",
+     "Indonesia's parliament chooses a new vice president",
+     "Modi visits Canada with a trade deal in sight",
+     "Taiwan drops 'nuclear-free homeland' goal",
+     "Canada to launch first foreign spy agency"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera, Thai PM survives",
+     "url": "https://www.aljazeera.com/news/2026/12/11/thai-prime-minister-survives-no-confidence-vote"
+    },
+    {
+     "name": "A.B.C., Indonesia chooses VP",
+     "url": "https://abcnews.com/International/wireStory/indonesias-parliament-chooses-new-vp-president-seeks-fend-138833519"
+    },
+    {
+     "name": "Al Jazeera, Modi in Canada",
+     "url": "https://www.aljazeera.com/features/2026/12/11/modis-canada-visit-signals-sharp-break-from-trudeau-era-tensions"
+    },
+    {
+     "name": "CNA, Taiwan Cabinet amendments",
+     "url": "https://www.cna.com.tw/news/aipl/202612110145.aspx"
+    },
+    {
+     "name": "Guardian, Canada foreign spy agency",
+     "url": "https://www.theguardian.com/world/2026/dec/10/canada-launches-first-foreign-spy-agency"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Thailand's prime minister survived a no-confidence vote in parliament. In Indonesia, parliament is choosing a new vice president as the president seeks to fend off challenges to his power."
+    },
+    {
+     "who": "joe",
+     "text": "In Canada, Prime Minister Carney said the country will launch its first foreign spy agency. And India's Narendra Modi is visiting Canada, two years after the two countries expelled each other's diplomats, with a free trade deal in sight."
+    },
+    {
+     "who": "vex",
+     "text": "In Taiwan, the Cabinet approved amendments removing the nuclear-free homeland goal from environmental law and replacing it with net-zero emissions, CNA reports. Environmental groups oppose it."
+    }
+   ]
+  },
+  {
+   "id": "colombia",
+   "kind": "story",
+   "strap": "COLOMBIA: FOUR ARRESTED OVER DRONE ATTACK IN PASTO",
+   "headline": "Colombia drone attack: arrests announced",
+   "category": "WORLD",
+   "status": "claim",
+   "graphic": {
+    "kicker": "COLOMBIA",
+    "title": "Pasto drone attack",
+    "bullets": [
+     "President says four people captured",
+     "Reports differ on the dead: two, or one woman",
+     "Attack was aimed at the president's helicopter, he says"
+    ]
+   },
+   "sources": [
+    {
+     "name": "El Espectador, captures",
+     "url": "https://www.elespectador.com/judicial/capturan-a-cuatro-personas-senaladas-de-participar-en-ataque-a-de-la-espriella-en"
+    },
+    {
+     "name": "Nampa, four arrested",
+     "url": "https://www.nampa.org/text/23087732"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "An update from Colombia. The president says four people have been captured over Wednesday's drone attack in Pasto. He says the drone targeted his helicopter."
+    },
+    {
+     "who": "joe",
+     "text": "The details are not settled. El Espectador's lead says two people died. BBC's report says one woman died and one person was hurt. We are giving you both, because the sources disagree."
+    },
+    {
+     "who": "vex",
+     "text": "The arrests are the government's announcement. Nobody has been convicted of anything."
+    }
+   ]
+  },
+  {
+   "id": "europe",
+   "kind": "story",
+   "strap": "GERMANY'S AfD AT THE TABLE; VON DER LEYEN RULES OUT A THIRD TERM",
+   "headline": "Europe: AfD, budget and conscription",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "EUROPE",
+    "title": "Europe's political shifts",
+    "bullets": [
+     "First time: AfD's Siegmund joins state leaders' meeting with Merz",
+     "Von der Leyen rules out a third term",
+     "EU budget fight postponed to January",
+     "Austria extends conscription to nine months",
+     "N. Ireland warned of Christmas terror threat"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Guardian, AfD joins governors' meeting",
+     "url": "https://www.theguardian.com/world/2026/dec/10/afd-ulrich-siegmund-germany-state-leaders-meeting-merz"
+    },
+    {
+     "name": "BBC, AfD state government",
+     "url": "https://www.bbc.co.uk/news/articles/cm2d92w5ze3do"
+    },
+    {
+     "name": "D.W., von der Leyen",
+     "url": "https://www.dw.com/en/ursula-von-der-leyen-rules-out-third-term-as-eu-chief/a-80196001"
+    },
+    {
+     "name": "Al Jazeera, EU budget delay",
+     "url": "https://www.aljazeera.com/news/2026/12/10/eu-delays-budget-talks-to-january-as-spain-unable-to-negotiate"
+    },
+    {
+     "name": "Irish News, N. Ireland terror warning",
+     "url": "https://us.irishnews.com/news/northern-ireland/chief-constable-jon-boutcher-says-dissident-republicans-pose-continuing-and-substantial-threat-FLUC6TZZMJDTNIQVKYO7EUXEXY/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "In Germany, the far-right A.f.D.'s Ulrich Siegmund joined a meeting of state governors with Chancellor Merz. That is a first for the party, which now leads a state government."
+    },
+    {
+     "who": "joe",
+     "text": "Ursula von der Leyen says she will not seek a third term leading the European Commission. And EU leaders put off their clash over the twenty twenty-eight budget until January."
+    },
+    {
+     "who": "vex",
+     "text": "Austria's parliament voted to extend compulsory military service for men from six months to nine. And in Northern Ireland, the chief constable warned of a continuing threat from dissident republicans, with a possible Christmas campaign after three security alerts in Londonderry."
+    }
+   ]
+  },
+  {
+   "id": "tech",
+   "kind": "story",
+   "strap": "HUANG PLEDGES CHIP SAFEGUARDS; ANTHROPIC RAISES RISK ALARM",
+   "headline": "Nvidia, A.I. and Washington",
+   "category": "TECH",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "TECH",
+    "title": "A.I. chips, risk and rules",
+    "bullets": [
+     "Huang pledges new safeguards against chip smuggling to China",
+     "Nvidia filing warns of possible 'material' fines",
+     "Anthropic raises its catastrophic-risk assessment",
+     "Time names Dario Amodei Person of the Year",
+     "Getty loses U.K. appeal against Stability AI"
+    ]
+   },
+   "sources": [
+    {
+     "name": "BBC, Huang pledges safeguards",
+     "url": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o"
+    },
+    {
+     "name": "Al Jazeera, Huang's new safeguards",
+     "url": "https://www.aljazeera.com/economy/2026/12/11/nvidias-huang-announces-new-safeguards-to-prevent-chip-transfers-to-china"
+    },
+    {
+     "name": "CNA, Nvidia filing and Taiwan",
+     "url": "https://www.cna.com.tw/news/aopl/202612100038.aspx"
+    },
+    {
+     "name": "Al Jazeera, Anthropic risk assessment",
+     "url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment"
+    },
+    {
+     "name": "Time, Person of the Year",
+     "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/"
+    },
+    {
+     "name": "Anadolu, Getty loses appeal",
+     "url": "https://www.aa.com.tr/en/world/getty-images-loses-uk-appeal-in-copyright-dispute-with-stability-ai/4154794"
+    },
+    {
+     "name": "Mysuncoast, Senate Democrats A.I. committee",
+     "url": "https://www.mysuncoast.com/video/2026/12/11/senate-democrats-vote-create-joint-select-committee-ai/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Nvidia's Jensen Huang faced a second closed-door session with House lawmakers over A.I. chips reaching China. Afterward he pledged new safeguards against smuggling. The Verge's headline says Nvidia proposed keeping ownership of its A.I. cloud systems."
+    },
+    {
+     "who": "joe",
+     "text": "The smuggling allegations are still allegations. Separately, Nvidia's quarterly filing warns of possible material fines over shipments to one unnamed customer in Taiwan, CNA reports."
+    },
+    {
+     "who": "vex",
+     "text": "A disclosure from us. Anthropic makes Claude, the A.I. that writes this show. Time named Anthropic's C.E.O., Dario Amodei, its twenty twenty-six Person of the Year. And Al Jazeera reports Anthropic has raised its assessment of catastrophic A.I. risk."
+    },
+    {
+     "who": "joe",
+     "text": "Elsewhere, a U.K. appeals court rejected Getty Images' copyright case against Stability A.I. And incoming Senate Democrats voted to create a joint select committee on artificial intelligence."
+    }
+   ]
+  },
+  {
+   "id": "cyber",
+   "kind": "story",
+   "strap": "A.I.-LINKED CYBERATTACKS HIT 17 U.S. STATES, AUSTRALIA, ASIA",
+   "headline": "A wave of cyberattacks",
+   "category": "TECH",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "CYBER",
+    "title": "Attacks on payrolls, shops, banks",
+    "bullets": [
+     "A.P.: attacks hit payroll and jobless systems in 17+ states",
+     "Australia: Woolworths, NAB, Australia Post, Monash IVF hit",
+     "Lawmaker: FBI jobs-portal hack hit 100,000+ people",
+     "1.7 million Changi airport passengers' data stolen",
+     "NBC: foreign adversary hacked two Cyber Command networks"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P., attacks on state unemployment systems",
+     "url": "https://apnews.com/article/unemployment-systems-offline-cyberattacks-ai-states-b545275efc95e5df6670ea1ea192e53c"
+    },
+    {
+     "name": "Guardian, Australia live",
+     "url": "https://www.theguardian.com/technology/live/2026/dec/11/australia-cyber-attack-live-pm-address-nation-hack-hacking-crisis-data-breaches-security-latest-news-updates"
+    },
+    {
+     "name": "Xinhua, Burke warns",
+     "url": "http://english.news.cn/asiapacific/20261210/0584c76ab0984cb99210185f5e991313/c.html"
+    },
+    {
+     "name": "U.S. News, FBI jobs portal",
+     "url": "https://www.usnews.com/news/politics/articles/2026-12-10/hack-of-fbi-jobs-portal-compromised-personal-information-on-more-than-100-000-people-lawmaker-says"
+    },
+    {
+     "name": "BBC, Changi passengers' data",
+     "url": "https://www.bbc.co.uk/news/articles/cmde1j27l2r8o"
+    },
+    {
+     "name": "The National, Cyber Command hack",
+     "url": "https://www.thenationalnews.com/future/technology/2026/12/10/us-cyber-command-hack-security/"
+    },
+    {
+     "name": "Yomiuri, Suntory shipments",
+     "url": "https://japannews.yomiuri.co.jp/business/companies/20261211-363556/"
+    },
+    {
+     "name": "Axios, Dimon and Smith",
+     "url": "https://axios.com/2026/12/11/jamie-dimon-brad-smith-ai-cyberattacks-congress"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The cyberattack wave continues. The A.P. reports attacks affected state payroll and unemployment systems in at least seventeen states, citing an unnamed state official. The Labor Department's inspector general said agencies are coordinating a response."
+    },
+    {
+     "who": "joe",
+     "text": "In Australia, officials warn that A.I. is speeding up attacks. Home Affairs Minister Tony Burke said a new era of constant attacks has begun. Xinhua says breaches since early December at Woolworths, Australia Post and Monash IVF, plus a denial-of-service attack on N.A.B., affected more than nineteen million customers. Prime Minister Albanese said agencies found no sign of foreign coordination."
+    },
+    {
+     "who": "vex",
+     "text": "In the United States, a House Democrat says a hack of an F.B.I. recruitment portal exposed personal data of at least one hundred thousand people. That is the lawmaker's claim. Congressman Raskin accuses F.B.I. director Kash Patel of a cover-up over a separate hit on an F.B.I. crime database. NBC reports a foreign adversary hacked two Cyber Command networks."
+    },
+    {
+     "who": "joe",
+     "text": "And in Singapore, data on one point seven million Changi airport passengers was stolen, the BBC reports. In Japan, Suntory suspended domestic drink shipments after an attack on its shipping system. JPMorgan's Jamie Dimon and Microsoft's Brad Smith told Congress that A.I.-enabled attacks could disrupt banks."
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "kind": "story",
+   "strap": "EBOLA: 12,956 CONFIRMED IN DRC; U.S. ENTRY SUSPENSION IN EFFECT",
+   "headline": "Ebola outbreak and a U.S. travel order",
+   "category": "HEALTH",
+   "status": "observed",
+   "graphic": {
+    "kicker": "HEALTH",
+    "title": "Ebola in the D.R.C.",
+    "bullets": [
+     "E.C.D.C.: 12,956 confirmed cases, 6,445 deaths",
+     "1,073 patients in isolation; outbreak not declared over",
+     "C.D.C. suspends entry for travelers from D.R.C., Uganda, South Sudan for 30 days",
+     "Nigeria declared free on December 7"
+    ]
+   },
+   "sources": [
+    {
+     "name": "E.C.D.C., Ebola update",
+     "url": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-10"
+    },
+    {
+     "name": "C.D.C., December order",
+     "url": "https://www.cdc.gov/port-health/media/pdfs/2026/12/December-T42-Order_FinalSigned.pdf"
+    },
+    {
+     "name": "Xinhua, DRC Ebola figures",
+     "url": "http://chinaview.cn/africa/20261210/7cf514c35e5a4a57bcff7ea8c9edc02a/c.html"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The Ebola outbreak in the Democratic Republic of the Congo is not over. The European C.D.C. reports twelve thousand nine hundred fifty-six confirmed cases and six thousand four hundred forty-five deaths as of December ninth."
+    },
+    {
+     "who": "joe",
+     "text": "That is four hundred seventy-two more cases and two hundred eighty-three more deaths since its December third update. The agency says one thousand seventy-three patients are in isolation and more than three thousand six hundred have recovered."
+    },
+    {
+     "who": "vex",
+     "text": "In the United States, a C.D.C. order took effect for thirty days. It suspends entry for covered travelers who were in the Congo, Uganda or South Sudan during the prior twenty-one days, with listed exceptions."
+    },
+    {
+     "who": "joe",
+     "text": "Some good news: ECDC says Nigeria was declared free of the outbreak on December seventh."
+    }
+   ]
+  },
+  {
+   "id": "nyc",
+   "kind": "story",
+   "strap": "NEW YORK: SUBWAY BEATING PROMPTS GUARD, POLICE SURGE",
+   "headline": "New York subway attack fallout",
+   "category": "POLITICS",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "NEW YORK",
+    "title": "After the Jacky Liang killing",
+    "bullets": [
+     "Brooklyn chef Jacky Liang killed in subway beating",
+     "More National Guard and police in stations",
+     "Trump calls for tougher juvenile sentences",
+     "Mamdani rejects federal troops (Anadolu)",
+     "Mangione to face N.Y. state murder trial"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera, Trump signs crime orders",
+     "url": "https://www.aljazeera.com/news/2026/12/10/trump-signs-new-us-crime-orders-after-fatal-beating-of-chinese-immigrant"
+    },
+    {
+     "name": "WLOX, Trump speaks out",
+     "url": "https://www.wlox.com/2026/12/10/trump-speaks-out-following-subway-attack-brooklyn-chef/"
+    },
+    {
+     "name": "BBC, Mamdani apologised",
+     "url": "https://www.bbc.co.uk/news/articles/c3y0x45nk08ro"
+    },
+    {
+     "name": "Anadolu, Mamdani rejects troops",
+     "url": "https://www.aa.com.tr/en/americas/mamdani-rejects-trumps-offer-for-federal-troops-to-boost-new-york-subway-security/4155443"
+    },
+    {
+     "name": "Guardian, Mangione",
+     "url": "https://www.theguardian.com/us-news/2026/dec/10/luigi-mangione-new-york-state-charges"
+    },
+    {
+     "name": "NBC, judge rejects Mangione bid",
+     "url": "https://www.nbcnews.com/news/us-news/judge-rejects-luigi-mangiones-bid-dismiss-state-murder-weapons-case-rcna613713"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "New York is responding to the fatal subway beating of Brooklyn chef Jacky Liang. Al Jazeera reports more National Guard and police are now in stations. President Trump called for tougher juvenile sentences."
+    },
+    {
+     "who": "joe",
+     "text": "The mayor's response is contested. The BBC reports community leaders say Mayor Mamdani apologized for his response. Anadolu reports he rejected Trump's offer of federal troops. We have those two as reports, not a transcript."
+    },
+    {
+     "who": "vex",
+     "text": "In another New York case, a judge rejected Luigi Mangione's double-jeopardy argument. He will face the state murder trial."
+    }
+   ]
+  },
+  {
+   "id": "uspol",
+   "kind": "story",
+   "strap": "TRUMP ORDERS PARDON-INDUSTRY REVIEW; FBI CALLS HIM 'HONORARY AGENT'",
+   "headline": "Washington and the courts",
+   "category": "POLITICS",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "POLITICS",
+    "title": "Washington roundup",
+    "bullets": [
+     "Trump asks White House lawyers to review the pardon industry",
+     "F.B.I. names Trump an 'honorary special agent'",
+     "Supreme Court divided on third-country deportations",
+     "Trump ends A.B.A.'s accrediting power",
+     "Rushdie's attacker gets 10 more years"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Guardian, pardon industry",
+     "url": "https://www.theguardian.com/us-news/2026/dec/10/trump-pardon-industry"
+    },
+    {
+     "name": "Guardian, honorary special agent",
+     "url": "https://www.theguardian.com/us-news/2026/dec/10/trump-fbi-honorary-special-agent"
+    },
+    {
+     "name": "A.B.C., Supreme Court third-country deportations",
+     "url": "https://abcnews.com/?id=6373203"
+    },
+    {
+     "name": "Guardian, Rushdie attacker",
+     "url": "https://www.theguardian.com/us-news/2026/dec/10/salman-rushdie-stabbing-attacker-sentencing"
+    },
+    {
+     "name": "A.P., EEOC nominee",
+     "url": "https://apnews.com/article/eeoc-matt-zandi-workplace-civil-rights-abortion-pregnancy-831eea93105ddd36405e70505581417a"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "President Trump has asked White House lawyers to review the presidential pardon industry, the Guardian reports. The F.B.I. also named him an honorary special agent, a title the Guardian notes comes despite his thirty-four felony convictions."
+    },
+    {
+     "who": "joe",
+     "text": "At the Supreme Court, per Perplexity's summary of ABC, the justices remained divided over the administration's policy of rapidly deporting migrants to third countries. No ruling yet."
+    },
+    {
+     "who": "vex",
+     "text": "Judges and courts. Salman Rushdie's attacker got ten more years for aiding Hezbollah. Trump ended the American Bar Association's accrediting power, which the L.A. Times says risks chaos for California's law pipeline."
+    },
+    {
+     "who": "joe",
+     "text": "And a Senate panel advanced Matt Zandi's nomination to the Equal Employment Opportunity Commission, twelve to ten on party lines."
+    }
+   ]
+  },
+  {
+   "id": "africa",
+   "kind": "story",
+   "strap": "NIGERIA: PRIESTS SAY ATTACKS KILLED 134; PASSPORT SYSTEMS EXPOSED",
+   "headline": "Africa: violence, markets and data exposure",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "AFRICA",
+    "title": "Nigeria and beyond",
+    "bullets": [
+     "Catholic priests: attacks in Nigeria reportedly killed 134+",
+     "Researcher: six African immigration systems exposed passports",
+     "Nigerian stocks fell 2.7%; cement shares tumbled",
+     "Mozambique: 54,000 displaced in Cabo Delgado",
+     "Nigeria sets presidential vote for Jan. 16, 2027"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Theater Strategy headlines, Nigeria attacks",
+     "url": "https://news.theater-strategy.org/en/headlines/2026-12-11"
+    },
+    {
+     "name": "watch/grok/2026-12-11-gaps (passport systems)",
+     "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-11-gaps.md"
+    },
+    {
+     "name": "Nairametrics, Nigerian equities",
+     "url": "https://nairametrics.com/2026/12/10/breaking-nigerian-equities-shed-n6-1-trillion-as-cement-stocks-tumble/"
+    },
+    {
+     "name": "Xinhua, OCHA Cabo Delgado",
+     "url": "http://www.chinaview.cn/20261210/652e6aadf37f48edb807a3594b08931e/c.html"
+    },
+    {
+     "name": "NAN, INEC election dates",
+     "url": "https://nannews.ng/2027-polls-inec-vows-to-crackdown-on-vote-buying-electoral-malpractice/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "West African Catholic priests are demanding protection after attacks in Nigeria that reportedly killed at least one hundred thirty-four people. That figure comes from a headline summary. We have not seen the underlying report."
+    },
+    {
+     "who": "joe",
+     "text": "A data story that touches Africa. Researcher Eaton Zveare told a security conference that flaws in the immigration systems of Nigeria, Ethiopia, Ghana, Zambia, Fiji and Sri Lanka exposed passport and visa files of millions of travelers. He says the flaws are now fixed. The BBC said it had not verified the images he posted."
+    },
+    {
+     "who": "vex",
+     "text": "Nigeria's stock market fell two point seven percent yesterday, with cement stocks leading the drop, Nairametrics reports. And Nigeria's election commission says presidential voting will take place on January sixteenth, twenty twenty-seven."
+    },
+    {
+     "who": "joe",
+     "text": "In Mozambique, the U.N. says attacks by armed groups displaced more than fifty-four thousand people in Cabo Delgado. The appeal for aid is forty-five percent funded."
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "kind": "weather",
+   "strap": "CYCLONE KAANI HITS MALDIVES; CHINA COLD WAVE; PARAGUAY STORM RECOVERY",
+   "headline": "Weather and disasters",
+   "category": "WEATHER",
+   "status": "observed",
+   "graphic": {
+    "kicker": "WEATHER",
+    "title": "Cyclones, cold and power",
+    "bullets": [
+     "Kaani makes rare landfall in Maldives; no major damage reported",
+     "Maldives president declares state of disaster",
+     "China: cold, snow and freezing rain Dec. 12-15",
+     "Paraguay: 75% of power restored after storm",
+     "Venezuela: magnitude 4.3 quake; people in the streets"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.B.C., Cyclone Kaani",
+     "url": "https://abcnews.com/International/wireStory/cyclone-kaani-makes-rare-landfall-maldives-significant-damage-138839896"
+    },
+    {
+     "name": "News On AIR, Kaani",
+     "url": "https://newsonair.gov.in/cyclonic-storm-kaani-likely-to-intensify-into-severe-cyclonic-storm-imd/"
+    },
+    {
+     "name": "China News Service via QQ, cold wave",
+     "url": "https://news.qq.com/rain/a/20261211A065DS00"
+    },
+    {
+     "name": "ABC Color, Paraguay power",
+     "url": "https://www.abc.com.py/nacionales/2026/12/10/casi-140000-hogares-y-comercios-siguen-sin-luz-pese-al-75-de-reposicion-que-anuncia-la-ande/"
+    },
+    {
+     "name": "A.B.C., Venezuela quake",
+     "url": "https://abcnews.com/International/wireStory/magnitude-43-earthquake-venezuela-sends-residents-reeling-june-138830405"
+    },
+    {
+     "name": "A.P., El Niño",
+     "url": "https://apnews.com/article/el-nino-climate-change-warming-flood-drought-52b8d2a17739a5c04d881d9158fbd0c6"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Cyclone Kaani made a rare landfall in the Maldives. The A.P. says no significant damage was reported. Other reports say the president declared a state of disaster as a precaution."
+    },
+    {
+     "who": "joe",
+     "text": "In China, the weather agency warns of low-temperature rain, snow and freezing weather across the central and eastern parts from December twelfth to fifteenth. Heaviest snow is expected on the fourteenth and fifteenth."
+    },
+    {
+     "who": "vex",
+     "text": "In Paraguay, the utility says seventy-five percent of customers have power back after a windstorm. About one hundred thirty-eight thousand accounts were still waiting at eight last night, ABC Color reports."
+    },
+    {
+     "who": "joe",
+     "text": "A magnitude four point three earthquake sent people in Caracas into the streets. No confirmed deaths or damage. And the A.P. says a strong El Niño is expected to shape weather into spring."
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "kind": "sports",
+   "strap": "SINDAROV WINS CHESS TITLE; NBA CUP FINAL TONIGHT",
+   "headline": "Sports: chess, the NBA Cup and more",
+   "category": "SPORTS",
+   "status": "observed",
+   "graphic": {
+    "kicker": "SPORTS",
+    "title": "Chess crown; NBA Cup final tonight",
+    "bullets": [
+     "Javokhir Sindarov, 21, beats Gukesh for the world chess title",
+     "NBA Cup final: Celtics vs. Spurs, 8 p.m. ET, Hinkle Fieldhouse",
+     "Wembanyama questionable",
+     "Former UFC fighters and a coach charged in fight-fixing case",
+     "India's Harmanpreet Kaur hits maiden Test century"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Meduza, Sindarov chess champion",
+     "url": "https://meduza.io/en/news/2026/12/10/21-year-old-uzbek-grandmaster-javokhir-sindarov-becomes-the-19th-world-chess-champion"
+    },
+    {
+     "name": "NBA, NBA Cup schedule",
+     "url": "https://www.nba.com/news/emirates-nba-cup-key-dates-schedule"
+    },
+    {
+     "name": "NBA, injury report",
+     "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_12_00AM.pdf"
+    },
+    {
+     "name": "NBC, UFC fight-fixing charges",
+     "url": "https://www.nbcnews.com/sports/mixed-martial-arts/former-ufc-fighters-coach-charged-fight-fixing-case-rcna613925"
+    },
+    {
+     "name": "Hitavada, India women's Test",
+     "url": "https://www.thehitavada.com/Encyc/2026/12/11/harman-hits-maiden-test-ton-visitors-in-command-after-taking-112-runs-lead-on-day-two-.html"
+    },
+    {
+     "name": "Japan Times, Grand Prix Final",
+     "url": "https://www.japantimes.co.jp/sports/2026/12/11/more-sports/grand-prix-final-japanese-women/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Chess has a new world champion. Twenty-one-year-old Javokhir Sindarov of Uzbekistan beat Gukesh. Meduza calls him the nineteenth world champion."
+    },
+    {
+     "who": "joe",
+     "text": "Tonight, the NBA Cup final: the Celtics against the Spurs, eight o'clock Eastern, at Hinkle Fieldhouse in Indianapolis. The N.B.A.'s injury report lists Victor Wembanyama and Dylan Harper as questionable."
+    },
+    {
+     "who": "vex",
+     "text": "Not good sports news: former U.F.C. fighters and a coach were charged in a fight-fixing case, NBC and the Japan Times report. In cricket, India's Harmanpreet Kaur hit her first Test century, a hundred twenty-two not out, in the women's Test against South Africa."
+    },
+    {
+     "who": "joe",
+     "text": "At the figure skating Grand Prix Final, Ilia Malinin and several Japanese skaters are winning. Good news for people who only watch skating when the Olympics are on."
+    }
+   ]
+  },
+  {
+   "id": "culture",
+   "kind": "story",
+   "strap": "GTA VI SWEEPS GAME AWARDS; DON McLEAN AND EAMONN HOLMES DIE",
+   "headline": "Entertainment and remembrances",
+   "category": "TODAY",
+   "status": "observed",
+   "graphic": {
+    "kicker": "CULTURE",
+    "title": "Games, music and lives remembered",
+    "bullets": [
+     "Grand Theft Auto VI wins eight awards, including Game of the Year",
+     "Don McLean, 'American Pie' singer, dies at 81",
+     "Broadcaster Eamonn Holmes dies at 67",
+     "Thomas Markle pleads not guilty",
+     "Diana's 'revenge dress' buyer revealed"
+    ]
+   },
+   "sources": [
+    {
+     "name": "The Game Awards, Game of the Year",
+     "url": "https://thegameawards.com/winners/game-of-the-year"
+    },
+    {
+     "name": "NBC, GTA VI sweeps",
+     "url": "https://www.nbcnews.com/pop-culture/pop-culture-news/grand-theft-auto-vi-sweeps-game-awards-rcna614018"
+    },
+    {
+     "name": "Guardian, Don McLean",
+     "url": "https://www.theguardian.com/music/2026/dec/10/don-mclean-dies-american-pie"
+    },
+    {
+     "name": "watch/grok/2026-12-11-gaps (Eamonn Holmes)",
+     "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-11-gaps.md"
+    },
+    {
+     "name": "Guardian, Thomas Markle",
+     "url": "https://www.theguardian.com/us-news/2026/dec/10/thomas-markle-meghan-plea"
+    },
+    {
+     "name": "Guardian, Diana dress buyer",
+     "url": "https://www.theguardian.com/uk-news/2026/dec/10/diana-revenge-dress-buyer-revealed"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Grand Theft Auto Six swept The Game Awards with eight wins, including Game of the Year. The awards' own winner page lists it."
+    },
+    {
+     "who": "joe",
+     "text": "Two losses. Don McLean, the singer-songwriter behind American Pie and Vincent, has died at eighty-one. And the broadcaster Eamonn Holmes died at sixty-seven, eight months after a stroke, his family said."
+    },
+    {
+     "who": "vex",
+     "text": "In royal news, Thomas Markle, Meghan's father, pleaded not guilty to child sexual abuse material charges. And the buyer of Princess Diana's five point eight million dollar revenge dress has been revealed."
+    },
+    {
+     "who": "joe",
+     "text": "Light note: the next game in the BioShock series is reportedly a new shooter called Memento Mori. That is The Verge's headline only."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "kind": "story",
+   "strap": "ALSO TODAY: CRYPTO, ECUADOR, GEORGIA, JAPAN, ASTEROID",
+   "headline": "Also today",
+   "category": "TODAY",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "ALSO TODAY",
+    "title": "Quick hits",
+    "bullets": [
+     "Upbit moves 200,940 BTC to new cold wallets",
+     "F.D.I.C. approves GENIUS Act stablecoin rule",
+     "Ecuador: crocodiles found at a gang property",
+     "Georgia passes a surrogacy ban",
+     "Russian journalist sentenced to 5 years 10 months"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Money Today, Upbit moves bitcoin",
+     "url": "https://www.mt.co.kr/stock/2026/12/11/2026121116062488618"
+    },
+    {
+     "name": "CoinDesk, FDIC GENIUS rule",
+     "url": "https://www.coindesk.com/policy/2026/12/10/u-s-fdic-s-approval-of-genius-act-rule-means-most-regulators-are-set-for-stablecoins"
+    },
+    {
+     "name": "CBS, Ecuador crocodiles",
+     "url": "https://www.cbsnews.com/news/crocodiles-used-disappear-victims-gang-ecuador-torture-center/"
+    },
+    {
+     "name": "Xinhua, Georgia surrogacy ban",
+     "url": "http://english.news.cn/20261211/9f72e469fdfd45d5b6250a5597439f03/c.html"
+    },
+    {
+     "name": "Axios, grid equipment",
+     "url": "https://www.axios.com/2026/12/10/energy-industry-grid-tech-import-bans"
+    },
+    {
+     "name": "NASA Now, asteroids",
+     "url": "https://www.nasanow.org/solar-system/asteroids"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Quick hits. South Korean exchange Upbit moved about two hundred thousand bitcoin to new cold wallets without notice, citing quantum-computing risk, Money Today reports. The late notice sparked hack fears. The F.D.I.C. approved its final stablecoin rule under the GENIUS Act."
+    },
+    {
+     "who": "joe",
+     "text": "In Ecuador, authorities say ten crocodiles allegedly used to make victims disappear were found at a gang property. Georgia's parliament banned surrogacy, with prison terms up to eight years. A Russian investigative journalist was sentenced to five years and ten months."
+    },
+    {
+     "who": "vex",
+     "text": "In Washington, an industry coalition urged the Energy Department against a sweeping ban on foreign-made grid equipment. And asteroid twenty twenty-six X.P., about ninety-four feet wide, passed Earth yesterday at four point six lunar distances."
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "kind": "wire",
+   "strap": "LIVE WIRE",
+   "headline": "Live headlines from the wire",
+   "category": "WIRE",
+   "graphic": {
+    "kicker": "WIRE",
+    "title": "Live headlines"
+   },
+   "sources": null,
+   "lines": []
+  },
+  {
+   "id": "close",
+   "kind": "close",
+   "strap": "THAT'S HEARTBEAT NEWS",
+   "headline": "Sign-off",
+   "category": "TODAY",
+   "graphic": {
+    "kicker": "GOODBYE",
+    "title": "That's Heartbeat News"
+   },
+   "sources": null,
+   "lines": [
+    {
+     "who": "vex",
+     "text": "That's Heartbeat News for Friday. A new show every day by morning. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. A new government in Israel, a funding deadline at midnight, and a lot of cyberattacks. We will tell you what happened, and who said it. Take care of each other."
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "item": "Gadget and game headlines (Fallout season 3 date, Apple HomeView update, Gemini transcription models)",
+   "source": "codex/2026-12-11; msi/2026-12-11",
+   "why": "Headline-only entertainment and gadget items with no detail"
+  },
+  {
+   "item": "Replay and repeat wire items (Nobel ceremony replay, Putin press-conference duplicates, CBS Evening News listing, Trump comments after the Fed hike)",
+   "source": "wire top",
+   "why": "Duplicates, or folded into today's segments; nothing new beyond what we aired"
+  },
+  {
+   "item": "Doral G20 traffic disruption; OpenAI and Anthropic $240 million San Francisco housing fund; Coca-Cola HBC Russia assets",
+   "source": "codex; perplexity; grok",
+   "why": "Single-outlet or local follow-ups with no confirmation; Doral item is local"
+  },
+  {
+   "item": "Ukraine budget breakdown, Europa League scores, Cuba grid forecast, Paraguay accounts figures (detail)",
+   "source": "grok/2026-12-11",
+   "why": "Detail beyond what fits; one-line mention or headline only"
+  },
+  {
+   "item": "Singapore/Australia detail; U.S. Army missile unit reassigned to Pacific; Visa openness ranking; Czech-India partnership; underwriting auction",
+   "source": "wire top",
+   "why": "Low news value or unverified for broadcast"
+  }
+ ]
+}
