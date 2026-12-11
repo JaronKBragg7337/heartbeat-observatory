@@ -131,6 +131,57 @@ h4{margin:18px 0 8px;color:#f6ca85;font-size:12px;letter-spacing:.8px;text-trans
 @media(min-width:371px) and (max-width:460px){#nav button{font-size:11px}.rate{font-size:10px}}
 @media(max-width:355px){#battle .action{padding:7px 6px;font-size:12px}#battle .flex{gap:5px}}
 #phase,#battle{touch-action:manipulation}
+#inbox.route{color:#8cfce4;border-color:#578884;background:linear-gradient(140deg,#20464c,#171d30);letter-spacing:1px;min-height:36px}
+#inbox.route .ico{width:25px;height:20px}
+#valleyMap{width:100%;display:block;image-rendering:pixelated}
+.mapframe{position:relative;overflow:hidden;border-radius:14px;border:1px solid #556379;margin:8px 0 12px;background:#192335}
+.mapframe button{position:absolute;transform:translate(-50%,-50%);border-radius:8px;padding:5px 8px;min-height:41px;font-size:12px;line-height:1.25;color:white;background:#131526e8;border:1px solid #84859b;white-space:nowrap;box-shadow:0 3px #10121b94}
+.mapframe button.chosen{border-color:var(--gold);color:var(--gold);background:#342939;box-shadow:0 0 0 2px #ffaa3866}
+.mapframe .micro{font-size:10px;display:block;margin-top:2px;letter-spacing:1px}
+#road{position:fixed;inset:0;background:#17202f;z-index:3;overflow:hidden;touch-action:none}
+#drive{width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+#driveInfo,#steer,#readyDrive{position:absolute;width:min(94%,485px);left:50%;transform:translateX(-50%);padding:11px}
+#driveInfo{top:var(--top);text-align:left}
+#driveInfo .track{background:#393846;margin:7px 0 2px}
+#driveStatus{line-height:1.45}
+#driveStatus strong{font-size:16px}
+#steer{bottom:var(--bot);display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#steer button{display:block;background:#34394a;border-radius:10px;border:1px solid #596275;height:56px;font-size:12px;font-weight:800;letter-spacing:1px}
+#steer .lane{color:#fff0c5}
+#steer .here{background:#225152;color:#99ffe9;border-color:#73e9cc;box-shadow:inset 0 -3px #42968a}
+#steer #bubble{grid-column:1/4;height:43px;color:#261c20;background:linear-gradient(#ffdd84,#ffab37)}
+#steer #bubble:disabled{background:#282937;color:#c8cee2;opacity:.9}
+#readyDrive{bottom:calc(var(--bot) + 10px);padding:16px;background:#171b2af7;box-shadow:0 6px 24px #030815ad}
+#readyDrive h2{color:var(--gold)}
+#readyDrive .flex{margin-top:12px}
+#runTip{position:absolute;top:calc(var(--top) + 102px);left:50%;transform:translateX(-50%);background:#161a2ee6;padding:6px 12px;border-radius:7px;color:#ffe7ad;font-weight:800;font-size:13px;text-align:center;pointer-events:none;white-space:nowrap}
+#driveInfo .close{height:44px}
+#driveStatus .micro{letter-spacing:.4px}
+#counterBtn{color:var(--mint);background:#183332;border-color:#3e7174}
+.tripbox{padding:12px;border:1px solid #507a82;border-radius:12px;background:#192b36;margin-bottom:10px}
+#battle .bossText{font-weight:700;color:#ffcca1;font-size:13px;margin-bottom:6px}
+#phase .bossBar{background:#ef6d9d}
+@media(max-height:620px){
+ #steer{padding:6px;gap:4px}#steer button{height:40px}#steer #bubble{height:36px}
+ #driveInfo{padding:5px 8px}#driveStatus strong{font-size:13px}#runTip{top:calc(var(--top) + 75px);font-size:11px}
+ #readyDrive{padding:10px}#readyDrive p{font-size:12px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #steer{grid-template-columns:1fr 1fr 1fr 1.6fr;width:min(90%,500px)}#steer #bubble{grid-column:auto;height:40px}
+ #driveInfo{width:min(88%,510px)}#driveStatus .track{display:none}
+ #readyDrive{max-width:430px}#runTip{top:calc(var(--top) + 59px)}
+}
+
+#shieldRow{flex-wrap:nowrap;gap:5px;margin-bottom:8px}
+#shieldRow button{flex:1;padding:6px;font-size:13px}
+#shieldRow button.danger{background:#a23a4c;box-shadow:inset 0 0 0 2px #ff9578}
+#shieldRow button.protected{background:#15665e;color:#adffea;box-shadow:inset 0 0 0 2px #79fce2}
+@media(max-height:550px) and (orientation:landscape){#battle.carrier{width:96%;max-width:750px;display:grid;grid-template-columns:1fr 1fr;gap:8px}#battle #shieldRow{margin:0}#battle.carrier .bossText{position:absolute;bottom:105%;left:50%;transform:translateX(-50%);background:#101522cc;padding:3px 8px;border-radius:7px;white-space:nowrap}#battle.carrier .flex{flex-wrap:nowrap;gap:4px}#battle.carrier .action{font-size:11px;padding:3px}}
+.primary .cost{color:#432832;text-shadow:none}
+.primary .cost.bad{color:#8e2f27!important}
+#road .plate{border-color:#5b6378}
+#driveInfo button{flex:none}
+@media(max-width:365px){.mapframe button{font-size:11px;padding:4px 6px}.mapframe .micro{font-size:9px}#readyDrive h2{font-size:17px}}
 </style>
 </head>
 <body>
@@ -149,6 +200,15 @@ h4{margin:18px 0 8px;color:#f6ca85;font-size:12px;letter-spacing:.8px;text-trans
 <nav id="nav"></nav>
 </div>
 <div id="phase" class="plate" hidden></div><div id="battle" hidden></div>
+<div id="road" hidden>
+<canvas id="drive" aria-label="Convoy highway. Steer with lane buttons, swipes or arrow keys."></canvas>
+<div id="driveInfo" class="plate row"><div class="grow" id="driveStatus"></div><button class="close" aria-label="Pause run" onclick="holdRoad(true)">Ⅱ</button></div>
+<div id="runTip" hidden></div>
+<div id="readyDrive" class="plate"></div>
+<div id="steer" class="plate" hidden>
+<button class="lane" onclick="lane(0)">◀ LEFT</button><button class="lane" onclick="lane(1)">CENTER</button><button class="lane" onclick="lane(2)">RIGHT ▶</button>
+<button id="bubble" onclick="bubble()">Shield</button>
+</div></div>
 <div id="modal" hidden><section id="sheet"><div id="bar"></div><div id="body"></div></section></div>
 <div id="toast" class="plate" hidden role="status"></div>
 </main>
@@ -280,6 +340,96 @@ function drawRim(){
  // Steam from a vent and drifting embers.
  for(let j=0;j<9;j++){let a=(tm*.23+j/9)%1;R(-17-a*11+sin(a*8)*2,-23-a*31,2+a*6,4,'rgba(255,219,191,'+(.3-a*.3)+')')}
 }
+function allyBuildings(){
+ const v=G.val
+ let n=v.rank[0]
+ if(n){
+ let x=-119
+ for(let j=1;j<=13;j++){
+ let width=21*Math.sqrt(1-(j/14)**2)
+ R(x-width,-j,width*2,1,j<7?'#326455':'#549482')
+ }
+ R(x-18,-6,36,2,'#aef795');R(x-20,-2,40,3,ink)
+ for(let i=-2;i<=2;i++){L(x+i*6,-11,x+i*8,-1,'#252e39');R(x+6*i,-5,3,3,green)}
+ glow(x,-6,19,'#90ffa349')
+ if(n>1){R(x-1,-22,2,11,ink);light(x,-22,n===3?aqua:yellow)}
+ }
+ n=v.rank[1]
+ if(n){
+ let x=103
+ for(let j=0;j<n;j++){
+ let t=tm+j*4,y=-17-5*j,u=x+j*7
+ box(u,y,5,-y,'#744959');R(u,y,5,2,red)
+ for(let k=0;k<6;k++){let f=(t*.22+k/6)%1;R(u-10*f,y-f*26-2,2+6*f,4,'rgba(68,44,68,'+(.46-.46*f)+')')}
+ }
+ box(x-6,-12,29,13,'#483849');box(x-1,-10,18,10,'#19182b');R(x+1,-8,14,6,'#e96436')
+ for(let i=0;i<4;i++)R(x+i*4,-7,2,6,yellow)
+ glow(x+8,-5,17,'#ff893875')
+ }
+ n=v.rank[2]
+ if(n){
+ let x=151
+ box(x-14,-8,28,9,'#373649');R(x-8,-5,16,2,aqua)
+ R(x-2,-21,4,16,'#222136')
+ L(x-12,-26,x,-17,'#a3afc3',3);L(x+1,-17,x+14,-21,'#a3afc3',2)
+ L(x,-17,x+4,-29,'#20192e');light(x+4,-29,aqua)
+ for(let j=0;j<n;j++){
+ let f=(tm*.75+j*.33)%1
+ c.strokeStyle='rgba(150,243,255,'+(.8-.8*f)+')';c.beginPath();c.arc(x+4,-29,4+14*f,-2,-.4);c.stroke()
+ }
+ }
+ if(v.crowns){
+ let t=(tm*.1)%1
+ for(let j=0;j<4;j++){
+ let x=SW*(t-.54)-j*9,y=-cy*(.84-t*.5)-j*5
+ L(x,y,x-10,y-4,'#ffd98b77');R(x,y,2,1,cream)
+ }
+ }
+}
+function verge(project,t,d,line,h,w){
+ // Low roadside elements recede to the same vanishing point as the center lines.
+ seed=93+d
+ for(let i=0;i<100;i++){
+ let depth=(rnd()+t*.29)%1.44
+ let [x,y,k]=project(1,depth),sign=ri(2)?1:-1
+ let a=x+sign*(roadView.span*1.99+ri(w*1.45))*k
+ let l=(8+ri(75))*k
+ if(a<-l||a>w+l||y>h)continue
+ R(a,y,l,k*2+1,['#79b69c55','#db798254','#a4cbf266'][d])
+ }
+ for(let j=0;j<16;j++){
+ let f=(j+(t*3.2%1))/10.66
+ for(let s of [-1,1]){
+ let [x,y,k]=project(1,f),a=x+k*roadView.span*(2.12+.37*sin(j*7+s))*s
+ if(a<-120||a>w+120||y>h+80)continue
+ c.save();c.translate(floor(a),floor(y));c.scale(k,k)
+ if(d===2){
+ poly('#465079',-26,4,0,-55,7,-18,23,-20,34,4)
+ poly('#aedaf0',-26,4,0,-55,-7,-9);poly('#81a1cb',-5,1,23,-20,13,3)
+ }else if(d===1){
+ box(-13,-31,27,35,'#423042');R(-12,-29,24,4,'#ec7448')
+ for(let m=0;m<4;m++)R(-10+6*m,-17,3,17,'#181d31')
+ R(-2,-56,5,32,'#2e223a');R(-5,-52,11,4,'#98454a');light(1,-56,red,16)
+ }else{
+ oval(0,0,39,10,'#142a35');pine(12,1,61,'#132a3c');pine(-6,0,45,'#1c3943')
+ for(let m=0;m<5;m++)R(m*7-23,-5+sin(m*4)*4,3,2,'#a1fa9d')
+ }
+ c.restore()
+ }
+ }
+}
+function townGate(r,project){
+ let f=1-(r.dur-r.t)/3.5
+ if(!r.dur||f<0)return
+ let [x,y,k]=project(1,f),n=roadView.span*1.57
+ c.save();c.translate(floor(x),floor(y));c.scale(k,k)
+ for(let s of [-1,1]){box(n*s-6,-109,12,112,'#596879');R(n*s-4,-97,8,73,aqua)}
+ box(-n-13,-113,n*2+26,34,'#1c2b39')
+ R(-n-9,-108,n*2+18,2,aqua)
+ c.font='bold 16px monospace';c.textAlign='center';c.fillStyle=cream;c.fillText(places[r.d].n.toUpperCase(),0,-87)
+ c.restore()
+}
+
 function surface(){
  let skyX=600+floor(pan*.24)
  R(-590,-780,1180,377,'#383465');stamp(sky,-skyX,-420)
@@ -294,7 +444,7 @@ function surface(){
  c.restore()
  }
  if(G.wins>=5){R(-1,-cy,2,cy-22,'#7bfff6ad');light(0,-24,aqua,28)}
- let ux=min(189,SW*.255)+sin(tm*.13)*13,uy=-cy*(H<480?.31:W<820?.325:.545)+sin(tm*.79)*2;
+ let ux=G.val.peace?-1000:min(189,SW*.255)+sin(tm*.13)*13,uy=-cy*(H<480?.31:W<820?.325:.545)+sin(tm*.79)*2;
  // A patrol ship over the valley
  c.save();c.translate(floor(ux),floor(uy))
  poly('#ffaaff28',-6,2,6,2,20,86,-20,86)
@@ -304,7 +454,7 @@ function surface(){
  for(let i=-4;i<=4;i++)R(i*5,-2,2,1,'#ff9bb5')
  light(0,4,'#ff57c3',11);c.restore()
  for(let i=0;i<3;i++){let x=(tm*6+i*71)%510-265,y=-cy*(.53-i*.055)+5*sin(i+tm*.5);R(x,y,6,2,'#503759');R(x+2,y-2,2,3,'#493352');R(x-8,y+1,8,1,'#ffb796')}
- drawRim()
+ drawRim();allyBuildings()
  if(G.guest){person(51,-1,G.guest.p,-1,false);light(51,-26,yellow)}
  if(G.trip){let f=1-G.trip.left/G.trip.total,x=64+min(1,f*4,4-f*4)*(SW*.58);if(x<SW*.55)person(x,-2,getP(G.trip.id),f<.5?1:-1,true)}
 }
@@ -475,12 +625,111 @@ function human(i,perk,job=null){
  return {id:++counter,n:names[i%names.length]+(i>=names.length?' '+(floor(i/names.length)+1):''),look:i%8,perk,job,lv:1,kid:0,hurt:0,lost:0,items:[]}}
 function fresh(){
  counter=0
- return {v:3,t:0,save:Date.now(),r:{food:36,water:38,power:40,mat:86,sci:0},slots:[{k:'home',lv:1},null],people:[human(0,'Builder',0),human(1,'Strong'),human(2,'Sharpshooter')],bots:[],tech:{haul:0,aim:0,clean:0,gate:0},plans:[],bag:[],towers:0,trip:null,guest:null,birth:135,door:74,wave:1,next:270,fights:0,wins:0,journeys:0,quest:0,log:['Day 01 • The sky went quiet after the ships arrived. Three of us found the old shelter.'],serial:3,ore:[0,0,0],raid:null,mute:true}
+ return {v:3,val:newValley(),road:null,t:0,save:Date.now(),r:{food:36,water:38,power:40,mat:86,sci:0},slots:[{k:'home',lv:1},null],people:[human(0,'Builder',0),human(1,'Strong'),human(2,'Sharpshooter')],bots:[],tech:{haul:0,aim:0,clean:0,gate:0},plans:[],bag:[],towers:0,trip:null,guest:null,birth:135,door:74,wave:1,next:270,fights:0,wins:0,journeys:0,quest:0,log:['Day 01 • The sky went quiet after the ships arrived. Three of us found the old shelter.'],serial:3,ore:[0,0,0],raid:null,mute:true}
 }
+
+// Signal Valley. These fields extend the original save in place.
+function newValley(){return {rank:[0,0,0],cores:0,mods:[0,0,0],runs:0,best:0,crowns:0}}
+const places=[
+ {n:'Mossbank',zone:'Salt marsh',color:'#88f5c1',perk:'Each rank sends 2 food and 2 water per minute. Your crew also regenerate 1 HP per second in combat per rank.',lines:['“We hear your children over the radio. We have seeds older than their grandparents. Send us fresh water.”','“Your first harvest made it through the frost. Bring us pumps for a second field.”','“The glasshouse glows all night. We can hide a relay in its roof.”'],end:'The first peaches in years are ripening under glass.'},
+ {n:'Cinder',zone:'Iron pass',color:'#ffad70',perk:'Each rank sends 3 alloy per minute. Towers and robots hit a second alien in their lane for 20% damage per rank.',lines:['“The mine lift still works. The miners haven’t eaten. Can you get a truck through?”','“Furnace two is firing. We need alloy to fix the stamping mill.”','“Our robots have cast a dish. Bring us the power to turn it.”'],end:'Every shift ends with the blast of a steam whistle.'},
+ {n:'Highwatch',zone:'Polar ridge',color:'#96ddff',perk:'Each rank sends 2 research per minute and cuts the defense pulse cooldown by one second.',lines:['“You’re the first voice in 93 nights. We’ve been listening to something under the ice.”','“The signal repeats every seventeen seconds. Send us a decoder.”','“We found the carrier. Help us lock the last relay onto its heartbeat.”'],end:'For the first time, the telescope is pointed at the stars again.'}
+]
+const modules=[
+ ['Hull plating','Adds one hit point per level.'],
+ ['Ion screen','Adds 0.4 seconds of protection and cuts recharge time by 1 second per level.'],
+ ['Collector','Widens core pickup range. At level 3 it reaches adjacent lanes.']
+]
+function linked(){return G.val.rank.reduce((v,n)=>v+n,0)}
+function tradeFlows(){let [farm,mill,lab]=G.val.rank;return {food:farm*2,water:farm*2,power:0,mat:mill*3,sci:lab*2}}
+function transportIcon(){
+ let a=img(24,18,()=>{box(1,3,13,11,'#e48636','#ffe287');box(14,6,8,8,'#ffc05e');R(15,7,5,3,aqua);stripe(2,9,12);for(let x of [5,17]){oval(x,14,3,3,ink);R(x-1,13,2,2,'#ccc9bc')}R(21,10,2,2,cream)})
+ iconURL.truck=a.toDataURL()
+}
+function valleyMap(){
+ let cvs=$('valleyMap'),old=c;c=cvs.getContext('2d');seed=72
+ R(0,0,320,157,grad(0,157,'#313d5d','#225064','#163544'))
+ // Mountain bands, fjords and old railroad bridges
+ for(let i=0;i<260;i++){let x=ri(320),y=ri(157);R(x,y,ri(8)+2,1,'#89e7ff32')}
+ for(let j=0;j<4;j++){
+ let x=[50,161,267,148][j],y=[88,105,74,0][j],w=j===3?91:58
+ for(let h=-36;h<61;h++){
+ let s=w*Math.sqrt(max(0,1-((h-10)/52)**2))+sin(h/6)*6+ri(4)
+ R(x-s,y+h,2*s,5,'#152339');R(x-s,y+h,2*s,1,['#3d685b','#745454','#506581','#413952'][j])
+ }
+ for(let k=0;k<23;k++){
+ let u=x-w+ri(w*2),v=y+ri(65)-19
+ if(j===0)pine(u,v,7+ri(11),'#193e3d')
+ else{let h=ri(19)+5;poly('#24283da8',u-h,v,u,v-h,u+h,v);poly(j===2?'#c3d7e7':'#ffffff23',u-h,v,u,v-h,u-2,v)}
+ }
+ }
+ let pts=[[47,69],[159,91],[268,56]],n=0
+ for(let [x,y] of pts){
+ let on=G.val.rank[n]>0
+ for(let i=0;i<30;i++){
+ let t=i/30,u=x*t+157*(1-t),v=y*t+147*(1-t);R(u-1,v-1,4,4,'#151e31')
+ if(i%2===0)R(u,v,2,2,on?yellow:'#857f88')
+ if(G.val.rank[n]===3&&i%2===0)R(x*t+158*(1-t),y*t+14*(1-t),2,2,aqua)
+ }
+ for(let i=-2;i<=2;i++){
+ let h=ri(13)+8
+ box(x+i*8-4,y-h,8,h,'#242233');R(x+i*8-3,y-h+3,4,2,on?yellow:'#787685')
+ }
+ R(x-1,y-35,2,28,'#101729');R(x-6,y-27,12,2,ink);light(x,y-35,places[n].color,16)
+ n++
+ }
+ light(157,147,yellow,23)
+ for(let k of [-1,1]){L(158,11,158+29*k,4,'#cd5992',3);L(158+10*k,11,158+22*k,16,'#b4609c',3)}
+ light(158,12,'#ff5597',17);c=old
+}
+function shipment(d){
+ let r=G.val.rank[d]
+ return [{food:6+d*2,water:5+d*2},{mat:32,power:22,food:14},{sci:42,mat:54,power:36,water:24},{}][r]
+}
+function price(obj){return Object.entries(obj).map(([k,n])=>cost(n,k)).join(' ')}
+function funds(obj){return Object.entries(obj).every(([k,n])=>G.r[k]>=n)}
+function valley(d){
+ if(G.raid||G.road)return
+ let v=G.val
+ if(d==null)d=v.rank.indexOf(min(...v.rank))
+ let r=v.rank[d],p=places[d],needs=[d,2,5,0][r],fare=shipment(d),lock=G.wins<needs
+ let buttons=places.map((q,j)=>'<button style="left:'+[15,50,83][j]+'%;top:'+[58,72,50][j]+'%" class="'+(j===d?'chosen':'')+'" onclick="valley('+j+')">'+q.n+'<span class="micro" style="color:'+q.color+'">'+('◆'.repeat(v.rank[j]))+('◇'.repeat(3-v.rank[j]))+'</span></button>').join('')
+ let boss=linked()===9
+ let goal=boss?card(v.crowns?'The Crown fell · '+v.crowns+' victories':'All three relays are live',v.crowns?'Allied towns are safe. Challenge a stronger Crown or chase a new distance record.':'The relays have triangulated the Crown. Your entire shelter will face it. A defeat lets you try again.',btn(v.crowns?'Challenge again':'Intercept the Crown','briefCrown()','primary')):''
+ let intro='<div class="row"><div class="grow"><div class="cap">Valley network · '+linked()+'/9</div><div class="sub">'+(boss?'All relays transmitting':'Raise each town to rank 3 to find the Crown.')+'</div></div>'+btn('Garage · '+v.cores+' ◆','garage()')+'</div>'
+ let map='<div class="mapframe"><canvas id="valleyMap" width="320" height="157"></canvas>'+buttons+'</div>'
+ let stage=['Send relief','Rebuild','Install relay','Run again'][r]
+ let action=lock?'<p class="gold">Repel '+needs+' waves to unlock · '+G.wins+'/'+needs+' won</p>':'<div class="flex">'+btn(stage+' &nbsp;'+price(fare),'dispatch('+d+')','primary',!funds(fare))+'</div>'+(!funds(fare)?'<p>Restock the supplies marked in red.</p>':'')
+ sheet('Signal Valley',intro+map+goal+card(p.n+' · '+p.zone,r===3?p.end:p.lines[r],action+'<p>'+p.perk+'</p>')+
+ card('Long haul · '+v.best+' m','Endless highway. Keep the cores you collect. No cargo cost.',btn('Drive endless','dispatch(3)'))+'<p>The bunker keeps producing on the road. Raids wait for your return.</p>')
+ valleyMap()
+}
+function garage(){
+ let v=G.val
+ sheet('Garage · '+v.cores+' ◆','<p>Collect golden cores on the highway. Upgrades stay on your rover for every trip. Spend spare cores on allied support before a raid.</p>'+modules.map(([n,s],i)=>{
+ let lv=v.mods[i],cost=[8,16,28][lv]
+ return card(n+' · '+lv+'/3',s,cost?btn('Install · '+cost+' ◆','fit('+i+')','primary',cost>v.cores):'<b class="good">Fully fitted</b>')
+ }).join('')+card('Robot co-pilot',G.bots.length?'Your best helper remotely pilots a collector. It extends your pickup range and speeds shield recharge.':'Build a robot to help recover cores and charge your shield.'),'valley()')
+}
+function fit(i){let v=G.val,n=[8,16,28][v.mods[i]];if(n&&v.cores>=n){v.cores-=n;v.mods[i]++;commit();chime();garage()}}
+function pilotBonus(p){
+ if(p.perk==='Medic'||p.perk==='Builder'||p.perk==='Strong')return '+1 hull'
+ if(p.perk==='Genius'||p.perk==='Engineer')return 'Faster shield'
+ return 'Longer shield'
+}
+function dispatch(d){
+ let endless=d===3
+ let live=G.people.filter(ready)
+ let text=card(endless?'Long haul':places[d].zone,'Dodge aliens and red barriers. Grab gold cores for upgrades, green kits for repairs. Your shield absorbs anything. '+(endless?'Drive as far as you can.':'Reach the town with one hull point or more. Cargo leaves when you start. A wreck costs the shipment and injures the driver.'))
+ sheet('Choose a driver',text+'<h4>Training improves pickup range</h4>'+live.map(p=>personRow(p,btn(pilotBonus(p),'startRoad('+d+','+p.id+')','primary'))).join('')+(live.length?'':'<p>Wait for an available adult.</p>'),'valley('+(d%3)+')')
+}
+
 const KEY='deephaven.bunker.3'
 let G,stored=true
 try{G=JSON.parse(localStorage.getItem(KEY))}catch(e){stored=false}
 if(!G||G.v!==3)G=fresh()
+G.val??=newValley()
+transportIcon()
 counter=G.serial
 let speed=1,audioCtx,toastID,quiet=false,dirty=true,panel=null
 function save(){
@@ -508,7 +757,7 @@ function day(){return 1+floor(G.t/345)}
 function note(s){G.log.unshift('Day '+pad(day())+' • '+s);G.log.length=min(45,G.log.length);toast(s)}
 function changeSpeed(){speed=speed===1?2:speed===2?4:1;hud()}
 function getP(id){return G.people.find(p=>p.id===id)}
-function ready(p){return !p.kid&&!p.hurt&&!p.lost&&G.trip?.id!==p.id}
+function ready(p){return !p.kid&&!p.hurt&&!p.lost&&G.trip?.id!==p.id&&G.road?.id!==p.id}
 function workers(i){return G.people.filter(p=>p.job===i&&ready(p))}
 function active(s){return s&&!s.off&&!s.broken}
 function levels(k){return G.slots.reduce((v,s)=>v+(active(s)&&s.k===k?s.lv:0),0)}
@@ -532,7 +781,8 @@ function economy(){
  let drain=mouths*1.65
  let supply=flows.reduce((a,f)=>a+max(0,f.power||0),0),use=flows.reduce((a,f)=>a-min(0,f.power||0),0)+G.bots.length
  let grid=G.r.power>.1?1:min(1,supply/(use||1))
- let water=flows.reduce((a,f)=>a+max(0,f.water||0)*grid,0),irrig=flows.reduce((a,f)=>a-min(0,f.water||0)*grid,0)
+ let trade=tradeFlows()
+ let water=trade.water+flows.reduce((a,f)=>a+max(0,f.water||0)*grid,0),irrig=flows.reduce((a,f)=>a-min(0,f.water||0)*grid,0)
  let wet=G.r.water>.1?1:clamp((water-drain)/(irrig||1),0,1)
  let hunger=G.r.food<.1||G.r.water<.1?.72:1
  flows.forEach((f,i)=>{
@@ -544,6 +794,7 @@ function economy(){
  rate[z]+=f[z]
  }
  })
+ for(let k of keys)rate[k]+=trade[k]
  rate.food-=drain;rate.water-=drain;rate.power-=G.bots.length*grid
  return {rate,flows,grid,drain,hunger,supply,use}
 }
@@ -615,7 +866,7 @@ function resolveDoor(act){
 }
 let eco
 function step(dt,away=false){
- G.t+=dt;G.next=max(0,G.next-dt)
+ G.t+=dt;if(!G.val.peace)G.next=max(0,G.next-dt)
  eco=economy()
  let limit=cap()
  for(let k of keys)G.r[k]=max(0,G.r[k]+min(max(0,limit-G.r[k]),eco.rate[k]*dt/60))
@@ -655,7 +906,7 @@ function step(dt,away=false){
  else if(healthy&&(G.door-=dt)<=0)arrive()
  }
  checkGoals()
- if(!away&&!G.next)prepare()
+ if(!away&&!G.next&&!G.val.peace)prepare()
 }
 function offline(){
  let elapsed=floor((Date.now()-G.save)/1000)
@@ -683,18 +934,20 @@ function sheet(title,s,back='',keep=false){
 }
 function closePanel(){touches.clear();tap=null;panel=null;$('modal').hidden=true;dirty=true;hud()}
 $('modal').onclick=e=>{if(e.target===$('modal'))closePanel()}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();if(e.code==='Space'&&!panel&&!G.raid&&e.target===document.body){e.preventDefault();pauseGame()}})
+document.addEventListener('keydown',e=>{if(G.road)return;if(e.key==='Escape')closePanel();if(e.code==='Space'&&!panel&&!G.raid&&e.target===document.body){e.preventDefault();pauseGame()}})
 function commit(msg){save();dirty=true;eco=economy();hud();if(msg)toast(msg);tone(580,.16,'triangle',.05,730)}
 function readable(n){return Math.round((n+Math.sign(n)*1e-8)*10)/10}
 function flows(f){return '<div class="flow">'+keys.filter(k=>f[k]).map(k=>'<span class="'+(f[k]<0?'bad':'good')+'">'+I(k,17)+' '+(f[k]>0?'+':'')+readable(f[k])+'</span>').join('')+'</div>'}
 function ledger(){
  let e=economy()
- sheet('Supply report',card('Production per minute','Crew consume '+readable(e.drain)+' food and water each minute. Robots use 1 power each. Delivery bonuses are extra. Grid running at '+Math.round(100*e.grid)+'% with '+readable(e.supply)+' power supplied and '+readable(e.use)+' needed.')+keys.map(k=>card(I(k,22)+' '+resources[k]+' · '+floor(G.r[k])+' / '+cap(),track(G.r[k]/cap()),flows({[k]:e.rate[k]})+' '+G.slots.map((s,i)=>e.flows[i][k]?'<span class="micro">'+rooms[s.k].n+' '+(e.flows[i][k]>0?'+':'')+readable(e.flows[i][k])+' &nbsp;</span>':'').join(''))).join('')+card('Reserves','Low power slows machinery. Without water, grow beds stop. Hunger slows work, healing support and defense. Build a storehouse to raise capacity.'))
+ sheet('Supply report',(linked()?card('Valley imports per minute',flows(tradeFlows())):'')+card('Production per minute','Crew consume '+readable(e.drain)+' food and water each minute. Robots use 1 power each. Delivery bonuses are extra. Grid running at '+Math.round(100*e.grid)+'% with '+readable(e.supply)+' power supplied and '+readable(e.use)+' needed.')+keys.map(k=>card(I(k,22)+' '+resources[k]+' · '+floor(G.r[k])+' / '+cap(),track(G.r[k]/cap()),flows({[k]:e.rate[k]})+' '+G.slots.map((s,i)=>e.flows[i][k]?'<span class="micro">'+rooms[s.k].n+' '+(e.flows[i][k]>0?'+':'')+readable(e.flows[i][k])+' &nbsp;</span>':'').join(''))).join('')+card('Reserves','Low power slows machinery. Without water, grow beds stop. Hunger slows work, healing support and defense. Build a storehouse to raise capacity.'))
 }
 function journal(){
  let q=goals[G.quest]
  sheet('Field journal',(q?card('Objective '+(G.quest+1)+' · '+q[0],q[4],'<b class="gold">'+q[1]+' → '+(q[3]?'+'+q[3]+' alloy':'Free robot')+'</b>'):card('Home at last','Five invasions held. The colony now broadcasts a beacon to other survivors.'))+
  card('How to play','Tap + to build and the ladder button to dig. Tap sparkling ore for alloy. Drag to pan and pinch or scroll to zoom. Tap any room to staff and upgrade it.<br><br>Keep food, water and power positive. Check people at the door before admitting them. Explore for blueprints, then fabricate gear in Workshop.<br><br>When a wave arrives, deploy your crew and machines in all three lanes. Protect the entrance. If it falls, defend each level from inside. The clock pauses in menus.')+
+ card('Signal Valley','Tap Convoy or open Explore to drive supplies to three towns. Each successful delivery improves production and combat support. Find golden cores on the road and spend them in the garage or before a raid. After the beacon lights, install all three relays to challenge the Crown.')+
+ card('Carrier attacks','Every third wave, shield the highlighted lane before the beam lands. You can change lanes until impact. Each successful reflection breaks one armor plate.')+
  '<h4>Radio log</h4>'+G.log.map(s=>'<p class="card">'+s+'</p>').join(''))
 }
 function pauseGame(){
@@ -790,7 +1043,7 @@ function explore(d=0){
  (a.called&&!a.responded?card(s[0],s[1]+'<br><br>Extra salvage offers '+s[4]+' '+resources[s[3]]+' at '+tripRisk(p,a.d,15)+'% risk. Send guidance to reduce risk to '+tripRisk(p,a.d,-10)+'%. Ignore this call to continue as planned.','<div class="flex">'+btn(s[2],'radioChoice(15)','primary')+btn('Guide '+cost(6,'power'),'radioChoice(-10)')+'</div>'):card('Field radio',a.responded?(a.extra>0?'“Understood. Moving in now.”':'“I see the marker. Coming home.”'):'Listening for a signal. Close this panel to continue.')))
  }
  let r=routes[d]
- sheet('Explore','<div class="tabs">'+['Scavenge','Search','Raid'].map((s,i)=>btn(s,'explore('+i+')','tab '+(i===d?'on':''))).join('')+'</div>'+card(r[0],r[4]+'<br><br>'+r[1]+'s · '+r[3]+'+ alloy · '+(12+d*10)+'% chance to be followed. Risk below includes injuries and getting lost. Scouts travel 30% faster.')+'<h4>Choose one adult · costs 3 food</h4>'+G.people.filter(ready).map(p=>personRow(p,btn('Send · '+tripRisk(p,d)+'%','launchTrip('+p.id+','+d+')','primary'))).join('')+(G.people.some(ready)?'':'<p>Nobody available. Check Crew for recovery options.</p>'))
+ sheet('Explore','<button class="row card" onclick="valley()">'+I('truck',32)+'<span class="grow">Drive a convoy · Signal Valley</span>›</button><div class="tabs">'+['Scavenge','Search','Raid'].map((s,i)=>btn(s,'explore('+i+')','tab '+(i===d?'on':''))).join('')+'</div>'+card(r[0],r[4]+'<br><br>'+r[1]+'s · '+r[3]+'+ alloy · '+(12+d*10)+'% chance to be followed. Risk below includes injuries and getting lost. Scouts travel 30% faster.')+'<h4>Choose one adult · costs 3 food</h4>'+G.people.filter(ready).map(p=>personRow(p,btn('Send · '+tripRisk(p,d)+'%','launchTrip('+p.id+','+d+')','primary'))).join('')+(G.people.some(ready)?'':'<p>Nobody available. Check Crew for recovery options.</p>'))
 }
 function launchTrip(id,d){
  if(!spend(3,'food'))return
@@ -939,7 +1192,7 @@ function size(defer=false){
  baseScale=min(W/370,max(W/730,H/(W<640?690:405)))
  if(W<640&&H>W)baseScale=W/372
  S=baseScale*zoom;SW=Math.ceil(W/S);SH=Math.ceil(H/S)
- world.width=SW;world.height=SH;ctx.imageSmoothingEnabled=false
+ world.width=SW;world.height=SH;if(G.road)fitRoad();ctx.imageSmoothingEnabled=false
  cy=Math.round((H*(W<820&&H>W?(H<720?.397:.373):.373))/S)
  bound();if(defer===true)skyDue=tm+.12;else makeSky();if(G.raid?.stage==='inside')cam=SH*.45-cy-ry(G.raid.level*2);dirty=true
 }
@@ -1011,6 +1264,8 @@ window.addEventListener('resize',size)
 world.onwheel=e=>{e.preventDefault();zoomAt(e.deltaY<0?1.1:.91,e.clientX,e.clientY)}
 function setHTML(id,s){let e=$(id);if(e._s!==s){e.innerHTML=s;e._s=s}}
 function hud(){
+ $('road').hidden=!G.road
+ if(G.road){$('base').hidden=true;$('battle').hidden=$('phase').hidden=true;roadHUD();return}
  let raid=G.raid
  $('base').hidden=!!raid;$('battle').hidden=$('phase').hidden=!raid
  if(raid){battleHUD();return}
@@ -1018,14 +1273,19 @@ function hud(){
  setHTML('brand',I('logo',40)+'<div><div id="title">DEEPHAVEN</div><div id="date">DAY '+pad(day())+' &nbsp; '+pad(h)+':'+pad(h%1*60)+'</div></div>')
  setHTML('stocks',keys.map(k=>{let n=e.rate[k],v=readable(n);return '<button class="stock" title="'+resources[k]+' per minute" aria-label="'+resources[k]+' report" onclick="ledger()">'+I(k,29)+'<span class="num '+(G.r[k]<10&&k!=='sci'?'bad':'')+'">'+floor(G.r[k])+'</span><span class="rate '+(n<0||k==='power'&&e.grid<1?'bad':'')+'">'+(k==='power'&&e.grid<1?Math.round(e.grid*100)+'%':(v>0?'+':'')+v+'/m')+'</span></button>'}).join('')+'<button class="stock" onclick="crew()" aria-label="Population">'+I('crew',28)+'<span class="num">'+G.people.length+'</span><span class="rate gold">/'+beds()+'</span></button>')
  setHTML('sound',I(G.mute?'mute':'sound',22));setHTML('pause',I('pause',20));setHTML('speed',speed+'×')
- setHTML('clock',I('alien',20)+' WAVE '+pad(G.wave)+' &nbsp;'+time(Math.ceil(G.next)))
- $('inbox').hidden=!G.guest
+ setHTML('clock',G.val.peace?'☾  STAND DOWN':I('alien',20)+' WAVE '+pad(G.wave)+' &nbsp;'+time(Math.ceil(G.next)))
+ $('inbox').hidden=false
+ $('inbox').classList.toggle('route',!G.guest)
+ $('inbox').onclick=G.guest?visitor:()=>valley()
+ if(!G.guest)setHTML('inbox',I('truck',24)+' CONVOY '+(linked()?linked()+'/9':'›'))
  if(G.guest)setHTML('inbox',I('crew',18)+(G.guest.kind==='raiders'?'RAIDERS':'AT GATE')+' '+time(G.guest.ttl))
  $('mission').classList.toggle('guide',G.quest<3)
  let guide=['Tap + to build a water plant','Tap Dig level under the ladder','Build grow beds for a free robot']
  let hint=['Tap glowing ore for alloy. Drag to move, pinch or scroll to zoom.','Tap a room to assign workers. Matching skills boost production.','Watch the top bar for shortages. Tap it to see what each room uses.']
  if(G.quest<3)setHTML('mission',I('book',28)+'<div><div class="cap">How to play · '+(G.quest+1)+'/3</div><b>'+guide[G.quest]+'</b><small>'+hint[G.quest]+'</small></div><span class="gold">›</span>')
+ else if(!q)setHTML('mission',I('truck',30)+'<div><div class="cap">Signal Valley · '+linked()+'/9</div><b>'+(linked()<9?'Connect the shelters':G.val.crowns?'Long haul · '+G.val.best+' m':'Intercept the Crown')+'</b></div>›')
  else setHTML('mission',I('book',27)+'<div><div class="cap">'+(q?'Objective '+pad(G.quest+1):'Field journal')+'</div><b>'+(q?q[1]:'The beacon is lit')+'</b></div><span class="gold">›</span>')
+ $('mission').onclick=q?journal:()=>valley()
  setHTML('nav',[['build','Build','buildMenu()'],['crew','Crew','crew()'],['map',G.trip?(G.trip.called&&!G.trip.responded?'Radio':time(G.trip.left)):'Explore','explore()'],['tech','Workshop','workshop()'],['shield','Defense','defense()']].map(([k,l,f])=>'<button onclick="'+f+'" class="'+((k==='crew'&&G.guest)||(k==='map'&&G.trip?.called&&!G.trip.responded)?'dot':'')+'">'+I(k,30)+l+'</button>').join(''))
 }
 
@@ -1042,14 +1302,170 @@ function roster(){
 }
 function gateHP(){return 105+G.tech.gate*70+levels('guard')*16}
 function defense(){
- sheet('Defense · Wave '+pad(G.wave),card('Fleet arrival in '+time(G.next),'Three lanes converge on the shelter. Place defenders on the pads when the fleet arrives. Drones and towers depend on power. Hungry people fight at reduced strength.')+
- card('Gate integrity '+gateHP(),roster().length+' defenders ready · '+G.wins+' victories. Build sentry posts for surface towers and automatic underground fire. Research gate plating to reinforce every floor.',btn('Meet wave now','prepare()','primary'))+
+ sheet('Defense · Wave '+pad(G.wave),(G.val.crowns?card('Sky watch',G.val.peace?'Automatic waves suspended. You can still fight on demand.':'Automatic waves active.',btn(G.val.peace?'Resume waves':'Stand down','peace()')):'')+card(G.val.peace?'Fleet evaded':'Fleet arrival in '+time(G.next),'Three lanes converge on the shelter. Place defenders on the pads when the fleet arrives. Drones and towers depend on power. Hungry people fight at reduced strength.')+
+ (G.wave%3===0?card('Carrier inbound','Every third wave, tap the flashing lane to reflect the beam before impact. Three reflections knock the carrier out of the fight.'):'')+card('Gate integrity '+gateHP(),roster().length+' defenders ready · '+G.wins+' victories. Build sentry posts for surface towers and automatic underground fire. Research gate plating to reinforce every floor.',btn('Meet wave now','prepare()','primary'))+
  roster().map(u=>card(u.name+' · '+u.kind,'Damage '+u.hit+' · Health '+u.full)).join(''))
 }
 let arena,geom,shots=[],debris=[],arenaKey=''
-function prepare(){
+
+// The carrier broadcasts its next target. A correctly routed shield reflects the strike.
+const directions=['West','Center','East']
+// One support team can join each battle. Payment is made on deployment.
+const teams=[
+ ['Field medics','The first two crew members who fall return immediately at full health, even underground.',{food:20,water:15}],
+ ['Heavy cells','All towers and AI helpers deal 40% more damage throughout this battle.',{mat:28,power:15}],
+ ['Mirror array','Automatically reflects two missed carrier strikes.',{sci:18,power:20}]
+]
+function allies(){
+ let a=G.raid
+ if(!a||a.stage!=='place')return
+ let s='<p>Choose one allied team for this battle. You have <b class="gold">'+G.val.cores+' ◆</b>. Payment is taken when you start the wave.</p>'
+ for(let i=0;i<3;i++){
+ let [n,desc,fee]=teams[i],chosen=a.team===i
+ let reason=!G.val.rank[i]?'Deliver relief to unlock.':i===2&&!a.carrier?'No carrier in this wave.':i===0&&!a.units.some(u=>u.kind==='crew')?'No crew available.':i===1&&!a.units.some(u=>u.kind!=='crew')?'No towers or robots available.':''
+ s+=card(places[i].n+' · '+n,desc,reason?'<div class="sub gold">'+reason+'</div>':btn(chosen?'Cancel request':'Call · 10 ◆ '+price(fee),'callTeam('+i+')',chosen?'':'primary',!chosen&&(G.val.cores<10||!funds(fee))))
+ }
+ sheet('Allied support',s)
+}
+function callTeam(i){
+ let a=G.raid
+ if(!a||a.stage!=='place')return
+ a.team=a.team===i?null:i
+ closePanel();commit()
+}
+function deployTeam(a){
+ let i=a.team
+ if(i==null)return true
+ let fee=teams[i][2]
+ if(!funds(fee)||G.val.cores<10)return false
+ for(let k in fee)spend(fee[k],k)
+ G.val.cores-=10
+ if(i===0)a.saves=2
+ if(i===1)for(let u of a.units)if(u.kind!=='crew')u.hit=Math.round(u.hit*1.4)
+ if(i===2)a.carrier.mirrors=2
+ return true
+}
+function medics(a){
+ if(!a.saves)return
+ for(let u of a.units){
+ if(a.saves&&u.kind==='crew'&&u.hp<=0){
+ u.hp=u.full;a.saves--;tone(830,.35,'sine',.05,1130)
+ toast('Mossbank medics revived '+u.name+'.')
+ }
+ }
+}
+
+function briefCrown(){
+ if(linked()!==9||G.raid||G.road)return
+ sheet('The Crown',card('Signal lock · '+(G.val.crowns+1),'The towns are transmitting in unison. Your shield can now reflect the carrier’s charged beam. Keep the gate standing through seven reflections.')+
+ card('How to intercept','Deploy your defenders. When a lane flashes red, tap its name before the countdown ends. Change your selection at any time. Defenders hold off the ground swarm while you crack the carrier’s armor.')+
+ card('Gate · '+gateHP()+' HP',roster().length+' defenders ready. A breach forces the carrier to retreat. Save the bunker underground and try again. Your relays stay online.')+
+ '<div class="flex">'+btn('Back','valley()')+btn('Intercept','prepare(true)','primary')+'</div>')
+}
+function airship(final){
+ let plates=final?7:3
+ return {final,plates,total:plates,lane:floor(rand()*3),guard:-1,clock:5.6,warning:3.6,flash:0,outcome:'',alert:false}
+}
+function warning(b){return b&&b.plates>0&&b.clock<=b.warning}
+function redirect(i){
+ let a=G.raid,b=a?.carrier
+ if(!a||a.stage!=='fight'||!warning(b)||panel)return
+ b.guard=i;tone(260+i*90,.2,'triangle',.06,550);battleHUD()
+}
+function carrierStep(a,dt){
+ let b=a.carrier;if(!b)return
+ b.flash=max(0,b.flash-dt)
+ if(!b.plates)return
+ b.clock-=dt
+ if(warning(b)&&!b.alert){
+ b.alert=true;tone(252,.16,'sine',.07,425);tone(252,.16,'sine',.07,425,.21)
+ }
+ if(b.clock>0)return
+ let auto=b.guard!==b.lane&&b.mirrors>0
+ if(auto)b.mirrors--
+ let hit=auto||b.guard===b.lane
+ b.lastLane=b.lane;b.flash=.8
+ if(hit){
+ b.plates--;b.outcome=b.plates?(auto?'Mirror saved the gate':'Reflected!'):'Carrier disabled'
+ tone(250,.48,'triangle',.075,1300)
+ if(!b.plates){
+ for(let m of a.enemies)m.hp-=100
+ if(b.final)a.total=a.spawned
+ chime()
+ }
+ }else{
+ let burn=Math.ceil(a.full*(b.final?.21:.14))
+ b.outcome='Gate −'+burn;a.gate-=burn
+ for(let u of a.units)if(u.slot>=0&&u.slot%3===b.lane)u.hp-=b.final?26:16
+ tone(195,.55,'sawtooth',.065,35)
+ }
+ b.reflected=hit
+ b.guard=-1;b.lane=(b.lane+1+floor(rand()*2))%3;b.alert=false
+ let enraged=b.final&&b.plates<=3
+ b.clock=enraged?3.95:5.3;b.warning=enraged?2.42:3.18
+ battleHUD()
+}
+function flightControls(b){
+ let hot=warning(b)
+ let message=hot?'Shield '+directions[b.lane]+' · '+Math.ceil(b.clock)+'s':b.flash>0?b.outcome:'Watch for the red lane'
+ return '<div class="bossText" id="beamNotice">'+message+'</div><div class="flex" id="shieldRow">'+directions.map((n,i)=>btn((b.guard===i?'✓ ':'')+n,'redirect('+i+')',b.guard===i?'protected':hot&&b.lane===i?'danger':'',!hot)).join('')+'</div>'
+}
+function drawCarrier(a){
+ let b=a.carrier;if(!b||(!b.plates&&!b.flash))return
+ let {dx,x,y,h}=geom
+ let sy=y+h*.042,hot=warning(b)
+ if(hot||b.flash>0){
+ let l=hot?b.lane:b.lastLane,k=hot?'#ff584e':b.reflected?aqua:'#ff5a7b'
+ let [tx,ty]=lanePoint(l,.82),[ex,ey]=lanePoint(l,0)
+ c.save();c.globalAlpha=hot?.19+.055*sin(tm*12):b.flash
+ poly(k,ex-dx*.29,ey,ex+dx*.29,ey,tx+dx*.37,ty,tx-dx*.37,ty)
+ c.restore()
+ for(let i of [-1,1])L(ex+i*dx*.29,ey,tx+i*dx*.37,ty,k)
+ if(b.guard!==-1){
+ let [u,v]=lanePoint(b.guard,.79)
+ glow(u,v,dx*.54,'#36ffde77');oval(u,v,dx*.39,dx*.12,'#46ffe875');c.lineWidth=2;c.strokeStyle=aqua;c.stroke()
+ }
+ if(b.flash>0){
+ L(x,sy,tx,ty,k,5);L(x,sy,tx,ty,cream,2);glow(tx,ty,45,k+'dd')
+ }
+ }
+ let s=min(dx*.0115,h*.00285)*(b.final?1.04:.85)
+ c.save();c.translate(floor(x),floor(sy+sin(tm*3)*3));c.scale(s,s)
+ glow(0,0,55,b.final?'#ee41a969':'#ff763c77')
+ for(let j of [-1,1]){
+ c.save();c.scale(j,1)
+ poly('#1d172f',0,-12,23,-18,63,-27,49,-7,70,6,31,8,21,20,0,11)
+ poly('#a84175',9,-11,62,-26,45,-9,25,-8,34,0,52,3,19,6)
+ poly('#56345f',8,2,30,0,44,10,24,15,18,22)
+ L(20,-14,56,-24,'#ff9480',2);L(36,-6,63,3,'#fc646f',2)
+ for(let k=0;k<4;k++){R(17+k*6,-8-k*2,4,2,'#ffad72');R(24+k*5,5,3,2,'#da6ef1')}
+ if(b.final){L(13,-10,24,-28,'#f2a365',3);L(5,-8,10,-31,yellow,2)}
+ c.restore()
+ }
+ oval(0,-1,17,14,'#191329');oval(0,-1,12,10,'#a23f71')
+ oval(0,-1,9,7,hot?'#ff6448':'#e981d4')
+ R(-2,-7,4,12,cream);glow(0,0,hot?29:14,'#ffdc827e')
+ for(let i=0;i<b.total;i++)R((i-(b.total-1)*.5)*7-2,16,5,4,i<b.plates?yellow:'#42384d')
+ c.restore()
+}
+function settleCrown(win,inj){
+ let a=G.raid,down=win&&!a.carrier.plates,loss=!win
+ if(down){G.val.crowns++;G.val.cores+=25;G.next=max(G.next,270)}
+ if(loss){G.r.food*=.8;G.r.water*=.8;G.r.mat*=.8}
+ let title=down?'The sky is ours':win?'The Crown escaped':'Fall back'
+ let msg=down?'The carrier breaks apart above the ridge. Mossbank lights its glasshouse. Cinder sounds the shift whistle. Highwatch opens a channel and all you hear is cheering.':'The carrier moved out of range. The three relays are intact. Rebuild your defenses and intercept again.'
+ note(title+' · '+inj+' wounded.')
+ G.raid=null;shots=[];debris=[];speed=1;centerView();commit()
+ if(down)chime()
+ sheet(title,card('Signal Valley · '+G.val.crowns+' Crowns defeated',msg)+card(inj+' wounded · '+G.slots.filter(s=>s?.broken).length+' damaged rooms',down?'25 cores recovered. You can now switch off automatic raids in Defense. Try a harder intercept from the valley map.':loss?'Lost 20% of food, water and alloy. Your home wave number is unchanged.':'Home wave number unchanged.')+
+ '<div class="flex">'+btn('Home','closePanel()','primary')+btn('Valley','valley()')+'</div>')
+}
+function peace(){G.val.peace=!G.val.peace;G.next=max(60,G.next);commit();defense()}
+
+function prepare(final=false){
  $('fx').replaceChildren();$('toast').hidden=true
- G.raid={stage:'place',units:roster(),enemies:[],gate:gateHP(),full:gateHP(),total:9+G.wave*3,spawned:0,cd:0,burst:0,elapsed:0,level:0,wall:0,lock:0}
+ G.raid={stage:'place',units:roster(),enemies:[],gate:gateHP(),full:gateHP(),total:9+G.wave*3,spawned:0,cd:0,burst:0,elapsed:0,level:0,wall:0,lock:0,carrier:final||G.wave%3===0?airship(final):null,force:final?8+G.val.crowns*2:G.wave}
+ if(final)G.raid.total=0
  speed=1;shots=[];debris=[];arenaKey='';closePanel();centerView();commit();tone(170,.8,'sawtooth',.038,75)
 }
 function autoPlace(){
@@ -1067,6 +1483,7 @@ function place(s){
 function post(s,i){let a=G.raid;for(let u of a.units)if(u.slot===s)u.slot=-1;if(i>=0)a.units[i].slot=s;closePanel();commit()}
 function fight(){
  let a=G.raid
+ if(!a||a.stage!=='place'||!deployTeam(a))return
  if(a.units.length&&!a.units.some(u=>u.slot!==-1))autoPlace()
  a.stage='fight';commit();tone(90,.4,'triangle',.09,450)
 }
@@ -1079,7 +1496,8 @@ function arenaTap(x,y){
  if(abs(x/S-u)<geom.dx*.39&&abs(y/S-v)<geom.h*.139){place(i);return}
  }}
 function buildArena(){
- let h=SH-((H<560?139:249)/S),y=(H<560?58:94)/S,dx=min(SW*.275,h*.51),x=SW/2
+ let extra=G.raid.carrier?(H<560?42:80):0
+ let h=SH-((extra+(H<560?139:249))/S),y=(H<560?58:94)/S,dx=min(SW*.275,h*.51),x=SW/2
  geom={x,y,h,dx};arenaKey=[SW,SH,S].join()
  arena=img(SW,SH,()=>{
  seed=384;R(0,0,SW,SH,grad(0,SH,'#291946','#734564','#4e374e','#302839','#161d30'))
@@ -1146,6 +1564,7 @@ function drawArena(){
  let {dx,h}=geom
  for(let l=0;l<3;l++){let [x,y]=lanePoint(l,0)
  for(let i=0;i<10;i++){let f=(tm*.46+i/10)%1;R(x+cos(i*5+f)*dx*.19,y-3-f*26,2,2,'#ff94d3')}}
+ drawCarrier(a)
  for(let i=0;i<9;i++){
  let [x,y]=lanePoint(i%3,slotP(i)),w=min(dx*.35,h*.108)
  let u=a.units.find(u=>u.slot===i&&u.hp>0)
@@ -1181,26 +1600,36 @@ function reinforce(){
 }
 function pulse(){
  let a=G.raid;if(a.burst>0||a.stage==='place')return
- a.burst=9;a.flash=.2
+ a.burst=9-G.val.rank[2];a.flash=.2
  for(let m of a.enemies)m.hp-=17+G.tech.aim*4
  tone(1450,.5,'sawtooth',.045,45);battleHUD()
 }
 function raidStep(dt){
  let a=G.raid;if(!a||a.stage==='place')return
+ let force=a.force??G.wave
+ if(G.val.rank[0])for(let u of a.units)if(u.kind==='crew'&&u.hp>0)u.hp=min(u.full,u.hp+G.val.rank[0]*dt)
  a.elapsed+=dt;a.burst=max(0,a.burst-dt);a.flash=max(0,(a.flash||0)-dt)
  if(a.stage==='inside'){insideStep(a,dt);return}
  if(!geom)buildArena()
+ carrierStep(a,dt)
+ let endless=a.carrier?.final&&a.carrier.plates>0
  a.cd-=dt
+ if(a.cd<=0&&endless)a.total++
  if(a.cd<=0&&a.spawned<a.total){
- let j=a.spawned++,big=j%7===6||j===a.total-1,fast=!big&&j%4===3,life=Math.ceil((22+7*G.wave)*(big?2:fast?.76:1))
+ let j=a.spawned++,big=j%7===6||(!endless&&j===a.total-1),fast=!big&&j%4===3,life=Math.ceil((22+7*force)*(big?2:fast?.76:1))
  a.enemies.push({l:(j%3+floor(j/3))%3,hp:life,full:life,p:0,big,fast,cd:0})
- a.cd=max(.61,1.46-G.wave*.072)
+ a.cd=max(.57,1.46-force*.072)*(endless&&a.carrier.plates<=3?.81:1)
  }
  for(let u of a.units){
  if(u.slot<0||u.hp<=0)continue
  u.cd-=dt;if(u.cd>0)continue
  let l=u.slot%3,p=slotP(u.slot),m=a.enemies.filter(m=>m.l===l&&m.hp>0&&abs(m.p-p)<.47).sort((a,b)=>b.p-a.p)[0]
- if(m){m.hp-=u.hit;m.flash=.13;u.cd=.88;let [x,y]=lanePoint(l,p),[v,w]=lanePoint(l,m.p);shoot(x,y-12,v,w-9,aqua)}
+ if(m){
+ if(u.kind!=='crew'&&G.val.rank[1]){
+ let other=a.enemies.find(n=>n!==m&&n.l===l&&n.hp>0)
+ if(other){other.hp-=u.hit*.2*G.val.rank[1];other.flash=.15}
+ }
+ m.hp-=u.hit;m.flash=.13;u.cd=.88;let [x,y]=lanePoint(l,p),[v,w]=lanePoint(l,m.p);shoot(x,y-12,v,w-9,aqua)}
  }
  for(let m of a.enemies){
  if(m.hp<=0)continue
@@ -1209,7 +1638,7 @@ function raidStep(dt){
  m.cd-=dt
  if(u||m.p>=.98){
  if(m.cd<=0){
- let n=(m.big?15:8)+G.wave
+ let n=(m.big?15:8)+force
  if(u)u.hp-=n;else a.gate-=n
  let [x,y]=lanePoint(m.l,m.p),[v,w]=lanePoint(m.l,u?slotP(u.slot):1);shoot(x,y-5,v,w-2,'#fc657b');m.cd=1.12
  }
@@ -1220,13 +1649,14 @@ function raidStep(dt){
  for(let i=0;i<10;i++)debris.push({x,y:y-6,t:tm,dx:rand()*92-46,dy:-rand()*84,k:i%2?'#f673b6':yellow})
  tone(153,.16,'triangle',.06,36)
  }
+ medics(a)
  a.enemies=a.enemies.filter(u=>u.hp>0)
  if(a.gate<=0){
  let rest=a.total-a.spawned
  for(let j=0;j<rest;j++)a.enemies.push({hp:22+6*G.wave,full:22+6*G.wave,big:false})
  a.stage='inside';a.burst=0;shots=[];a.level=0;beginFloor();commit();toast('Gate breached! Defend the shelter.');return
  }
- if(a.spawned===a.total&&!a.enemies.length)finishRaid(true)
+ if(!endless&&a.spawned===a.total&&!a.enemies.length)finishRaid(true)
 }
 function beginFloor(){
  let a=G.raid
@@ -1254,8 +1684,9 @@ function insideStep(a,dt){
  if(a.lock<=0&&a.cd<=0){
  a.cd=1
  let n=min(7,a.enemies.filter(m=>m.hp>0).length)
- a.wall-=n*(4+G.wave)
+ a.wall-=n*(4+(a.force??G.wave))
  let defenders=a.units.filter(u=>u.hp>0&&u.down);if(defenders.length)pick(defenders).hp-=n*2
+ medics(a)
  tone(120,.18,'triangle',.08,32)
  if(a.wall<=0){
  for(let i of [2*a.level,2*a.level+1])if(i&&G.slots[i])G.slots[i].broken=true
@@ -1276,6 +1707,7 @@ function drawInside(){
 function finishRaid(win){
  let a=G.raid,inj=0
  for(let u of a.units)if(u.hp<=0&&u.kind==='crew'){getP(u.id).hurt=70;inj++}
+ if(a.carrier?.final)return settleCrown(win,inj)
  G.fights++
  let prize=18+G.wave*4
  if(win){G.wins++;if(G.wins===5)note('BEACON LIVE • Three shelters across the valley answered our signal.');gain('mat',prize);gain('sci',5)}
@@ -1287,14 +1719,348 @@ function finishRaid(win){
 }
 function battleHUD(){
  let a=G.raid,place=a.stage==='place',inside=a.stage==='inside'
- setHTML('phase','<div class="row"><span class="grow gold">'+(inside?'LEVEL '+pad(a.level+1):'WAVE '+pad(G.wave))+'</span>'+I('alien',19)+' '+(inside?a.enemies.length:a.total-a.spawned+a.enemies.length)+' &nbsp; '+(inside?'WALL ':'GATE ')+Math.ceil(inside?a.wall:a.gate)+'</div>'+track((inside?a.wall:a.gate)/a.full))
- setHTML('battle',place?'<p>Tap a + pad to deploy. Hold all three lanes.</p><div class="flex">'+btn('Auto deploy','autoPlace()')+btn('Start wave','fight()','primary')+'</div>':'<p>'+(inside?'Breach! Survivors fall back one floor at a time.':'Pulse hits all aliens. Two repairs per raid, 42 HP each.')+'</p><div class="flex">'+btn(I('pause',17),'pauseGame()')+btn('Repair '+cost(8),'reinforce()','',a.patches>=2||G.r.mat<8||(inside?a.wall:a.gate)>=a.full)+btn(a.burst>0?'Pulse · '+Math.ceil(a.burst)+'s':'Pulse','pulse()','primary',a.burst>0)+btn(speed+'×','changeSpeed()')+'</div>')
+ let b=a.carrier,onAir=b&&b.plates>0&&!inside,deflect=onAir&&!place
+ $('battle').classList.toggle('carrier',!!deflect)
+ let blurb=onAir?(b.final?'CROWN ':'CARRIER ')+b.plates+'/'+b.total:null
+ setHTML('phase','<div class="row"><span class="grow gold">'+(blurb||(inside?'LEVEL '+pad(a.level+1):'WAVE '+pad(G.wave)))+'</span>'+I('alien',19)+' '+(inside?a.enemies.length:a.total-a.spawned+a.enemies.length)+' &nbsp; '+(inside?'WALL ':'GATE ')+Math.ceil(inside?a.wall:a.gate)+'</div>'+track((inside?a.wall:a.gate)/a.full))
+ setHTML('battle',place?'<p>'+(onAir?'Deploy on + pads. Tap the red lane during combat to reflect beams.':'Tap a + pad to deploy. Hold all three lanes.')+'</p><div class="flex">'+btn(linked()?'Auto':'Auto deploy','autoPlace()')+(linked()?btn(a.team==null?'Support':'✓ '+places[a.team].n,'allies()'):'')+btn('Start wave','fight()','primary')+'</div>':(deflect?flightControls(b):'<p>'+(inside?'Breach! Survivors fall back one floor at a time.':'Pulse hits all aliens. Two repairs per raid, 42 HP each.')+'</p>')+'<div class="flex">'+btn(I('pause',17),'pauseGame()')+btn('Repair '+cost(8),'reinforce()','',a.patches>=2||G.r.mat<8||(inside?a.wall:a.gate)>=a.full)+btn(a.burst>0?'Pulse · '+Math.ceil(a.burst)+'s':'Pulse','pulse()','primary',a.burst>0)+btn(speed+'×','changeSpeed()')+'</div>')
 }
+
+// The highway runs on its own fixed clock. Hazard times live in the save.
+let frozen=false,roadView,roadBg,roadBanner='',noticeLeft=0,swipeStart=null
+const drive=$('drive')
+function startRoad(d,id){
+ let p=getP(id),endless=d===3,fee=endless?{}:shipment(d)
+ if(G.road||G.raid||!p||!ready(p)||!funds(fee))return
+ for(let k in fee)spend(fee[k],k)
+ let rank=endless?0:G.val.rank[d],mods=G.val.mods,bonus=pilotBonus(p),bot=G.bots.reduce((n,b)=>max(n,b.lv),0)
+ let hull=3+mods[0]+(bonus==='+1 hull'?1:0)+(p.items.includes('suit')?1:0)
+ G.road={d,id,rank,t:0,dur:endless?0:30+5*d+rank*10,lane:1,pos:1,hp:hull,full:hull,next:4,shield:0,cool:0,inv:0,cores:0,events:[],count:0,safe:1,
+ reach:.29+mods[2]*.25+.03*p.lv+(bot?.13:0),life:2.2+.4*mods[1]+(bonus==='Longer shield'?.8:0),
+ wait:11-mods[1]-(bonus==='Faster shield'?2:0)-.3*bot,theme:endless?floor(rand()*3):d}
+ speed=1;closePanel();fitRoad();holdRoad(true);commit()
+}
+function fitRoad(){
+ let r=G.road;if(!r)return
+ let small=H<481&&W>H
+ let scale=min(W/332,H/(small?285:470))
+ let w=drive.width=Math.ceil(W/scale),h=drive.height=Math.ceil(H/scale)
+ let line=floor(h*(small?.35:.315)),base=floor(h-(small?86:H<=620?130:195)/scale)
+ roadView={w,h,scale,line,base,span:min(w*.273,(base-line)*.57)}
+ roadBg=landscape(w,line,r.theme)
+ drive.getContext('2d').imageSmoothingEnabled=false
+}
+function holdRoad(v){
+ let r=G.road;if(!r)return
+ frozen=v;swipeStart=null
+ $('readyDrive').hidden=!v;$('steer').hidden=v
+ if(v){
+ let text=r.t?'Road paused':'Ready, '+getP(r.id).n+'?'
+ setHTML('readyDrive','<h2>'+text+'</h2><p>Tap a lane or swipe to steer. Use Shield to pass through danger. Arrows and space work too.</p><div class="micro"><span class="gold">◆ Cores</span> &nbsp; <span class="good">✚ Hull</span> &nbsp; <span class="bad">▲ Danger</span></div><div class="flex">'+btn('Turn back','abortRoad()')+btn(r.t?'Resume':'Drive','holdRoad(false)','primary')+'</div>')
+ save()
+ }else{last=performance.now();acc=0;tone(85,.65,'triangle',.08,265)}
+ roadHUD()
+}
+function abortRoad(){
+ if(!G.road)return
+ frozen=true
+ setHTML('readyDrive','<h2>Head home?</h2><p>You keep any collected cores. Cargo is lost and the route stays unfinished. The driver will be safe.</p><div class="flex">'+btn('Stay','holdRoad(true)','primary')+btn('Return home','endRoad(false,true)','danger')+'</div>')
+}
+function lane(n){
+ let r=G.road;if(!r||frozen)return
+ r.lane=clamp(n,0,2);tone(165,.09,'triangle',.04,110);roadHUD()
+}
+function bubble(){
+ let r=G.road;if(!r||frozen||r.cool>0)return
+ r.shield=r.life;r.cool=r.wait;tone(208,.35,'sine',.07,990);roadHUD()
+}
+drive.addEventListener('pointerdown',e=>{if(!frozen)swipeStart=e.clientX})
+drive.addEventListener('pointerup',e=>{
+ if(swipeStart==null||!G.road)return
+ let dx=e.clientX-swipeStart
+ if(abs(dx)>20)lane(G.road.lane+Math.sign(dx)*(abs(dx)>W*.42?2:1))
+ else lane(floor(e.clientX/W*3))
+ swipeStart=null
+})
+drive.addEventListener('pointercancel',()=>swipeStart=null)
+document.addEventListener('keydown',e=>{
+ let r=G.road;if(!r||e.repeat)return
+ if(e.code==='Escape'||e.code==='KeyP'){holdRoad(!frozen);return}
+ if(frozen)return
+ if(e.code==='ArrowLeft')lane(r.lane-1)
+ if(e.code==='ArrowRight')lane(r.lane+1)
+ if(e.code==='Space'){e.preventDefault();bubble()}
+})
+function roadNotice(s){roadBanner=s;noticeLeft=1.15}
+function schedule(r){
+ let level=r.d===3?min(7,r.t/17):r.rank*1.55+r.d*.65
+ let i=r.count++,at=r.next
+ let safe=floor(rand()*3)
+ if(r.safe===safe&&rand()<.72)safe=(safe+1+floor(rand()*2))%3
+ let other=[0,1,2].filter(l=>l!==safe)
+ let both=i>1&&rand()<.24+level*.098
+ let danger=i===0?[]:both?other:[pick(other)]
+ let pickup=i%(r.theme===0?8:11)===7?'kit':'core'
+ let prize=(!danger.length||both||rand()>.29)?safe:other.find(l=>!danger.includes(l))
+ r.events.push({at,danger,prize,pickup,type:i%4})
+ r.safe=safe
+ r.next+=max(.93,1.91-level*.143)+rand()*.24
+}
+function roadStep(dt){
+ let r=G.road
+ let beat=floor(r.t/.32)
+ if(!G.mute&&floor((r.t+dt)/.32)!==beat){
+ let n=[110,110,164.81,130.81,98,146.83,110,130.81,87.31,130.81,174.61,130.81,98,146.83,196,164.81][beat%16]
+ tone(n,.29,'triangle',.029,n)
+ if(beat%4===0)tone(n*2,.65,'sine',.015)
+ if(beat%8===6)tone(n*3,.33,'sine',.016)
+ }
+ r.t+=dt;r.inv=max(0,r.inv-dt);r.cool=max(0,r.cool-dt);r.shield=max(0,r.shield-dt);noticeLeft-=dt
+ r.pos+=clamp(r.lane-r.pos,-dt*5.6,dt*5.6)
+ if(r.d===3&&floor(r.t/35)>floor((r.t-dt)/35)){
+ r.theme=(r.theme+1)%3;fitRoad();roadNotice(places[r.theme].zone)
+ }
+ while(r.next<r.t+4&&(!r.dur||r.next<r.dur-.72))schedule(r)
+ while(r.events.length&&r.events[0].at<=r.t){
+ let z=r.events.shift(),bad=z.danger.some(l=>abs(r.pos-l)<.52)
+ if(bad&&!r.shield&&!r.inv){
+ r.hp--;r.inv=1.32;roadNotice('Hull hit  −1');tone(135,.4,'sawtooth',.075,32)
+ if(!r.hp){endRoad(false);return}
+ }else if(bad&&r.shield){roadNotice('Shield held');tone(510,.18,'triangle',.05,250)}
+ if(abs(r.pos-z.prize)<(z.pickup==='core'?r.reach:.47)){
+ if(z.pickup==='kit'&&r.hp<r.full){r.hp++;roadNotice('Hull restored  +1')}
+ else r.cores++
+ tone(800,.16,'triangle',.065,1250)
+ }
+ }
+ if(r.dur&&r.t>=r.dur)endRoad(true)
+}
+function roadHUD(){
+ let r=G.road;if(!r)return
+ setHTML('driveStatus','<div class="row"><strong class="grow">'+places[r.theme].zone+'</strong><span class="gold micro">◆ '+r.cores+'</span><span class="micro">'+(r.dur?Math.ceil(r.dur-r.t)+'s':floor(r.t*38)+' m')+'</span></div>'+
+ '<div class="row"><b class="'+(r.hp<2?'bad':'good')+' micro">HULL '+r.hp+'/'+r.full+'</b><div class="grow">'+track(r.dur?r.t/r.dur:(r.t%35)/35)+'</div></div>')
+ for(let i=0;i<3;i++)$('steer').children[i].classList.toggle('here',i===r.lane)
+ $('bubble').disabled=r.cool>0
+ setHTML('bubble',r.shield?'Shield active · '+r.shield.toFixed(1)+'s':r.cool?'Charging · '+Math.ceil(r.cool)+'s':'Activate shield')
+ $('runTip').hidden=frozen||noticeLeft<=0
+ if(noticeLeft>0)setHTML('runTip',roadBanner)
+}
+function endRoad(win,abort=false){
+ let r=G.road;if(!r)return
+ let v=G.val,p=getP(r.id),endless=r.d===3,dist=floor(r.t*38),record=endless&&dist>v.best
+ let title=abort?'Convoy recalled':win?'Delivery made':endless?'End of the road':'Convoy stranded'
+ if(endless)v.best=max(dist,v.best)
+ let improved=win&&v.rank[r.d]<3
+ if(improved)v.rank[r.d]++
+ if(win)v.runs++
+ let bonus=win?4:0
+ v.cores+=r.cores+bonus
+ if(!win&&!abort&&!endless)p.hurt=55
+ let msg=win?places[r.d].n+' · '+(improved?['Relief arrived','Town rebuilt','Relay online'][r.rank]:'Supplies received'):endless?(record?'New record · ':'')+dist+' m':abort?'The driver returned safely.':p.n+' was rescued and needs time to heal.'
+ G.road=null;roadBg=null;noticeLeft=0;frozen=false;acc=0
+ note(msg+' • +'+(r.cores+bonus)+' cores')
+ centerView();commit();if(win)chime()
+ sheet(title,card(msg,'◆ '+r.cores+' cores collected'+(bonus?' + 4 delivery bonus':'')+' · '+v.cores+' in garage.'+(improved?'<br><br>'+places[r.d].perk:''))+
+ (linked()===9&&!v.crowns?'<p class="gold">The Crown has been located. Open Signal Valley to intercept it.</p>':'')+
+ '<div class="flex">'+btn('Home','closePanel()')+btn('Garage','garage()')+btn('Valley','valley()','primary')+'</div>')
+}
+
+
+// Layered highway vistas. Only the near shoulder and actors move every frame.
+function landscape(w,h,d){
+ return img(w,h+16,()=>{
+ seed=93+d
+ let colors=[['#163353','#187b86','#ffbf8b','#ffd891','#5c7e80','#244d56','#102b3e'],['#3e214d','#af3f72','#ff865c','#ffe8a3','#a34b64','#592a47','#281d38'],['#131534','#3b4090','#8ebbe9','#c2fff4','#52679b','#344469','#191e46']][d]
+ R(0,0,w,h+16,grad(0,h,...colors.slice(0,3)))
+ for(let i=0;i<w*.64;i++)R(ri(w),ri(h*.74),1,1,'#fffbe889')
+ let x=w*.7,y=h*.57,s=h*.168
+ glow(x,y,s*2.7,colors[3]+'78')
+ for(let i=-s;i<s;i++){
+ let a=Math.sqrt(s*s-i*i)
+ if(i>0&&floor(i)%6===1)continue
+ R(x-a,y+i,a*2,1,colors[3])
+ }
+ if(d===2)for(let j=0;j<w;j++){
+ let m=sin(j*.025)*12+cos(j*.043)*6
+ R(j,h*.2+m,1,h*.32+sin(j/3)*5,grad(h*.19+m,h*.36,'#33eefa00','#25f5de17','#64fbd569','#73ffdf00'))
+ }
+ for(let i=0;i<45;i++)R(ri(w),h*(.32+rnd()*.43),ri(47)+8,ri(2)+1,'#ffe9df55')
+ for(let j=0;j<3;j++){
+ let r=0
+ for(let i=0;i<w;i++){
+ r=r*.92+rnd()*3-1.5
+ let v=h*(.76+.08*j)+(sin(i*.019+j*2)*15+sin(i*.063)*7+r)*(.22+abs(i-w*.5)/w*2)
+ R(i,v,1,h+10-v,colors[4+j])
+ if(d===2&&j===0)R(i,v,1,ri(4)+1,'#afcef1')
+ if(d===0&&j>0&&ri(5)===0)pine(i,v+3,4+ri(19),colors[4+j])
+ }
+ }
+ for(let j=0;j<17;j++){
+ let x=ri(w),y=h-7
+ if(abs(x-w*.5)<w*.13)continue
+ if(d===1){
+ let s=ri(h*.24)+14
+ box(x,y-s,8,s+7,'#312339')
+ for(let i=0;i<3;i++)R(x,y-s+4+i*6,8,2,'#be664c')
+ light(x+3,y-s-1,red,12);cable(x,y-s+14,x+40,y-7,7,ink)
+ }else if(d===0){
+ let a=ri(15)+8;oval(x,y,a,a*.8,'#29515b');R(x-a,y,2*a,9,'#122536')
+ R(x-a+3,y-4,a*2-6,3,'#85ebac')
+ }else{
+ let a=ri(22)+7
+ poly('#95cbe7',x-a,y,x+4,y-a,x+10,y+3);poly('#476295',x+4,y-a,x+3,y+3,x+9,y+3)
+ }
+ }
+ for(let side of [-1,1]){
+ let x=w/2+side*w*.158
+ for(let i of [-1,1])L(x+i*8,h,x,h-37,ink,2)
+ R(x,h-48,2,36,ink);R(x-8,h-36,17,3,ink);light(x,h-48,red)
+ cable(x,h-35,x+46,h-18,7,ink)
+ }
+ })
+}
+function rover(x,y,r){
+ c.save();c.translate(floor(x),floor(y))
+ oval(0,1,38,7,'#100e20ac')
+ for(let s of [-1,1]){
+ let u=s*24-6
+ box(u,-24,12,27,'#151729','#4d5064')
+ for(let i=0;i<4;i++)R(u+1,-23+i*6+floor(r.t*65)%6,9,2,'#414257')
+ }
+ c.translate(0,Math.round(sin(r.t*24)*.6))
+ poly('#181c30',-28,-2,-30,-26,-20,-44,20,-44,30,-26,28,-2)
+ box(-18,-49,36,13,'#e69639','#ffe781')
+ box(-21,-43,42,15,'#ffb344');R(-18,-41,36,9,'#172735')
+ R(-16,-40,32,3,'#4499a6')
+ R(-1,-41,2,10,ink);R(13,-61,1,15,ink);light(13,-60,aqua,6)
+ for(let i=-1;i<=1;i++)R(i*9-2,-48,5,2,cream)
+ box(-27,-31,54,25,'#b96536','#ffda76')
+ box(-19,-29,38,22,'#58404a','#b88764')
+ for(let i=-1;i<=1;i++)crate(i*11-5,-28,11,14)
+ for(let j of [-18,16])R(j,-29,3,16,'#6c91a1')
+ box(-22,-18,44,13,'#f4963e','#ffcf69')
+ R(-10,-16,20,8,'#242335');stripe(-9,-14,19)
+ box(-31,-7,62,6,'#718293')
+ for(let s of [-1,1]){
+ box(s*25-5,-23,10,16,'#e98636');box(s*25-4,-20,8,7,'#952c4d')
+ R(s*25-3,-19,6,3,'#ffdb87');light(s*25,-17,'#ff4638',12)
+ R(s*16-4,-5,8,6,ink);R(s*16-2,-3,4,3,aqua);glow(s*16,2,10,'#83fafa88')
+ }
+ if(G.bots.length){let n=sin(tm*4);robot(37,-28+n*3);glow(37,-27+n*3,9,'#40eafa83')}
+ if(r.shield>0||r.inv>0){
+ c.strokeStyle=r.shield?aqua:'#ff765e';c.lineWidth=2
+ oval(0,-23,46,40,r.shield?'#48d9f934':'#ff471833');c.stroke()
+ }
+ c.restore()
+}
+function roadObject(x,y,k,kind,type){
+ c.save();c.translate(floor(x),floor(y));c.scale(k,k)
+ oval(0,0,kind==='block'?29:14,5,'#11132099')
+ if(kind==='block'){
+ if(type===1||type===3){c.scale(1.8,1.8);monster(0,0,type===3);glow(0,-10,23,'#ff21385a')}
+ else{
+ box(-30,-22,60,22,'#672b48','#ff795d')
+ for(let i=-28;i<19;i+=14){L(i,-4,i+10,-18,'#ff6856',5);L(i,-4,i+9,-17,'#ffdab8',2)}
+ for(let i of [-1,1]){box(i*28-3,-32,6,32,ink);light(i*28,-30,red,17)}
+ }
+ poly('#ff5069',-9,-47,0,-61,9,-47);R(-1,-56,2,5,ink);R(-1,-50,2,2,ink)
+ }else{
+ c.translate(0,-18+sin(tm*5)*3)
+ if(kind==='core'){
+ glow(0,0,30,'#ffc646bc')
+ poly('#ff8c35',0,-17,14,0,0,17,-14,0)
+ poly('#fff67e',0,-17,14,0,0,7,-14,0)
+ poly('#ffffff',0,-11,6,0,0,8,-6,0)
+ }else{
+ glow(0,0,23,'#59fc9a99');box(-14,-14,28,27,'#26b881');R(-10,-3,20,6,cream);R(-3,-10,6,20,cream)
+ }
+ }
+ c.restore()
+}
+function drawRoad(){
+ let r=G.road,v=roadView,old=c
+ c=drive.getContext('2d')
+ let {w,h,line,base,span}=v
+ let d=r.theme,t=r.t,bend=sin(t*.47)*w*.085,mid=w/2
+ stamp(roadBg,0,0)
+ R(0,line,w,h-line,grad(line,h-line,...[['#3b7671','#234e54','#101d39'],['#944957','#512c48','#231f36'],['#95a9c7','#455888','#282b51']][d]))
+ function project(lane,f){
+ let k=.105+.895*f*f
+ return [mid+(lane-1)*span*k+bend*(1-f)**2,line+(base-line)*f*f,k]
+ }
+ verge(project,t,d,line,h,w)
+ let lastY=line
+ for(let j=0;j<129;j++){
+ let f=j/80,[x,y,k]=project(1,f),s=k*span
+ if(lastY>=h)break
+ let hh=y-lastY+1
+ R(x-s*1.64,lastY,s*3.28,hh,'#141627')
+ R(x-s*1.5,lastY,s*3,hh,floor(j*.5)%2?'#393a50':'#38384c')
+ R(x-s*1.36,lastY,2.72*s,1,'#7871851c')
+ for(let side of [-1,1]){
+ let a=x+s*1.48*side
+ R(a,lastY,max(1,k*3),hh,'#ffe6ad')
+ R(x+s*.5*side,lastY,max(1,k*2),hh,'#aaa4af66')
+ }
+ lastY=y
+ }
+ for(let n=0;n<22;n++){
+ let f=(n+(t*5%1))/15,[x,y,k]=project(1,f)
+ for(let j of [-1,1]){
+ R(x+j*span*k*.5,y,k*3,1+10*k,'#dacdd4')
+ let a=x+j*span*k*1.58
+ R(a,y,4*k,2+9*k,n%2?'#ffb45a':'#dd7847')
+ }
+ }
+ for(let n=0;n<7;n++){
+ let f=(n+(t*1.5%1))/4.5
+ for(let side of [-1,1]){
+ let [x,y,k]=project(1,f),u=x+k*side*span*1.78
+ if(y>h+90)continue
+ box(u-4*k,y-58*k,8*k,58*k,'#1a1a2b')
+ box(u-7*k,y-62*k,13*k,12*k,'#3e4053');light(u,y-56*k,d===1?yellow:aqua,18*k)
+ }
+ }
+ townGate(r,project)
+ let [px,py]=project(r.pos,1),[lx]=project(r.lane,1)
+ R(lx-span*.39,py+12,span*.78,2,aqua)
+ for(let i=r.events.length-1;i>=0;i--){
+ let e=r.events[i],f=1-(e.at-t)/3.6
+ if(f<0)continue
+ for(let l of e.danger){
+ let [x,y,k]=project(l,f)
+ if(f>.37){let [a]=project(l,1);poly('#ff425829',x-span*k*.41,y,x+span*k*.41,y,a+span*.41,py+4,a-span*.41,py+4)}
+ roadObject(x,y,k,'block',e.type)
+ }
+ roadObject(...project(e.prize,f),e.pickup,e.type)
+ }
+ seed=51
+ for(let j=0;j<24;j++){
+ let x=ri(w),y=(ri(h)+t*(d===2?34:55))%h
+ R(x,y,1,d===2?2:1,d===2?'#e0ffffce':'#ffdb7fa6')
+ }
+ if(r.inv<.85||floor(tm*14)%2)rover(px,py,r)
+ if(r.inv>1.1)R(0,0,w,h,'#ff574e40')
+ c=old
+}
+
 let last=performance.now(),acc=0,hudTimer=0,saveTimer=0,lastBeat=0
 function frame(now){
  let dt=min(.25,(now-last)/1000);last=now
  if(!document.hidden){
  tm+=dt
+ if(G.road){
+ if(!frozen){
+ acc+=min(.1,dt)
+ while(acc>=1/60&&G.road){
+ acc-=1/60;let before=floor(G.road.t*4);roadStep(1/60)
+ if(G.road&&floor(G.road.t*4)>before)step(.25,true)
+ }
+ saveTimer+=dt;if(saveTimer>3){saveTimer=0;save()}
+ }
+ if(G.road){drawRoad();hudTimer+=dt;if(hudTimer>.09){roadHUD();hudTimer=0}}
+ requestAnimationFrame(frame);return
+ }
  if(!panel){
  acc+=dt*speed
  let inc=G.raid?.05:.25
@@ -1314,12 +2080,13 @@ function frame(now){
 }
 function start(){
  makeRock();size();offline();eco=economy()
+ if(G.road)holdRoad(true)
  if(G.raid?.stage==='inside')cam=SH*.45-cy-ry(G.raid.level*2)
  hud();labels();save()
  if(!stored)toast('Storage unavailable. Keep this tab open.')
  requestAnimationFrame(frame)
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{offline();last=performance.now();hud();dirty=true}})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(G.road)holdRoad(true);save()}else{offline();last=performance.now();hud();dirty=true}})
 window.addEventListener('pagehide',()=>{if(!document.hidden)save()})
 start()
 </script>
