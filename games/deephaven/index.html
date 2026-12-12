@@ -182,6 +182,35 @@ h4{margin:18px 0 8px;color:#f6ca85;font-size:12px;letter-spacing:.8px;text-trans
 #road .plate{border-color:#5b6378}
 #driveInfo button{flex:none}
 @media(max-width:365px){.mapframe button{font-size:11px;padding:4px 6px}.mapframe .micro{font-size:9px}#readyDrive h2{font-size:17px}}
+.gridPlan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 34px repeat(3,minmax(0,1fr));gap:4px;margin:4px 0}
+.gridPlan button,.rock{border:1px solid #53546a;background:#171825;border-radius:7px;min-width:0;min-height:55px;text-align:center;overflow:hidden;font-size:10px;line-height:1.16;position:relative}
+.gridPlan button img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.gridPlan .floorKey{background:repeating-linear-gradient(#664126 0px 2px,#342831 2px 9px);color:#ffeebc;font:bold 13px monospace;text-shadow:0 2px 2px #070815}
+.gridPlan .floorKey b{background:#24202a;padding:4px 3px;border-radius:4px}
+.gridPlan .rock{background:repeating-linear-gradient(-45deg,#252635,#252635 4px,#2a2c3a 4px,#2a2c3a 7px);border-color:#313240}
+.gridPlan .widen{color:var(--gold);background:#473329;border-color:#a97b45}
+.gridPlan .buildHere{border:1px dashed #75cdb9;color:var(--mint);background:#1b3438}
+.gridPlan .widen span,.gridPlan .buildHere span{display:block;font-size:22px;line-height:1.1}
+.gridPlan .selected{box-shadow:inset 0 0 0 2px var(--gold);border-color:#ffdb8a;background:#664630}
+.gridPlan .damaged{border-color:#fd6962;color:#ff9890}
+.gridPlan .lvl{position:absolute;top:1px;left:1px;color:white;padding:1px 3px;font:10px monospace;background:#121424cd;border-radius:3px}
+.planHint{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px}
+.planHint .cap{font-size:10px;letter-spacing:.4px}
+.shaftBtn{display:grid;place-items:center;min-width:34px;min-height:39px;border-radius:8px}
+.shaftBtn span{display:block;border-radius:5px;border:1px solid #9b7256;box-shadow:0 2px #251c29;background:#282331ed;color:#ffd585;font:bold 16px/21px monospace;width:25px}
+.edgeBtn{min-height:46px;border-radius:9px;background:#29232ada;border:1px dashed #b58a55;color:#ffce77;font-size:20px;width:40px}
+.buildslot.mini{gap:0;border-width:1px}
+.buildslot.mini .plus{width:21px;height:20px;font-size:17px;line-height:1}
+@media(max-width:360px){.gridPlan{gap:3px;grid-template-columns:repeat(3,minmax(0,1fr)) 28px repeat(3,minmax(0,1fr))}.gridPlan button{font-size:9px}}
+
+#battle .deployment{gap:5px;flex-wrap:nowrap}
+@media(max-width:410px){#battle .deployment button{font-size:12px;padding:6px 4px}}
+@media(max-width:355px){#battle .deployment button{font-size:11px}}
+@media(max-width:460px){
+#stocks .stock{min-width:0;flex:1 1 0;padding-left:1px;padding-right:1px;grid-template-columns:auto minmax(0,max-content);column-gap:2px}
+#stocks .stock .rate{font-size:clamp(8px,2.3vw,10px);white-space:nowrap;letter-spacing:-.25px}
+#stocks .stock .num{font-size:clamp(11px,3.2vw,14px)}
+}
 </style>
 </head>
 <body>
@@ -431,8 +460,8 @@ function townGate(r,project){
 }
 
 function surface(){
- let skyX=600+floor(pan*.24)
- R(-590,-780,1180,377,'#383465');stamp(sky,-skyX,-420)
+ let skyX=600+floor(pan*.76)
+ R(-590,-max(800,SH),1180,max(800,SH)-403,'#383465');stamp(sky,-skyX,-420)
  let night=(1-cos(6.283*G.t/345))*.40
  R(-600,-430,1200,440,'rgba(23,26,73,'+night+')')
  if(night>.28){
@@ -489,8 +518,102 @@ function ridge(){
 }
 function crate(x,y,w=14,h=12){box(x,y,w,h,'#936039','#da9d59');R(x+1,y+2,w-3,1,'#4c3540');R(x+2,y,2,h,'#593d39');R(x+w-5,y,2,h,'#593d39');R(x+w/2,y+3,2,2,yellow)}
 const RH=88,RW=152;
-function rx(i){return i%2?18:-170}
-function ry(i){return 13+floor(i/2)*RH}
+// Coordinates are independent of slot IDs. Existing jobs and delivery routes use IDs.
+const wingLimit=3,depthLimit=16
+function originalLayout(n){return Array.from({length:n},(_,i)=>[floor(i/2),i%2?1:-1])}
+function depth(){let n=0;for(let p of G.layout)n=max(n,p[0]+1);return n}
+function where(f,col){return G.layout.findIndex(p=>p[0]===f&&p[1]===col)}
+function floorSlots(f){let out=[];G.layout.forEach((p,i)=>{if(p[0]===f)out.push(i)});return out}
+function widthAt(f,sign){
+ let w=1
+ for(let [y,x] of G.layout)if(f===y||f===null)w=max(w,x*sign)
+ return w
+}
+function leftX(col){return col>0?18+RW*(col-1):RW*col-18}
+function rx(i){return leftX(G.layout[i][1])}
+function rowY(f){return 13+f*RH}
+function ry(i){return rowY(G.layout[i][0])}
+function locationName(i){let [f,x]=G.layout[i];return 'L'+pad(f+1)+' · '+(x>0?'East ':'West ')+abs(x)}
+function wingCost(f,side){return roomCost(8+widthAt(f,side)*7+f*2)}
+function newSpace(f,col){G.layout.push([f,col]);return G.slots.push(null)-1}
+const smallNames={home:'Home',beds:'Beds',power:'Power',water:'Water',farm:'Farm',depot:'Store',lab:'Lab',mine:'Mine',guard:'Guard',arm:'Arms',med:'Clinic',bot:'Bots'}
+const previews={}
+function preview(k){return previews[k]??=roomArt(k).toDataURL()}
+function repairList(){
+ return G.slots.map((s,i)=>s?.broken?i:-1).filter(i=>i>=0)
+ .sort((i,j)=>G.layout[i][0]-G.layout[j][0]||abs(G.layout[i][1])-abs(G.layout[j][1]))
+}
+function repairBatch(){
+ let list=repairList(),n=min(list.length,floor(G.r.mat/6))
+ if(!n||G.raid||!spend(6*n))return
+ for(let i of list.slice(0,n))G.slots[i].broken=false
+ checkGoals();commit();plan();toast(n+(n===1?' room repaired.':' rooms repaired.'))
+}
+function plan(focus=-1,from=-1){
+ let move=from>0,all='',floors=depth()
+ for(let f=0;f<floors;f++){
+ let row=''
+ for(let x=-wingLimit;x<=wingLimit;x++){
+ if(!x){row+='<button aria-label="View level '+(f+1)+'" class="floorKey" onclick="lookAt('+f+')"><b>'+pad(f+1)+'</b></button>';continue}
+ let i=where(f,x),side=Math.sign(x)
+ if(i===-1){
+ if(abs(x)===widthAt(f,side)+1){
+ row+='<button class="widen" aria-label="Extend '+(side===1?'east':'west')+' on level '+(f+1)+'" onclick="extendMenu('+f+','+side+','+from+')"><span>'+(x<0?'←':'→')+'</span>'+wingCost(f,side)+'</button>'
+ }else row+='<div class="rock"></div>'
+ continue
+ }
+ let s=G.slots[i],name=s?rooms[s.k].n:'Empty space'
+ let fn=move?'relocate('+from+','+i+')':(s?'inspect':'buildMenu')+'('+i+')'
+ let cls=from===i?'selected':!s?'buildHere':s.broken?'damaged':''
+ let body=s?'<img alt="" src="'+preview(s.k)+'"><span class="lvl">'+(s.broken?'!':s.off?'Off':s.lv)+'</span>'+smallNames[s.k]:'<span>+</span>'+(move?'Move':'Build')
+ row+='<button class="'+cls+'" title="'+name+' · '+locationName(i)+'" aria-label="'+name+' '+locationName(i)+'" onclick="'+fn+'" '+(move&&(i===0||from===i)?'disabled':'')+'>'+body+'</button>'
+ }
+ all+='<div class="gridPlan" id="level'+f+'">'+row+'</div>'
+ }
+ let help=move?'Choose an empty space to move, or another room to swap. Staff and upgrades travel free. The refuge stays at the entrance.':'Tap a gold arrow to dig sideways. Tap + to build, a room to manage it, or a level number to visit it.'
+ let top='<div class="row"><div class="grow">'+I('mat',21)+' <strong>'+floor(G.r.mat)+' alloy</strong></div>'+btn('Fit width','fitBase('+focus+')')+'</div>'
+ let damaged=repairList().length
+ if(damaged&&!move){
+ let n=min(damaged,floor(G.r.mat/6))
+ top+='<div class="row card" style="margin-top:10px"><div class="grow"><h3>'+damaged+' damaged</h3><div class="sub">6 alloy each · top floors first</div></div>'+btn(n?'Repair '+(n===damaged?'all':n)+' '+cost(n*6):'Need alloy','repairBatch()','primary',!n)+'</div>'
+ }
+ let key='<div class="planHint"><span class="cap gold">← West</span><span class="cap">Shaft</span><span class="cap gold">East →</span></div>'
+ sheet(move?'Move '+rooms[G.slots[from].k].n:'Floor plan',top+'<p>'+help+'</p>'+key+all+'<div class="flex" style="margin-top:12px">'+digButton()+'</div>',move?'inspect('+from+')':'')
+ if(focus>=0){
+ let el=$('level'+focus),b=$('body')
+ if(el)b.scrollTop=max(0,el.getBoundingClientRect().top-b.getBoundingClientRect().top-b.clientHeight*.5)
+ }
+}
+function lookAt(f){
+ centerView();closePanel();focusFloor(where(f,-1));pan=0;dirty=true
+}
+function extendMenu(f,side,from=-1){
+ if(widthAt(f,side)>=wingLimit)return
+ let n=wingCost(f,side),dir=side>0?'east':'west'
+ let msg='Open one '+dir+' space on level '+pad(f+1)+'. '+(from>0?'Move the '+rooms[G.slots[from].k].n+' there with its staff.':'Choose a room now or build later. Construction costs extra.')
+ sheet('Extend '+dir,card('Level '+pad(f+1)+' · '+floorSlots(f).length+' of 6 spaces',msg,btn((from>0?'Dig & move ':'Dig sideways ')+cost(n),'widen('+f+','+side+','+from+')','primary',G.r.mat<n))+'<p>You have '+floor(G.r.mat)+' alloy. Each level has room for three spaces on either side of the shaft.</p>','plan('+f+','+from+')')
+}
+function widen(f,side,from=-1){
+ let w=widthAt(f,side)
+ if(w>=wingLimit||f>=depth()||G.raid||!spend(wingCost(f,side)))return
+ let i=newSpace(f,(w+1)*side)
+ if(from>0){relocate(from,i);return}
+ commit();focusFloor(i);tone(120,.36,'sawtooth',.035,37);buildMenu(i)
+}
+function relocate(from,to){
+ if(!from||!to||from===to||!G.slots[from]||!G.layout[to]||G.raid)return
+ let [a,b]=[G.layout[from],G.layout[to]]
+ G.layout[from]=b;G.layout[to]=a
+ closePanel();commit(G.slots[to]?'Rooms swapped · staff moved with them.':rooms[G.slots[from].k].n+' moved to '+locationName(from));focusFloor(from)
+}
+function fitBase(f=-1){
+ let l=widthAt(null,-1),r=widthAt(null,1)
+ zoom=clamp(W/(((l+r)*RW+60)*baseScale),W/(baseScale*1000),1)
+ pan=cam=0;size()
+ closePanel();focusFloor(where(f<0?0:f,-1))
+ pan=(l-r)*RW/2;bound();dirty=true
+}
+
 function shaft(n){
  let h=RH*n+13;
  R(-20,4,40,h,'#0d101c');R(-13,4,26,h,'#232231')
@@ -625,14 +748,14 @@ function human(i,perk,job=null){
  return {id:++counter,n:names[i%names.length]+(i>=names.length?' '+(floor(i/names.length)+1):''),look:i%8,perk,job,lv:1,kid:0,hurt:0,lost:0,items:[]}}
 function fresh(){
  counter=0
- return {v:3,val:newValley(),road:null,t:0,save:Date.now(),r:{food:36,water:38,power:40,mat:86,sci:0},slots:[{k:'home',lv:1},null],people:[human(0,'Builder',0),human(1,'Strong'),human(2,'Sharpshooter')],bots:[],tech:{haul:0,aim:0,clean:0,gate:0},plans:[],bag:[],towers:0,trip:null,guest:null,birth:135,door:74,wave:1,next:270,fights:0,wins:0,journeys:0,quest:0,log:['Day 01 • The sky went quiet after the ships arrived. Three of us found the old shelter.'],serial:3,ore:[0,0,0],raid:null,mute:true}
+ return {v:3,layout:originalLayout(2),val:newValley(),road:null,t:0,save:Date.now(),r:{food:36,water:38,power:40,mat:86,sci:0},slots:[{k:'home',lv:1},null],people:[human(0,'Builder',0),human(1,'Strong'),human(2,'Sharpshooter')],bots:[],tech:{haul:0,aim:0,clean:0,gate:0},plans:[],bag:[],towers:0,trip:null,guest:null,birth:135,door:74,wave:1,next:270,fights:0,wins:0,journeys:0,quest:0,log:['Day 01 • The sky went quiet after the ships arrived. Three of us found the old shelter.'],serial:3,ore:[0,0,0],raid:null,mute:true}
 }
 
 // Signal Valley. These fields extend the original save in place.
 function newValley(){return {rank:[0,0,0],cores:0,mods:[0,0,0],runs:0,best:0,crowns:0}}
 const places=[
  {n:'Mossbank',zone:'Salt marsh',color:'#88f5c1',perk:'Each rank sends 2 food and 2 water per minute. Your crew also regenerate 1 HP per second in combat per rank.',lines:['“We hear your children over the radio. We have seeds older than their grandparents. Send us fresh water.”','“Your first harvest made it through the frost. Bring us pumps for a second field.”','“The glasshouse glows all night. We can hide a relay in its roof.”'],end:'The first peaches in years are ripening under glass.'},
- {n:'Cinder',zone:'Iron pass',color:'#ffad70',perk:'Each rank sends 3 alloy per minute. Towers and robots hit a second alien in their lane for 20% damage per rank.',lines:['“The mine lift still works. The miners haven’t eaten. Can you get a truck through?”','“Furnace two is firing. We need alloy to fix the stamping mill.”','“Our robots have cast a dish. Bring us the power to turn it.”'],end:'Every shift ends with the blast of a steam whistle.'},
+ {n:'Cinder',zone:'Iron pass',color:'#ffad70',perk:'Each rank sends 3 alloy per minute. Towers and robots hit a second alien in range for 20% damage per rank.',lines:['“The mine lift still works. The miners haven’t eaten. Can you get a truck through?”','“Furnace two is firing. We need alloy to fix the stamping mill.”','“Our robots have cast a dish. Bring us the power to turn it.”'],end:'Every shift ends with the blast of a steam whistle.'},
  {n:'Highwatch',zone:'Polar ridge',color:'#96ddff',perk:'Each rank sends 2 research per minute and cuts the defense pulse cooldown by one second.',lines:['“You’re the first voice in 93 nights. We’ve been listening to something under the ice.”','“The signal repeats every seventeen seconds. Send us a decoder.”','“We found the carrier. Help us lock the last relay onto its heartbeat.”'],end:'For the first time, the telescope is pointed at the stars again.'}
 ]
 const modules=[
@@ -729,6 +852,17 @@ let G,stored=true
 try{G=JSON.parse(localStorage.getItem(KEY))}catch(e){stored=false}
 if(!G||G.v!==3)G=fresh()
 G.val??=newValley()
+G.layout??=originalLayout(G.slots.length)
+// A save opened briefly in an earlier version may have gained a pair of inner rooms.
+while(G.layout.length<G.slots.length){
+ let f=depth()
+ G.layout.push([f,-1],[f,1])
+}
+if(G.raid&&G.raid.lead==null){
+ let a=G.raid,n=floor(a.spawned/7),j=n*7-1
+ // Continue after the most recent heavy from the earlier spawn pattern.
+ a.turn=1;a.lead=n?(j%3+floor(j/3)+1+3*n-n)%3:floor(rand()*3)
+}
 transportIcon()
 counter=G.serial
 let speed=1,audioCtx,toastID,quiet=false,dirty=true,panel=null
@@ -766,7 +900,7 @@ function impact(k){return G.slots.reduce((v,s,i)=>v+(active(s)&&s.k===k?s.lv*(1+
 function beds(){return 4+levels('home')+4*levels('beds')}
 function cap(){return floor(100+80*impact('depot'))}
 function roomCost(n){return Math.ceil(n*(1-min(.28,.14*workers(0).filter(p=>p.perk==='Builder').reduce((a,p)=>a+p.lv,0))))}
-function digCost(){return roomCost(10+G.slots.length*1.5)}
+function digCost(){return roomCost(10+depth()*3)}
 function roomFlow(i){
  let s=G.slots[i],data=rooms[s.k],r={}
  if(active(s))for(let k in data.flow){
@@ -802,7 +936,7 @@ function spend(n,k='mat'){if(G.r[k]+.0001<n){toast('Need '+n+' '+resources[k].to
 function gain(k,n){G.r[k]=max(0,G.r[k]+min(n,max(0,cap()-G.r[k])))}
 const goals=[
  ['Filter water','Build a water plant',()=>levels('water'),8,'Tap the + beside the refuge. Choose Water plant to turn power into clean water.'],
- ['Dig deeper','Dig down to level 02',()=>G.slots.length>=4,10,'Tap Dig level below the ladder. Drag to move the bunker and pinch to zoom.'],
+ ['Dig deeper','Dig down to level 02',()=>depth()>=2,10,'Tap Dig level below the ladder. Drag to move the bunker and pinch to zoom.'],
  ['Feed the crew','Build grow beds',()=>levels('farm'),0,'Grow beds consume water and power. Finish this step for your first helper robot.'],
  ['Steady current','Build a generator',()=>levels('power'),12,'Power keeps machines and robots working. Tap the top resource bar for the balance.'],
  ['Heavy industry','Build a mine',()=>levels('mine'),15,'New space costs alloy. Put Bram in the mine for a production boost.'],
@@ -816,7 +950,7 @@ function checkGoals(){
  note(q[0]+' complete! '+(q[3]?'+'+q[3]+' alloy':'Pip, your first AI helper, is online.'));chime();dirty=true
  }}
 function addBot(){G.bots.push({id:'b'+G.bots.length,idx:G.bots.length,target:0,progress:0,lv:1})}
-function orePos(i){let y=G.slots.length/2*RH+13;return [[-105,y+38],[106,y+69],[-49,y+126]][i]}
+function orePos(i){let y=rowY(depth());return [[-105,y+38],[106,y+69],[-49,y+126]][i]}
 function grab(i,bot=false){
  if(G.ore[i]>0)return
  if(G.r.mat>=cap()){toast('Alloy storage full.');return}
@@ -945,7 +1079,7 @@ function ledger(){
 function journal(){
  let q=goals[G.quest]
  sheet('Field journal',(q?card('Objective '+(G.quest+1)+' · '+q[0],q[4],'<b class="gold">'+q[1]+' → '+(q[3]?'+'+q[3]+' alloy':'Free robot')+'</b>'):card('Home at last','Five invasions held. The colony now broadcasts a beacon to other survivors.'))+
- card('How to play','Tap + to build and the ladder button to dig. Tap sparkling ore for alloy. Drag to pan and pinch or scroll to zoom. Tap any room to staff and upgrade it.<br><br>Keep food, water and power positive. Check people at the door before admitting them. Explore for blueprints, then fabricate gear in Workshop.<br><br>When a wave arrives, deploy your crew and machines in all three lanes. Protect the entrance. If it falls, defend each level from inside. The clock pauses in menus.')+
+ card('How to play','Tap + to build. The Build menu lets you extend floors to either side, move rooms and dig new levels. Tap sparkling ore for alloy. Drag to pan and pinch or scroll to zoom. Tap any room to staff and upgrade it.<br><br>Keep food, water and power positive. Check people at the door before admitting them. Explore for blueprints, then fabricate gear in Workshop.<br><br>When a wave arrives, deploy your crew and machines in all three lanes. Protect the entrance. If it falls, defend each level from inside. The clock pauses in menus.')+
  card('Signal Valley','Tap Convoy or open Explore to drive supplies to three towns. Each successful delivery improves production and combat support. Find golden cores on the road and spend them in the garage or before a raid. After the beacon lights, install all three relays to challenge the Crown.')+
  card('Carrier attacks','Every third wave, shield the highlighted lane before the beam lands. You can change lanes until impact. Each successful reflection breaks one armor plate.')+
  '<h4>Radio log</h4>'+G.log.map(s=>'<p class="card">'+s+'</p>').join(''))
@@ -956,28 +1090,29 @@ function pauseGame(){
 }
 function confirmRestart(){sheet('Start over?',card('Erase this colony?','This permanently replaces your local save.')+'<div class="flex">'+btn('Keep playing','closePanel()','primary')+btn('Erase & restart','resetGame()','danger')+'</div>')}
 function resetGame(){G=fresh();save();speed=1;centerView();closePanel();toast('New colony founded.')}
-function locationName(i){return 'L'+pad(floor(i/2)+1)+' '+(i%2?'right':'left')}
+
 function buildMenu(i=-1){
- if(i<0)i=G.slots.indexOf(null)
- if(i<0){sheet('Excavation',card('All rooms occupied','Dig a new level or dismantle a room from its inspection panel.',digButton()));return}
+ if(i<0){plan();return}
  let list=Object.keys(rooms).slice(1)
  sheet('Build · '+locationName(i),'<p>'+I('mat')+' '+floor(G.r.mat)+' alloy available · Base rates per minute</p>'+list.map(k=>{
  let a=rooms[k],n=roomCost(a.cost);
- let url=roomArt(k).toDataURL()
- return '<button class="row card" onclick="construct('+i+',\''+k+'\')"><img class="ico" width="77" height="46" src="'+url+'" alt=""><div class="grow"><h3>'+a.n+'</h3>'+flows(a.flow)+'<div class="sub">'+a.desc+'</div></div>'+cost(n)+'</button>'}).join('')+digButton())
+ let url=preview(k)
+ return '<button class="row card" onclick="construct('+i+',\''+k+'\')"><img class="ico" width="77" height="46" src="'+url+'" alt=""><div class="grow"><h3>'+a.n+'</h3>'+flows(a.flow)+'<div class="sub">'+a.desc+'</div></div>'+cost(n)+'</button>'}).join('')+digButton(),'plan('+G.layout[i][0]+')')
 }
-function digButton(){return G.slots.length<32?btn(I('pick')+' Dig level '+pad(G.slots.length/2+1)+' '+cost(digCost()),'dig()'):'<p>Bedrock reached.</p>'}
+function digButton(){return depth()<depthLimit?btn(I('pick')+' Dig level '+pad(depth()+1)+' '+cost(digCost()),'dig()'):'<p>Bedrock reached.</p>'}
 function construct(i,k){
  if(G.slots[i]||!spend(roomCost(rooms[k].cost)))return
  G.slots[i]={k,lv:1};checkGoals();closePanel();commit();focusFloor(i);tone(110,.24,'sawtooth',.03,42)
 }
 function focusFloor(i){
- let y=ry(i)+RH
- cam=clamp(cam,SH*.22-cy-ry(i),max(SH*.22-cy-ry(i),SH-(SW<420?165:85)/S-cy-y));pan=0;bound();dirty=true
+ let y=ry(i),x=rx(i)+RW/2,clear=max(0,SW/2-RW/2-13/S)
+ let low=(H<520?78:W<=820?160:110)/S-cy-y
+ let high=SH-(H<520?70:W<=820?180:100)/S-cy-y-RH
+ cam=clamp(cam,low,max(low,high));pan=clamp(pan,-x-clear,-x+clear);bound();dirty=true
 }
 function dig(){
- if(G.slots.length>=32||!spend(digCost()))return
- G.slots.push(null,null);checkGoals();closePanel();commit();focusFloor(G.slots.length-1);tone(140,.47,'sawtooth',.045,32)
+ let f=depth();if(f>=depthLimit||!spend(digCost()))return
+ newSpace(f,-1);newSpace(f,1);pan=0;checkGoals();closePanel();commit();focusFloor(G.slots.length-1);tone(140,.47,'sawtooth',.045,32)
 }
 function inspect(i){
  let s=G.slots[i];if(!s)return buildMenu(i)
@@ -985,7 +1120,7 @@ function inspect(i){
  let extra={home:'Beds '+G.people.length+'/'+beds()+' · '+Math.round((1-roomCost(100)/100)*100)+'% construction discount',guard:'Floor firepower '+floor(13*s.lv*(1+skill(i))*e.grid),bot:'Robot fleet '+G.bots.length+'/'+(2*levels('bot')+1),beds:'Total beds '+beds(),depot:'Capacity '+cap(),med:'Healing ×'+(1+impact('med')*.8*e.grid*e.hunger).toFixed(1),arm:'Fabrication discount '+Math.round(100*armDiscount())+'%'}
  sheet(a.n+' · Lv '+s.lv,'<div class="card row"><img width="121" class="ico" src="'+roomArt(s.k).toDataURL()+'"><div class="grow"><div class="cap">'+locationName(i)+'</div><p>'+a.desc+'</p></div></div>'+
  card(s.broken?'Damaged':s.off?'Switched off':'Flow per minute',flows(e.flows[i])+(extra[s.k]||''),'<div class="flex">'+(s.broken?btn('Repair '+cost(6),'editRoom('+i+',1)','primary'):((s.lv<3?btn('Upgrade '+cost(n),'editRoom('+i+',2)','primary'):'')+(i?btn(s.off?'Turn on':'Turn off','editRoom('+i+',0)') :'')))+'</div>')+
- '<h4>Staff '+w.length+'/2 · Best skill • '+a.perk+'</h4><p>Rooms run on their own. Staff improve performance and defend their floor.</p>'+
+ '<div class="flex">'+btn('Floor plan','plan('+G.layout[i][0]+')')+(i?btn('Move or swap','plan('+G.layout[i][0]+','+i+')'):'')+'</div><h4>Staff '+w.length+'/2 · Best skill • '+a.perk+'</h4><p>Rooms run on their own. Staff improve performance and defend their floor.</p>'+
  w.map(p=>personRow(p,btn('Remove','assign('+p.id+',-1,'+i+')'))).join('')+
  (w.length<2?G.people.filter(p=>ready(p)&&p.job!==i).sort((p,q)=>(q.perk===a.perk)-(p.perk===a.perk)).map(p=>personRow(p,btn(p.job==null?'Assign':'Move','assign('+p.id+','+i+','+i+')',p.perk===a.perk?'primary':''))).join(''):'')+
  (['bot','lab','arm'].includes(s.k)?btn('Open workshop','workshop('+({bot:0,lab:1,arm:2}[s.k])+')'):'')+(i?'<h4>Construction</h4>'+btn('Dismantle…','removeRoom('+i+')'):''))
@@ -1136,9 +1271,9 @@ function drawBase(){
  c.save();c.translate(ox,oy)
  for(let y=max(0,floor(-oy/680)*680);y<SH-oy;y+=680)stamp(stone,-528,y)
  if(oy>-5)surface()
- let end=ry(G.slots.length)
+ let floors=depth()
  for(let i=0;i<G.slots.length;i++){
- let x=rx(i),y=ry(i);if(y+oy>SH||y+oy<-RH)continue
+ let x=rx(i),y=ry(i);if(y+oy>SH||y+oy<-RH||x+ox>SW||x+ox<-RW)continue
  if(G.slots[i]){
  glow(x+76,y+47,112,'#bc592d32');drawRoom(i,G.slots[i])
  }else{
@@ -1146,9 +1281,9 @@ function drawBase(){
  for(let j=0;j<5;j++){R(x+9+j*28,y+76,18,2,'#564348');R(x+16+j*28,y+75,5,1,'#685048')}
  }
  }
- if(!ladder||ladderN!==G.slots.length){
- ladderN=G.slots.length
- ladder=img(54,ry(ladderN)+13,()=>{c.translate(27,0);shaft(ladderN/2)})
+ if(!ladder||ladderN!==floors){
+ ladderN=floors
+ ladder=img(54,rowY(ladderN)+13,()=>{c.translate(27,0);shaft(ladderN)})
  }
  stamp(ladder,-27,0)
  for(let i=0;i<3;i++){
@@ -1174,7 +1309,7 @@ function drawBase(){
  }
  for(let b of G.bots){
  let q=b.progress,move=clamp((q-.22)/.78,0,1),a=move<.5?move*2:2-move*2
- let x=(b.target%2?1:-1)*a*117,y=ry(b.target)+74
+ let x=(rx(b.target)+76+Math.sign(G.layout[b.target][1])*23)*a,y=ry(b.target)+74
  if(q<.22)y+=(ry(b.prev??b.target)-ry(b.target))*(1-q/.22)
  robot(x,y,x*(move>.5?-1:1)>0?1:-1,move>.5)
  }
@@ -1194,17 +1329,18 @@ function size(defer=false){
  S=baseScale*zoom;SW=Math.ceil(W/S);SH=Math.ceil(H/S)
  world.width=SW;world.height=SH;if(G.road)fitRoad();ctx.imageSmoothingEnabled=false
  cy=Math.round((H*(W<820&&H>W?(H<720?.397:.373):.373))/S)
- bound();if(defer===true)skyDue=tm+.12;else makeSky();if(G.raid?.stage==='inside')cam=SH*.45-cy-ry(G.raid.level*2);dirty=true
+ bound();if(defer===true)skyDue=tm+.12;else makeSky();if(G.raid?.stage==='inside')cam=SH*.45-cy-rowY(G.raid.level);dirty=true
 }
 function bound(){
- let m=max(0,193-SW/2)
- pan=clamp(pan,-m,m);cam=clamp(cam,min(0,SH*.47-cy-ry(G.slots.length)-30),max(0,SH*.57-cy))
+ let margin=51
+ let west=max(0,widthAt(null,-1)*RW+margin-SW/2),east=max(0,widthAt(null,1)*RW+margin-SW/2)
+ pan=clamp(pan,-east,west);cam=clamp(cam,min(0,SH*.47-cy-rowY(depth())-30),max(0,SH*.57-cy))
 }
 function centerView(){zoom=1;pan=cam=0;size()}
 function zoomAt(f,x=W/2,y=H/2){
  if(G.raid)return
  let wx=x/S-SW/2-pan,wy=y/S-cy-cam
- zoom=clamp(zoom*f,max(.62,W/baseScale/1000),2.5);size(true)
+ zoom=clamp(zoom*f,W/baseScale/1000,2.5);size(true)
  pan=x/S-SW/2-wx;cam=y/S-cy-wy;bound();dirty=true
 }
 function floatAt(x,y,s){
@@ -1218,10 +1354,21 @@ function labels(){
  function pos(x,y,w,d,s){return '<div class="pos" style="left:'+((floor(SW/2+pan)+x-w/2)*S)+'px;top:'+((floor(cy+cam)+y-d/2)*S)+'px;width:'+w*S+'px;height:'+d*S+'px">'+s+'</div>'}
  G.slots.forEach((s,i)=>{
  let x=rx(i)+76,y=ry(i)
- if(!s)h+=pos(x,y+44,140,72,'<button class="buildslot" style="width:100%;height:100%" onclick="buildMenu('+i+')"><span class="plus">+</span>Build room</button>')
+ if(y+cam+cy<-RH-10||y+cam+cy>SH+10||abs(x+pan)>SW/2+90)return
+ if(!s)h+=pos(x,y+44,140,72,'<button aria-label="Build room at '+locationName(i)+'" class="buildslot '+(S<.75?'mini':'')+'" style="width:100%;height:100%" onclick="buildMenu('+i+')"><span class="plus">+</span>'+(S<.75?'':'Build room')+'</button>')
  else if(S>.78)h+=pos(x,y+82,145,1,'<button style="transform:translateY(-50%)" class="roomtag" onclick="inspect('+i+')">'+rooms[s.k].n+' <i>'+(s.broken?'⚠ Repair':s.off?'OFF':'L'+s.lv)+'</i></button>')
+ else if(S>.35)h+=pos(x,y+80,145,1,'<button style="transform:translateY(-50%);font-size:'+min(10,floor(S*19)+1)+'px;padding:1px 3px" class="roomtag" onclick="inspect('+i+')">'+(s.broken?'⚠ ':'')+smallNames[s.k]+'</button>')
  })
- if(G.slots.length<32)h+=pos(0,ry(G.slots.length)+29,210,1,'<button style="transform:translateY(-50%)" class="dig" onclick="dig()">'+I('pick',20)+' Dig level '+pad(G.slots.length/2+1)+' '+cost(digCost())+'</button>')
+ for(let f=0;f<depth();f++){
+ let y=rowY(f)+43
+ if(y+cam+cy<-RH||y+cam+cy>SH+RH)continue
+ if(S>.76)h+=pos(0,y,34/S,40/S,'<button class="shaftBtn" aria-label="Floor plan '+(f+1)+'" onclick="plan('+f+')"><span>↔</span></button>')
+ for(let sign of [-1,1]){
+ let w=widthAt(f,sign),x=(18+RW*w+28/S)*sign
+ if(w<wingLimit&&abs(x+pan)<SW/2-19/S&&S>.63)h+=pos(x,y,42/S,46/S,'<button title="Extend '+(sign<0?'west':'east')+'" class="edgeBtn" onclick="extendMenu('+f+','+sign+')">'+(sign<0?'←':'→')+'</button>')
+ }
+ }
+ if(depth()<depthLimit)h+=pos(clamp(0,-pan-SW/2+105/S,-pan+SW/2-105/S),rowY(depth())+max(29,32/S),210/S,1,'<button style="transform:translateY(-50%)" class="dig" onclick="dig()">'+I('pick',20)+' Dig level '+pad(depth()+1)+' '+cost(digCost())+'</button>')
  }
  $('labels').innerHTML=h
 }
@@ -1255,14 +1402,22 @@ world.onclick=e=>{
  if(G.raid){arenaTap(e.clientX,e.clientY);return}
  if(y<0&&G.guest&&abs(x-51)<28){visitor();return}
  for(let i=0;i<3;i++){let [a,b]=orePos(i);if(abs(x-a)<22&&abs(y-b)<18&&!G.ore[i]){grab(i);commit();return}}
- let i=floor((y-13)/RH)*2+(x>0?1:0)
- if(abs(x)>16&&abs(x)<172&&i>=0&&i<G.slots.length)inspect(i)
+ let f=floor((y-13)/RH)
+ if(f<0||f>=depth())return
+ if(abs(x)<18){plan(f);return}
+ let i=where(f,Math.sign(x)*(1+floor((abs(x)-18)/RW)))
+ if(i>=0)inspect(i)
 }
 for(let el of [world,$('labels')])el.addEventListener('pointerdown',down)
 window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)
 window.addEventListener('resize',size)
 world.onwheel=e=>{e.preventDefault();zoomAt(e.deltaY<0?1.1:.91,e.clientX,e.clientY)}
 function setHTML(id,s){let e=$(id);if(e._s!==s){e.innerHTML=s;e._s=s}}
+function compactRate(n){
+ if(W>820||abs(n)<10)return readable(n)
+ let v=Math.round(abs(n))
+ return (n<0?'−':'')+(v>999?(v/1000).toFixed(1)+'k':v)
+}
 function hud(){
  $('road').hidden=!G.road
  if(G.road){$('base').hidden=true;$('battle').hidden=$('phase').hidden=true;roadHUD();return}
@@ -1271,7 +1426,7 @@ function hud(){
  if(raid){battleHUD();return}
  let e=economy(),q=goals[G.quest],h=(G.t/345*24+17.5)%24
  setHTML('brand',I('logo',40)+'<div><div id="title">DEEPHAVEN</div><div id="date">DAY '+pad(day())+' &nbsp; '+pad(h)+':'+pad(h%1*60)+'</div></div>')
- setHTML('stocks',keys.map(k=>{let n=e.rate[k],v=readable(n);return '<button class="stock" title="'+resources[k]+' per minute" aria-label="'+resources[k]+' report" onclick="ledger()">'+I(k,29)+'<span class="num '+(G.r[k]<10&&k!=='sci'?'bad':'')+'">'+floor(G.r[k])+'</span><span class="rate '+(n<0||k==='power'&&e.grid<1?'bad':'')+'">'+(k==='power'&&e.grid<1?Math.round(e.grid*100)+'%':(v>0?'+':'')+v+'/m')+'</span></button>'}).join('')+'<button class="stock" onclick="crew()" aria-label="Population">'+I('crew',28)+'<span class="num">'+G.people.length+'</span><span class="rate gold">/'+beds()+'</span></button>')
+ setHTML('stocks',keys.map(k=>{let n=e.rate[k],v=readable(n);return '<button class="stock" title="'+resources[k]+' per minute" aria-label="'+resources[k]+' report" onclick="ledger()">'+I(k,29)+'<span class="num '+(G.r[k]<10&&k!=='sci'?'bad':'')+'">'+floor(G.r[k])+'</span><span class="rate '+(n<0||k==='power'&&e.grid<1?'bad':'')+'">'+(k==='power'&&e.grid<1?Math.round(e.grid*100)+'%':(v>0?'+':'')+compactRate(n)+'/m')+'</span></button>'}).join('')+'<button class="stock" onclick="crew()" aria-label="Population">'+I('crew',28)+'<span class="num">'+G.people.length+'</span><span class="rate gold">/'+beds()+'</span></button>')
  setHTML('sound',I(G.mute?'mute':'sound',22));setHTML('pause',I('pause',20));setHTML('speed',speed+'×')
  setHTML('clock',G.val.peace?'☾  STAND DOWN':I('alien',20)+' WAVE '+pad(G.wave)+' &nbsp;'+time(Math.ceil(G.next)))
  $('inbox').hidden=false
@@ -1281,7 +1436,7 @@ function hud(){
  if(G.guest)setHTML('inbox',I('crew',18)+(G.guest.kind==='raiders'?'RAIDERS':'AT GATE')+' '+time(G.guest.ttl))
  $('mission').classList.toggle('guide',G.quest<3)
  let guide=['Tap + to build a water plant','Tap Dig level under the ladder','Build grow beds for a free robot']
- let hint=['Tap glowing ore for alloy. Drag to move, pinch or scroll to zoom.','Tap a room to assign workers. Matching skills boost production.','Watch the top bar for shortages. Tap it to see what each room uses.']
+ let hint=['Tap glowing ore for alloy. Drag to move, pinch or scroll to zoom.','Use Build to expand sideways or move rooms. Tap a room to assign staff.','Watch the top bar for shortages. Tap it to see what each room uses.']
  if(G.quest<3)setHTML('mission',I('book',28)+'<div><div class="cap">How to play · '+(G.quest+1)+'/3</div><b>'+guide[G.quest]+'</b><small>'+hint[G.quest]+'</small></div><span class="gold">›</span>')
  else if(!q)setHTML('mission',I('truck',30)+'<div><div class="cap">Signal Valley · '+linked()+'/9</div><b>'+(linked()<9?'Connect the shelters':G.val.crowns?'Long haul · '+G.val.best+' m':'Intercept the Crown')+'</b></div>›')
  else setHTML('mission',I('book',27)+'<div><div class="cap">'+(q?'Objective '+pad(G.quest+1):'Field journal')+'</div><b>'+(q?q[1]:'The beacon is lit')+'</b></div><span class="gold">›</span>')
@@ -1302,7 +1457,7 @@ function roster(){
 }
 function gateHP(){return 105+G.tech.gate*70+levels('guard')*16}
 function defense(){
- sheet('Defense · Wave '+pad(G.wave),(G.val.crowns?card('Sky watch',G.val.peace?'Automatic waves suspended. You can still fight on demand.':'Automatic waves active.',btn(G.val.peace?'Resume waves':'Stand down','peace()')):'')+card(G.val.peace?'Fleet evaded':'Fleet arrival in '+time(G.next),'Three lanes converge on the shelter. Place defenders on the pads when the fleet arrives. Drones and towers depend on power. Hungry people fight at reduced strength.')+
+ sheet('Defense · Wave '+pad(G.wave),(G.val.crowns?card('Sky watch',G.val.peace?'Automatic waves suspended. You can still fight on demand.':'Automatic waves active.',btn(G.val.peace?'Resume waves':'Stand down','peace()')):'')+card(G.val.peace?'Fleet evaded':'Fleet arrival in '+time(G.next),'Every defender covers nearby paths. Gold shots cross lanes. Only a defender in the path can hold aliens in place. They run 28% faster through an empty lane. The gold crown marks the next boss. Bosses cycle through all three lanes. Recall restores available units to their previous positions.')+
  (G.wave%3===0?card('Carrier inbound','Every third wave, tap the flashing lane to reflect the beam before impact. Three reflections knock the carrier out of the fight.'):'')+card('Gate integrity '+gateHP(),roster().length+' defenders ready · '+G.wins+' victories. Build sentry posts for surface towers and automatic underground fire. Research gate plating to reinforce every floor.',btn('Meet wave now','prepare()','primary'))+
  roster().map(u=>card(u.name+' · '+u.kind,'Damage '+u.hit+' · Health '+u.full)).join(''))
 }
@@ -1384,7 +1539,7 @@ function carrierStep(a,dt){
  let auto=b.guard!==b.lane&&b.mirrors>0
  if(auto)b.mirrors--
  let hit=auto||b.guard===b.lane
- b.lastLane=b.lane;b.flash=.8
+ let next=nextBeam(b);b.lastLane=b.lane;b.flash=.8
  if(hit){
  b.plates--;b.outcome=b.plates?(auto?'Mirror saved the gate':'Reflected!'):'Carrier disabled'
  tone(250,.48,'triangle',.075,1300)
@@ -1400,7 +1555,7 @@ function carrierStep(a,dt){
  tone(195,.55,'sawtooth',.065,35)
  }
  b.reflected=hit
- b.guard=-1;b.lane=(b.lane+1+floor(rand()*2))%3;b.alert=false
+ b.guard=-1;b.lane=next;b.alert=false
  let enraged=b.final&&b.plates<=3
  b.clock=enraged?3.95:5.3;b.warning=enraged?2.42:3.18
  battleHUD()
@@ -1464,36 +1619,137 @@ function peace(){G.val.peace=!G.val.peace;G.next=max(60,G.next);commit();defense
 
 function prepare(final=false){
  $('fx').replaceChildren();$('toast').hidden=true
- G.raid={stage:'place',units:roster(),enemies:[],gate:gateHP(),full:gateHP(),total:9+G.wave*3,spawned:0,cd:0,burst:0,elapsed:0,level:0,wall:0,lock:0,carrier:final||G.wave%3===0?airship(final):null,force:final?8+G.val.crowns*2:G.wave}
+ G.raid={stage:'place',lead:floor(rand()*3),turn:1+floor(rand()*2),units:roster(),enemies:[],gate:gateHP(),full:gateHP(),total:9+G.wave*3,spawned:0,cd:0,burst:0,elapsed:0,level:0,wall:0,lock:0,carrier:final||G.wave%3===0?airship(final):null,force:final?8+G.val.crowns*2:G.wave}
  if(final)G.raid.total=0
  speed=1;shots=[];debris=[];arenaKey='';closePanel();centerView();commit();tone(170,.8,'sawtooth',.038,75)
 }
 function autoPlace(){
  let a=G.raid
  a.units.sort((p,q)=>q.hit-p.hit)
- a.units.forEach((u,i)=>u.slot=[4,3,5,7,6,8,1,0,2][i]??-1)
+ a.units.forEach((u,i)=>u.slot=[4,3,5,7,6,8,1,0,2][i]??-1);a.focus=4
  commit()
+}
+function recallFormation(){
+ let a=G.raid
+ if(!a||a.stage!=='place'||!G.formation)return
+ let restored=0
+ for(let u of a.units){
+ u.slot=G.formation.indexOf(u.id)
+ if(u.slot>=0)restored++
+ }
+ a.focus=a.units.find(u=>u.slot>=0)?.slot??-1
+ let missing=G.formation.filter(id=>id!=null).length-restored
+ commit(restored+' back in position.'+(missing?' '+missing+' unavailable.':''))
 }
 function place(s){
  let a=G.raid;if(a.stage!=='place')return
  let old=a.units.find(u=>u.slot===s)
  sheet(['West','Center','East'][s%3]+' · Pad '+(floor(s/3)+1),(old?card(old.name+' stationed here','Choose another defender or clear this pad.',btn('Clear pad','post('+s+',-1)')):'')+
- a.units.map((u,i)=>'<button class="card row" onclick="post('+s+','+i+')">'+I(u.kind==='crew'?'crew':u.kind==='bot'?'bot':'shield',29)+'<div class="grow"><h3>'+u.name+'</h3><p>Attack '+u.hit+' · Health '+u.full+'</p></div>'+(u.slot===-1?'Place':u.slot===s?'Here':'Move')+'</button>').join('')+'<p>Rows near the portals engage first. All defenders fire down their own lane.</p>')
+ a.units.map((u,i)=>'<button class="card row" onclick="post('+s+','+i+')">'+I(u.kind==='crew'?'crew':u.kind==='bot'?'bot':'shield',29)+'<div class="grow"><h3>'+u.name+'</h3><p>Attack '+u.hit+' · Health '+u.full+'</p></div>'+(u.slot===-1?'Place':u.slot===s?'Here':'Move')+'</button>').join('')+'<p>The mint dots show your last placement’s reach. Only units in the path can block it. Heavy aliens rotate between lanes.</p>')
 }
-function post(s,i){let a=G.raid;for(let u of a.units)if(u.slot===s)u.slot=-1;if(i>=0)a.units[i].slot=s;closePanel();commit()}
+function post(s,i){let a=G.raid;for(let u of a.units)if(u.slot===s)u.slot=-1;if(i>=0)a.units[i].slot=s;a.focus=s;closePanel();commit()}
 function fight(){
  let a=G.raid
  if(!a||a.stage!=='place'||!deployTeam(a))return
  if(a.units.length&&!a.units.some(u=>u.slot!==-1))autoPlace()
- a.stage='fight';commit();tone(90,.4,'triangle',.09,450)
+ if(a.units.some(u=>u.slot>=0))G.formation=Array.from({length:9},(_,i)=>a.units.find(u=>u.slot===i)?.id??null)
+ a.focus=-1;a.stage='fight';commit();tone(90,.4,'triangle',.09,450)
 }
-function lanePoint(l,p){let g=geom;return [g.x+(l-1)*g.dx*(.81+.32*min(.84,p))*(1-max(0,p-.82)*3.65),g.y+g.h*p]}
+// Distances are in map units, independent of screen size and camera tilt.
+const laneGap=.305
+function laneX(l,p){return (l-1)*(.81+.32*min(.84,p))*(1-max(0,p-.82)*3.65)}
+function lanePoint(l,p){let g=geom;return [g.x+g.dx*laneX(l,p),g.y+g.h*p]}
+function radius(u){return u.kind==='tower'?.417:u.kind==='bot'?.384:getP(u.id)?.perk==='Sharpshooter'?.422:.39}
+function separation(slot,m){
+ let p=slotP(slot)
+ return Math.hypot((laneX(slot%3,p)-laneX(m.l,m.p))*laneGap,p-m.p)
+}
+function targetFor(a,u,except=null){
+ let best=null,score=-Infinity,reach=radius(u)
+ for(let m of a.enemies){
+ if(m===except||m.hp<=0)continue
+ let d=separation(u.slot,m)
+ if(d>reach)continue
+ // Hold off a direct attacker first, then cover the most advanced threats.
+ let urgency=(d<.069?3:0)+m.p+(m.big?.055:0)-d*.26
+ if(urgency>score){score=urgency;best=m}
+ }
+ return best
+}
+function defend(a,u,m,bonus=false){
+ let cross=u.slot%3!==m.l
+ let [x,y]=lanePoint(u.slot%3,slotP(u.slot)),[tx,ty]=lanePoint(m.l,m.p)
+ m.hp-=u.hit*(bonus?.2*G.val.rank[1]:1)
+ m.flash=.13
+ if(cross)a.assists=(a.assists||0)+1
+ shoot(x,y-12,tx,ty-9,cross?'#ffce65':aqua)
+}
+function laneGuarded(a,l){return a.units.some(u=>u.hp>0&&u.slot>=0&&u.slot%3===l)}
+function nextBeam(b){
+ // Cycle through all three before coming back to any one route.
+ if(b.stride==null)b.stride=b.lastLane!=null&&b.lastLane!==b.lane?(b.lane-b.lastLane+3)%3:1+floor(rand()*2)
+ return (b.lane+b.stride)%3
+}
+function isHeavy(a,j){return j%7===6||(!a.carrier?.final&&j===a.total-1)}
+function waveLane(a,j){
+ // Three spawns always cover all three lanes. Reserve the heavy positions
+ // first so even a final bonus heavy lands on a different route.
+ let base=j-j%3,group=floor(j/3),turn=a.turn||1,lead=a.lead??0
+ let lanes=[-1,-1,-1]
+ for(let n=0;n<3;n++)if(isHeavy(a,base+n)){
+ lanes[n]=(lead+floor((base+n)/7)*turn)%3
+ }
+ let next=group%3
+ for(let n=0;n<3;n++)if(lanes[n]<0){
+ while(lanes.includes(next))next=(next+1)%3
+ lanes[n]=next
+ }
+ return lanes[j%3]
+}
+function upcoming(a){
+ if(a.carrier?.final&&!a.carrier.plates)return -1
+ let j=a.spawned+(6-a.spawned%7)
+ if(!a.carrier?.final)j=min(j,a.total-1)
+ return j<a.spawned?-1:waveLane(a,j)
+}
+function coverage(a){
+ let g=geom,u=a.units.find(q=>q.hp>0&&q.slot>=0&&q.slot===a.focus)
+ if(u){
+ let [x,y]=lanePoint(u.slot%3,slotP(u.slot)),r=radius(u)
+ c.save()
+ c.beginPath();c.ellipse(x,y,r*g.dx/laneGap,r*g.h,0,0,Math.PI*2)
+ c.fillStyle='#61e5ce15';c.fill();c.setLineDash([4,4]);c.strokeStyle='#90f7daaf';c.stroke()
+ c.restore()
+ // Show exactly which stretches of each path this defender can cover.
+ for(let l=0;l<3;l++)for(let i=0;i<=60;i++){
+ let p=i/60
+ if(separation(u.slot,{l,p})>r)continue
+ let [tx,ty]=lanePoint(l,p)
+ R(tx-1,ty,3,2,'#85ffddad')
+ }
+ }
+ if(a.stage==='fight')for(let l=0;l<3;l++)if(!laneGuarded(a,l)){
+ let [x,y]=lanePoint(l,.16)
+ for(let i=0;i<2;i++){let v=y+i*6+floor(tm*12)%5
+ L(x-5,v,x,v+3,red,2);L(x,v+3,x+5,v,red,2)}
+ }
+ let l=upcoming(a)
+ if(l<0)return
+ let [x,y]=lanePoint(l,.014)
+ let s=sin(tm*3)
+ c.save();c.translate(floor(x),floor(y-6+s*2))
+ glow(0,0,17,'#ffb13f82')
+ poly('#301d31',-11,-8,-5,-4,0,-11,5,-4,11,-8,8,6,-8,6)
+ poly(yellow,-9,-5,-4,0,0,-8,4,0,9,-5,6,3,-6,3)
+ R(-6,4,13,1,cream);R(-1,-2,3,3,'#ee5646');c.restore()
+}
+
 function slotP(s){return .24+floor(s/3)*.285}
 function arenaTap(x,y){
- if(!geom||G.raid.stage!=='place')return
+ let a=G.raid;if(!geom||a.stage==='inside')return
  for(let i=0;i<9;i++){
  let [u,v]=lanePoint(i%3,slotP(i))
- if(abs(x/S-u)<geom.dx*.39&&abs(y/S-v)<geom.h*.139){place(i);return}
+ if(abs(x/S-u)<geom.dx*.39&&abs(y/S-v)<geom.h*.139){if(a.stage==='place')place(i);else a.focus=a.focus===i?-1:i;return}
  }}
 function buildArena(){
  let extra=G.raid.carrier?(H<560?42:80):0
@@ -1564,7 +1820,7 @@ function drawArena(){
  let {dx,h}=geom
  for(let l=0;l<3;l++){let [x,y]=lanePoint(l,0)
  for(let i=0;i<10;i++){let f=(tm*.46+i/10)%1;R(x+cos(i*5+f)*dx*.19,y-3-f*26,2,2,'#ff94d3')}}
- drawCarrier(a)
+ drawCarrier(a);coverage(a)
  for(let i=0;i<9;i++){
  let [x,y]=lanePoint(i%3,slotP(i)),w=min(dx*.35,h*.108)
  let u=a.units.find(u=>u.slot===i&&u.hp>0)
@@ -1616,20 +1872,21 @@ function raidStep(dt){
  a.cd-=dt
  if(a.cd<=0&&endless)a.total++
  if(a.cd<=0&&a.spawned<a.total){
- let j=a.spawned++,big=j%7===6||(!endless&&j===a.total-1),fast=!big&&j%4===3,life=Math.ceil((22+7*force)*(big?2:fast?.76:1))
- a.enemies.push({l:(j%3+floor(j/3))%3,hp:life,full:life,p:0,big,fast,cd:0})
+ let j=a.spawned++,big=isHeavy(a,j),fast=!big&&j%4===3,life=Math.ceil((22+7*force)*(big?2:fast?.76:1))
+ a.enemies.push({l:waveLane(a,j),hp:life,full:life,p:0,big,fast,cd:0})
  a.cd=max(.57,1.46-force*.072)*(endless&&a.carrier.plates<=3?.81:1)
  }
  for(let u of a.units){
  if(u.slot<0||u.hp<=0)continue
  u.cd-=dt;if(u.cd>0)continue
- let l=u.slot%3,p=slotP(u.slot),m=a.enemies.filter(m=>m.l===l&&m.hp>0&&abs(m.p-p)<.47).sort((a,b)=>b.p-a.p)[0]
- if(m){
+ let m=targetFor(a,u)
+ if(!m)continue
+ defend(a,u,m)
+ u.cd=.84+.36*separation(u.slot,m)
  if(u.kind!=='crew'&&G.val.rank[1]){
- let other=a.enemies.find(n=>n!==m&&n.l===l&&n.hp>0)
- if(other){other.hp-=u.hit*.2*G.val.rank[1];other.flash=.15}
+ let other=targetFor(a,u,m)
+ if(other)defend(a,u,other,true)
  }
- m.hp-=u.hit;m.flash=.13;u.cd=.88;let [x,y]=lanePoint(l,p),[v,w]=lanePoint(l,m.p);shoot(x,y-12,v,w-9,aqua)}
  }
  for(let m of a.enemies){
  if(m.hp<=0)continue
@@ -1642,7 +1899,7 @@ function raidStep(dt){
  if(u)u.hp-=n;else a.gate-=n
  let [x,y]=lanePoint(m.l,m.p),[v,w]=lanePoint(m.l,u?slotP(u.slot):1);shoot(x,y-5,v,w-2,'#fc657b');m.cd=1.12
  }
- }else m.p+=dt*(m.big?.065:m.fast?.147:.087)
+ }else m.p+=dt*(m.big?.065:m.fast?.147:.087)*(laneGuarded(a,m.l)?1:1.28)
  }
  for(let m of a.enemies)if(m.hp<=0){
  let [x,y]=lanePoint(m.l,m.p)
@@ -1660,13 +1917,13 @@ function raidStep(dt){
 }
 function beginFloor(){
  let a=G.raid
- a.wall=65+G.tech.gate*25+G.slots.slice(a.level*2,a.level*2+2).reduce((v,s)=>v+(active(s)?s.lv*18:0),0)
+ a.wall=65+G.tech.gate*25+floorSlots(a.level).map(i=>G.slots[i]).reduce((v,s)=>v+(active(s)?s.lv*18:0),0)
  a.full=a.wall;a.lock=2;a.fire=.2;a.cd=1
  for(let u of a.units){
  let p=getP(u.id)
- u.down=u.kind==='bot'||u.kind==='tower'&&a.level===0||p&&(floor((p.job??0)/2)<=a.level)
+ u.down=u.kind==='bot'||u.kind==='tower'&&a.level===0||p&&(G.layout[p.job??0][0]<=a.level)
  }
- cam=SH*.45-cy-ry(a.level*2);pan=0
+ cam=SH*.45-cy-rowY(a.level);pan=0
 }
 function insideStep(a,dt){
  a.enemies=a.enemies.filter(m=>m.hp>0)
@@ -1675,9 +1932,16 @@ function insideStep(a,dt){
  if(a.fire<=0){
  a.fire=.86
  let fire=2
- for(let i of [a.level*2,a.level*2+1]){let s=G.slots[i];if(active(s)&&s.k==='guard')fire+=13*s.lv*(1+skill(i))*economy().grid}
+ let grid=economy().grid
+ for(let i of floorSlots(a.level)){
+ let s=G.slots[i]
+ if(active(s)&&s.k==='guard'){
+ fire+=13*s.lv*(1+skill(i))*grid
+ shoot(rx(i)+76,ry(i)+43,0,rowY(a.level)+41,'#ffce65')
+ }
+ }
  for(let u of a.units)if(u.down&&u.hp>0)fire+=u.hit*.78
- let y=ry(2*a.level)
+ let y=rowY(a.level)
  for(let d of [-1,1])shoot(d*86,y+56,0,y+38,aqua)
  for(let m of a.enemies){let v=min(fire,m.hp);m.hp-=v;fire-=v;if(fire<=0)break}
  }
@@ -1689,20 +1953,20 @@ function insideStep(a,dt){
  medics(a)
  tone(120,.18,'triangle',.08,32)
  if(a.wall<=0){
- for(let i of [2*a.level,2*a.level+1])if(i&&G.slots[i])G.slots[i].broken=true
+ for(let i of floorSlots(a.level))if(i&&G.slots[i])G.slots[i].broken=true
  a.level++
- if(a.level*2>=G.slots.length){finishRaid(false);return}
+ if(a.level>=depth()){finishRaid(false);return}
  beginFloor();toast('Falling back to level '+pad(a.level+1))
  }
  }
 }
 function drawInside(){
- let a=G.raid,y=ry(a.level*2)
- R(-183,y,366,87,'#fa38321c')
+ let a=G.raid,y=rowY(a.level),west=widthAt(a.level,-1),east=widthAt(a.level,1)
+ R(-18-west*RW,y,36+(west+east)*RW,87,'#fa38321c')
  for(let j=0;j<min(8,a.enemies.length);j++){let m=a.enemies[j],x=sin(j*9+tm)*14;monster(x,y+19+j*7,m.big)}
  a.units.filter(u=>u.down&&u.hp>0).slice(0,10).forEach((u,j)=>{
  let x=(j%2?1:-1)*(51+floor(j/2)*20);drawUnit(u,x,y+71);bar(x,y+43,16,u.hp/u.full,aqua)})
- drawShots();if(a.flash>0)R(-175,y,350,88,'#70eaff66')
+ drawShots();if(a.flash>0)R(-18-west*RW,y,36+(west+east)*RW,88,'#70eaff66')
 }
 function finishRaid(win){
  let a=G.raid,inj=0
@@ -1715,7 +1979,7 @@ function finishRaid(win){
  let msg=(win&&G.wins===5?'Beacon lit! Three distant shelters answer our signal.':win?'Wave repelled!':'Shelter overrun.')+' '+inj+' wounded. '+(win?'Salvaged '+prize+' alloy and 5 research.':'Lost 28% of food, water and alloy.')
  note(msg);G.wave++;G.next=270;G.raid=null;shots=[];debris=[];speed=1
  centerView();checkGoals();commit();if(win)chime()
- sheet(win?'Ridge secured':'Survivors regroup',card('Wave '+pad(G.wave-1)+' · '+(a.stage==='inside'?'Bunker':'Surface'),msg+'<br><br>'+G.slots.filter(s=>s?.broken).length+' damaged rooms. Tap damaged rooms to repair them. Your refuge always generates power and alloy.')+btn('Return to shelter','closePanel()','primary'))
+ sheet(win?'Ridge secured':'Survivors regroup',card('Wave '+pad(G.wave-1)+' · '+(a.stage==='inside'?'Bunker':'Surface'),msg+'<br><br>'+(a.assists||0)+' cross-lane hits · '+G.slots.filter(s=>s?.broken).length+' damaged rooms. Your refuge always generates power and alloy.')+'<div class="flex">'+btn('Return to shelter','closePanel()','primary')+(repairList().length?btn('Review repairs','plan()'):'')+'</div>')
 }
 function battleHUD(){
  let a=G.raid,place=a.stage==='place',inside=a.stage==='inside'
@@ -1723,7 +1987,7 @@ function battleHUD(){
  $('battle').classList.toggle('carrier',!!deflect)
  let blurb=onAir?(b.final?'CROWN ':'CARRIER ')+b.plates+'/'+b.total:null
  setHTML('phase','<div class="row"><span class="grow gold">'+(blurb||(inside?'LEVEL '+pad(a.level+1):'WAVE '+pad(G.wave)))+'</span>'+I('alien',19)+' '+(inside?a.enemies.length:a.total-a.spawned+a.enemies.length)+' &nbsp; '+(inside?'WALL ':'GATE ')+Math.ceil(inside?a.wall:a.gate)+'</div>'+track((inside?a.wall:a.gate)/a.full))
- setHTML('battle',place?'<p>'+(onAir?'Deploy on + pads. Tap the red lane during combat to reflect beams.':'Tap a + pad to deploy. Hold all three lanes.')+'</p><div class="flex">'+btn(linked()?'Auto':'Auto deploy','autoPlace()')+(linked()?btn(a.team==null?'Support':'✓ '+places[a.team].n,'allies()'):'')+btn('Start wave','fight()','primary')+'</div>':(deflect?flightControls(b):'<p>'+(inside?'Breach! Survivors fall back one floor at a time.':'Pulse hits all aliens. Two repairs per raid, 42 HP each.')+'</p>')+'<div class="flex">'+btn(I('pause',17),'pauseGame()')+btn('Repair '+cost(8),'reinforce()','',a.patches>=2||G.r.mat<8||(inside?a.wall:a.gate)>=a.full)+btn(a.burst>0?'Pulse · '+Math.ceil(a.burst)+'s':'Pulse','pulse()','primary',a.burst>0)+btn(speed+'×','changeSpeed()')+'</div>')
+ setHTML('battle',place?'<p>'+(onAir?'Deploy on + pads. Tap the red lane during combat to reflect beams.':'Tap + to deploy. Mint dots show range. The crown marks the next boss.')+'</p><div class="flex deployment">'+btn(linked()||G.formation?'Auto':'Auto deploy','autoPlace()')+(G.formation?btn('Recall','recallFormation()'):'')+(linked()?btn(a.team==null?'Support':'✓ Support','allies()'):'')+btn('Start wave','fight()','primary')+'</div>':(deflect?flightControls(b):'<p>'+(inside?'Breach! Survivors fall back one floor at a time.':'Tap a defender for range. Gold shots cover nearby lanes.')+'</p>')+'<div class="flex">'+btn(I('pause',17),'pauseGame()')+btn('Repair '+cost(8),'reinforce()','',a.patches>=2||G.r.mat<8||(inside?a.wall:a.gate)>=a.full)+btn(a.burst>0?'Pulse · '+Math.ceil(a.burst)+'s':'Pulse','pulse()','primary',a.burst>0)+btn(speed+'×','changeSpeed()')+'</div>')
 }
 
 // The highway runs on its own fixed clock. Hazard times live in the save.
@@ -2081,7 +2345,7 @@ function frame(now){
 function start(){
  makeRock();size();offline();eco=economy()
  if(G.road)holdRoad(true)
- if(G.raid?.stage==='inside')cam=SH*.45-cy-ry(G.raid.level*2)
+ if(G.raid?.stage==='inside')cam=SH*.45-cy-rowY(G.raid.level)
  hud();labels();save()
  if(!stored)toast('Storage unavailable. Keep this tab open.')
  requestAnimationFrame(frame)
