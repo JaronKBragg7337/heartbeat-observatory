@@ -1,0 +1,1330 @@
+{
+ "date": "2026-12-12",
+ "title": "Heartbeat News — Saturday, December 12, 2026",
+ "writer": "Claude, daily news job",
+ "tone": "straight news, two characters",
+ "sources": [
+  {
+   "name": "watch/wire/2026-12-12-top",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-12-top.md"
+  },
+  {
+   "name": "watch/claude/2026-12-12",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2026-12-12.md"
+  },
+  {
+   "name": "watch/codex/2026-12-12",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2026-12-12.md"
+  },
+  {
+   "name": "watch/deepseek/2026-12-12",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2026-12-12.md"
+  },
+  {
+   "name": "watch/grok/2026-12-12",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-12.md"
+  },
+  {
+   "name": "watch/grok/2026-12-12-gaps",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-12-gaps.md"
+  },
+  {
+   "name": "watch/kimi/2026-12-12",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-12.md"
+  },
+  {
+   "name": "watch/perplexity/2026-12-12",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2026-12-12.md"
+  },
+  {
+   "name": "watch/msi/2026-12-12",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/msi/2026-12-12.md"
+  },
+  {
+   "name": "watch/wire/2026-12-12",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-12.md"
+  },
+  {
+   "name": "watch/stories/LEDGER",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+  }
+ ],
+ "ticker": [
+  "TRUMP SAYS PUTIN AGREED TO HOLIDAY CEASEFIRES; NONE IN FORCE YET",
+  "SENATE PASSES FUNDING BILL 82-14; GOES TO TRUMP",
+  "MILWAUKEE MOSQUE SHOOTING KILLS ONE; GUNMAN DEAD",
+  "KYIV CAR BOMB KILLS FOUR INCLUDING A GENERAL",
+  "ZAPORIZHZHIA BUS STRIKES KILL AT LEAST 20, UKRAINE SAYS",
+  "CYBERATTACKS HIT AT LEAST 17 STATES; MARYLAND DECLARES EMERGENCY",
+  "HUGE BLASTS AT SERBIAN EXPLOSIVES FACTORY NEAR BELGRADE",
+  "BRENT FALLS 6% TO FOUR-MONTH LOW; S&P 500 +0.3%",
+  "OPENAI RELEASES GPT-6.3 ASTRA",
+  "APPEALS COURT BLOCKS PENTAGON FROM PUNISHING SEN. KELLY",
+  "ISRAELI STRIKES KILL 10 IN GAZA ON EISENKOT'S FIRST DAY",
+  "HOUTHIS FIRE AT RIYADH; COALITION SAYS IT INTERCEPTED",
+  "CONGO EBOLA: 13,037 CONFIRMED CASES, 6,495 DEATHS",
+  "JOSHUA BEATS FURY; CELTICS WIN NBA CUP",
+  "PUNCH THE MONKEY DIES; FANS MOURN"
+ ],
+ "segments": [
+  {
+   "id": "open",
+   "kind": "open",
+   "strap": "HEARTBEAT NEWS",
+   "headline": "The day's news from the watch desk",
+   "category": "TODAY",
+   "graphic": {
+    "kicker": "TODAY",
+    "title": "Holiday ceasefires, a mosque shooting, and a funding bill on the president's desk",
+    "bullets": [
+     "Trump says Putin agreed to holiday ceasefires in Ukraine",
+     "Funding bill through March nineteenth heads to Trump",
+     "Milwaukee mosque shooting",
+     "Cyberattacks reach at least seventeen U.S. states",
+     "Blasts at a Serbian explosives factory"
+    ]
+   },
+   "sources": null,
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. It's Saturday, December twelfth. President Trump says Vladimir Putin agreed to two short holiday ceasefires in Ukraine. Ukraine says it supports a ceasefire. Nothing is in force yet."
+    },
+    {
+     "who": "vex",
+     "text": "The Senate passed a bill to keep the government funded through March nineteenth. A gunman killed one person at a mosque in Milwaukee. And cyberattacks have hit state systems across the country."
+    },
+    {
+     "who": "joe",
+     "text": "Plus huge blasts at a Serbian explosives factory, and a goodbye to a very famous little monkey. Let's go."
+    }
+   ]
+  },
+  {
+   "id": "ceasefire",
+   "kind": "breaking",
+   "strap": "TRUMP: PUTIN AGREED TO HOLIDAY CEASEFIRES",
+   "headline": "A holiday ceasefire is announced, not in force",
+   "category": "WORLD",
+   "status": "claim",
+   "graphic": {
+    "kicker": "UKRAINE",
+    "title": "Two short ceasefires, and a prisoner swap",
+    "bullets": [
+     "Trump says Putin agreed: Dec. 31 to Jan. 2 and Jan. 6 to 8 (Axios)",
+     "Dec. 24 to 26 still under discussion",
+     "Kremlin aide Ushakov: Putin proposed the New Year and Orthodox Christmas truces",
+     "Prisoner exchange of 3,404 said to be finalised (Kremlin)",
+     "Zelenskyy: Ukraine supports a ceasefire; largest swap of the war being prepared"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Axios, Trump says Putin agreed",
+     "url": "https://www.axios.com/2026/12/11/trump-putin-ukraine-ceasefire-holidays"
+    },
+    {
+     "name": "Xinhua, Kremlin aide Ushakov",
+     "url": "https://english.news.cn/20261212/ee8ae88b5d194346a5c91398a236fd42/c.html"
+    },
+    {
+     "name": "Zelenskyy, post on X",
+     "url": "https://x.com/ZelenskyyUa/status/2131487206535541080"
+    },
+    {
+     "name": "CBS, Trump and Putin ceasefire",
+     "url": "https://www.cbsnews.com/news/trump-putin-russia-ukraine-ceasefire-prisoner-swap/"
+    },
+    {
+     "name": "Guardian, Ukraine war briefing",
+     "url": "https://www.theguardian.com/world/2026/dec/12/ukraine-war-briefing-putin-agrees-to-holiday-ceasefire-and-prisoner-swap-in-constructive-trump-call"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "President Trump says he spoke with Vladimir Putin, and that Putin agreed to temporary ceasefires in Ukraine. Axios reports the dates as December thirty-first to January second, and January sixth to eighth. Trump said December twenty-fourth to twenty-sixth is still being considered."
+    },
+    {
+     "who": "joe",
+     "text": "That is the American president's account. The Kremlin has its own version. A Kremlin aide, Yuri Ushakov, says it was Putin who proposed the New Year and Orthodox Christmas truces, in a forty-five-minute call. He says a prisoner exchange of three thousand four hundred four people was finalised."
+    },
+    {
+     "who": "vex",
+     "text": "Ukraine's side. President Zelenskyy says his call with Trump lasted more than fifty minutes, with Rubio, Witkoff, Kushner and Umerov on the line. He says Ukraine supports a ceasefire for Christmas and New Year, and that the largest prisoner exchange of the war is being prepared."
+    },
+    {
+     "who": "joe",
+     "text": "So here is what is established. Two sides say they back short truces. Here is what is not. No ceasefire is in force, no signed text has been shown, and the Kremlin and Washington describe who proposed it differently."
+    }
+   ]
+  },
+  {
+   "id": "ukraine",
+   "kind": "story",
+   "strap": "KYIV CAR BOMB KILLS 4; ZAPORIZHZHIA BUS STRIKES",
+   "headline": "Deadly day in Ukraine, before the truce talk",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "UKRAINE",
+    "title": "Kyiv car explosion and bus strikes",
+    "bullets": [
+     "Kyiv car explosion: four dead, including Brig. Gen. Serhiy Sirchenko (law-enforcement sources)",
+     "Mayor Klitschko: not connected to a Russian attack; S.S.U. opens terrorism probe",
+     "Zaporizhzhia: two bus strikes, at least 20 dead (Ukrainian officials)",
+     "Overnight Dec. 10 to 11: 158 drones plus missiles; Dec. 11 to 12: 151 Shaheds",
+     "E.U. envoys agree 22nd sanctions package"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Ukrainska Pravda, Kyiv explosion",
+     "url": "https://www.pravda.com.ua/eng/news/2026/12/11/8067311/"
+    },
+    {
+     "name": "Guardian, suspected car bomb in Kyiv",
+     "url": "https://www.theguardian.com/world/2026/dec/11/suspected-car-bomb-kyiv-russia-airstrikes-ukraine"
+    },
+    {
+     "name": "Ukrainska Pravda, Zaporizhzhia buses",
+     "url": "https://www.pravda.com.ua/eng/news/2026/12/11/8067319/"
+    },
+    {
+     "name": "Ukrainska Pravda, Air Force count",
+     "url": "https://www.pravda.com.ua/eng/news/2026/12/11/8067274/"
+    },
+    {
+     "name": "Xinhua, E.U. 22nd sanctions package",
+     "url": "http://www.chinaview.cn/europe/20261212/c460978c1154448b92b8cc58b9cc9cb6/c.html"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Back in Ukraine, Thursday and Friday were deadly. A car exploded in central Kyiv and killed four people. Ukrainska Pravda, citing law-enforcement sources, says the dead include Brigadier General Serhiy Sirchenko."
+    },
+    {
+     "who": "joe",
+     "text": "Who did it is open. Mayor Vitali Klitschko said the blast was not connected to a Russian attack on the city. The Security Service of Ukraine opened a terrorism investigation. One broadcaster's headline says Ukraine calls it a terrorist act by Russia. That is a claim, and no one has been charged."
+    },
+    {
+     "who": "vex",
+     "text": "In Zaporizhzhia, Russian strikes hit two buses. Ukrainian officials say at least twenty people were killed. The first count, from a local official, was five dead and seven hurt. The toll rose as the second strike was reported."
+    },
+    {
+     "who": "joe",
+     "text": "The air war goes on every night. Ukraine's Air Force says Russia used one hundred fifty-eight drones plus missiles in the night of December tenth to eleventh. For the next night it reports one hundred fifty-one Shahed drones, with hits at nine locations. Those are two different nights, not one total."
+    },
+    {
+     "who": "vex",
+     "text": "And in Brussels, European Union ambassadors agreed on a twenty-second sanctions package against Russia. Von der Leyen says it extends all economic sanctions by thirty-six months, and targets banks, crypto platforms and the shadow fleet."
+    }
+   ]
+  },
+  {
+   "id": "funding",
+   "kind": "story",
+   "strap": "SENATE PASSES FUNDING BILL, 82-14; SENDS IT TO TRUMP",
+   "headline": "The shutdown deadline passes with a bill sent to Trump",
+   "category": "POLITICS",
+   "status": "observed",
+   "graphic": {
+    "kicker": "CONGRESS",
+    "title": "Funding through March 19",
+    "bullets": [
+     "Senate vote: 82 to 14 on H.R. 1520",
+     "Funds most agencies through March 19, 2027",
+     "Signature not reported at capture time",
+     "House also passed a five-year farm bill, 376 to 43",
+     "Fed Governor Cook says she will skip Monday's White House hearing"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Senate floor record",
+     "url": "https://www.dailypress.senate.gov/"
+    },
+    {
+     "name": "BBC, Congress approves funding bill",
+     "url": "https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "Guardian, Senate shutdown live",
+     "url": "https://www.theguardian.com/us-news/live/2026/dec/11/senate-shutdown-bill-funding-donald-trump-latest-news-updates"
+    },
+    {
+     "name": "The Hill, live updates",
+     "url": "https://thehill.com/homenews/administration/6273717-live-updates-trump-congress-government-shutdown/amp"
+    },
+    {
+     "name": "A.P., Cook's lawyers",
+     "url": "https://apnews.com/article/0b581df281c3cff9ceb78857a88be5a9"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Yesterday we told you the deadline was midnight. The Senate acted. It passed House Resolution fifteen twenty by a vote of eighty-two to fourteen. The bill funds most federal agencies through March nineteenth, twenty twenty-seven."
+    },
+    {
+     "who": "joe",
+     "text": "It now goes to President Trump. The captures we read did not show his signature, so we cannot tell you yet that it is law. Reports say a shutdown was averted, and that is what the bill is built to do."
+    },
+    {
+     "who": "vex",
+     "text": "Also from the Hill. The House passed a five-year farm bill, three hundred seventy-six to forty-three, according to the Hill's live updates."
+    },
+    {
+     "who": "joe",
+     "text": "And a fight over the Federal Reserve. Governor Lisa Cook's lawyers call a White House proceeding set for Monday an ambush that could lay groundwork for a criminal prosecution. The Associated Press says she will not attend."
+    }
+   ]
+  },
+  {
+   "id": "milwaukee",
+   "kind": "story",
+   "strap": "ONE KILLED IN SHOOTING AT MILWAUKEE MOSQUE",
+   "headline": "A deadly attack on a Milwaukee Islamic center",
+   "category": "U.S.",
+   "status": "observed",
+   "graphic": {
+    "kicker": "MILWAUKEE",
+    "title": "Islamic Da'wa Center shooting",
+    "bullets": [
+     "One person killed, another wounded",
+     "Police: a targeted attack on the Muslim community",
+     "Gunman bore a swastika and was shot dead (A.P.)",
+     "Lawmakers condemn anti-Muslim hate"
+    ]
+   },
+   "sources": [
+    {
+     "name": "NBC, what we know",
+     "url": "https://www.nbcnews.com/news/us-news/know-deadly-milwaukee-islamic-dawa-center-shooting-rcna614164"
+    },
+    {
+     "name": "Guardian, Milwaukee live",
+     "url": "https://www.theguardian.com/us-news/live/2026/dec/11/milwaukee-shooting-islamic-center-updates"
+    },
+    {
+     "name": "France Twenty-Four via A.P., gunman bearing a swastika",
+     "url": "https://www.france24.com/en/americas/20261212-gunman-with-swastika-conducts-deadly-targeted-attack-at-milwaukee-mosque"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A shooting at the Islamic Da'wa Center in Milwaukee killed one person. Police describe it as a targeted attack on the Muslim community. NBC, the Guardian and BBC all report it."
+    },
+    {
+     "who": "joe",
+     "text": "The Associated Press, through France Twenty-Four, says the gunman bore a swastika, and was then shot dead. A second person was wounded, according to CNN's live updates. We do not have the victim's name in our sources."
+    },
+    {
+     "who": "vex",
+     "text": "U.S. lawmakers have condemned the attack and denounced anti-Muslim hate, according to Anadolu and the Associated Press. Muslim leaders in Milwaukee are responding. Police have not said more about a motive in the reports we saw."
+    }
+   ]
+  },
+  {
+   "id": "cyber",
+   "kind": "story",
+   "strap": "CYBERATTACKS HIT STATE SYSTEMS; MARYLAND DECLARES EMERGENCY",
+   "headline": "Cyberattacks reach at least 17 states",
+   "category": "TECH",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "CYBER",
+    "title": "A wave of attacks on state systems",
+    "bullets": [
+     "Maryland: first state to declare an emergency",
+     "A.P.: more than a dozen states hit; one official says at least 17",
+     "Labor Dept. leads a federal criminal investigation",
+     "Trump orders a federal cybersecurity review",
+     "Pentagon: its outages were authorized upgrades, not an attack"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P., Maryland emergency",
+     "url": "https://apnews.com/article/f1b7a062c2e6266ad4f1fb999c92f292"
+    },
+    {
+     "name": "Guardian, Maryland emergency",
+     "url": "https://www.theguardian.com/us-news/2026/dec/11/maryland-ai-emergency-wes-moore"
+    },
+    {
+     "name": "A.P., Trump orders cyber review",
+     "url": "https://apnews.com/article/29551f3dce15430cab197919bfaa04f6"
+    },
+    {
+     "name": "AZ Family, Arizona payroll",
+     "url": "https://www.azfamily.com/2026/12/12/arizona-cybersecurity-chief-says-cyberattack-attempts-state-are-constant/"
+    },
+    {
+     "name": "NHK, Suntory shipments",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261212de90540"
+    },
+    {
+     "name": "Nine, Australia cyberattack live",
+     "url": "https://www.nine.com.au/australia-news/live-updates-the-latest-on-the-cyberattack-hacking-crisis-hitting-australia-20261212-p61lwf.html"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The cyberattack story we have followed all week grew. Maryland declared a state of emergency, the first state to do so. The Associated Press says attacks took down government unemployment or payment systems in more than a dozen states. An official in an affected state told the A.P. at least seventeen were hit."
+    },
+    {
+     "who": "joe",
+     "text": "The Labor Department says it is leading a federal criminal investigation. The A.P. also reports that Trump ordered a cybersecurity review across federal agencies, and told some states to meet basic security rules to get federal grants."
+    },
+    {
+     "who": "vex",
+     "text": "Arizona says a vendor hack affected payroll for nearly forty thousand workers. Several outlets call these attacks A.I.-driven. That label comes from officials and reports, and we have not seen proof of how the attackers worked."
+    },
+    {
+     "who": "joe",
+     "text": "The Pentagon says its recent network outages were authorized security upgrades, not an attack. That is its statement."
+    },
+    {
+     "who": "vex",
+     "text": "Overseas, the Australian retail outage entered its fifth day, though Woolworths Rewards came back online. In Japan, Suntory says it resumed drink shipments this morning, using substitute systems. Nobody has shown that these cases are linked."
+    }
+   ]
+  },
+  {
+   "id": "passports",
+   "kind": "story",
+   "strap": "PASSPORT DATA OF WORLD LEADERS EXPOSED",
+   "headline": "Immigration-system flaws expose famous passports",
+   "category": "TECH",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "DATA LEAK",
+    "title": "Passport records of public figures posted",
+    "bullets": [
+     "Researcher found flaws in border systems in six countries",
+     "Names include Prince Harry, Meghan, Modi, Altman, Gates",
+     "He says he posted documents",
+     "Nigeria: incident happened during maintenance",
+     "Ryanair breach: details of half a million passengers"
+    ]
+   },
+   "sources": [
+    {
+     "name": "BBC, passport data leak",
+     "url": "https://www.bbc.co.uk/news/articles/c3n0lvylpgevo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "CBS, passport hack",
+     "url": "https://www.cbsnews.com/news/passport-hack-harry-world-leaders-nigeria/"
+    },
+    {
+     "name": "CNBC, border cybersecurity flaws",
+     "url": "https://www.cnbc.com/2026/12/11/passport-data-cyber-hack-altman-gates-royals.html"
+    },
+    {
+     "name": "A.P., researcher posted records",
+     "url": "https://apnews.com/article/f158b74763f4699786ab4efef66207ef"
+    },
+    {
+     "name": "Guardian, Ryanair breach",
+     "url": "https://www.theguardian.com/business/2026/dec/11/ryanair-data-breach-exposes-details-of-half-a-million-passengers"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A U.S. researcher says flaws in border and immigration systems exposed passport data for famous people. BBC and CBS name Prince Harry, Meghan, India's prime minister Narendra Modi and OpenAI's Sam Altman. CNBC adds Bill Gates and British royals."
+    },
+    {
+     "who": "joe",
+     "text": "The Associated Press says the researcher accessed records in six countries and posted passport records of public figures. Nigeria says its system incident happened during maintenance. We have not seen a full list from the governments, so the researcher's account is a claim."
+    },
+    {
+     "who": "vex",
+     "text": "Separately, the Guardian reports a Ryanair data breach exposed details of about half a million passengers. Reuters carries it too."
+    }
+   ]
+  },
+  {
+   "id": "gulf",
+   "kind": "story",
+   "strap": "HOUTHI MISSILES AT RIYADH; IRGC CLAIMS TANKER MINE BLASTS",
+   "headline": "Yemen and the Gulf: claims from every side",
+   "category": "WORLD",
+   "status": "claim",
+   "graphic": {
+    "kicker": "MIDDLE EAST",
+    "title": "Houthis, Saudi Arabia and Iran",
+    "bullets": [
+     "Houthi missiles and drones at Riyadh; Saudi-led coalition says it intercepted them",
+     "Houthi authorities: strikes on Sanaa killed 8",
+     "Al-Masirah: 32 killed at a Saada prison (unverified)",
+     "IRGC claims two tankers hit mines near Hormuz",
+     "Iran says it captured three U.S. drones"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Anadolu, coalition intercepts Houthi drones",
+     "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-2-houthi-drones-targeting-riyadh-western-saudi-arabia/4156445"
+    },
+    {
+     "name": "The National, Saudi Arabia and Houthis live",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/12/live-latest-saudi-arabia-houthis-yemen/"
+    },
+    {
+     "name": "Xinhua, Saada prison toll",
+     "url": "https://english.news.cn/20261212/b07264e0b67c4ab794d106e0395f4bfe/c.html"
+    },
+    {
+     "name": "Xinhua, IRGC tankers and mines",
+     "url": "https://english.news.cn/20261211/f21178383ea54734af14bae477339a9c/c.html"
+    },
+    {
+     "name": "TASS, Iran captures drones",
+     "url": "https://tass.com/world/2233963"
+    },
+    {
+     "name": "CBS, Iran second shutdown",
+     "url": "https://www.cbsnews.com/news/iran-saudi-arabia-houthis-second-shutdown-threaten-financial-district/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Yemen's fighting is spreading toward Saudi Arabia. The Houthis threatened Riyadh's financial district and the Jeddah port, and reports say they fired ballistic missiles and drones at Riyadh. The Saudi-led coalition says it intercepted two missiles and drones. Those are claims from the two sides, and each is reported by outlets close to them."
+    },
+    {
+     "who": "joe",
+     "text": "Houthi authorities say airstrikes on Sanaa killed eight people and wounded twenty-one. Houthi-run Al-Masirah says Saudi-led strikes on a prison in Saada killed thirty-two. Xinhua says that toll could not be independently verified. A tanker was also shot at in the Gulf of Aden."
+    },
+    {
+     "who": "vex",
+     "text": "On the Iran war. The Revolutionary Guard navy says two tankers hit naval mines near the Strait of Hormuz and caught fire. As in earlier claims, no ship was named and no outside source confirmed a mine. Iran also says it captured three more American drones. There is no U.S. confirmation we have seen."
+    },
+    {
+     "who": "joe",
+     "text": "At home, Iran announced a second energy-saving shutdown on Saturday over gas shortages and flu, and another public holiday. The I.M.F. spokesperson says Iran's seaborne oil exports have fallen to nearly zero under the American blockade. That is the I.M.F.'s claim, as CNA reports it."
+    }
+   ]
+  },
+  {
+   "id": "markets",
+   "kind": "story",
+   "strap": "OIL FALLS 6%; U.S. STOCKS REBOUND FOR THE DAY",
+   "headline": "Oil drops to a four-month low",
+   "category": "ECONOMY",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "MARKETS",
+    "title": "Friday's close",
+    "bullets": [
+     "S&P 500 +0.3% to 7,066.17; Dow -0.3%; Nasdaq +1.1% (A.P.)",
+     "S&P 500 still down 3.16% for the week",
+     "Brent -6% to about $85, a four-month low",
+     "FTSE -0.8%, DAX -1.1%; Taiwan's TAIEX -5.3% Friday",
+     "Korea's December exports up 83.4% on chips"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P., Wall Street Friday",
+     "url": "https://apnews.com/article/33be69a04075b597a0b49321d8698ea1"
+    },
+    {
+     "name": "NWA Online, market rallies as oil and tech woes ease",
+     "url": "https://www.nwaonline.com/news/2026/dec/12/market-rallies-as-oil-tech-woes-ease/"
+    },
+    {
+     "name": "Hargreaves Lansdown, London close",
+     "url": "https://www.hl.co.uk/shares/stock-market-news/market-reports/london-close-stocks-fall-as-energy-names-slide-in-tandem-with-oil-prices"
+    },
+    {
+     "name": "C.N.A., Taiwan stocks plunge",
+     "url": "https://www.cna.com.tw/news/afe/202612110118.aspx"
+    },
+    {
+     "name": "Yonhap, Korea exports",
+     "url": "https://m-en.yna.co.kr/view/AEN20261211002251320?section=k-biz/index"
+    },
+    {
+     "name": "Federal Reserve, December statement",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Friday brought a rebound after Thursday's selloff. The Associated Press says the S and P five hundred rose three tenths of a percent to seven thousand sixty-six. The Dow slipped three tenths. The Nasdaq gained one point one percent. For the week, the S and P five hundred is still down three point one six percent."
+    },
+    {
+     "who": "joe",
+     "text": "The big mover was oil. Brent fell about six percent, to roughly eighty-five dollars a barrel, a four-month low. Falling oil helped tech shares. One headline ties the oil drop to Netanyahu's exit. We did not find a confirmed cause, so treat that as a theory."
+    },
+    {
+     "who": "vex",
+     "text": "Elsewhere, London's FTSE one hundred fell eight tenths of a percent. Germany's DAX lost one point one. Taiwan's stock index plunged five point three one percent on Friday, its sixth-largest point drop, as T.S.M.C. fell, according to the Central News Agency."
+    },
+    {
+     "who": "joe",
+     "text": "A bright spot in the data. South Korea says exports in the first ten days of December rose eighty-three percent from a year ago, with chip exports up more than two hundred percent. And the Federal Reserve raised its rate target a quarter point on Wednesday."
+    }
+   ]
+  },
+  {
+   "id": "tech",
+   "kind": "story",
+   "strap": "OPENAI RELEASES GPT-6.3 ASTRA; NSCALE PAUSES DATA CENTER",
+   "headline": "A new OpenAI model, and a stalled data center",
+   "category": "TECH",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "A.I.",
+    "title": "GPT-6.3 Astra, and Nscale's pause",
+    "bullets": [
+     "OpenAI: 3x the usage for Plus, Pro and Business",
+     "API serving about 25% faster; prices unchanged",
+     "Verge: now understands video and audio natively",
+     "Nscale pauses West Virginia data center while arranging financing (Axios)",
+     "Netflix wins U.S. rights to 2030 and 2034 men's World Cups (A.P. sources)"
+    ]
+   },
+   "sources": [
+    {
+     "name": "OpenAI, introducing GPT-6.3 Astra",
+     "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+     "name": "CNBC, GPT-6.3 Astra",
+     "url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html"
+    },
+    {
+     "name": "The Verge, GPT-6.3 Astra",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+    },
+    {
+     "name": "Axios, Nscale pause",
+     "url": "https://www.axios.com/2026/12/11/nvidia-financing-nscale-ai"
+    },
+    {
+     "name": "Hargreaves Lansdown, Europe close",
+     "url": "https://www.hl.co.uk/shares/stock-market-news/market-reports/europe-close-stocks-retreat-amid-ai,-inflation-worries-energy-names-hit"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "OpenAI announced GPT-6.3 Astra. The company says Plus, Pro and Business users get three times the usage they had on the last model, API serving is twenty-five percent faster, and per-token prices are unchanged. CNBC notes it follows a lukewarm reception to the previous model."
+    },
+    {
+     "who": "joe",
+     "text": "The Verge reports OpenAI says it now natively understands video and audio. That is the company's claim. We have not seen independent tests."
+    },
+    {
+     "who": "vex",
+     "text": "On the money side, Axios reports that Nvidia-backed Nscale paused construction at its West Virginia data center campus while it arranges financing. A market report says the project is for Anthropic and puts a forty-five billion dollar figure on it. That figure belongs to an analyst, Neil Wilson, not to the company."
+    }
+   ]
+  },
+  {
+   "id": "israel",
+   "kind": "story",
+   "strap": "EISENKOT'S FIRST DAY: STRIKES IN GAZA KILL 10",
+   "headline": "Israel's new prime minister, day one",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "ISRAEL",
+    "title": "Eisenkot takes power; Gaza strikes continue",
+    "bullets": [
+     "Israeli strikes kill 10 in Gaza, including a Palestinian basketball player",
+     "Gazans doubt much will change (Al Jazeera, France Twenty-Four)",
+     "Trump: \"it was time\" for Netanyahu to go",
+     "U.S. ambassador: Eisenkot likely at the White House within weeks (CBS)",
+     "Qatar condemns Israeli incursions in Syria's Quneitra and Daraa"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Guardian, strikes kill 10 in Gaza",
+     "url": "https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm"
+    },
+    {
+     "name": "Al Jazeera, Gaza and West Bank attacks",
+     "url": "https://www.aljazeera.com/news/2026/12/11/israel-launches-deadly-attacks-in-gaza-west-bank-as-eisenkot-takes-power?traffic_source=rss"
+    },
+    {
+     "name": "Al Jazeera, Palestinian basketball player",
+     "url": "https://www.aljazeera.com/sports/2026/12/12/palestinian-basketball-player-musa-killed-in-israeli-attack-on-gaza?traffic_source=rss"
+    },
+    {
+     "name": "Times of Israel, Hayut and the inquiry",
+     "url": "https://www.timesofisrael.com/former-high-court-chief-hayut-said-favored-to-chair-oct-7-state-inquiry/"
+    },
+    {
+     "name": "QNA, Qatar condemns incursions",
+     "url": "https://qna.org.qa/en/news/news-details?id=qatar-strongly-condemns-israeli-incursion-into-syrias-quneitra-and-daraa-countryside&date=11/12/2026"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Gadi Eisenkot, sworn in as Israel's prime minister on Thursday, had a violent first day. The Guardian and Al Jazeera report Israeli strikes killed ten people in Gaza, and more attacks in the West Bank. Al Jazeera says the dead include a Palestinian basketball player."
+    },
+    {
+     "who": "joe",
+     "text": "Palestinians in Gaza told Al Jazeera and France Twenty-Four they are skeptical that a new prime minister will change anything. What is new today beyond that: President Trump says it was time for Netanyahu to go, and hopes Eisenkot can improve Israel's global standing."
+    },
+    {
+     "who": "vex",
+     "text": "A U.S. ambassador told CBS that Eisenkot is likely to visit the White House within weeks. The Times of Israel says former High Court chief Esther Hayut is favored to chair the state inquiry into October seventh. That is a report of who is favored, not a decision."
+    },
+    {
+     "who": "joe",
+     "text": "And Qatar's foreign ministry condemns Israeli incursions into Quneitra and Daraa in Syria, calling them a flagrant violation of the nineteen seventy-four disengagement agreement. Israel's response is not in our sources."
+    }
+   ]
+  },
+  {
+   "id": "serbia",
+   "kind": "story",
+   "strap": "HUGE BLASTS AT SERBIAN EXPLOSIVES FACTORY NEAR BELGRADE",
+   "headline": "Explosions rip through an industrial area near Belgrade",
+   "category": "WORLD",
+   "status": "observed",
+   "graphic": {
+    "kicker": "SERBIA",
+    "title": "Blasts at an explosives factory",
+    "bullets": [
+     "Powerful explosions in an industrial area near Belgrade",
+     "Includes a chemical compound and explosives factory (Reuters)",
+     "Guardian: hundreds injured",
+     "Residents evacuated",
+     "Cause not reported"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Guardian, huge blast injures hundreds",
+     "url": "https://www.theguardian.com/world/2026/dec/12/huge-blast-at-serbian-explosives-factory-injures-hundreds-and-rips-through-industrial-area"
+    },
+    {
+     "name": "Al Jazeera, residents evacuated",
+     "url": "https://www.aljazeera.com/news/2026/12/12/huge-blasts-at-serbian-explosives-factory-force-evacuation-of-residents?traffic_source=rss"
+    },
+    {
+     "name": "Reuters, powerful explosions in Serbia",
+     "url": "https://reuters.com/world/powerful-explosions-rip-through-industrial-area-serbia-2026-12-12/"
+    },
+    {
+     "name": "Anadolu, Serbian defense factory",
+     "url": "https://www.aa.com.tr/en/world/massive-explosions-rock-serbian-defense-factory-prompting-mass-evacuation/4156493"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Powerful explosions struck an industrial area near Belgrade, Serbia. Reuters says the area includes a chemical compound and an explosives factory. The Guardian's headline says the blast injured hundreds. The Associated Press says many were injured. Residents were told to evacuate."
+    },
+    {
+     "who": "joe",
+     "text": "Anadolu calls it a defense factory. The reports we have do not say what caused it, how many are dead, or whether the chemicals nearby are at risk. We will tell you when we know."
+    }
+   ]
+  },
+  {
+   "id": "uscourts",
+   "kind": "story",
+   "strap": "COURTS AND CONGRESS: KELLY, U.S. ATTORNEYS, TIKTOK MONEY",
+   "headline": "Courts and Congress, a busy Friday",
+   "category": "POLITICS",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "WASHINGTON",
+    "title": "Three legal and oversight stories",
+    "bullets": [
+     "Appeals court blocks Pentagon from punishing Sen. Mark Kelly",
+     "Supreme Court to hear Trump bid to keep U.S. attorneys without Senate approval",
+     "Senate Democrats probe $300M TikTok settlement used for D.C. projects",
+     "26 states delay Medicaid work rules to July",
+     "Louisiana runoffs today for last two House seats"
+    ]
+   },
+   "sources": [
+    {
+     "name": "NBC, appeals court and Kelly",
+     "url": "https://www.nbcnews.com/politics/congress/appeals-court-hegseth-retaliate-mark-kelly-video-troops-illegal-orders-rcna614075"
+    },
+    {
+     "name": "NBC, Supreme Court and U.S. attorneys",
+     "url": "https://www.nbcnews.com/politics/supreme-court/supreme-court-hear-trump-appeal-us-attorney-appointments-rcna610290"
+    },
+    {
+     "name": "Al Jazeera, TikTok settlement probe",
+     "url": "https://www.aljazeera.com/news/2026/12/11/us-lawmakers-probe-300m-tiktok-settlement-used-to-fund-trumps-dc-projects?traffic_source=rss"
+    },
+    {
+     "name": "NBC, Medicaid work requirements",
+     "url": "https://www.nbcnews.com/health/health-care/medicaid-work-requirements-26-states-are-delaying-enforcement-new-rule-rcna613513"
+    },
+    {
+     "name": "NBC, Mississippi maps",
+     "url": "https://www.nbcnews.com/politics/elections/mississippi-republicans-pass-state-legislative-redistricting-plan-rcna613663"
+    },
+    {
+     "name": "A.P. via Inquirer, Louisiana runoffs",
+     "url": "https://www.inquirer.com/wires/ap/ap-top-us-news-1220-am-est-20261212.html"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A federal appeals court blocked the Pentagon from punishing Senator Mark Kelly over his public statement that troops may refuse illegal orders. NBC and Al Jazeera report it."
+    },
+    {
+     "who": "joe",
+     "text": "The Supreme Court agreed to hear the Trump administration's bid to keep U.S. attorneys in Nevada and upstate New York in office without Senate confirmation."
+    },
+    {
+     "who": "vex",
+     "text": "Senate Democrats are investigating whether at least three hundred million dollars from a TikTok settlement is being used to fund Trump administration projects in Washington. The A.P. reports it. Democrats are also pressing KPMG on how Venezuelan oil money is used. Those are investigations, not findings."
+    },
+    {
+     "who": "joe",
+     "text": "Two quick ones. Twenty-six states are delaying Medicaid work requirements until July, according to NBC. And Mississippi approved new state House and Senate maps that are expected to boost Republican seats. Louisiana votes today in runoffs for the final two House seats of the midterm cycle."
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "kind": "story",
+   "strap": "EBOLA TOPS 13,000 CASES; MEASLES DEATHS 17; FOUNDAYO",
+   "headline": "Health: Ebola, measles and a diabetes pill",
+   "category": "HEALTH",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "HEALTH",
+    "title": "Ebola, measles, and a new approval",
+    "bullets": [
+     "Congo: 13,037 confirmed Ebola cases, 6,495 deaths (government data, Dec. 10)",
+     "More than 80 new cases in 24 hours (U.N. News)",
+     "C.D.C. measles count: 7,800+ cases, 17 deaths (A.P.)",
+     "F.D.A. approves Foundayo pill for Type 2 diabetes",
+     "Nigeria declared Ebola-free Dec. 7"
+    ]
+   },
+   "sources": [
+    {
+     "name": "U.N. News, Congo outbreak",
+     "url": "https://news.un.org/en/story/2026/12/1168991"
+    },
+    {
+     "name": "Guangming / China News, DRC figures",
+     "url": "https://m.gmw.cn/2026-12/12/content_1304594118.htm"
+    },
+    {
+     "name": "A.P., C.D.C. measles count",
+     "url": "https://apnews.com/article/b458508c336215f74d37b1ebd561d6a3"
+    },
+    {
+     "name": "Eli Lilly, Foundayo approval",
+     "url": "https://investor.lilly.com/node/55426/pdf"
+    },
+    {
+     "name": "CNBC, F.D.A. approves Foundayo",
+     "url": "https://www.cnbc.com/2026/12/11/fda-approves-foundayo-for-type-2-diabetes.html"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Congo's Ebola outbreak is still growing. Government data published December tenth shows thirteen thousand thirty-seven confirmed cases and six thousand four hundred ninety-five deaths. U.N. News says more than eighty new cases were reported in the last twenty-four hours. The outbreak has not been declared over."
+    },
+    {
+     "who": "joe",
+     "text": "In the United States, the C.D.C. revised its measles count to more than seven thousand eight hundred cases and seventeen deaths, up from thirteen deaths earlier Friday. It adopted the state epidemiologists' definition of a measles death, which is why the number moved. The A.P. reports it."
+    },
+    {
+     "who": "vex",
+     "text": "And good news in medicine. Eli Lilly says the F.D.A. approved its once-daily pill Foundayo for adults with Type 2 diabetes, expanding its use beyond obesity."
+    }
+   ]
+  },
+  {
+   "id": "asia",
+   "kind": "story",
+   "strap": "JAPAN'S $411B DEFENSE PLAN; KOREA IMPEACHES CHIEF JUSTICE",
+   "headline": "Asia: Japan's missiles, Korea's court, Xi's trip",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "ASIA",
+    "title": "Japan, Korea, China and the G20",
+    "bullets": [
+     "Japan: 66.3 trillion yen over five years for core defense",
+     "Long-range missile system begins operating on Hokkaido (Defense Ministry via AFP)",
+     "South Korea impeaches Chief Justice Jo Hee-de, 169 to 4",
+     "Xi to attend the G20 in Miami",
+     "Kim Jong-un's first public appearance since China trip"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Japan Times, defense spending",
+     "url": "https://www.japantimes.co.jp/news/2026/12/11/japan/politics/japan-defense-spending/"
+    },
+    {
+     "name": "CCTV+, Takaichi announcement",
+     "url": "https://www.cctvplus.com/news/20261212/8512454.shtml"
+    },
+    {
+     "name": "Guardian, Japan deploys missiles near Russia",
+     "url": "https://www.theguardian.com/world/2026/dec/11/japan-deploys-long-range-missiles-near-russia-amid-rising-tensions-with-moscow"
+    },
+    {
+     "name": "Kyodo, Hokkaido deployment",
+     "url": "https://english.kyodonews.net/articles/-/94188"
+    },
+    {
+     "name": "Yonhap, chief justice impeached",
+     "url": "https://m-en.yna.co.kr/view/AEN20261210005054315?section=news"
+    },
+    {
+     "name": "China Foreign Ministry, Xi at G20",
+     "url": "https://mo.ocmfa.gov.cn/xwdt/wjyw/202612/t20261211_12077749.htm"
+    },
+    {
+     "name": "Yonhap, Kim Jong-un",
+     "url": "https://m-en.yna.co.kr/view/AEN20261212000900315"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Japan's prime minister Sanae Takaichi says Japan will spend about sixty-six point three trillion yen, roughly four hundred eleven billion dollars, on core defense over five years starting in fiscal twenty twenty-seven. That is up fifty percent. Total security spending would be ninety trillion yen."
+    },
+    {
+     "who": "joe",
+     "text": "The same day, Japan's Defense Ministry said a long-range missile system started operating at a base on Hokkaido, near the disputed Kuril Islands. AFP and Kyodo disagree on how many such sites Japan now has, so we will not give you a count."
+    },
+    {
+     "who": "vex",
+     "text": "In South Korea, the National Assembly voted one hundred sixty-nine to four to impeach Chief Justice Jo Hee-de. It is the first such move in the country's constitutional history. Jo is suspended, and the Constitutional Court has up to a hundred eighty days to decide."
+    },
+    {
+     "who": "joe",
+     "text": "China's Foreign Ministry says Xi Jinping will attend the Group of Twenty summit in Miami at Trump's invitation. China declined to say whether its trade truce with the U.S. will be extended. And North Korea's Kim Jong-un made his first public appearance since a trip to China, promising more than one hundred new factories and hospitals, KCNA says."
+    }
+   ]
+  },
+  {
+   "id": "europe",
+   "kind": "story",
+   "strap": "FRANCE'S PM SURVIVES TWO NO-CONFIDENCE VOTES",
+   "headline": "Europe: France survives, four more motions Monday",
+   "category": "WORLD",
+   "status": "observed",
+   "graphic": {
+    "kicker": "FRANCE",
+    "title": "Lecornu holds on, for now",
+    "bullets": [
+     "Two motions failed: 125 and 172 votes; 288 needed",
+     "National Rally declined to back them after a pension concession",
+     "Four more motions set for Monday",
+     "Article 49.3 used to pass revenue sections"
+    ]
+   },
+   "sources": [
+    {
+     "name": "France Twenty-Four, Lecornu survives",
+     "url": "https://www.france24.com/en/video/20261211-french-pm-survives-no-confidence-votes-as-far-right-declines-to-topple-govt"
+    },
+    {
+     "name": "A.P. via Inquirer, international news",
+     "url": "https://www.inquirer.com/wires/ap/ap-top-international-news-210-am-est-20261212.html"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "France's prime minister Sébastien Lecornu survived two no-confidence votes on Friday. One motion got one hundred twenty-five votes, the other one hundred seventy-two. Two hundred eighty-eight were needed."
+    },
+    {
+     "who": "joe",
+     "text": "The far-right National Rally declined to back the motions. Le Monde says that came after a concession to index retirement pensions to inflation. Four more motions are set for Monday, so this is a pause, not a settled question."
+    }
+   ]
+  },
+  {
+   "id": "africa",
+   "kind": "story",
+   "strap": "SOMALI AIRCRAFT CRASH KILLS 13; AFRICA BRIEFS",
+   "headline": "Africa and the wider world",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "AFRICA",
+    "title": "Somalia, Sudan, Congo, Angola, Tigray",
+    "bullets": [
+     "Somali army aircraft crash: all 13 aboard killed",
+     "U.N. extends Sudan Darfur sanctions to Feb. 12, 2027",
+     "Congo's Uvira territory: 156,000 displaced since Nov. 20 (U.N. News)",
+     "Angola's ruling MPLA picks Manuel Homem for 2027",
+     "Human Rights Watch urges Tigray war-crimes probe"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Xinhua, Somali aircraft crash",
+     "url": "https://english.news.cn/20261212/65d393e510d94f048c4bde70653d8cfd/c.html"
+    },
+    {
+     "name": "Al Jazeera, Somali crash",
+     "url": "https://www.aljazeera.com/news/2026/12/12/somali-military-helicopter-crash-kills-13?traffic_source=rss"
+    },
+    {
+     "name": "Xinhua, Security Council Sudan sanctions",
+     "url": "https://english.news.cn/20261212/3974a08eb4a5415aa58067ea23d329bb/c.html"
+    },
+    {
+     "name": "U.N. News, Congo",
+     "url": "https://news.un.org/en/story/2026/12/1168991"
+    },
+    {
+     "name": "AllAfrica, Angola's MPLA",
+     "url": "https://allafrica.com/stories/202612110314.html"
+    },
+    {
+     "name": "Al Jazeera, Human Rights Watch on Tigray",
+     "url": "https://www.aljazeera.com/news/2026/12/11/human-rights-watch-urges-probe-into-alleged-war-crimes-in-ethiopias-tigray?traffic_source=rss"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A Somali army aircraft crashed after an engine malfunction while returning to Mogadishu, killing all thirteen people aboard, Somalia's defense ministry says."
+    },
+    {
+     "who": "joe",
+     "text": "The U.N. Security Council extended its Darfur-related sanctions on Sudan by two months, to February twelfth. In Congo, U.N. News says at least a hundred fifty-six thousand people have been displaced in Uvira territory since November twentieth, and have yet to receive aid."
+    },
+    {
+     "who": "vex",
+     "text": "Angola's ruling MPLA picked Manuel Homem as its candidate for the twenty twenty-seven presidential race. And Human Rights Watch is urging an investigation into alleged war crimes in Ethiopia's Tigray region."
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "kind": "weather",
+   "strap": "CYCLONE KAANI PASSES MALDIVES; CHINA SNOW ALERT",
+   "headline": "Weather: a cyclone passes, a blizzard alert",
+   "category": "WEATHER",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "WEATHER",
+    "title": "Storms around the world",
+    "bullets": [
+     "Maldives: Cyclone Kaani crossed; alert lowered to white for part",
+     "State of disaster remains in force",
+     "China: level-3 emergency for blizzards and freezing from Dec. 12",
+     "Paraguay: 110,000 customers still without power after a storm",
+     "No U.S. weather outlook in our sources today"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Plus.mv, Cyclone Kaani passes",
+     "url": "https://www.plus.mv/english/cyclone-kaani-passes-maldives-met-office-downgrades-alert-to-white-state-of-disaster-remains-in-force/"
+    },
+    {
+     "name": "China Meteorological Administration",
+     "url": "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xqxyw/202612/t20261212_8189557.html"
+    },
+    {
+     "name": "ABC Color, Paraguay power",
+     "url": "https://www.abc.com.py/nacionales/2026/12/11/ande-pide-disculpas-y-admite-que-se-equivoco-en-el-plazo-de-reposicion-aun-hay-110000-clientes-sin-luz/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Cyclone Kaani has crossed the Maldives. The meteorological service downgraded its alert to white for part of the islands, but the state of disaster remains in force, Maldives media report."
+    },
+    {
+     "who": "joe",
+     "text": "In China, the weather agency activated a level-three emergency response for blizzards and freezing from today. Heavy snow is forecast in Henan, Hubei, Anhui and Shaanxi."
+    },
+    {
+     "who": "vex",
+     "text": "In Paraguay, about one hundred ten thousand customers in the Asunción area were still without power Friday night. The utility chief said it was wrong about the time and magnitude of the repairs. We could not get a U.S. weather outlook today."
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "kind": "sports",
+   "strap": "JOSHUA BEATS FURY; CELTICS WIN NBA CUP; ARMY-NAVY TODAY",
+   "headline": "Sports: Joshua, the Celtics and Army-Navy",
+   "category": "SPORTS",
+   "status": "observed",
+   "graphic": {
+    "kicker": "SPORTS",
+    "title": "Fight night, NBA Cup, and a rivalry today",
+    "bullets": [
+     "Anthony Joshua beats Tyson Fury by decision",
+     "Celtics beat Spurs 94 to 84 for the NBA Cup; Tatum is MVP",
+     "Army-Navy: today, 3 p.m. ET, MetLife Stadium",
+     "U.S. women drawn with Sweden for the 2027 World Cup",
+     "Soweto Derby in Durban today"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera, Joshua beats Fury",
+     "url": "https://www.aljazeera.com/sports/2026/12/12/anthony-joshua-defeats-tyson-fury-by-decision-in-a-heavyweight-boxing-fight?traffic_source=rss"
+    },
+    {
+     "name": "Japan Times, Joshua beats Fury",
+     "url": "https://www.japantimes.co.jp/sports/2026/12/12/more-sports/anthony-joshua-beats-tyson-fury/"
+    },
+    {
+     "name": "NBA, Celtics recap",
+     "url": "https://www.nba.com/celtics/news/game-recap-keys-20261211-sasbos"
+    },
+    {
+     "name": "Navy Athletics, Army-Navy",
+     "url": "https://navysports.com/news/2026/12/7/football-the-greatest-rivalry-in-sports-returns-for-127th-time.aspx"
+    },
+    {
+     "name": "NPR, Women's World Cup draw",
+     "url": "https://www.npr.org/2026/12/11/nx-s1-6069495/fifa-womens-world-cup-soccer-brazil-2027"
+    },
+    {
+     "name": "The Citizen, Soweto Derby",
+     "url": "https://www.citizen.co.za/network-news/network-sport/2026/12/12/durban-braces-for-massive-economic-boost-as-soweto-derby-and-rugby-draw-crowds/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Anthony Joshua beat Tyson Fury by decision in their heavyweight fight. Reuters called it an underwhelming Battle of Britain."
+    },
+    {
+     "who": "joe",
+     "text": "The Boston Celtics beat the San Antonio Spurs ninety-four to eighty-four to win the N.B.A. Cup in Indianapolis. Jayson Tatum was named tournament M.V.P., and Paul George scored twenty-two, according to the team."
+    },
+    {
+     "who": "vex",
+     "text": "Today is Army-Navy, three o'clock Eastern at MetLife Stadium, the hundred twenty-seventh meeting. In soccer, the U.S. was drawn with Sweden in the twenty twenty-seven Women's World Cup. And in Durban, South Africa, the Soweto Derby between Kaizer Chiefs and Orlando Pirates kicks off, with about forty-four thousand fans expected."
+    }
+   ]
+  },
+  {
+   "id": "culture",
+   "kind": "story",
+   "strap": "PUNCH THE MONKEY DIES; G.T.A. VI WINS GAME OF THE YEAR",
+   "headline": "Culture: goodbye to Punch, and the Game Awards",
+   "category": "CULTURE",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "CULTURE",
+    "title": "Punch, GTA VI, Netflix and more",
+    "bullets": [
+     "Punch, Japan's soft-toy monkey, dies; fans mourn",
+     "Grand Theft Auto VI wins Game of the Year (official)",
+     "Netflix wins U.S. rights to 2030 and 2034 men's World Cups (A.P. sources)",
+     "Guggenheim Abu Dhabi opens",
+     "World's oldest person, Ethel Caterham, dies at 117"
+    ]
+   },
+   "sources": [
+    {
+     "name": "BBC, Punch the monkey dies",
+     "url": "https://www.bbc.co.uk/news/articles/c3y0x4zqzrplo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "CNA, fans mourn Punch",
+     "url": "https://www.channelnewsasia.com/east-asia/japan-punch-monkey-death-fans-mourn-zoo-6711856"
+    },
+    {
+     "name": "The Game Awards, winners",
+     "url": "https://thegameawards.com/winners/game-of-the-year"
+    },
+    {
+     "name": "A.P., Netflix World Cup rights",
+     "url": "https://apnews.com/article/a6b8a97a87f50a16f09a32ae26b90735"
+    },
+    {
+     "name": "CNBC, Netflix outbids rivals",
+     "url": "https://www.cnbc.com/2026/12/11/netflix-outbids-amazon-fox-univision-for-us-rights-to-2030-2034-world-cups.html"
+    },
+    {
+     "name": "NPR, Guggenheim Abu Dhabi",
+     "url": "https://www.npr.org/2026/12/11/g-s1-158936/abu-dhabi-guggenheim-uae-art"
+    },
+    {
+     "name": "Japan Times, Ethel Caterham",
+     "url": "https://www.japantimes.co.jp/news/2026/12/12/world/science-health/worlds-oldest-person-dies/"
+    },
+    {
+     "name": "Guardian, Robert Singleton dies",
+     "url": "https://www.theguardian.com/us-news/2026/dec/11/robert-singleton-dies"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Sad news from Japan. Punch, the baby monkey who became an internet sensation clinging to a soft toy, has died at a zoo. BBC, the Guardian and CBS report it. Fans have been mourning."
+    },
+    {
+     "who": "joe",
+     "text": "A small monkey with a stuffed animal made a lot of people around the world feel something. That counts. Rest well, Punch."
+    },
+    {
+     "who": "vex",
+     "text": "In games, The Game Awards named Grand Theft Auto six its game of the year, per the official winners page. In sports media, the A.P., citing people familiar with the bidding, says Netflix won U.S. rights to the twenty thirty and twenty thirty-four men's World Cups, ahead of Amazon and a Fox bid."
+    },
+    {
+     "who": "joe",
+     "text": "The Guggenheim Abu Dhabi opened after nearly twenty years of waiting. And we note two lives. Ethel Caterham, the world's oldest person, died at one hundred seventeen. Robert Singleton, a civil rights activist and Freedom Rider, died at ninety."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "kind": "story",
+   "strap": "ALSO TODAY: FDNY, SHEN YUN, GOTYE, ETHIOPIA, KIM",
+   "headline": "Also today",
+   "category": "TODAY",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "ALSO TODAY",
+    "title": "Quick hits",
+    "bullets": [
+     "Eleven F.D.N.Y. firefighters hurt in Brooklyn truck collision",
+     "Federal agents searched Shen Yun's New York headquarters (lawyer)",
+     "Gotye sues Doechii for $10 million over a sample",
+     "Fitch rates Ethiopia's proposed bond B-minus",
+     "Myanmar: 1,450 people repatriated from Malaysia by sea"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera, Shen Yun search",
+     "url": "https://www.aljazeera.com/news/2026/12/12/us-agents-search-shen-yun-headquarters-in-new-york?traffic_source=rss"
+    },
+    {
+     "name": "Guardian, Gotye sues Doechii",
+     "url": "https://www.theguardian.com/music/2026/dec/11/gotye-sues-doechii-sampling-anxiety"
+    },
+    {
+     "name": "AllAfrica, Fitch and Ethiopia",
+     "url": "https://allafrica.com/stories/202612110300.html"
+    },
+    {
+     "name": "Al Jazeera, Myanmar repatriation",
+     "url": "https://www.aljazeera.com/news/2026/12/12/deported-from-malaysia-1450-myanmar-nationals-arrive-in-yangon"
+    },
+    {
+     "name": "Hargreaves Lansdown, Europe close",
+     "url": "https://www.hl.co.uk/shares/stock-market-news/market-reports/europe-close-stocks-retreat-amid-ai,-inflation-worries-energy-names-hit"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Quick hits. In Brooklyn, eleven F.D.N.Y. firefighters were hurt, four seriously, when two fire trucks collided, the New York Post and ABC Seven report. Shen Yun's lawyer says federal agents searched the group's New York headquarters. No charges were described."
+    },
+    {
+     "who": "joe",
+     "text": "Gotye, who sang Somebody That I Used to Know, is suing the rapper Doechii for ten million dollars. He claims an uncleared sample in her song Anxiety. In Myanmar, one thousand four hundred fifty people arrived in Yangon from Malaysia in a second sea repatriation, despite safety concerns."
+    },
+    {
+     "who": "vex",
+     "text": "And Fitch gave Ethiopia's proposed eight hundred eighty million dollar bond an expected B minus rating, while keeping the country at restricted default. Settlement of the exchange offer is targeted for December eighteenth."
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "kind": "wire",
+   "strap": "LIVE WIRE",
+   "headline": "Live headlines from the wire",
+   "category": "WIRE",
+   "graphic": {
+    "kicker": "WIRE",
+    "title": "Live headlines"
+   },
+   "sources": null,
+   "lines": []
+  },
+  {
+   "id": "close",
+   "kind": "close",
+   "strap": "THAT'S HEARTBEAT NEWS",
+   "headline": "Sign-off",
+   "category": "TODAY",
+   "graphic": {
+    "kicker": "GOODBYE",
+    "title": "That's Heartbeat News"
+   },
+   "sources": null,
+   "lines": [
+    {
+     "who": "vex",
+     "text": "That's Heartbeat News for Saturday. A new show every day by morning. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. Two ceasefires proposed, a funding bill on the desk, and a lot of cyberattacks. We tell you what happened, and who said it. Take care of each other."
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "item": "OpenAI enterprise revenue 42% below target; Anthropic joining the Nasdaq 100 on Dec. 21",
+   "source": "perplexity/2026-12-12; deepseek/2026-12-12",
+   "why": "Single weak aggregator or a headline-only Google News item; no outlet to check"
+  },
+  {
+   "item": "Fallout season 3, BioShock 'Memento Mori', Big Walk developer remark at The Game Awards",
+   "source": "codex/2026-12-12",
+   "why": "Headline-only entertainment items from the previous day's MSI capture"
+  },
+  {
+   "item": "Gold Reserve $1.2B Venezuela suit; Manchester City auditor probe; Burnham and City meetings; Alonso and Chelsea; Coventry and Man Utd",
+   "source": "wire/2026-12-12-top",
+   "why": "Headline-only, two-outlet items; no detail to report accurately"
+  },
+  {
+   "item": "Modi's Toronto rally and Canada visit; Rubio 2028 chances; Zelenskyy G20 absence snippet",
+   "source": "wire/2026-12-12-top; claude/2026-12-12",
+   "why": "Aired earlier or snippet-only; nothing new beyond yesterday's coverage in our sources"
+  },
+  {
+   "item": "Pasto (Colombia) attack and Cuba grid forecast of 1,710 MW; Paraguay trees",
+   "source": "grok/2026-12-12",
+   "why": "Paraguay power covered in weather; Pasto details were unclear in the capture and the Cuba note was a forecast only"
+  },
+  {
+   "item": "Shopping, deals and rolling-wire repeats (Nobel replay, Caterham duplicates)",
+   "source": "wire/2026-12-12",
+   "why": "Duplicates and non-news"
+  },
+  {
+   "item": "Ledger stories with no new development today: Huang/Nvidia hearings, Hormuz detail beyond IRGC claims",
+   "source": "stories/LEDGER",
+   "why": "Nothing new in today's captures beyond what is covered; backstory kept out for length"
+  }
+ ]
+}
