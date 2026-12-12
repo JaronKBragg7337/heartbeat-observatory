@@ -182,7 +182,7 @@ h4{margin:18px 0 8px;color:#f6ca85;font-size:12px;letter-spacing:.8px;text-trans
 #road .plate{border-color:#5b6378}
 #driveInfo button{flex:none}
 @media(max-width:365px){.mapframe button{font-size:11px;padding:4px 6px}.mapframe .micro{font-size:9px}#readyDrive h2{font-size:17px}}
-.gridPlan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 34px repeat(3,minmax(0,1fr));gap:4px;margin:4px 0}
+.gridPlan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 30px repeat(4,minmax(0,1fr));gap:4px;margin:4px 0}
 .gridPlan button,.rock{border:1px solid #53546a;background:#171825;border-radius:7px;min-width:0;min-height:55px;text-align:center;overflow:hidden;font-size:10px;line-height:1.16;position:relative}
 .gridPlan button img{display:block;width:100%;height:auto;image-rendering:pixelated}
 .gridPlan .floorKey{background:repeating-linear-gradient(#664126 0px 2px,#342831 2px 9px);color:#ffeebc;font:bold 13px monospace;text-shadow:0 2px 2px #070815}
@@ -198,10 +198,16 @@ h4{margin:18px 0 8px;color:#f6ca85;font-size:12px;letter-spacing:.8px;text-trans
 .planHint .cap{font-size:10px;letter-spacing:.4px}
 .shaftBtn{display:grid;place-items:center;min-width:34px;min-height:39px;border-radius:8px}
 .shaftBtn span{display:block;border-radius:5px;border:1px solid #9b7256;box-shadow:0 2px #251c29;background:#282331ed;color:#ffd585;font:bold 16px/21px monospace;width:25px}
-.edgeBtn{min-height:46px;border-radius:9px;background:#29232ada;border:1px dashed #b58a55;color:#ffce77;font-size:20px;width:40px}
+.wingPlus{background:#271d28cc;border:1px dashed #eab46fa6;border-radius:11px;display:grid;place-items:center;height:100%;width:100%}
+.wingPlus span{display:grid;place-items:center;width:28px;height:27px;border-radius:8px;background:linear-gradient(#ffda82,#ffae46);color:#36212b;font:900 23px/1 monospace;box-shadow:0 2px #9c492b,0 0 12px #ffae403b}
+.wingPlus.pinned{background:none;border-color:transparent}
+.wingPlus.pinned span{box-shadow:0 0 0 2px #372335,0 2px 6px 3px #100c1888}
+.wingPlus.compact span{width:22px;height:21px;border-radius:6px;font-size:18px}
+.match{font-size:12px;color:var(--mint);font-weight:700}
+.pairChoice{border-color:#5cb3a1;background:#183133}
 .buildslot.mini{gap:0;border-width:1px}
 .buildslot.mini .plus{width:21px;height:20px;font-size:17px;line-height:1}
-@media(max-width:360px){.gridPlan{gap:3px;grid-template-columns:repeat(3,minmax(0,1fr)) 28px repeat(3,minmax(0,1fr))}.gridPlan button{font-size:9px}}
+@media(max-width:360px){.gridPlan{gap:3px;grid-template-columns:repeat(4,minmax(0,1fr)) 26px repeat(4,minmax(0,1fr))}.gridPlan button{font-size:9px}}
 
 #battle .deployment{gap:5px;flex-wrap:nowrap}
 @media(max-width:410px){#battle .deployment button{font-size:12px;padding:6px 4px}}
@@ -211,6 +217,30 @@ h4{margin:18px 0 8px;color:#f6ca85;font-size:12px;letter-spacing:.8px;text-trans
 #stocks .stock .rate{font-size:clamp(8px,2.3vw,10px);white-space:nowrap;letter-spacing:-.25px}
 #stocks .stock .num{font-size:clamp(11px,3.2vw,14px)}
 }
+.hallCard{padding:10px 12px;border:1px solid #40766a;background:linear-gradient(135deg,#173c3b,#192d37);border-radius:12px;margin-bottom:10px}
+.hallCard .match{margin-top:3px;font-size:13px}
+.hallCard .separate{font-size:12px;min-height:38px;background:#142633;padding:6px 10px}
+.hallTabs{display:flex;gap:4px;margin:9px 0}
+.hallTabs button{border:1px solid #527174;background:#182831;border-radius:7px;font-size:12px;flex:1;min-height:40px}
+.hallTabs button.activeTab,.joinAction{color:#102c28;background:linear-gradient(#a2f7d9,#66d6bf);border-color:#91f2ce}
+.joinAction{width:100%;font-size:13px}
+.gridPlan .joinedCell{border-color:#71e9cd;box-shadow:0 0 0 1px #60e2c059}
+.gridPlan .joinedCell .lvl{color:var(--mint)}
+.wallMerge,.linkMark{display:grid;place-items:center;width:100%;height:100%}
+.wallMerge span{padding:5px 7px;line-height:1.15;border:1px solid #bcffdd;background:linear-gradient(150deg,#99f3cd,#6dd3c1);color:#133530;font-size:11px;border-radius:7px;font-weight:850;box-shadow:0 3px #15565a,0 4px 6px #0a0e18b8}
+.linkMark span{border-radius:6px;background:#0e322ecc;color:#9affe3;border:1px solid #5dc9b4;font:800 10px/18px system-ui;min-width:36px;box-shadow:0 2px 4px #0d1626}
+.linkMark.halted span{color:#ffca91;border-color:#bb745e;background:#452631}
+.wallMerge span{white-space:nowrap}
+.roomtag.linkedTag{border-color:#69d7bf}
+.roster .tab{padding:6px 3px;flex:auto;font-size:12px}
+.staffing,.listMore{margin-bottom:10px}
+.staffAuto{background:#245451;color:#a9ffe2;border:1px solid #418777;min-height:44px}
+.staffing .sub{margin:0;font-size:12px}
+@media(max-width:355px){.roster .tab{font-size:11px}.staffAuto{font-size:12px}}
+.wallMerge[data-small="true"] span{font-size:9px;padding:3px 4px}
+.gridPlan{gap:3px}
+@media(max-width:410px){.gridPlan button{font-size:9px}.gridPlan button img{margin-bottom:4px}.gridPlan .lvl{font-size:9px}}
+@media(max-width:350px){.gridPlan{gap:2px}.gridPlan button{font-size:8px}.hallTabs button{font-size:10px}}
 </style>
 </head>
 <body>
@@ -289,12 +319,12 @@ function pine(x,y,h,k){
  if(ri(2))R(x-w-1,y-h+j+2,3,1,k)
  }}
 function makeSky(){
- let h=clamp(cy,105,395),sw=1200,sy=420;
+ let h=clamp(cy,105,395),sw=1440,sy=420;
  sky=img(sw,sy+16,()=>{
  seed=712;
  R(0,0,sw,sy,grad(sy-h,h,'#383465','#875188','#df727f','#ff996f','#ffcf83','#ff9772'))
  for(let i=0;i<550;i++){let x=ri(sw),y=sy-ri(h);if(y>sy-h*.53)continue;R(x,y,1,1,'#fff3e389');if(ri(10)==2){R(x-1,y,3,1,'#ffdbce99');R(x,y-1,1,3,'#ffe3de99')}}
- let sx=600-min(SW*.226,179),yy=sy-h*(H<480?.335:W<820?.362:.404),s=min(31,h*.172)
+ let sx=720-min(SW*.226,179),yy=sy-h*(H<480?.335:W<820?.362:.404),s=min(31,h*.172)
  glow(sx,yy,4*s,'#ff9838db');glow(sx,yy,2*s,'#ffe683e0')
  for(let j=-s;j<s;j++){if(j>s*.15 && floor(j)%5===2)continue;let w=Math.round(Math.sqrt(s*s-j*j));R(sx-w,yy+j,w*2,1,j<0?'#fff4ad':'#ffdc80')}
  for(let i=0;i<60;i++){
@@ -309,35 +339,35 @@ function makeSky(){
  if(step<=0){t=ri(29)+12;step=ri(46)+12}
  y+=(t-y)/step+(rnd()-.5)*2;step--
  let ht=(y+sin(x/27)*8+cos(x/61)*11)*(1-j*.15)+max(0,h*.3-30)*(1-j*.26)
- ht*=.68+min(1,abs(x-600)/135)*.36
+ ht*=.68+min(1,abs(x-720)/135)*.36
  let a=sy-floor(ht)-13+j*5
  R(x,a,1,sy-a,k)
  if(t>y&&j<3)R(x,a,1,ri(4)+1+step*.15,lit)
  if(j>=2&&ri(4)==1)pine(x,a+2,ri(13)+4,k)
  }}
- for(let x=0;x<sw;x+=3){let y=sy-4-4*sin(x/18);R(x,y,3,16,'#191c36');if(abs(x-600)>63)pine(x,y+2,7+ri(19),'#1e203c')}
+ for(let x=0;x<sw;x+=3){let y=sy-4-4*sin(x/18);R(x,y,3,16,'#191c36');if(abs(x-720)>63)pine(x,y+2,7+ri(19),'#1e203c')}
  for(let side of [-1,1]){
- for(let i=0;i<42;i++){let x=600+side*(SW*.34+ri(215));pine(x,sy,ri(46)+15,'#17192d')}
- for(let i=0;i<7;i++){let x=600+side*(SW*.43+ri(60));pine(x,sy+7,min(90,h*.46)+ri(30),'#111529')}
+ for(let i=0;i<42;i++){let x=720+side*(SW*.34+ri(215));pine(x,sy,ri(46)+15,'#17192d')}
+ for(let i=0;i<7;i++){let x=720+side*(SW*.43+ri(60));pine(x,sy+7,min(90,h*.46)+ri(30),'#111529')}
  }
  })
 }
 function makeRock(){
- stone=img(1056,680,()=>{
- seed=411;R(0,0,1056,680,'#171522')
+ stone=img(1440,680,()=>{
+ seed=411;R(0,0,1440,680,'#171522')
  for(let lay=0;lay<3;lay++)for(let i=0;i<450+lay*500;i++){
- let x=ri(1056),y=ri(680),s=ri(32)+6,w=s*(1.3-lay*.34),h=s*(.8-lay*.14);
+ let x=ri(1440),y=ri(680),s=ri(32)+6,w=s*(1.3-lay*.34),h=s*(.8-lay*.14);
  let k=['#201c2a','#25202e','#211d2a','#171622','#121320','#2b2431'][ri(6)]
  for(let j=0;j<h;j+=2){let a=abs(j-h/2)*.85;R(x+a+ri(3)-j*.36,y+j,w-a,2,k)}
  if(ri(3)==0)R(x+w/3,y,w/2,1,'#44303a')
  }
  for(let i=0;i<43;i++){
- let x=ri(1056),y=ri(680),k=ri(3)?'#764e47':'#444368'
+ let x=ri(1440),y=ri(680),k=ri(3)?'#764e47':'#444368'
  for(let j=0;j<12;j++){let u=x+ri(22),v=y+ri(11)-j;R(u,v,2+ri(4),2+ri(3),k);R(u,v,2,1,'#ffffff33')}
  }
  // Fractured striations and small violet geodes in the basalt
  for(let i=0;i<48;i++){
- let x=ri(1056),y=ri(680)
+ let x=ri(1440),y=ri(680)
  for(let j=0;j<32;j++){
  let w=ri(9)+4;R(x,y,w,ri(4)+1,'#0c0f1b77');R(x,y+4,w,1,'#5d414b44')
  x+=w-1;y+=ri(5)-3
@@ -351,7 +381,7 @@ function makeRock(){
  R(u+a*.36,v-a,3,1,'#ae9fd8')
  }
  }
- for(let i=0;i<5000;i++)R(ri(1056),ri(680),ri(3)+1,ri(2)+1,ri(2)?'#131420':'#362b36')
+ for(let i=0;i<5000;i++)R(ri(1440),ri(680),ri(3)+1,ri(2)+1,ri(2)?'#131420':'#362b36')
  })
 }
 function cable(x,y,X,Y,d,k){for(let i=x;i<=X;i++){let a=(i-x)/(X-x);R(i,y+(Y-y)*a+4*a*(1-a)*d,1,1,k)}}
@@ -359,11 +389,11 @@ function stripe(x,y,w){R(x,y,w,4,ink);for(let i=0;i<w-4;i+=7)for(let j=0;j<4;j++
 function light(x,y,k='#ffaf40',s=14){glow(x,y,s,k+'80');R(x-1,y-1,3,2,k);R(x,y-1,1,1,'#fff')}
 let rim,ladder,ladderN,skyDue=0
 function drawRim(){
- if(!rim)rim=img(1160,86,()=>{
- c.translate(580,65)
+ if(!rim)rim=img(1440,86,()=>{
+ c.translate(720,65)
  ridge()
  })
- stamp(rim,-580,-65)
+ stamp(rim,-720,-65)
  light(-84,-62,'#ff483b',sin(tm*4)>0?9:2)
  for(let i=0;i<17;i++)R(36+i,-41+2*sin(i*.31-tm*4),1,10-i*.23,i<3?'#ffcf6d':'#e34b38')
  // Steam from a vent and drifting embers.
@@ -460,10 +490,10 @@ function townGate(r,project){
 }
 
 function surface(){
- let skyX=600+floor(pan*.76)
- R(-590,-max(800,SH),1180,max(800,SH)-403,'#383465');stamp(sky,-skyX,-420)
+ let skyX=720+floor(pan*.76)
+ R(-720,-max(800,SH),1440,max(800,SH)-403,'#383465');stamp(sky,-skyX,-420)
  let night=(1-cos(6.283*G.t/345))*.40
- R(-600,-430,1200,440,'rgba(23,26,73,'+night+')')
+ R(-720,-430,1440,440,'rgba(23,26,73,'+night+')')
  if(night>.28){
  c.save();c.globalAlpha=(night-.28)*1.8;seed=721
  for(let i=0;i<65;i++){let x=ri(680)-340,y=-cy*(.46+rnd()*.55);R(x,y,1,1,'#d2cfff');if(sin(tm*2+i*11)>.94){R(x-1,y,3,1,'#ded9ff');R(x,y-1,1,3,'#ded9ff')}}
@@ -489,8 +519,8 @@ function surface(){
 }
 function ridge(){
  seed=142;
- R(-580,0,1160,12,grad(0,12,'#683f41','#432c35','#221d29'))
- for(let x=-570;x<570;x+=2){let u=ri(4);R(x,-u,2,4,'#332330');R(x,-u,2,1,'#cb6a43');R(x,ri(11),3,ri(4),'#392630');if(ri(8)==0)R(x,2,3,ri(12),'#51333b')}
+ R(-720,0,1440,12,grad(0,12,'#683f41','#432c35','#221d29'))
+ for(let x=-720;x<720;x+=2){let u=ri(4);R(x,-u,2,4,'#332330');R(x,-u,2,1,'#cb6a43');R(x,ri(11),3,ri(4),'#392630');if(ri(8)==0)R(x,2,3,ri(12),'#51333b')}
  // radio mast, catenary cables, windsock and floodlights
  let tx=-84
  for(let i=-1;i<=1;i+=2)L(tx+i*8,0,tx,-51,ink,2)
@@ -519,7 +549,7 @@ function ridge(){
 function crate(x,y,w=14,h=12){box(x,y,w,h,'#936039','#da9d59');R(x+1,y+2,w-3,1,'#4c3540');R(x+2,y,2,h,'#593d39');R(x+w-5,y,2,h,'#593d39');R(x+w/2,y+3,2,2,yellow)}
 const RH=88,RW=152;
 // Coordinates are independent of slot IDs. Existing jobs and delivery routes use IDs.
-const wingLimit=3,depthLimit=16
+const wingLimit=4,depthLimit=16
 function originalLayout(n){return Array.from({length:n},(_,i)=>[floor(i/2),i%2?1:-1])}
 function depth(){let n=0;for(let p of G.layout)n=max(n,p[0]+1);return n}
 function where(f,col){return G.layout.findIndex(p=>p[0]===f&&p[1]===col)}
@@ -564,13 +594,13 @@ function plan(focus=-1,from=-1){
  }
  let s=G.slots[i],name=s?rooms[s.k].n:'Empty space'
  let fn=move?'relocate('+from+','+i+')':(s?'inspect':'buildMenu')+'('+i+')'
- let cls=from===i?'selected':!s?'buildHere':s.broken?'damaged':''
+ let cls=from===i?'selected':!s?'buildHere':s.broken?'damaged':s.joined?'joinedCell':''
  let body=s?'<img alt="" src="'+preview(s.k)+'"><span class="lvl">'+(s.broken?'!':s.off?'Off':s.lv)+'</span>'+smallNames[s.k]:'<span>+</span>'+(move?'Move':'Build')
  row+='<button class="'+cls+'" title="'+name+' · '+locationName(i)+'" aria-label="'+name+' '+locationName(i)+'" onclick="'+fn+'" '+(move&&(i===0||from===i)?'disabled':'')+'>'+body+'</button>'
  }
  all+='<div class="gridPlan" id="level'+f+'">'+row+'</div>'
  }
- let help=move?'Choose an empty space to move, or another room to swap. Staff and upgrades travel free. The refuge stays at the entrance.':'Tap a gold arrow to dig sideways. Tap + to build, a room to manage it, or a level number to visit it.'
+ let help=move?'Choose an empty space to move, or a room to swap. Moving separates that section. Levels and staff stay with it. The refuge stays at the entrance.':'Tap a gold arrow to dig sideways. Tap + to build, a room to manage it, or a level number to visit it.'
  let top='<div class="row"><div class="grow">'+I('mat',21)+' <strong>'+floor(G.r.mat)+' alloy</strong></div>'+btn('Fit width','fitBase('+focus+')')+'</div>'
  let damaged=repairList().length
  if(damaged&&!move){
@@ -591,7 +621,7 @@ function extendMenu(f,side,from=-1){
  if(widthAt(f,side)>=wingLimit)return
  let n=wingCost(f,side),dir=side>0?'east':'west'
  let msg='Open one '+dir+' space on level '+pad(f+1)+'. '+(from>0?'Move the '+rooms[G.slots[from].k].n+' there with its staff.':'Choose a room now or build later. Construction costs extra.')
- sheet('Extend '+dir,card('Level '+pad(f+1)+' · '+floorSlots(f).length+' of 6 spaces',msg,btn((from>0?'Dig & move ':'Dig sideways ')+cost(n),'widen('+f+','+side+','+from+')','primary',G.r.mat<n))+'<p>You have '+floor(G.r.mat)+' alloy. Each level has room for three spaces on either side of the shaft.</p>','plan('+f+','+from+')')
+ sheet('Extend '+dir,card('Level '+pad(f+1)+' · '+floorSlots(f).length+' of 8 spaces',msg,btn((from>0?'Dig & move ':'Dig sideways ')+cost(n),'widen('+f+','+side+','+from+')','primary',G.r.mat<n))+'<p>You have '+floor(G.r.mat)+' alloy. Each level has room for four spaces on either side of the shaft.</p>','plan('+f+','+from+')')
 }
 function widen(f,side,from=-1){
  let w=widthAt(f,side)
@@ -602,16 +632,18 @@ function widen(f,side,from=-1){
 }
 function relocate(from,to){
  if(!from||!to||from===to||!G.slots[from]||!G.layout[to]||G.raid)return
+ splitGroup(from,true);splitGroup(to,true)
  let [a,b]=[G.layout[from],G.layout[to]]
  G.layout[from]=b;G.layout[to]=a
  closePanel();commit(G.slots[to]?'Rooms swapped · staff moved with them.':rooms[G.slots[from].k].n+' moved to '+locationName(from));focusFloor(from)
 }
 function fitBase(f=-1){
  let l=widthAt(null,-1),r=widthAt(null,1)
- zoom=clamp(W/(((l+r)*RW+60)*baseScale),W/(baseScale*1000),1)
+ let padLeft=l<wingLimit?min(48,W*.11):4,padRight=r<wingLimit?min(48,W*.11):4
+ zoom=clamp((W-padLeft-padRight)/(((l+r)*RW+36)*baseScale),W/(baseScale*1280),1)
  pan=cam=0;size()
  closePanel();focusFloor(where(f<0?0:f,-1))
- pan=(l-r)*RW/2;bound();dirty=true
+ pan=(l-r)*RW/2+(padLeft-padRight)/(2*S);bound();dirty=true
 }
 
 function shaft(n){
@@ -896,16 +928,88 @@ function workers(i){return G.people.filter(p=>p.job===i&&ready(p))}
 function active(s){return s&&!s.off&&!s.broken}
 function levels(k){return G.slots.reduce((v,s)=>v+(active(s)&&s.k===k?s.lv:0),0)}
 function skill(i){let s=G.slots[i];return workers(i).reduce((v,p)=>v+(p.perk===rooms[s.k].perk?.66:.24)*(1+(p.lv-1)*.25)+(p.items.includes('tool')?.45:0),0)}
-function impact(k){return G.slots.reduce((v,s,i)=>v+(active(s)&&s.k===k?s.lv*(1+skill(i)):0),0)}
-function beds(){return 4+levels('home')+4*levels('beds')}
+function impact(k){return G.slots.reduce((v,s,i)=>v+(active(s)&&s.k===k?s.lv*(1+skill(i))*hallFlow(k,i):0),0)}
+function beds(){return 4+levels('home')+4*effectiveLevels('beds')}
 function cap(){return floor(100+80*impact('depot'))}
 function roomCost(n){return Math.ceil(n*(1-min(.28,.14*workers(0).filter(p=>p.perk==='Builder').reduce((a,p)=>a+p.lv,0))))}
 function digCost(){return roomCost(10+depth()*3)}
+// A hall keeps its constituent slot IDs, jobs and levels. Only walls change.
+function matching(f,col,k){
+ let same=[]
+ for(let dx of [-1,1]){
+ for(let x=col+dx;x&&abs(x)<=wingLimit;x+=dx){
+ let j=where(f,x)
+ if(G.slots[j]?.k!==k)break
+ same.push(j)
+ }
+ }
+ return same
+}
+function neighbors(i){return matching(...G.layout[i],G.slots[i].k)}
+function sections(i){return G.slots[i]?.joined||[i]}
+function canJoin(i){return G.slots[i]&&neighbors(i).length>=sections(i).length}
+function mergeFactor(i){
+ let ids=G.slots[i]?.joined
+ return ids&&ids.every(j=>active(G.slots[j]))?1+(ids.length-1)*.25:1
+}
+function benefit(k,n){
+ let pct=(n-1)*25
+ if(k==='arm')return (n-1)*10+'% off crafting after staff discounts'
+ let perk={food:'food',water:'water',mine:'alloy',power:'power',farm:'food',lab:'research',beds:'beds',bot:'robot bay speed bonus',med:'healing bonus',guard:'floor firepower and gate reinforcement',depot:'storage capacity'}
+ return '+'+pct+'% '+perk[k]
+}
+function splitGroup(i,keep=false){
+ let ids=G.slots[i]?.joined
+ if(!ids)return
+ for(let j of ids)delete G.slots[j].joined
+ let rest=ids.filter(j=>j!==i)
+ if(keep){
+ for(let part of [rest.filter(j=>rx(j)<rx(i)),rest.filter(j=>rx(j)>rx(i))]){
+ if(part.length>=2)for(let j of part)G.slots[j].joined=part
+ }
+ }
+}
+function joinRooms(i,detail=false){
+ if(G.raid||G.road||!canJoin(i))return
+ let ids=[i,...neighbors(i)].sort((a,b)=>rx(a)-rx(b))
+ for(let j of ids)G.slots[j].joined=ids
+ let text=rooms[G.slots[i].k].n+' ×'+ids.length+' · '+(mergeFactor(i)>1?benefit(G.slots[i].k,ids.length):'Reopen all sections to activate')
+ checkGoals();commit();chime()
+ if(detail)inspect(i)
+ toast(text)
+}
+function separate(i){
+ if(G.raid||G.road||!G.slots[i]?.joined)return
+ splitGroup(i);commit();inspect(i);toast('Rooms separated. Staff and levels kept.')
+}
+function effectiveLevels(k){
+ return G.slots.reduce((sum,s,i)=>sum+(active(s)&&s.k===k?s.lv*mergeFactor(i):0),0)
+}
+function hallCard(i,e){
+ let s=G.slots[i],ids=sections(i),n=ids.length,join=canJoin(i),more=neighbors(i).length+1
+ if(n===1&&!join)return ''
+ let totals={}
+ for(let j of ids)for(let k in e.flows[j])totals[k]=(totals[k]||0)+e.flows[j][k]
+ let status=mergeFactor(i)>1?benefit(s.k,n):'Bonus paused · repair and switch on every section'
+ let description=n===1?'Keep each room’s level and workers.':s.k==='arm'?'The largest active armory discount applies.':'Each section keeps its own upgrades and workers.'
+ let out='<div class="hallCard"><div class="row"><div class="grow"><b>'+(n>1?n+' rooms merged':'Matching rooms')+'</b></div>'+(n>1?btn('Separate','separate('+i+')','separate'):'')+'</div>'
+ if(n>1){
+ out+='<div class="match">'+status+'</div><div class="hallTabs">'+ids.map((j,h)=>'<button class="'+(i===j?'activeTab':'')+'" onclick="inspect('+j+')">'+(G.layout[j][1]<0?'W':'E')+abs(G.layout[j][1])+' · Lv '+G.slots[j].lv+(G.slots[j].broken?' !':G.slots[j].off?' off':'')+'</button>').join('')+'</div>'
+ if(Object.keys(totals).length)out+='<div class="row"><span class="cap">Total / min</span>'+flows(totals)+'</div>'
+ }
+ out+='<p>'+description+'</p>'
+ if(join)out+=btn('Merge '+more+' · '+benefit(s.k,more),'joinRooms('+i+',true)','joinAction')
+ return out+'</div>'
+}
+function hallFlow(k,i){
+ return (k==='med'||k==='depot'||k==='bot')?mergeFactor(i):1
+}
+
 function roomFlow(i){
  let s=G.slots[i],data=rooms[s.k],r={}
  if(active(s))for(let k in data.flow){
  let v=data.flow[k]
- r[k]=v>0?v*s.lv*(1+skill(i)):v*(1+(s.lv-1)*.55)*(1-.15*G.tech.clean)
+ r[k]=v>0?v*s.lv*(1+skill(i))*mergeFactor(i):v*(1+(s.lv-1)*.55)*(1-.15*G.tech.clean)
  }
  return r
 }
@@ -1005,14 +1109,14 @@ function step(dt,away=false){
  let limit=cap()
  for(let k of keys)G.r[k]=max(0,G.r[k]+min(max(0,limit-G.r[k]),eco.rate[k]*dt/60))
  let healthy=G.r.water>=18&&G.r.food>=18
- let med=1+impact('med')*eco.grid*eco.hunger*.8
+ let med=1+impact('med')*eco.grid*eco.hunger*.8,nursery=1+impact('beds')*.07
  for(let p of G.people){
- if(p.kid){p.kid=max(0,p.kid-dt*(healthy?1:.35)*(1+impact('beds')*.07));if(!p.kid)note(p.n+' grew up and is ready to work.')}
+ if(p.kid){p.kid=max(0,p.kid-dt*(healthy?1:.35)*nursery);if(!p.kid)note(p.n+' grew up and is ready to work.')}
  if(p.hurt)p.hurt=max(0,p.hurt-dt*med)
  if(p.lost){p.lost=max(0,p.lost-dt);if(!p.lost){p.hurt=70;note(p.n+' found a way back, injured.')}}
  }
  if(healthy&&G.people.length<beds()&&G.people.filter(ready).length>=2){
- G.birth-=dt*(1+impact('beds')*.07)
+ G.birth-=dt*nursery
  if(G.birth<=0){let p=human(counter,pick(Object.keys(perks)));p.kid=105;G.people.push(p);G.birth=180;note('A baby! '+p.n+' will grow up in the shelter.')}
  }
  if(G.trip){
@@ -1023,8 +1127,9 @@ function step(dt,away=false){
  if(a.left<=0)finishTrip()
  }
  G.ore=G.ore.map(t=>max(0,t-dt))
+ let delivery=1+.23*G.tech.haul+.15*impact('bot')
  for(let b of G.bots){
- b.progress+=dt*eco.grid*(1+.23*G.tech.haul+.15*impact('bot')+.14*(b.lv-1))/16
+ b.progress+=dt*eco.grid*(delivery+.14*(b.lv-1))/16
  if(b.progress>=1){
  b.progress%=1
  b.prev=b.target;let f=eco.flows[b.target]||{},k=keys.find(k=>f[k]>0&&G.r[k]<limit)
@@ -1079,7 +1184,8 @@ function ledger(){
 function journal(){
  let q=goals[G.quest]
  sheet('Field journal',(q?card('Objective '+(G.quest+1)+' · '+q[0],q[4],'<b class="gold">'+q[1]+' → '+(q[3]?'+'+q[3]+' alloy':'Free robot')+'</b>'):card('Home at last','Five invasions held. The colony now broadcasts a beacon to other survivors.'))+
- card('How to play','Tap + to build. The Build menu lets you extend floors to either side, move rooms and dig new levels. Tap sparkling ore for alloy. Drag to pan and pinch or scroll to zoom. Tap any room to staff and upgrade it.<br><br>Keep food, water and power positive. Check people at the door before admitting them. Explore for blueprints, then fabricate gear in Workshop.<br><br>When a wave arrives, deploy your crew and machines in all three lanes. Protect the entrance. If it falls, defend each level from inside. The clock pauses in menus.')+
+ card('How to play','Tap + beside a room to build sideways. Digging is included in the displayed price. Use Build for the floor plan, to move rooms or to dig new levels. Tap sparkling ore for alloy. Drag to pan and pinch or scroll to zoom. Tap any room to staff and upgrade it.<br><br>Keep food, water and power positive. Check people at the door before admitting them. Explore for blueprints, then fabricate gear in Workshop.<br><br>When a wave arrives, deploy your crew and machines in all three lanes. Protect the entrance. If it falls, defend each level from inside. The clock pauses in menus.')+
+ card('Merge rooms','Build matching rooms together on one side of the ladder and tap Merge. Each extra section adds 25% to the bonus, up to 75% with four. Armories cut crafting costs by 10% per extra section instead. All sections must be active. Tap any section to upgrade it to level 3 or separate the rooms for free.')+
  card('Signal Valley','Tap Convoy or open Explore to drive supplies to three towns. Each successful delivery improves production and combat support. Find golden cores on the road and spend them in the garage or before a raid. After the beacon lights, install all three relays to challenge the Crown.')+
  card('Carrier attacks','Every third wave, shield the highlighted lane before the beam lands. You can change lanes until impact. Each successful reflection breaks one armor plate.')+
  '<h4>Radio log</h4>'+G.log.map(s=>'<p class="card">'+s+'</p>').join(''))
@@ -1091,21 +1197,39 @@ function pauseGame(){
 function confirmRestart(){sheet('Start over?',card('Erase this colony?','This permanently replaces your local save.')+'<div class="flex">'+btn('Keep playing','closePanel()','primary')+btn('Erase & restart','resetGame()','danger')+'</div>')}
 function resetGame(){G=fresh();save();speed=1;centerView();closePanel();toast('New colony founded.')}
 
-function buildMenu(i=-1){
- if(i<0){plan();return}
- let list=Object.keys(rooms).slice(1)
- sheet('Build · '+locationName(i),'<p>'+I('mat')+' '+floor(G.r.mat)+' alloy available · Base rates per minute</p>'+list.map(k=>{
- let a=rooms[k],n=roomCost(a.cost);
- let url=preview(k)
- return '<button class="row card" onclick="construct('+i+',\''+k+'\')"><img class="ico" width="77" height="46" src="'+url+'" alt=""><div class="grow"><h3>'+a.n+'</h3>'+flows(a.flow)+'<div class="sub">'+a.desc+'</div></div>'+cost(n)+'</button>'}).join('')+digButton(),'plan('+G.layout[i][0]+')')
+function buildMenu(i=-1,f=-1,side=0){
+ if(i<0&&!side){plan();return}
+ if(G.raid||G.road)return
+ if(!side)f=G.layout[i][0]
+ let col=side?side*(widthAt(f,side)+1):G.layout[i][1]
+ if(abs(col)>wingLimit||f<0||f>=depth()||G.slots[i])return
+ let digging=side?wingCost(f,side):0
+ let nextTo=k=>matching(f,col,k).length
+ let list=Object.keys(rooms).slice(1).sort((a,b)=>nextTo(b)-nextTo(a))
+ let heading='Build · L'+pad(f+1)+' · '+(col<0?'West ':'East ')+abs(col)
+ let info=I('mat')+' <strong>'+floor(G.r.mat)+' alloy</strong> available'
+ if(side)info+=' · Prices include '+digging+' to dig. You pay only when you choose a room.'
+ else info+=' · Base rates per minute'
+ sheet(heading,'<p>'+info+'</p>'+list.map(k=>{
+ let a=rooms[k],n=roomCost(a.cost)+digging,count=nextTo(k)
+ let tip=count?'<div class="match">Can merge · '+benefit(k,count+1)+'</div>':''
+ return '<button class="row card '+(count?'pairChoice':'')+'" onclick="construct('+i+',\''+k+'\','+f+','+col+')"><img class="ico" width="77" height="46" src="'+preview(k)+'" alt=""><div class="grow"><h3>'+a.n+'</h3>'+flows(a.flow)+tip+'<div class="sub">'+a.desc+'</div></div>'+cost(n)+'</button>'}).join('')+(side?'':digButton()),'plan('+f+')')
 }
 function digButton(){return depth()<depthLimit?btn(I('pick')+' Dig level '+pad(depth()+1)+' '+cost(digCost()),'dig()'):'<p>Bedrock reached.</p>'}
-function construct(i,k){
- if(G.slots[i]||!spend(roomCost(rooms[k].cost)))return
+function construct(i,k,f=-1,col=0){
+ if(!rooms[k]||k==='home'||G.raid||G.road)return
+ let price=roomCost(rooms[k].cost)
+ if(i<0){
+ let side=Math.sign(col)
+ if(!side||f<0||f>=depth()||abs(col)>wingLimit||abs(col)!==widthAt(f,side)+1)return
+ if(!spend(price+wingCost(f,side)))return
+ i=newSpace(f,col)
+ }else if(!G.layout[i]||G.slots[i]||!spend(price))return
  G.slots[i]={k,lv:1};checkGoals();closePanel();commit();focusFloor(i);tone(110,.24,'sawtooth',.03,42)
+ if(canJoin(i))toast('Tap Merge on the shared wall for a bonus.')
 }
 function focusFloor(i){
- let y=ry(i),x=rx(i)+RW/2,clear=max(0,SW/2-RW/2-13/S)
+ let y=ry(i),x=rx(i)+RW/2,clear=max(0,SW/2-RW/2-(abs(G.layout[i][1])<wingLimit?50:13)/S)
  let low=(H<520?78:W<=820?160:110)/S-cy-y
  let high=SH-(H<520?70:W<=820?180:100)/S-cy-y-RH
  cam=clamp(cam,low,max(low,high));pan=clamp(pan,-x-clear,-x+clear);bound();dirty=true
@@ -1114,16 +1238,15 @@ function dig(){
  let f=depth();if(f>=depthLimit||!spend(digCost()))return
  newSpace(f,-1);newSpace(f,1);pan=0;checkGoals();closePanel();commit();focusFloor(G.slots.length-1);tone(140,.47,'sawtooth',.045,32)
 }
-function inspect(i){
+function inspect(i,show=false,keep=false){
  let s=G.slots[i];if(!s)return buildMenu(i)
  let a=rooms[s.k],e=economy(),n=roomCost((a.cost||24)*s.lv*.85),w=G.people.filter(p=>p.job===i)
- let extra={home:'Beds '+G.people.length+'/'+beds()+' · '+Math.round((1-roomCost(100)/100)*100)+'% construction discount',guard:'Floor firepower '+floor(13*s.lv*(1+skill(i))*e.grid),bot:'Robot fleet '+G.bots.length+'/'+(2*levels('bot')+1),beds:'Total beds '+beds(),depot:'Capacity '+cap(),med:'Healing ×'+(1+impact('med')*.8*e.grid*e.hunger).toFixed(1),arm:'Fabrication discount '+Math.round(100*armDiscount())+'%'}
- sheet(a.n+' · Lv '+s.lv,'<div class="card row"><img width="121" class="ico" src="'+roomArt(s.k).toDataURL()+'"><div class="grow"><div class="cap">'+locationName(i)+'</div><p>'+a.desc+'</p></div></div>'+
- card(s.broken?'Damaged':s.off?'Switched off':'Flow per minute',flows(e.flows[i])+(extra[s.k]||''),'<div class="flex">'+(s.broken?btn('Repair '+cost(6),'editRoom('+i+',1)','primary'):((s.lv<3?btn('Upgrade '+cost(n),'editRoom('+i+',2)','primary'):'')+(i?btn(s.off?'Turn on':'Turn off','editRoom('+i+',0)') :'')))+'</div>')+
+ let extra={home:'Beds '+G.people.length+'/'+beds()+' · '+Math.round((1-roomCost(100)/100)*100)+'% construction discount',guard:'Floor firepower '+floor(13*s.lv*(1+skill(i))*mergeFactor(i)*e.grid),bot:'Robot fleet '+G.bots.length+'/'+(2*levels('bot')+1),beds:'Total beds '+beds(),depot:'Capacity '+cap(),med:'Healing ×'+(1+impact('med')*.8*e.grid*e.hunger).toFixed(1),arm:'Fabrication discount '+Math.round(100*armDiscount())+'%'}
+ sheet(a.n+' · Lv '+s.lv,'<div class="card row"><img width="121" class="ico" src="'+preview(s.k)+'"><div class="grow"><div class="cap">'+locationName(i)+'</div><p>'+a.desc+'</p></div></div>'+
+ hallCard(i,e)+card(s.broken?'Damaged':s.off?'Switched off':s.joined?'This section per minute':'Flow per minute',flows(e.flows[i])+(extra[s.k]||''),'<div class="flex">'+(s.broken?btn('Repair '+cost(6),'editRoom('+i+',1)','primary'):((s.lv<3?btn('Upgrade '+cost(n),'editRoom('+i+',2)','primary'):'')+(i?btn(s.off?'Turn on':'Turn off','editRoom('+i+',0)') :'')))+'</div>')+
  '<div class="flex">'+btn('Floor plan','plan('+G.layout[i][0]+')')+(i?btn('Move or swap','plan('+G.layout[i][0]+','+i+')'):'')+'</div><h4>Staff '+w.length+'/2 · Best skill • '+a.perk+'</h4><p>Rooms run on their own. Staff improve performance and defend their floor.</p>'+
- w.map(p=>personRow(p,btn('Remove','assign('+p.id+',-1,'+i+')'))).join('')+
- (w.length<2?G.people.filter(p=>ready(p)&&p.job!==i).sort((p,q)=>(q.perk===a.perk)-(p.perk===a.perk)).map(p=>personRow(p,btn(p.job==null?'Assign':'Move','assign('+p.id+','+i+','+i+')',p.perk===a.perk?'primary':''))).join(''):'')+
- (['bot','lab','arm'].includes(s.k)?btn('Open workshop','workshop('+({bot:0,lab:1,arm:2}[s.k])+')'):'')+(i?'<h4>Construction</h4>'+btn('Dismantle…','removeRoom('+i+')'):''))
+ staffButtons(i,w,show)+
+ (['bot','lab','arm'].includes(s.k)?btn('Open workshop','workshop('+({bot:0,lab:1,arm:2}[s.k])+')'):'')+(i?'<h4>Construction</h4>'+btn('Dismantle…','removeRoom('+i+')'):''),'',keep)
 }
 function editRoom(i,t){
  let s=G.slots[i];if(t===1){if(!spend(6))return;s.broken=false}
@@ -1134,17 +1257,60 @@ function editRoom(i,t){
 function removeRoom(i,yes=false){
  let s=G.slots[i],n=floor(rooms[s.k].cost*.45)
  if(!yes)return sheet('Dismantle '+rooms[s.k].n+'?',card('Recover '+n+' alloy','The room and upgrades will be lost. Workers return to the refuge.')+btn('Dismantle','removeRoom('+i+',true)','danger'),'inspect('+i+')')
- G.people.forEach(p=>{if(p.job===i)p.job=null});G.slots[i]=null;gain('mat',n);commit();closePanel()
+ splitGroup(i,true);G.people.forEach(p=>{if(p.job===i)p.job=null});G.slots[i]=null;gain('mat',n);commit();closePanel()
 }
 function assign(id,room,i){getP(id).job=room<0?null:room;commit();inspect(i)}
 function status(p){return p.kid?'Growing · '+time(p.kid):p.hurt?'Recovering · '+time(p.hurt):p.lost?'Lost · '+time(p.lost):G.trip?.id===p.id?'Exploring · '+time(G.trip.left):p.job==null?'Available':rooms[G.slots[p.job].k].n+' · '+locationName(p.job)}
 function personRow(p,action){
- let pic=img(24,26,()=>person(12,25,p,1,false))
- return '<div class="card row"><img class="ico" width="41" src="'+pic.toDataURL()+'"><div class="grow"><h3>'+p.n+' <span class="micro gold">Lv '+p.lv+'</span></h3><div class="micro">'+p.perk+'</div><div class="sub">'+status(p)+'</div></div>'+action+'</div>'
+ let pic=portrait(p)
+ return '<div class="card row"><img class="ico" width="41" src="'+pic+'"><div class="grow"><h3>'+p.n+' <span class="micro gold">Lv '+p.lv+'</span></h3><div class="micro">'+p.perk+'</div><div class="sub">'+status(p)+'</div></div>'+action+'</div>'
 }
-function crew(){
+function staffOptions(i){
+ let k=G.slots[i].k,open=sections(i).filter(j=>active(G.slots[j]))
+ let count=0
+ for(let j of open)count+=max(0,2-G.people.filter(p=>p.job===j).length)
+ return {open,count,k}
+}
+function merit(p,k){
+ let match=p.perk===rooms[k].perk
+ return (match?10:0)+(match?.66:.24)*(1+(p.lv-1)*.25)+(p.items.includes('tool')?.45:0)
+}
+function fillStaff(i){
+ if(G.raid||G.road||!G.slots[i])return
+ let {open,k}=staffOptions(i),idle=G.people.filter(p=>p.job==null&&ready(p)).sort((a,b)=>merit(b,k)-merit(a,k))
+ let n=0
+ // Occupied jobs stay reserved even when their worker is hurt or on a trip.
+ open.sort((a,b)=>G.slots[b].lv-G.slots[a].lv)
+ for(let j of open){
+ let space=2-G.people.filter(p=>p.job===j).length
+ while(space-->0&&idle.length){idle.shift().job=j;n++}
+ }
+ commit();inspect(i);toast(n+' idle crew assigned.')
+}
+function staffButtons(i,w,show){
+ let {count,k}=staffOptions(i)
+ let people=G.people.filter(p=>ready(p)&&p.job!==i).sort((a,b)=>(a.job!=null)-(b.job!=null)||merit(b,k)-merit(a,k))
+ let n=min(count,people.filter(p=>p.job==null).length)
+ let out=n?'<div class="row staffing"><div class="grow sub">Best matches first'+(G.slots[i].joined?' across all sections':'')+'. Current jobs stay filled.</div>'+btn('Assign '+n+' idle','fillStaff('+i+')','staffAuto')+'</div>':''
+ out+=w.map(p=>personRow(p,btn('Remove','assign('+p.id+',-1,'+i+')'))).join('')
+ if(w.length<2){
+ out+=(show?people:people.slice(0,5)).map(p=>personRow(p,btn(p.job==null?'Assign':'Move','assign('+p.id+','+i+','+i+')',p.perk===rooms[k].perk?'primary':''))).join('')
+ if(people.length>5)out+='<div class="flex listMore">'+btn(show?'Show fewer':'See all '+people.length+' candidates','inspect('+i+','+!show+',true)')+'</div>'
+ }
+ return out
+}
+const faces=new Map()
+function portrait(p){
+ let key=[p.look,!!p.kid,p.items.includes('suit'),p.items.includes('long'),p.items.includes('rifle')].join()
+ if(!faces.has(key))faces.set(key,img(24,26,()=>person(12,25,p,1,false)).toDataURL())
+ return faces.get(key)
+}
+function crew(filter=0){
  let kids=G.people.filter(p=>p.kid).length
- sheet('Crew · '+G.people.length+'/'+beds(),card('Shelter life · '+kids+' children','With 18+ food and water, two available adults and a spare bed, a baby arrives in '+time(G.birth)+' or less. Children grow up in about 105 seconds. Times shown are base estimates.')+G.people.map(p=>personRow(p,btn('View','profile('+p.id+')'))).join('')+(G.guest?btn('At the gate','visitor()','primary'):''))
+ let groups=[G.people,G.people.filter(p=>ready(p)&&p.job==null),G.people.filter(p=>p.hurt||p.lost),G.people.filter(p=>p.kid)]
+ let filters='<div class="tabs roster">'+['All','Idle','Injured','Kids'].map((n,i)=>btn(n+' '+groups[i].length,'crew('+i+')','tab '+(i===filter?'on':''))).join('')+'</div>'
+ let intro=filter===0?card('Shelter life · '+kids+(kids===1?' child':' children'),'With 18+ food and water, two available adults and a spare bed, a baby arrives in '+time(G.birth)+' or less. Children grow up in about 105 seconds. Times shown are base estimates.'):['','These adults are available. Tap a room to fill its vacancies with idle crew.','Open a profile to treat wounds or rescue a lost explorer.','Children grow faster with full food and water reserves.'][filter]
+ sheet('Crew · '+G.people.length+'/'+beds(),filters+(filter?'<p>'+intro+'</p>':intro)+(groups[filter].map(p=>personRow(p,btn('View','profile('+p.id+')'))).join('')||'<p class="card">No crew in this group.</p>')+(G.guest?btn('At the gate','visitor()','primary'):''))
 }
 function profile(id){
  let p=getP(id)
@@ -1185,7 +1351,11 @@ function launchTrip(id,d){
  let t=routes[d][1]*(getP(id).perk==='Scout'?.7:1)
  G.trip={id,d,total:t,left:t};closePanel();commit(getP(id).n+' left for the '+routes[d][0].toLowerCase()+'.')
 }
-function armDiscount(){return min(.4,(impact('arm')-levels('arm'))*.15)}
+function armDiscount(){
+ let staff=min(.4,(impact('arm')-levels('arm'))*.15)
+ let merged=G.slots.reduce((v,s,i)=>s?.k==='arm'?max(v,(mergeFactor(i)-1)*.4):v,0)
+ return 1-(1-staff)*(1-merged)
+}
 function workshop(t=0){
  let tabs=['Robots','Research','Gear'].map((s,i)=>btn(s,'workshop('+i+')','tab '+(i===t?'on':''))).join('')
  let s=''
@@ -1196,7 +1366,7 @@ function workshop(t=0){
  }else if(t===1){
  s='<p>Build a laboratory and assign a Genius to speed research. Each technology has three levels.</p>'+Object.keys(research).map(k=>card(research[k][0]+' · '+G.tech[k]+'/3',research[k][1],G.tech[k]<3?btn('Research '+cost((G.tech[k]+1)*10,'sci'),"study('"+k+"')",'primary',!levels('lab')||!economy().grid):'Complete')).join('')
  }else{
- s='<p>Recover designs on expeditions. Craft in a powered armory and equip from Crew.</p>'+Object.keys(gear).map(k=>card((G.plans.includes(k)?'':'🔒 ')+gear[k].n,gear[k].d+' '+(k==='sentry'?G.towers+' built.':G.bag.filter(a=>a===k).length+' in stock.'),G.plans.includes(k)?btn('Craft '+cost(Math.ceil(gear[k].cost*(1-armDiscount()))),"craft('"+k+"')",'primary',!levels('arm')||!economy().grid):'<span class="cap">Blueprint missing</span>')).join('')
+ s='<p>Recover designs on expeditions. Craft in a powered armory and equip from Crew.</p>'+Object.keys(gear).map(k=>card((G.plans.includes(k)?'':'🔒 ')+gear[k].n,gear[k].d+' '+(k==='sentry'?G.towers+' built.':G.bag.filter(a=>a===k).length+' in stock.'),G.plans.includes(k)?btn('Craft '+cost(craftCost(k)),"craft('"+k+"')",'primary',!levels('arm')||!economy().grid):'<span class="cap">Blueprint missing</span>')).join('')
  }
  sheet('Workshop','<div class="tabs">'+tabs+'</div>'+s)
 }
@@ -1204,7 +1374,8 @@ function botName(b){return ['Pip','Bolt','Watt','Dot','Hex','Bee'][b.idx]||'Unit
 function boost(i){let b=G.bots[i];if(spend(b.lv*12)){b.lv++;commit();workshop()}}
 function fabricate(){if(spend(24)){addBot();commit('Helper online.');workshop()}}
 function study(k){if(spend((G.tech[k]+1)*10,'sci')){G.tech[k]++;commit();workshop(1)}}
-function craft(k){if(spend(Math.ceil(gear[k].cost*(1-armDiscount())))){if(k==='sentry')G.towers++;else G.bag.push(k);commit(gear[k].n+' ready');workshop(2)}}
+function craftCost(k){return Math.ceil(gear[k].cost*(1-armDiscount())-1e-8)}
+function craft(k){if(spend(craftCost(k))){if(k==='sentry')G.towers++;else G.bag.push(k);commit(gear[k].n+' ready');workshop(2)}}
 function visitor(){
  let a=G.guest;if(!a)return
  if(a.kind==='raiders'){
@@ -1265,11 +1436,43 @@ function drawRoom(i,s){
  if(s.k==='power'){let col=floor(tm*2)%3;glow(x+26+col*34,y+46,22,'#fff1725a')}
  if(s.k!=='farm')R(x+113,y+38,2,1,sin(tm*4)>0?aqua:'#43727a')
 }
+
+// Open the interior walls and run a lit service line along the entire hall.
+function drawHall(i,s){
+ let ids=s.joined
+ if(!ids||i!==ids[0])return
+ let x=rx(i),y=ry(i),w=ids.length*RW,k=mergeFactor(i)>1?aqua:'#eb865e'
+ let t=rooms[s.k].t,live=mergeFactor(i)>1
+ for(let n=1;n<ids.length;n++){
+ let u=x+n*RW
+ R(u-8,y+2,16,74,grad(y+2,74,'#483042','#65463e','#392934','#302430'))
+ R(u-8,y+10,16,2,'#c18557')
+ for(let v=14;v<=23;v+=4)R(u-8,y+v,16,2,'#976151')
+ R(u-8,y+60,16,16,grad(y+60,16,'#241f29','#604139','#bc7545'))
+ for(let j of [64,69,73])R(u-8,y+j,16,1,'#422e30')
+ for(let side of [-1,1]){
+ L(u,y+17,u+side*8,y+31,'#322837',2)
+ R(u+side*7,y+27,2,34,'#86634e')
+ }
+ box(u-6,y+24,13,5,'#393445');R(u-4,y+28,9,2,k)
+ if(live){
+ glow(u,y+28,21,t+'66')
+ poly(t+'26',u-4,y+30,u+4,y+30,u+10,y+70,u-10,y+70)
+ }
+ }
+ R(x+4,y+6,w-8,3,'#202630');R(x+4,y+7,w-8,1,k)
+ R(x+5,y+76,w-10,1,k)
+ if(live)for(let j=0;j<w-16;j+=50){
+ let a=(j+tm*25)%(w-12)
+ R(x+4+a,y+6,5,2,cream)
+ }
+}
+
 function drawBase(){
  let ox=floor(SW/2+pan),oy=floor(cy+cam)
  R(0,0,SW,SH,'#151521')
  c.save();c.translate(ox,oy)
- for(let y=max(0,floor(-oy/680)*680);y<SH-oy;y+=680)stamp(stone,-528,y)
+ for(let y=max(0,floor(-oy/680)*680);y<SH-oy;y+=680)stamp(stone,-720,y)
  if(oy>-5)surface()
  let floors=depth()
  for(let i=0;i<G.slots.length;i++){
@@ -1280,6 +1483,9 @@ function drawBase(){
  R(x+3,y+4,146,80,'#0c0d1a63')
  for(let j=0;j<5;j++){R(x+9+j*28,y+76,18,2,'#564348');R(x+16+j*28,y+75,5,1,'#685048')}
  }
+ }
+ for(let i=0;i<G.slots.length;i++){
+ if(G.slots[i]?.joined&&ry(i)+oy>-RH&&ry(i)+oy<SH)drawHall(i,G.slots[i])
  }
  if(!ladder||ladderN!==floors){
  ladderN=floors
@@ -1297,8 +1503,11 @@ function drawBase(){
  let lodging=[0];G.slots.forEach((s,i)=>{if(active(s)&&s.k==='beds')lodging.push(i)})
  for(let j=0;j<G.people.length;j++){
  let p=G.people[j];if(G.trip?.id===p.id||p.lost)continue
- let i=p.job??lodging[j%lodging.length],a=tm*(.41+.06*(j%3))+j*2.1,u=sin(a),move=abs(u)<.86&&!p.hurt
- let x=rx(i)+76+(p.hurt?-48:clamp(u,-.86,.86)*63)
+ let i=p.job??lodging[j%lodging.length],a=tm*(.41+.06*(j%3))+j*2.39996,u=sin(a),move=abs(u)<.86&&!p.hurt
+ if(ry(i)+oy>SH||ry(i)+oy<-RH)continue
+ let hall=G.slots[i]?.joined
+ let x=hall&&!p.hurt?rx(hall[0])+RW*hall.length*(.5+.48*clamp(u,-.86,.86)):rx(i)+76+(p.hurt?-48:clamp(u,-.86,.86)*63)
+ if(x+ox<-16||x+ox>SW+16)continue
  person(x,ry(i)+71+j%2*4,p,cos(a)>0?1:-1,move)
  if(!p.hurt&&(tm+j*5)%19<2.4){
  let yy=ry(i)+35
@@ -1326,21 +1535,23 @@ function size(defer=false){
  W=window.innerWidth;H=window.innerHeight
  baseScale=min(W/370,max(W/730,H/(W<640?690:405)))
  if(W<640&&H>W)baseScale=W/372
+ if(!G.raid&&!G.road)baseScale=min(baseScale,(W-98)/340)
  S=baseScale*zoom;SW=Math.ceil(W/S);SH=Math.ceil(H/S)
  world.width=SW;world.height=SH;if(G.road)fitRoad();ctx.imageSmoothingEnabled=false
  cy=Math.round((H*(W<820&&H>W?(H<720?.397:.373):.373))/S)
  bound();if(defer===true)skyDue=tm+.12;else makeSky();if(G.raid?.stage==='inside')cam=SH*.45-cy-rowY(G.raid.level);dirty=true
 }
 function bound(){
- let margin=51
- let west=max(0,widthAt(null,-1)*RW+margin-SW/2),east=max(0,widthAt(null,1)*RW+margin-SW/2)
+ let margin=18+54/S
+ let roomBound=sign=>min(688,widthAt(null,sign)*RW+margin)
+ let west=max(0,roomBound(-1)-SW/2),east=max(0,roomBound(1)-SW/2)
  pan=clamp(pan,-east,west);cam=clamp(cam,min(0,SH*.47-cy-rowY(depth())-30),max(0,SH*.57-cy))
 }
 function centerView(){zoom=1;pan=cam=0;size()}
 function zoomAt(f,x=W/2,y=H/2){
  if(G.raid)return
  let wx=x/S-SW/2-pan,wy=y/S-cy-cam
- zoom=clamp(zoom*f,W/baseScale/1000,2.5);size(true)
+ zoom=clamp(zoom*f,W/baseScale/1280,2.5);size(true)
  pan=x/S-SW/2-wx;cam=y/S-cy-wy;bound();dirty=true
 }
 function floatAt(x,y,s){
@@ -1356,16 +1567,53 @@ function labels(){
  let x=rx(i)+76,y=ry(i)
  if(y+cam+cy<-RH-10||y+cam+cy>SH+10||abs(x+pan)>SW/2+90)return
  if(!s)h+=pos(x,y+44,140,72,'<button aria-label="Build room at '+locationName(i)+'" class="buildslot '+(S<.75?'mini':'')+'" style="width:100%;height:100%" onclick="buildMenu('+i+')"><span class="plus">+</span>'+(S<.75?'':'Build room')+'</button>')
- else if(S>.78)h+=pos(x,y+82,145,1,'<button style="transform:translateY(-50%)" class="roomtag" onclick="inspect('+i+')">'+rooms[s.k].n+' <i>'+(s.broken?'⚠ Repair':s.off?'OFF':'L'+s.lv)+'</i></button>')
- else if(S>.35)h+=pos(x,y+80,145,1,'<button style="transform:translateY(-50%);font-size:'+min(10,floor(S*19)+1)+'px;padding:1px 3px" class="roomtag" onclick="inspect('+i+')">'+(s.broken?'⚠ ':'')+smallNames[s.k]+'</button>')
+ else if(S>.78)h+=pos(x,y+82,145,1,'<button style="transform:translateY(-50%)" class="roomtag '+(s.joined?'linkedTag':'')+'" onclick="inspect('+i+')">'+rooms[s.k].n+' <i>'+(s.broken?'⚠ Repair':s.off?'OFF':'L'+s.lv)+'</i></button>')
+ else if(S>.35)h+=pos(x,y+80,145,1,'<button style="transform:translateY(-50%);font-size:'+min(10,floor(S*19)+1)+'px;padding:1px 3px" class="roomtag '+(s.joined?'linkedTag':'')+'" onclick="inspect('+i+')">'+(s.broken?'⚠ ':'')+smallNames[s.k]+'</button>')
  })
+ // Pick one visible wall per run, even with four rooms and a panned camera.
+ let groups=new Map(),tiny=S<.56
+ for(let i=0;i<G.slots.length;i++){
+ let s=G.slots[i],[f,col]=G.layout[i]
+ if(!s||col===-1||ry(i)+cam+cy<-RH||ry(i)+cam+cy>SH)continue
+ let j=where(f,col+1)
+ if(G.slots[j]?.k!==s.k)continue
+ let x=rx(j)+pan
+ if(abs(x)>SW/2-20/S)continue
+ let side=Math.sign(col),w=widthAt(f,side)
+ let gutter=w<wingLimit||!G.slots[where(f,side*w)]?(tiny?56:84):(tiny?23:37)
+ let anchor=clamp(x,-SW/2+gutter/S,SW/2-gutter/S)
+ if(abs(anchor-x)>RW*.48)continue
+ let ids=[i,...neighbors(i)].sort((a,b)=>rx(a)-rx(b)),join=!s.joined?.includes(j)
+ let dist=abs(x-(rx(ids[0])+RW*ids.length/2+pan))
+ let prev=groups.get(ids[0])
+ if(!prev||join&&!prev.join||join===prev.join&&dist<prev.dist)groups.set(ids[0],{i,f,join,dist,x:anchor-pan,n:ids.length})
+ }
+ for(let {i,f,join,x,n} of groups.values()){
+ let s=G.slots[i],y=ry(i)+42
+ if(join){
+ h+=pos(x,y,(tiny?42:n>2?70:54)/S,min(44/S,75),'<button data-small="'+tiny+'" aria-label="Merge '+rooms[s.k].n+' on level '+(f+1)+'" onclick="joinRooms('+i+')" class="wallMerge"><span>Merge'+(n>2&&!tiny?' ×'+n:'')+'</span></button>')
+ }else if(S>.35){
+ let live=mergeFactor(i)>1,perk=s.k==='arm'?'−'+10*(sections(i).length-1):'+'+25*(sections(i).length-1)
+ h+=pos(x,y,44/S,min(40/S,72),'<button aria-label="View merged '+rooms[s.k].n+'" class="linkMark '+(live?'':'halted')+'" onclick="inspect('+i+')"><span>'+(live?perk+'%':'Paused')+'</span></button>')
+ }
+ }
  for(let f=0;f<depth();f++){
  let y=rowY(f)+43
  if(y+cam+cy<-RH||y+cam+cy>SH+RH)continue
  if(S>.76)h+=pos(0,y,34/S,40/S,'<button class="shaftBtn" aria-label="Floor plan '+(f+1)+'" onclick="plan('+f+')"><span>↔</span></button>')
  for(let sign of [-1,1]){
- let w=widthAt(f,sign),x=(18+RW*w+28/S)*sign
- if(w<wingLimit&&abs(x+pan)<SW/2-19/S&&S>.63)h+=pos(x,y,42/S,46/S,'<button title="Extend '+(sign<0?'west':'east')+'" class="edgeBtn" onclick="extendMenu('+f+','+sign+')">'+(sign<0?'←':'→')+'</button>')
+ let w=widthAt(f,sign),i=where(f,sign*w),filled=!!G.slots[i]
+ if(filled&&w>=wingLimit)continue
+ let edge=18+RW*w,screen=SW/2+edge+sign*pan
+ // Keep the next build target reachable even when a wing runs off screen.
+ let middle=SW/2+sign*pan+edge-RW/2
+ if(!filled&&middle<SW-24/S)continue
+ if(screen<48/S||SW/2+sign*pan+18>SW-38/S)continue
+ let inset=RH*S<52?18:24
+ let x=sign*min(edge+inset/S,SW/2-sign*pan-inset/S)
+ let clipped=screen>SW-36/S
+ let dir=sign<0?'west':'east',fn=filled?'buildMenu(-1,'+f+','+sign+')':'buildMenu('+i+')'
+ h+=pos(x,y,(inset*2-4)/S,min(44/S,78),'<button aria-label="Build '+dir+' on level '+(f+1)+'" title="Build '+dir+'" class="wingPlus '+(clipped?'pinned ':'')+(RH*S<52?'compact':'')+'" onclick="'+fn+'"><span>+</span></button>')
  }
  }
  if(depth()<depthLimit)h+=pos(clamp(0,-pan-SW/2+105/S,-pan+SW/2-105/S),rowY(depth())+max(29,32/S),210/S,1,'<button style="transform:translateY(-50%)" class="dig" onclick="dig()">'+I('pick',20)+' Dig level '+pad(depth()+1)+' '+cost(digCost())+'</button>')
@@ -1436,7 +1684,7 @@ function hud(){
  if(G.guest)setHTML('inbox',I('crew',18)+(G.guest.kind==='raiders'?'RAIDERS':'AT GATE')+' '+time(G.guest.ttl))
  $('mission').classList.toggle('guide',G.quest<3)
  let guide=['Tap + to build a water plant','Tap Dig level under the ladder','Build grow beds for a free robot']
- let hint=['Tap glowing ore for alloy. Drag to move, pinch or scroll to zoom.','Use Build to expand sideways or move rooms. Tap a room to assign staff.','Watch the top bar for shortages. Tap it to see what each room uses.']
+ let hint=['Tap glowing ore for alloy. Drag to move, pinch or scroll to zoom.','Tap + at either end to build sideways. Merge matching rooms for a bonus.','Watch the top bar for shortages. Tap it to see what each room uses.']
  if(G.quest<3)setHTML('mission',I('book',28)+'<div><div class="cap">How to play · '+(G.quest+1)+'/3</div><b>'+guide[G.quest]+'</b><small>'+hint[G.quest]+'</small></div><span class="gold">›</span>')
  else if(!q)setHTML('mission',I('truck',30)+'<div><div class="cap">Signal Valley · '+linked()+'/9</div><b>'+(linked()<9?'Connect the shelters':G.val.crowns?'Long haul · '+G.val.best+' m':'Intercept the Crown')+'</b></div>›')
  else setHTML('mission',I('book',27)+'<div><div class="cap">'+(q?'Objective '+pad(G.quest+1):'Field journal')+'</div><b>'+(q?q[1]:'The beacon is lit')+'</b></div><span class="gold">›</span>')
@@ -1455,7 +1703,7 @@ function roster(){
  let units=[...G.people.filter(ready),...G.bots,...Array.from({length:min(9,G.towers+levels('guard'))},(_,i)=>({id:'t'+i,tower:true}))]
  return units.map(p=>({id:p.id,name:p.tower?'Tower '+(parseInt(p.id.slice(1))+1):p.n||botName(p),kind:p.tower?'tower':p.n?'crew':'bot',hp:hp(p),full:hp(p),hit:max(1,Math.round(damage(p)*(p.n?e.hunger:.45+.55*e.grid))),slot:-1,cd:0}))
 }
-function gateHP(){return 105+G.tech.gate*70+levels('guard')*16}
+function gateHP(){return 105+G.tech.gate*70+effectiveLevels('guard')*16}
 function defense(){
  sheet('Defense · Wave '+pad(G.wave),(G.val.crowns?card('Sky watch',G.val.peace?'Automatic waves suspended. You can still fight on demand.':'Automatic waves active.',btn(G.val.peace?'Resume waves':'Stand down','peace()')):'')+card(G.val.peace?'Fleet evaded':'Fleet arrival in '+time(G.next),'Every defender covers nearby paths. Gold shots cross lanes. Only a defender in the path can hold aliens in place. They run 28% faster through an empty lane. The gold crown marks the next boss. Bosses cycle through all three lanes. Recall restores available units to their previous positions.')+
  (G.wave%3===0?card('Carrier inbound','Every third wave, tap the flashing lane to reflect the beam before impact. Three reflections knock the carrier out of the fight.'):'')+card('Gate integrity '+gateHP(),roster().length+' defenders ready · '+G.wins+' victories. Build sentry posts for surface towers and automatic underground fire. Research gate plating to reinforce every floor.',btn('Meet wave now','prepare()','primary'))+
@@ -1936,7 +2184,7 @@ function insideStep(a,dt){
  for(let i of floorSlots(a.level)){
  let s=G.slots[i]
  if(active(s)&&s.k==='guard'){
- fire+=13*s.lv*(1+skill(i))*grid
+ fire+=13*s.lv*(1+skill(i))*mergeFactor(i)*grid
  shoot(rx(i)+76,ry(i)+43,0,rowY(a.level)+41,'#ffce65')
  }
  }
