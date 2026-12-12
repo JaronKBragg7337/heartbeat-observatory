@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e13"><title>Gridshift • Motor Racing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="home">
+<header><div class="brand"><svg viewBox="0 0 54 34"><path fill="currentColor" stroke="none" d="M0 32 16 2h10L10 32zm15 0L31 2h23l-5 9H36l-2 4h13l-9 17h-9l5-10h-4l-5 10z"/></svg>GRID<em>SHIFT</em></div>
+<div class="spacer"></div>
+<div id="wallet"></div><button id="sound" title="Sound"></button><button id="help" title="How to play"></button></header>
+<div id="inspect"><button id="lamps" title="Headlights"></button><button id="zoom" title="Zoom"></button><span id="drag"></span></div>
+<div id="selector">
+ <div class="line"><button id="prevCar" aria-label="Previous car"></button><div><div class="eyebrow" id="class"></div><h1 id="model"></h1></div><button id="nextCar" aria-label="Next car"></button></div>
+ <div class="line" id="custom"><div id="colors"></div><button id="garageBtn"></button></div>
+</div>
+<section id="panel"></section>
+</div>
+<div id="race" hidden>
+<div id="hud">
+<div id="standings"></div><div id="timing"></div>
+<div id="tools"><button id="camera" title="Camera"></button><button id="pit" title="Pit strategy">PIT</button><button id="pause" title="Pause"></button></div>
+<canvas id="map" width="360" height="260"></canvas>
+<div id="alert"></div><div id="count"></div><div id="speed"></div>
+<div id="steering" class="controls"><button data-control="left"></button><button data-control="right"></button></div>
+<div id="pedals" class="controls"><button data-control="brake">BRK</button><button data-control="gas">GAS</button></div>
+</div>
+</div>
+<div id="overlay" hidden><section id="modal"></section></div>
+<div id="toast" hidden></div>
+<noscript>This game requires JavaScript and WebGL.</noscript>
+<script src="three.min.js"></script><script src="sim.js"></script><script src="cars.js"></script><script src="render.js"></script><script src="track.js"></script><script src="game.js"></script>
+</body></html>
