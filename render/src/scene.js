@@ -59,7 +59,7 @@ function vnoise(x, y) {
 export async function buildScene(scene, opts = {}) {
   const log = opts.log || (() => {});
   const base = opts.baseUrl || '';
-  const abs = (u) => (/^(https?:|blob:|data:)/.test(u) ? u : base + u);   // scene files may point at the web (CC0 CDN) or the package
+  const abs = (u) => (/^(https?:|blob:|data:|\/)/.test(u) ? u : base + u);   // scene files may point at the web (CC0 CDN) or the package
   const t0 = performance.now();
   const stats = {};
 
@@ -189,7 +189,7 @@ export async function buildScene(scene, opts = {}) {
       // a facade assembled from a modular kit (src/assembler.js): floors, width in 3 m modules, features, seed
       const { loadGLTF } = await import('./gltf.js');
       const { assembleBuilding } = await import('./assembler.js');
-      const src = /^(https?:|blob:|data:)/.test(ob.src) ? ob.src : base + ob.src;
+      const src = /^(https?:|blob:|data:|\/)/.test(ob.src) ? ob.src : base + ob.src;
       const kit = await loadGLTF(src, { log, files: ob.files || null });
       const localMat = kit.materials.map((m) => addMaterial({ ...m, ...((ob.materials && ob.materials[m.name]) || {}), name: ob.name + '/' + m.name }));
       const b = assembleBuilding(kit, { floors: ob.floors, width: ob.width, features: ob.features, seed: ob.seed });
@@ -224,7 +224,7 @@ export async function buildScene(scene, opts = {}) {
     } else if (ob.type === 'model') {
       // standard 3D file: glTF 2.0 / .glb or OBJ+MTL; its materials become scene materials
       const { loadGLTF, loadOBJ } = await import('./gltf.js');
-      const src = /^(https?:|blob:|data:)/.test(ob.src) ? ob.src : base + ob.src;
+      const src = /^(https?:|blob:|data:|\/)/.test(ob.src) ? ob.src : base + ob.src;
       const model = /\.obj$/i.test(ob.src) ? await loadOBJ(src, { log }) : await loadGLTF(src, { log, files: ob.files || null, node: ob.node });
       const localMat = model.materials.map((m) => {
         const ov = (ob.materials && ob.materials[m.name]) || null;
@@ -457,7 +457,7 @@ export async function buildScene(scene, opts = {}) {
   matList.forEach((m, i) => packMaterial(m, i * MAT_FLOATS, matData));
   const images = [];
   for (const t of texLayers) {
-    const url = /^(https?:|blob:|data:)/.test(t.url) ? t.url : base + t.url;
+    const url = /^(https?:|blob:|data:|\/)/.test(t.url) ? t.url : base + t.url;
     log('loading texture ' + t.url.slice(0, 80));
     images.push(await loadImage(url));
   }
