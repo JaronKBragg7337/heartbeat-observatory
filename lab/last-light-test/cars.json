@@ -1,0 +1,50 @@
+[
+  {
+    "id": "coupe", "name": "Vesper R6", "type": "Sport coupe",
+    "length": 4.55, "width": 1.99, "height": 1.26, "wheelbase": 2.78,
+    "trackWidth": 1.66, "wheelRadius": 0.357, "tireWidth": 0.285,
+    "mass": 1380, "cgHeight": 0.47, "frontLoad": 0.46, "frontDrive": 0,
+    "powerKW": 346, "topSpeed": 78, "grip": 1.47,
+    "wetGrip": 0.72, "looseGrip": 0.48, "rearFalloff": 0.2
+  },
+  {
+    "id": "hatch", "name": "Orra Flux", "type": "Hot hatch",
+    "length": 4.03, "width": 1.81, "height": 1.49, "wheelbase": 2.52,
+    "trackWidth": 1.54, "wheelRadius": 0.327, "tireWidth": 0.225,
+    "mass": 1140, "cgHeight": 0.54, "frontLoad": 0.62, "frontDrive": 1,
+    "powerKW": 213, "topSpeed": 65, "grip": 1.36,
+    "wetGrip": 0.78, "looseGrip": 0.52, "rearFalloff": 0.15
+  },
+  {
+    "id": "muscle", "name": "Bront V8", "type": "Muscle",
+    "length": 4.91, "width": 2.01, "height": 1.38, "wheelbase": 2.9,
+    "trackWidth": 1.68, "wheelRadius": 0.366, "tireWidth": 0.295,
+    "mass": 1780, "cgHeight": 0.54, "frontLoad": 0.54, "frontDrive": 0,
+    "powerKW": 473, "topSpeed": 83, "grip": 1.22,
+    "wetGrip": 0.66, "looseGrip": 0.46, "rearFalloff": 0.27
+  },
+  {
+    "id": "rally", "name": "Kairo RS", "type": "Rally",
+    "length": 4.28, "width": 1.87, "height": 1.47, "wheelbase": 2.6,
+    "trackWidth": 1.6, "wheelRadius": 0.35, "tireWidth": 0.235,
+    "mass": 1260, "cgHeight": 0.56, "frontLoad": 0.56, "frontDrive": 0.45,
+    "powerKW": 289, "topSpeed": 71, "grip": 1.45,
+    "wetGrip": 0.85, "looseGrip": 0.78, "rearFalloff": 0.14
+  },
+  {
+    "id": "pickup", "name": "Strata TX", "type": "Pickup",
+    "length": 5.28, "width": 2.1, "height": 1.79, "wheelbase": 3.24,
+    "trackWidth": 1.77, "wheelRadius": 0.409, "tireWidth": 0.285,
+    "mass": 2120, "cgHeight": 0.73, "frontLoad": 0.57, "frontDrive": 0.35,
+    "powerKW": 327, "topSpeed": 68, "grip": 1.16,
+    "wetGrip": 0.74, "looseGrip": 0.62, "rearFalloff": 0.21
+  },
+  {
+    "id": "formula", "name": "Nival X1", "type": "Open wheel",
+    "length": 4.95, "width": 2, "height": 1.01, "wheelbase": 3.22,
+    "trackWidth": 1.66, "wheelRadius": 0.368, "tireWidth": 0.34,
+    "mass": 780, "cgHeight": 0.31, "frontLoad": 0.44, "frontDrive": 0,
+    "powerKW": 415, "topSpeed": 91, "grip": 1.8,
+    "wetGrip": 0.61, "looseGrip": 0.37, "rearFalloff": 0.24
+  }
+]

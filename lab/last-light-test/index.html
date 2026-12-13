@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head><!-- hb:no-phone --><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#10161a">
+<title>Last Light Circuit • Oval sprint</title>
+<link rel="stylesheet" href="./drive.css">
+<!-- Local Three.js 0.170.0 and matching addons. See vendor/three/LICENSE. -->
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="track" aria-label="Suncrest Oval"></canvas>
+<div id="cockpit" hidden>
+  <header>
+    <div class="board">
+      <div class="rank"><span id="place">2</span><small id="field">/ 2</small></div>
+      <div class="event"><span id="venue">SUNCREST</span> <strong id="event">OVAL SPRINT</strong></div>
+    </div>
+    <div class="clock"><div id="timer">0:00.000</div><div class="bar"><i id="progress"></i></div></div>
+    <nav>
+      <button id="pit" title="Pit strategy (P)" aria-label="Pit strategy">PIT</button>
+      <button id="camera" title="Change camera (C)" aria-label="Change camera"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+      <button id="sound" title="Sound (M)" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+      <button id="pause" title="Pause (Esc)" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
+    </nav>
+  </header>
+  <aside id="telemetry">
+    <div><span>FUEL</span><strong id="fuel"></strong></div>
+    <div><span>TIRES</span><strong id="tires"></strong></div>
+    <div><span>HEAT</span><strong id="heat"></strong></div>
+  </aside>
+  <div id="radio" hidden></div>
+  <div id="strategy" hidden>
+    <button data-plan="0">Full service</button>
+    <button data-plan="1">Fuel only</button>
+    <button data-plan="2">Fresh tires</button>
+    <button data-plan="3">Repairs</button>
+    <button data-plan="-1">Cancel stop</button>
+  </div>
+  <div id="prompt">
+    <b>LAST LIGHT <em>CIRCUIT</em></b>
+    <span id="hint"></span>
+  </div>
+  <div id="alerts" hidden></div>
+  <button id="setup">Race setup</button>
+  <div id="learn" hidden></div>
+  <button id="online">Join live</button>
+  <div class="steering">
+    <button data-input="left" aria-label="Steer left"><svg viewBox="0 0 32 32"><path d="M21 6 11 16 21 26"/></svg></button>
+    <button data-input="right" aria-label="Steer right"><svg viewBox="0 0 32 32"><path d="M11 6 21 16 11 26"/></svg></button>
+  </div>
+  <div class="pedals">
+    <button data-input="brake" aria-label="Brake"><span></span>BRAKE</button>
+    <button data-input="gas" aria-label="Accelerate"><span></span>GAS</button>
+  </div>
+  <div class="dash">
+    <div class="speed"><strong id="speed">0</strong><div><b id="gear">N</b><small>MPH</small></div></div>
+    <div id="revs"><i></i></div>
+  </div>
+</div>
+<div id="overlay" hidden>
+  <section>
+    <small>LAST LIGHT CIRCUIT &nbsp; / &nbsp; <span id="menuVenue">SUNCREST</span></small>
+    <h1 id="heading">Paused</h1>
+    <p id="note"></p>
+    <div class="actions">
+      <button class="primary" id="resume">Resume</button>
+      <button id="reset">Reset car</button>
+      <button id="assist">Assist on</button>
+      <button id="restart">Restart</button>
+      <button id="mode">Solo run</button>
+      <button id="change">Race setup</button>
+    </div>
+    <p id="help"></p>
+  </section>
+</div>
+<dialog id="choose" aria-labelledby="chooseTitle">
+  <div class="chooserHeading"><h2 id="chooseTitle">Race setup</h2><button id="exitSetup" aria-label="Close setup">×</button></div>
+  <div id="courses">
+    <button data-track="oval"><svg viewBox="0 0 170 84" aria-hidden="true"></svg><b>Suncrest Oval</b><span>1.27 km · Pits left</span></button>
+    <button data-track="eight"><svg viewBox="0 0 170 84" aria-hidden="true"></svg><b>Highline Eight</b><span>2.27 km · Pits right</span></button>
+  </div>
+  <div id="seasonCard" hidden>
+    <b id="roundTitle"></b><strong id="roundName"></strong>
+    <span id="seasonProgress"></span><span id="seasonGoal"></span>
+  </div>
+  <div id="formats">
+    <button data-format="race">Quick race</button>
+    <button data-format="solo">Time trial</button>
+    <button data-format="online">Join live</button>
+    <button data-format="season">Season</button>
+  </div>
+  <div class="chooseFoot"><button id="instructions">How to play</button><button id="garageButton">Garage</button><button id="go">Start race</button></div>
+</dialog>
+<div id="garage" hidden>
+  <div id="orbit" aria-label="Drag to turn the view"></div>
+  <div class="showcase">
+    <h2>Vesper <em>R6</em></h2>
+    <div id="spec"></div>
+  </div>
+  <div id="orbitTools">
+    <button id="orbitLeft" aria-label="Rotate left">↶</button>
+    <button id="lamps" aria-pressed="false">Lights</button>
+    <button id="near" aria-pressed="false">Zoom</button>
+    <button id="orbitRight" aria-label="Rotate right">↷</button>
+  </div>
+  <aside id="workshop">
+    <div class="chooserHeading"><h2>Garage</h2><button id="exitGarage" aria-label="Leave garage">×</button></div>
+    <div id="wallet"></div>
+    <div id="swatches" aria-label="Paint"></div>
+    <div id="parts"></div>
+    <button id="repair"></button>
+    <div id="garageNote" role="status">Drag to turn. Upgrades apply in Season.</div>
+  </aside>
+</div>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle">How to play</h2>
+  <p>Hold GAS to accelerate. Tap the arrows to change lanes. Assist steers and brakes into turns. For full control, turn assist off in Pause.</p>
+  <p>Tap PIT and book fuel or full service before the last lap. Pit entry is automatic. Slow down at a yellow flag. Pause to reset or tow.</p>
+  <p>Join live takes over a moving car. Pause hands it back. A time trial is one solo lap.</p>
+  <p>Keyboard · WASD or arrows, P pits, C camera, R reset, Esc pause.</p>
+  <button id="guideBack">Got it</button>
+</dialog>
+<div id="loading"><b>LAST LIGHT <em>CIRCUIT</em></b><span id="status">Loading Suncrest Oval…</span><button id="retry" hidden>Retry</button></div>
+<script type="module" src="./drive.mjs"></script>
+</body>
+</html>
