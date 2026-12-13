@@ -1188,7 +1188,7 @@ function buildInteriors() {
     [-7.2, "PRESIDENT SIM", "President Sim", "/games/president-sim/", 0x6fe89a],
     [-3.6, "ROCKET", "Rocket", "/games/rocket/", 0xffb347],
     [0, "THE HEDGE", "The Hedge", "/games/hedge-maze/", 0x9b7bff],
-    [3.6, "SYL", "SYL", "/games/syl/", 0x57c8ff],
+    [3.6, "SYL", "SYL", "/lab/syl/", 0x57c8ff],
     [7.2, "FABLE SURVIVAL", "Fable Survival", "/games/fable-survival/", 0xff6b6b],
   ];
   const cabs = new THREE.InstancedMesh(cabGeo, cabMat, ARCADE_GAMES.length);

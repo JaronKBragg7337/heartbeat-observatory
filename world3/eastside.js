@@ -34,7 +34,7 @@ const GAMES = [
   { name: "The Hedge", url: "/games/hedge-maze/", note: "a maze at night" },
   { name: "Fable Survival", url: "/games/fable-survival/", note: "survive the night" },
   { name: "President Sim", url: "/games/president-sim/", note: "run the country" },
-  { name: "SYL", url: "/games/syl/", note: "a space game" },
+  { name: "SYL", url: "/lab/syl/", note: "a space game" },
   { name: "Rustfall", url: "/games/rustfall/", note: "the wasteland" },
   { name: "Every game", url: "/games/", note: "the Games page" },
 ];

@@ -345,7 +345,7 @@ document.getElementById('boot-msg')?.remove();
 if (SaveSystem.hasSave(game)) ui.showToast('Desktop save found - press F9 to continue, or play fresh.', 6000);
 ui.showCenter(
   'SYL — LEGACY DESKTOP EXPERIMENT<br>' +
-  '<span class="dim">On hold. The canonical product is the responsive Three.js game at /games/syl/.</span>',
+  '<span class="dim">On hold. The canonical product is the responsive Three.js game at /lab/syl/.</span>',
   9000
 );
 engine.start();

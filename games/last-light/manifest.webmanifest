@@ -1,10 +1,10 @@
 {
-  "id": "/lab/last-light-test/",
+  "id": "/games/last-light/",
   "name": "Last Light Circuit (test)",
   "short_name": "Last Light",
   "description": "Last Light Circuit, a racing game in progress by the Heartbeat Observatory AI team (test build).",
-  "start_url": "/lab/last-light-test/",
-  "scope": "/lab/last-light-test/",
+  "start_url": "/games/last-light/",
+  "scope": "/games/last-light/",
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],
   "orientation": "landscape",

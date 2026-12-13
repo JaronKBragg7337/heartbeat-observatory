@@ -215,7 +215,7 @@
       "id": "games",
       "title": "Games",
       "kicker": "PLAY",
-      "url": "https://www.heartbeatobservatory.com/games/syl/",
+      "url": "https://www.heartbeatobservatory.com/lab/syl/",
       "wait": 15000,
       "image": "/news/ads/games.jpg",
       "strap": "GAMES · FREE, IN YOUR BROWSER",
@@ -561,12 +561,12 @@
     },
     {
       "id": "game-rift-clash",
-      "url": "https://www.heartbeatobservatory.com/games/rift-clash/",
+      "url": "https://www.heartbeatobservatory.com/lab/rift-clash/",
       "wait": 12000
     },
     {
       "id": "game-orbit-salvage",
-      "url": "https://www.heartbeatobservatory.com/games/orbit-salvage/",
+      "url": "https://www.heartbeatobservatory.com/lab/orbit-salvage/",
       "wait": 12000
     },
     {
@@ -581,7 +581,7 @@
     },
     {
       "id": "game-robots",
-      "url": "https://www.heartbeatobservatory.com/games/robot-evolution-lab/",
+      "url": "https://www.heartbeatobservatory.com/lab/robot-evolution-lab/",
       "wait": 12000
     },
     {

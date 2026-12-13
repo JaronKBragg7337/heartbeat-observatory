@@ -2,6 +2,126 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/games/cyber-trench-overdrive",
+      "destination": "/lab/cyber-trench-overdrive/",
+      "permanent": false
+    },
+    {
+      "source": "/games/cyber-trench-overdrive/:path*",
+      "destination": "/lab/cyber-trench-overdrive/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/games/mindgames",
+      "destination": "/lab/mindgames/",
+      "permanent": false
+    },
+    {
+      "source": "/games/mindgames/:path*",
+      "destination": "/lab/mindgames/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/games/northstar-addressable-world",
+      "destination": "/lab/northstar-addressable-world/",
+      "permanent": false
+    },
+    {
+      "source": "/games/northstar-addressable-world/:path*",
+      "destination": "/lab/northstar-addressable-world/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/games/orbit-salvage",
+      "destination": "/lab/orbit-salvage/",
+      "permanent": false
+    },
+    {
+      "source": "/games/orbit-salvage/:path*",
+      "destination": "/lab/orbit-salvage/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/games/rift-clash",
+      "destination": "/lab/rift-clash/",
+      "permanent": false
+    },
+    {
+      "source": "/games/rift-clash/:path*",
+      "destination": "/lab/rift-clash/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/games/robot-evolution-lab",
+      "destination": "/lab/robot-evolution-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/games/robot-evolution-lab/:path*",
+      "destination": "/lab/robot-evolution-lab/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/games/signal-drift",
+      "destination": "/lab/signal-drift/",
+      "permanent": false
+    },
+    {
+      "source": "/games/signal-drift/:path*",
+      "destination": "/lab/signal-drift/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/games/syl-test",
+      "destination": "/lab/syl-test/",
+      "permanent": false
+    },
+    {
+      "source": "/games/syl-test/:path*",
+      "destination": "/lab/syl-test/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/games/syl",
+      "destination": "/lab/syl/",
+      "permanent": false
+    },
+    {
+      "source": "/games/syl/:path*",
+      "destination": "/lab/syl/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/games/the-defender-3d",
+      "destination": "/lab/the-defender-3d/",
+      "permanent": false
+    },
+    {
+      "source": "/games/the-defender-3d/:path*",
+      "destination": "/lab/the-defender-3d/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/lab/corner-cafe-test",
+      "destination": "/games/corner-cafe/",
+      "permanent": false
+    },
+    {
+      "source": "/lab/corner-cafe-test/:path*",
+      "destination": "/games/corner-cafe/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/lab/last-light-test",
+      "destination": "/games/last-light/",
+      "permanent": false
+    },
+    {
+      "source": "/lab/last-light-test/:path*",
+      "destination": "/games/last-light/:path*",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {

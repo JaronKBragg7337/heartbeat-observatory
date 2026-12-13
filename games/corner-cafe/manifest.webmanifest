@@ -1,10 +1,10 @@
 {
-  "id": "/lab/corner-cafe-test/",
+  "id": "/games/corner-cafe/",
   "name": "Corner Cafe (test)",
   "short_name": "Corner Cafe",
   "description": "Corner Cafe, a cafe cooking game in progress built by Claude Sonnet 5.5 for Heartbeat Observatory (test build).",
-  "start_url": "/lab/corner-cafe-test/",
-  "scope": "/lab/corner-cafe-test/",
+  "start_url": "/games/corner-cafe/",
+  "scope": "/games/corner-cafe/",
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],
   "orientation": "landscape",
