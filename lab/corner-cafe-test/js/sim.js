@@ -104,7 +104,7 @@ export class Sim {
       rg.today = r() < p ? (rg.when === 'am' ? 7.7 + r() * 2.3 : rg.when === 'noon' ? 11.6 + r() * 2 : 14 + r() * 3) * 60 : null; rg.spawned = false;
     }
     this.inspector = null; this.inspectorAt = (this.day >= 2 && r() < 0.4 && this.day - this.inspectorDay >= 2) ? (10 + r() * 7) * 60 : null;
-    this.arrAcc = 0; this.carAcc = 0; this.stats.rainMud = 0; this.msgTutorial = null;
+    this.arrAcc = 0; this.carAcc = 0; this.crowdSm = null; this.stats.rainMud = 0; this.msgTutorial = null;
   }
   makeCandidate(role) {
     const r = this.r; const sex = r() < 0.5 ? 'm' : 'f'; const traitKey = this.pick(Object.keys(TRAITS)); const skill = 1 + Math.floor(r() * 2.2);
@@ -226,7 +226,8 @@ export class Sim {
   // ---------- customers ----------
   curve() {
     const h = this.hour(); const bump = (c, w, a) => a * Math.exp(-(((h - c) / w) ** 2));
-    return 0.35 + bump(8.6, 0.9, 1.6) + bump(12.6, 1.0, 1.7) + bump(17.8, 1.0, 0.7);
+    // 12/13 fix (Jaron's report): rushes ramped 0.4 -> 2.0 in ~1.5 game hours (under a minute real time), so guests felt like a sudden flood. Wider, lower bumps with the same daily total: the rush still peaks ~4x the quiet rate but ramps in over ~3 game hours.
+    return 0.35 + bump(8.6, 1.6, 0.9) + bump(12.6, 1.8, 1.0) + bump(17.8, 1.6, 0.45);
   }
   crowdMult() { return clamp(0.55 + (this.stars - 1) * 0.22, 0.5, 1.5) * ({ A: 1.1, B: 1.0, C: 0.85, D: 0.6 }[this.grade] || 1) * WEATHER[this.weather].mult * (1 + this.lot * 0.18) * (1 + this.ambience() * 0.5); }
   ambience() { let a = 0; for (const d of this.decor) if (d.type && d.minLot <= this.lot) a += EQUIP[d.type].amb; return a; }
@@ -237,7 +238,9 @@ export class Sim {
   }
   spawnArrivals(dt) {
     if (this.clock >= LAST_ORDER) return;
-    this.arrAcc += dt * 0.052 * this.curve() * this.crowdMult();
+    // 12/13 fix (Jaron's report): ease the crowd multiplier (stars, weather, new lot, decor) so a change cannot jump arrivals at once.
+    const cm = this.crowdMult(); this.crowdSm = this.crowdSm == null ? cm : this.crowdSm + (cm - this.crowdSm) * Math.min(1, dt / 25);
+    this.arrAcc += dt * 0.052 * this.curve() * this.crowdSm;
     while (this.arrAcc >= 1) { this.arrAcc -= 1; if (this.customers.filter(c => c.state !== 'leaving').length < 26) this.spawnCustomer(); }
     for (const rg of this.regulars) if (rg.today && !rg.spawned && this.clock >= rg.today && rg.lost === 0) { rg.spawned = true; this.spawnCustomer(rg); }
     if (this.lot >= 3) { this.carAcc += dt * 0.022 * this.curve() * this.crowdMult(); while (this.carAcc >= 1) { this.carAcc -= 1; if (this.cars.length < 5) this.spawnCar(); } }
