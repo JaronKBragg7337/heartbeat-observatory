@@ -144,7 +144,7 @@ export class View {
   updateCamera(dt, aspect, snap) {
     if (this.override) { const o = this.override; this.cam.position.set(o.x, o.y, o.z); this.cam.lookAt(o.tx, o.ty, o.tz); return; }
     const sim = this.sim; const p = sim.player; const hw = sim.halfW; const portrait = aspect < 1;
-    const span = portrait ? 8.5 : 14.8; const tanH = Math.tan(THREE.MathUtils.degToRad(this.cam.fov / 2)) * aspect; let dist = Math.max(8, span / (2 * tanH));
+    const span = portrait ? 8.5 : 16.4; /* landscape 14.8 -> 16.4: zoomed out a bit (Jaron 12/13) */ const tanH = Math.tan(THREE.MathUtils.degToRad(this.cam.fov / 2)) * aspect; let dist = Math.max(8, span / (2 * tanH));
     const lim = Math.max(0, hw + (sim.lot >= 3 ? 4.6 : 1.2) - span / 2); let tx = Math.max(-lim, Math.min(lim, p.x * 0.9)); let tz = Math.max(-0.9, Math.min(2.0, p.z * 0.5 + 0.35)); if (portrait) { tz = Math.max(-2.2, Math.min(2.4, p.z * 0.8)); }
     const k = snap ? 1 : 1 - Math.pow(0.0015, dt); this.camTarget.x += (tx - this.camTarget.x) * k; this.camTarget.z += (tz - this.camTarget.z) * k; this.camDist += (dist - this.camDist) * (snap ? 1 : 0.08);
     const pit = this.camPitch; this.cam.position.set(this.camTarget.x, Math.sin(pit) * this.camDist, this.camTarget.z + Math.cos(pit) * this.camDist); this.cam.lookAt(this.camTarget.x, 0.4, this.camTarget.z);

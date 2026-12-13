@@ -40,8 +40,14 @@ async function boot() {
   setLoad(1, 'Ready'); await new Promise(r => setTimeout(r, 120)); $('loading').style.display = 'none';
   if (sim.saveError) ui.toast(sim.saveError, 'bad');
 
-  function resize() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1 ? 38 : 32; camera.updateProjectionMatrix(); ui.onResize(w, h); }
-  addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 200)); resize();
+  function resize() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1 ? 38 : 32; ui.onResize(w, h); fitView(); }
+  // 12/13 (Jaron, on his iPhone): the top bar hid the tops of the kitchen appliances. When the phone is sideways, shift the
+  // picture down by part of the top bar's height (a lens shift, no extra zoom) so the back wall sits below the bar.
+  function fitView() { const w = innerWidth, h = innerHeight;
+    const hudB = Math.max(...['topl', 'topr'].map(id => { const e = $(id); return e ? e.getBoundingClientRect().bottom : 0; }));
+    const shift = w >= h ? Math.round(Math.min(h * 0.16, hudB * 0.6)) : 0; if (shift > 0) camera.setViewOffset(w, h, 0, -shift, w, h); else camera.clearViewOffset();
+    camera.updateProjectionMatrix(); }
+  addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 200)); resize(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitView);
   if (window.visualViewport) visualViewport.addEventListener('resize', resize);
   // input
   const keys = new Set(); let stickV = { x: 0, z: 0 };
