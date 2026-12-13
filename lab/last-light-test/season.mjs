@@ -1,4 +1,4 @@
-﻿// Six rounds on the current courses. Upgrades and wear only affect season races.
+// Six rounds on the current courses. Upgrades and wear only affect season races.
 export const rounds=[
   ['oval','Opening sprint'],['eight','Double crest'],['oval','Inside line'],
   ['eight','High ground'],['oval','Last lap'],['eight','The final']
@@ -21,7 +21,10 @@ export function round(s){
   const [id,title]=rounds[s.round];
   return {id,title,number:s.round+1,season:s.season+1};
 }
-export const price=(s,id)=>id==='repair'?s.wear*5:[300,650,950][s.mods[id]];
+// Tires help every bend. Keep the smaller braking gain affordable even
+// after a back-of-field finish and routine repairs.
+const costs={engine:[300,650,950],tires:[400,750,1100],brakes:[175,375,600]};
+export const price=(s,id)=>id==='repair'?s.wear*5:costs[id]?.[s.mods[id]];
 export function purchase(s,id){
   const cost=price(s,id);
   if(!cost||cost>s.credits)return false;
@@ -39,8 +42,8 @@ export function setupSeason(world,s){
   car.model=tune(car.model,s);
   for(const rival of world.cars.slice(1)){
     const level=s.round+Math.min(s.season,3);
-    rival.pace+=level*.003;
-    rival.model={...rival.model,powerKW:rival.model.powerKW*(1+level*.008)};
+    rival.pace+=level*.004;
+    rival.model={...rival.model,powerKW:rival.model.powerKW*(1+level*.010)};
   }
 }
 export function finishRound(s,car,place){

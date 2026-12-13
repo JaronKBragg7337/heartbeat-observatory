@@ -1,0 +1,10 @@
+{
+  "name": "Last Light Circuit",
+  "short_name": "Last Light",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "start_url": "./",
+  "scope": "./",
+  "background_color": "#10161a",
+  "theme_color": "#10161a"
+}

@@ -2,7 +2,8 @@ import {restoreSeason,round,setupSeason,finishRound} from './season.mjs';
 import {paint,showroom} from './garage.mjs';
 import {conditions,weatherFrame} from './weather.mjs';
 import {circuit} from './events.mjs';
-import {bindSetup,save,saved} from './setup.mjs';
+import {bindSetup} from './setup.mjs';
+import {save,saved,saveNotice} from './storage.mjs';
 import {DT,clamp} from './physics.mjs';
 import {start,advance,position,recover} from './duel.mjs';
 import {createMotor,dash} from './motor.mjs';
@@ -14,8 +15,20 @@ import {decode} from './wire.mjs';
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
-const season=restoreSeason(saved('season'));
-const commit=()=>save('season',JSON.stringify(season));
+let baseline=saved('season');
+const season=restoreSeason(baseline);
+function changedElsewhere(){
+  const latest=saved('season');
+  if(latest===baseline)return false;
+  baseline=latest;
+  Object.assign(season,restoreSeason(latest));
+  return true;
+}
+function commit(){
+  if(changedElsewhere())return 'Season changed in another tab. Kept that save instead.';
+  baseline=JSON.stringify(season);
+  return save('season',baseline)?'':saveNotice('season');
+}
 let career=params.has('season')&&!['solo','online','duel','profile','weather'].some(k=>params.has(k));
 const venue=circuit(career?round(season).id:params.get('track')??saved('track'));
 document.title='Last Light Circuit • '+venue.name;
@@ -62,7 +75,7 @@ async function main(){
     dirty=true;
   }
   function leaveGrid(){
-    $('setup').hidden=$('learn').hidden=$('prompt').hidden=$('online').hidden=true;
+    $('setup').hidden=$('prompt').hidden=$('online').hidden=true;
     save('learned','1');phase='run';last=performance.now();
   }
   function join(){
@@ -144,15 +157,13 @@ async function main(){
     $('online').textContent='Join live';
     if(preview||career)$('online').hidden=true;
     $('setup').hidden=false;
-    $('learn').hidden=saved('learned')==='1';
-    $('learn').innerHTML='<b>HOW TO PLAY</b>'+(touch?'Hold GAS. Steer with the arrows.':'Hold W. Steer with A and D.')+
-      (full?' Tap PIT for fuel before the last lap.':' Beat your best lap.')+' Pause to reset.';
     phase='grid'; release(); acc=0; dirty=true;
     $('overlay').hidden=true; $('prompt').hidden=false;
     $('field').textContent='/ '+w.cars.length;
     $('event').textContent=solo?'TIME TRIAL':'SPRINT';
     $('hint').textContent=(touch?'Hold GAS':'Hold ↑ or W')+(assist?(solo?'  ·  Steering assist on':'  ·  Steer left for the inside line'):'  ·  Manual steering');
     if(full)$('hint').textContent=(touch?'Hold GAS':'Hold ↑ or W')+'  ·  '+w.laps+' laps  ·  Pits '+(road.data.pit.side>0?'right':'left');
+    if(full&&saved('learned')!=='1')$('hint').textContent=(touch?'Hold GAS · Arrows steer':'Hold W · A/D steer')+' · PIT for fuel';
     if(career)$('hint').textContent='Round '+round(season).number+'/6 · '+round(season).title+' · Hold '+(touch?'GAS':'W');
     if(preview)$('hint').textContent='TEST · '+model.name+' · Coupe body'+(sky.wet?' · Wet grip':'');
     $('alerts').hidden=true; motor?.mute();
@@ -176,18 +187,17 @@ async function main(){
     $('help').textContent=touch?'Use the arrows to steer. Hold GAS to accelerate and BRAKE to slow down.':'WASD or arrows to drive  ·  C camera  ·  R reset  ·  Esc pause';
     if(finish&&career){
       const result=finishRound(season,w.cars[0],pos);
-      const stored=commit();
+      const warning=commit();
       $('note').textContent=time(w.finish[0])+'   ·   +'+result.points+' pts   ·   +'+result.credits+' CR';
-      $('help').textContent=stored?(result.award||season.points+' season pts')+'   ·   '+(100-season.wear)+'% condition   ·   '+season.credits+' CR':'Storage unavailable. Progress is temporary.';
+      $('help').textContent=warning||((result.award||season.points+' season pts')+'   ·   '+(100-season.wear)+'% condition   ·   '+season.credits+' CR');
       $('change').textContent='Garage & setup';
     }else if(finish){
-      const key='llc-'+venue.id+'-'+(full?'field':solo?'solo':'duel')+(assist?'-assist':'');
-      try{
-        const best=Math.min(Number(localStorage.getItem(key))||Infinity,w.finish[me]);
-        const resetUsed=full?w.cars[me].recoveries:w.recoveries;
-        if(!preview&&!resetUsed&&!driver)localStorage.setItem(key,best);
-        $('help').textContent=preview?'Test session · Unranked':driver?driver+' · Live entry':resetUsed?'Reset used · Time unranked':'Personal best  '+time(best);
-      }catch{}
+      const key=venue.id+'-'+(full?'field':solo?'solo':'duel')+(assist?'-assist':'');
+      const resetUsed=full?w.cars[me].recoveries:w.recoveries;
+      const previousBest=Number(saved(key));
+      const best=previousBest>0?Math.min(previousBest,w.finish[me]):w.finish[me];
+      $('help').textContent=preview?'Test session · Unranked':driver?driver+' · Live entry':resetUsed?'Reset used · Time unranked':
+        save(key,best)?'Personal best  '+time(best):saveNotice(key);
     }
   }
   function pause(){
@@ -238,7 +248,7 @@ async function main(){
     canInspect:()=>phase!=='paused'||pausedFrom==='grid',
     inspect(done){back=done;beforeGarage=phase;phase='garage';release();garage.open()},
     restart(mode){career=mode==='season';solo=mode==='solo';grid();if(mode==='online'){unlock();join()}}});
-  $('mode').onclick=()=>{career=false;solo=!solo;grid()};
+  $('mode').onclick=()=>setup.switchMode(solo?'race':'solo');
   $('online').onclick=()=>{unlock();join()};
   $('pit').onclick=()=>{
     if(!full||w.cars[me].pit||w.cars[me].tow)return;
@@ -247,7 +257,16 @@ async function main(){
   for(const b of document.querySelectorAll('[data-plan]'))b.onclick=()=>{
     command('pit',Number(b.dataset.plan));$('strategy').hidden=true;
   };
-  addEventListener('pagehide',()=>net?.stop());
+  function suspend(){
+    release();
+    if(phase==='run'||net)pause();
+  }
+  addEventListener('pagehide',suspend);
+  addEventListener('pageshow',e=>{
+    if(!e.persisted)return;
+    if(changedElsewhere()){location.reload();return}
+    release();resize();
+  });
   for(const b of buttons){
     b.onpointerdown=e=>{
       e.preventDefault();
@@ -272,8 +291,8 @@ async function main(){
     }
   });
   addEventListener('keyup',e=>{held.delete(e.code); controls()});
-  addEventListener('blur',()=>{release();if(phase==='run')pause()});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){release();if(phase==='run')pause()}});
+  addEventListener('blur',suspend);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
   addEventListener('contextmenu',e=>e.preventDefault());
   addEventListener('resize',resize);
   const T=look.THREE;
@@ -345,6 +364,7 @@ async function main(){
       else if(c.pit)alert=c.pit==='service'?plans[c.plan]+' · '+c.service.toFixed(1)+' s':c.pit==='in'?'Pit entry · Box '+(me+1):'Pit exit';
       else if(!c.fuel)alert='Out of fuel · Pause for tow';
       else if(c.missing!==null)alert='Wheel lost · Pause for tow';
+      else if(c.temp>125&&c.speed<2)alert='Overheating · Pause for tow';
       else if(c.temp>120)alert=pitClosed?'Overheating · Ease off':'Overheating · Pit for repairs';
       else if(c.flat!==null)alert=pitClosed?'Puncture · Grip reduced':'Puncture · Pit for tires';
       else if(w.crew)alert='YELLOW · Debris cleanup';

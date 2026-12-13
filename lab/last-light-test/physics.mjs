@@ -25,7 +25,7 @@ function locate(c,road) {
 }
 function grip(c,road) {
   const wet = road.data.wet ? (c.model.wetGrip??.72) : 1;
-  return c.model.grip*wet*(0.62+0.38*min(1,c.tires/65));
+  return c.model.grip*wet*(0.62+0.38*min(1,c.tires/83));
 }
 
 // Each wheel gets a slip angle, load and shared force budget for braking,
@@ -103,7 +103,7 @@ export function stepCar(c,road,input) {
   c.heave+=0.15*(c.travel.reduce((s,h)=>s+h,0)*0.25-0.003*c.speed/60-c.heave);
   const ds=DT*hypot(c.vx,c.vz);
   c.fuel=max(0,c.fuel-ds*(0.012+0.013*c.gas)*(m.mass/1380)**0.23);
-  c.tires=max(0,c.tires-ds*(0.009+0.035*sliding+0.018*c.brake+0.004*rough));
+  c.tires=max(0,c.tires-ds*(0.0105+0.045*sliding+0.022*c.brake+0.004*rough));
   walls(c,road,locate(c,road));
 }
 
@@ -162,8 +162,11 @@ export function collide(a,b,road) {
   const dx=b.x-a.x,dz=b.z-a.z;
   if(abs(a.y-b.y)>2.2 || dx*dx+dz*dz>36) return false;
   const axes=[];
-  for(const c of [a,b]) axes.push([cos(c.heading),sin(c.heading),c.model.width/2],
-    [sin(c.heading),-cos(c.heading),c.model.length/2]);
+  for(const c of [a,b]){
+    const margin=c.pit?.14:0;
+    axes.push([cos(c.heading),sin(c.heading),c.model.width/2+margin],
+      [sin(c.heading),-cos(c.heading),c.model.length/2+margin]);
+  }
   let depth=Infinity,nx,nz,ra;
   for(const [x,z] of axes){
     const r=axes.map(([u,v,len])=>abs(u*x+v*z)*len);
@@ -172,13 +175,19 @@ export function collide(a,b,road) {
     if(overlap<depth){depth=overlap; nx=x*(sign(gap)||1); nz=z*(sign(gap)||1); ra=r[0]+r[1]}
   }
   const px=a.x+nx*(ra-depth/2),pz=a.z+nz*(ra-depth/2);
+  // A car under automatic pit control follows a fixed path. Cars still
+  // racing can hit it on the shared approach, but cannot push it off path.
   const ca=contact(a,-nx,-nz,px,pz),cb=contact(b,nx,nz,px,pz);
-  const impulse=max(0,-1.19*(ca.velocity+cb.velocity)/(ca.inv+cb.inv));
-  ca.apply(impulse); cb.apply(impulse);
-  const t=b.model.mass/(a.model.mass+b.model.mass);
+  const inv=(a.pit?0:ca.inv)+(b.pit?0:cb.inv);
+  if(!inv)return false;
+  const impulse=max(0,-1.19*(ca.velocity+cb.velocity)/inv);
+  if(!a.pit)ca.apply(impulse);
+  if(!b.pit)cb.apply(impulse);
+  const t=a.pit?0:b.pit?1:b.model.mass/(a.model.mass+b.model.mass);
   a.x-=nx*depth*t; a.z-=nz*depth*t;
   b.x+=nx*depth*(1-t); b.z+=nz*depth*(1-t);
-  locate(a,road); locate(b,road);
+  if(!a.pit)locate(a,road);
+  if(!b.pit)locate(b,road);
   return true;
 }
 
@@ -195,7 +204,7 @@ export function pilot(c,road,lane=0,pace=c.model.id==='muscle'?0.76:0.815) {
   for(let ds=0;ds<=180;ds+=9){
     const p=road.sample(c.s+ds);
     const limit=(g-sign(p.k)*gravity*sin(p.bank))*pace**2;
-    speed=min(speed,sqrt(limit/max(0.0001,abs(p.k))+max(0,ds-9)*g*1.15));
+    speed=min(speed,sqrt(limit/max(0.0001,abs(p.k))+max(0,ds-9)*g*1.15*(c.model.braking??1)));
   }
   const throttle=clamp(1.04-1.5*abs(c.ay)/g-2*max(c.slip[2],c.slip[3]),0.08,1);
   return {steer,gas:clamp((speed-v)*0.65,0,throttle),brake:clamp((v-speed)*0.36,0,1)};

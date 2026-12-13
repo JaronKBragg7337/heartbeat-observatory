@@ -45,13 +45,13 @@ export function order(w,road,i,op,value){
   if(op==='reset'){
     c.recoveries++;
     const tow=c.fuel<=0||c.missing!==null||c.temp>125||c.damage.engine>.8;
-    if(tow){c.tow=16;c.brake=1;c.gas=c.speed=c.forward=c.vx=c.vz=0;c.turf.fill(null)}
+    if(tow){c.tow=c.fuel<=0?24:16;c.brake=1;c.gas=c.speed=c.forward=c.vx=c.vz=0;c.turf.fill(null)}
     else rejoin(w,road,c);
   }
 }
 function rejoin(w,road,c){
   const lanes=[-3.8,0,3.8];
-  const clearance=l=>min(100,...w.cars.filter(b=>b!==c&&!b.tow&&!b.pit)
+  const clearance=l=>min(100,...w.cars.filter(b=>b!==c&&!b.tow&&!w.finish[b.i])
     .map(b=>hypot(road.phase(b.s-c.s),2.5*(b.l-l))));
   const lane=lanes.sort((a,b)=>clearance(b)-clearance(a))[0];
   reposition(c,road,c.s,lane);c.lane=lane;
@@ -153,9 +153,19 @@ function pit(w,road,c,u){
   }
   let limit=u<-142?sqrt(pit.limit**2+16*(-142-u)):pit.limit;
   if(inbound)limit=min(limit,sqrt(max(0,18*(box-u))));
-  let headroom=Infinity;
+  let headroom=Infinity,entryOffset=null;
   for(const b of w.cars){
-    if(b===c||!b.pit||b.pit==='service')continue;
+    if(b===c||b.tow||w.finish[b.i]||b.pit==='service')continue;
+    if(!b.pit){
+      // Through traffic can be between two arrivals. Let it clear the
+      // shared approach before closing the space to the next pit car.
+      const gap=road.phase(b.s-c.s);
+      if(inbound&&u<-125&&gap>0&&gap<12&&b.forward>8&&abs(b.l-c.l)<2.8){
+        limit=min(limit,max(0,b.forward+(gap-8)*2));
+        if(gap<5.2)headroom=min(headroom,DT*b.forward*gap/5.2);
+      }
+      continue;
+    }
     // A released car waiting in its box must not block the lane it yields to.
     if(b.pit==='out'&&b.speed===0&&abs(road.phase(b.s)-pit.boxes[b.i][0])<.01)continue;
     const gap=road.phase(b.s-c.s);
@@ -167,13 +177,22 @@ function pit(w,road,c,u){
       limit=min(limit,max(0,b.speed+(gap-spacing-1)*1.45));
       // Roll with the leader, but keep at least 22 cm of the buffer
       // even when a fast leader has already moved this tick.
-      if(gap>=spacing || abs(b.l-c.l)<2.6)
-        headroom=min(headroom,max(0,gap-spacing+min(.48,b.speed*DT)));
+      if(approach&&gap<spacing&&u<-150&&abs(b.l-c.l)<2.4){
+        // A late call can put two cars shoulder to shoulder on the bend.
+        // Allow for the leading car's yaw while waiting to merge.
+        entryOffset=c.l+clamp(b.l+(sign(c.l-b.l)||pit.side)*2.4-c.l,-.08,.08);
+      }
+      if(approach&&gap<spacing&&u<-170&&abs(b.l-c.l)>3){
+        // While the two lanes are still separate, lose the difference
+        // gradually so the trailing car can tuck in behind the leader.
+        headroom=min(headroom,b.speed*DT*max(0,1-(spacing-gap)/(-168-u)));
+      }else headroom=min(headroom,max(0,gap-spacing+min(.48,b.speed*DT)));
     }
   }
   const speed=min(headroom/DT,c.speed+clamp(limit-c.speed,-12*DT,6.8*DT));
   const ds=min(inbound?max(0,box-u):Infinity,min(headroom,max(.06,speed)*DT));
   const v=u+ds;
+  if(entryOffset!==null){c.entry=entryOffset;c.pitStart=v}
   function lateral(t){
     if(t<-142)return mix(c.entry,pit.path[0][1],ease((t-c.pitStart)/(-142-c.pitStart)));
     // Boxes are 12 m apart. Straighten before reaching the next parked car.
@@ -190,7 +209,7 @@ function pit(w,road,c,u){
     reposition(c,road,c.s,l);
     c.pit='service';c.job=schedule(c);c.service=c.duration=c.job.duration;
   }else if(!inbound && v>=142){
-    c.pit='';c.lane=pit.path.at(-1)[1];
+    c.pit='';c.lane=pit.side*3;
   }
 }
 function ai(w,road,c){
@@ -206,9 +225,14 @@ function ai(w,road,c){
     if(ds>0&&ds<range&&abs(gap)<2.65){lead=b;range=ds}
     if(ds<-9&&ds>-18&&b.speed>c.speed+1&&c.i%2)line=mix(line,b.l,.2);
   }
+  // Split traffic before the braking zone, including the lap where
+  // some cars stay out. Do not chase a slowing car down the pit entry.
+  const uRoad=road.phase(c.s),sidePit=road.data.pit.side;
+  const approach=uRoad>-330&&uRoad<-96;
+  if(approach&&c.plan<0)line=-sidePit*(c.i%2?.65:3.75);
   if(lead){
     if(c.speed>lead.speed+.45||range<7){
-      const side=Math.abs(lead.l)>2.8?-sign(lead.l):sign(c.l-lead.l)||(c.i%2?1:-1);
+      const side=approach&&lead.pit?-sidePit:Math.abs(lead.l)>2.8?-sign(lead.l):sign(c.l-lead.l)||(c.i%2?1:-1);
       const free=x=>abs(x)<5.8&&!w.cars.some(b=>b!==c&&b!==lead&&!w.finish[b.i]&&!b.pit&&
         abs(road.phase(b.s-c.s))<11&&abs(b.l-x)<2.6);
       const pass=lead.l+side*3.35,other=lead.l-side*3.35;
@@ -228,7 +252,8 @@ function ai(w,road,c){
     const ds=road.phase(b.s-c.s);
     if(ds>4&&ds<42&&abs(c.l-b.l)<2.2)line=b.l+(b.l<0?3:-3);
   }
-  c.lane+=clamp(clamp(line,-5.5,5.5)-c.lane,-.02,.02);
+  const rate=approach&&abs(bend)<.1?.044:.02;
+  c.lane+=clamp(clamp(line,-5.5,5.5)-c.lane,-rate,rate);
   const u=pilot(c,road,c.lane,pace);
   if(c.speed>target){u.gas=0;u.brake=max(u.brake,clamp((c.speed-target)*.22,0,.72))}
   return u;
@@ -254,12 +279,19 @@ function drive(w,road,c,input){
   if(!canStop&&!c.pit)c.plan=-1;
   if(!input && !c.pit && c.plan<0 && canStop && c.s>0 &&
      (c.flat!==null||c.missing!==null||c.temp>110||c.tires<33||c.fuel<28+c.i%3*6))
-    c.plan=c.flat===null&&c.tires>61&&c.temp<95&&c.missing===null?1:0;
+    c.plan=c.flat===null&&c.tires>78&&c.temp<95&&c.missing===null?1:0;
   if(!input&&c.plan===1&&(!c.pit||c.pit==='in')&&(c.missing!==null||c.flat!==null||c.temp>110))c.plan=0;
   if(!c.pit&&c.plan>=0&&u>=-226&&u<-160){
     c.pit='in';c.entry=c.l;c.pitStart=u;
   }
   if(c.pit){pit(w,road,c,u);return}
+  // Stay out of a rival’s pit entry when the player leaves steering to
+  // assist. An arrow or manual steering always takes precedence.
+  if(input?.assist&&!input.steer&&c.plan<0&&u>-330&&u<-100&&c.s>0){
+    const side=road.data.pit.side;
+    if(side*c.lane>0&&w.cars.some(b=>b!==c&&(b.pit==='in'||b.plan>=0&&!b.pit)&&abs(road.phase(b.s-c.s))<48))
+      c.lane-=side*min(.046,abs(c.lane));
+  }
   const controls=input?human(c,road,input):ai(w,road,c);
   if(w.crew && abs(road.phase(w.crew.s-c.s))<105 && c.speed>24){
     controls.gas=0;controls.brake=max(controls.brake,.52);
@@ -270,7 +302,7 @@ function drive(w,road,c,input){
   c.temp+=(76+c.gas*15+c.damage.radiator*85-c.temp)*DT*.103;
   if(!input){
     c.stuck=c.forward<1.5 && w.time>2?c.stuck+DT:0;
-    if(c.stuck>3||c.missing!==null&&(!canStop||u>0))order(w,road,c.i,'reset');
+    if(c.stuck>3||c.missing!==null&&(!canStop||u>0)||c.temp>125&&c.speed<5)order(w,road,c.i,'reset');
   }
 }
 export function tick(w,road,inputs={}){
@@ -281,12 +313,16 @@ export function tick(w,road,inputs={}){
     if(!w.finish[c.i])drive(w,road,c,inputs[c.i]);
   }
   for(const a of w.cars){
-    if(a.pit||a.tow||w.finish[a.i])continue;
+    if(a.tow||w.finish[a.i])continue;
     for(let j=a.i+1;j<w.cars.length;j++){
       const b=w.cars[j];
-      if(!b.pit&&!b.tow&&!w.finish[j])collide(a,b,road);
+      if(!a.pit&&!b.pit&&!b.tow&&!w.finish[j])collide(a,b,road);
     }
   }
+  // Resolve shared approaches last so a pack cannot push a racing
+  // car straight through a car peeling off into the pit lane.
+  for(const a of w.cars)if(a.pit)for(const b of w.cars)
+    if(!b.pit&&!b.tow&&!w.finish[b.i])collide(a,b,road);
   sweep(w,road);
   for(const c of w.cars){
     const old=previous[c.i],goal=w.laps*road.length;

@@ -1,14 +1,8 @@
+import {save,scope} from './storage.mjs';
 import {round} from './season.mjs';
 import {circuit} from './events.mjs';
 
 const $=id=>document.getElementById(id);
-export function saved(key,otherwise=null){
-  try{return localStorage.getItem('llc-'+key)??otherwise}catch{return otherwise}
-}
-export function save(key,value){
-  try{localStorage.setItem('llc-'+key,value);return true}catch{return false}
-}
-
 // Reuse each course's centerline. A route preview never loads a second world.
 function trace(svg,points){
   const x=points.map(p=>p[0]),y=points.map(p=>p[2]);
@@ -42,11 +36,12 @@ export function bindSetup(road,options){
       $('roundTitle').textContent='Season '+r.season+'   /   Round '+r.number+' of 6';
       $('roundName').textContent=r.title+' · '+circuit(r.id).name;
       $('seasonProgress').textContent=s.points+' pts   ·   '+s.credits+' CR   ·   '+(100-s.wear)+'% condition';
-      $('seasonGoal').textContent='Bronze 45   /   Silver 75   /   Gold 105'+(s.best?'   ·   Best '+s.best:'');
+      $('seasonGoal').textContent=scope('season')==='page'?'Enable browser storage to carry progress between tracks.':scope('season')==='tab'?'Temporary season · Keep this tab open.':'Bronze 45   /   Silver 75   /   Gold 105'+(s.best?'   ·   Best '+s.best:'');
     }
     for(const b of tracks)b.setAttribute('aria-pressed',String(b.dataset.track===selected));
     for(const b of formats)b.setAttribute('aria-pressed',String(b.dataset.format===mode));
-    $('go').textContent=career?'Start round '+round(s).number:mode==='solo'?'Start solo lap':mode==='online'?'Join live race':'Race '+circuit(selected).laps+' laps';
+    $('go').disabled=career&&scope('season')==='page'&&round(s).id!==road.data.id;
+    $('go').textContent=$('go').disabled?'Storage required':career?'Start round '+round(s).number:mode==='solo'?'Start solo lap':mode==='online'?'Join live race':'Race '+circuit(selected).laps+' laps';
   }
   for(const b of tracks)b.onclick=()=>{selected=b.dataset.track;reflect()};
   for(const b of formats)b.onclick=()=>{mode=b.dataset.format;reflect()};
@@ -70,6 +65,9 @@ export function bindSetup(road,options){
   $('instructions').onclick=()=>guide.showModal();
   $('guideBack').onclick=()=>guide.close();
   function start(){
+    if(mode==='season'&&scope('season')==='page'&&round(options.season).id!==road.data.id){
+      open();mode='season';reflect();return;
+    }
     if(mode==='season')selected=round(options.season).id;
     const url=new URL(location.href);
     for(const id of ['duel','solo','online','season','profile','weather'])url.searchParams.delete(id);
@@ -82,5 +80,7 @@ export function bindSetup(road,options){
     }else location.assign(url);
   }
   $('go').onclick=start;
-  return {next:()=>{mode='season';start()}};
+  return {next:()=>{mode='season';start()},switchMode:format=>{
+    selected=road.data.id;mode=format;start();
+  }};
 }

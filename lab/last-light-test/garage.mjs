@@ -1,5 +1,5 @@
 import {mods,price,purchase,tune} from './season.mjs';
-import {saved,save} from './setup.mjs';
+import {saved,save,saveNotice} from './storage.mjs';
 const $=id=>document.getElementById(id);
 const paints=[
   ['Coast',0x186396],['Ember',0x9f1818],['Pearl',0xe5e6e2],['Pine',0x116344],
@@ -58,7 +58,7 @@ export function showroom(look,views,field,model,season,commit,returnToSetup){
       $('garageNote').textContent=(key?key[2]+' · ':'')+'Earn '+(price(season,id)-season.credits)+' more CR in Season.';
       return;
     }
-    $('garageNote').textContent=commit()?(key?key[1]+' fitted · '+key[2]:'Repairs complete'):'Storage unavailable. Changes last this session.';
+    $('garageNote').textContent=commit()||(key?key[1]+' fitted · '+key[2]:'Repairs complete');
     refresh();
   }
   paints.forEach(([name,color,unlock],i)=>{
@@ -66,7 +66,7 @@ export function showroom(look,views,field,model,season,commit,returnToSetup){
     b.setAttribute('aria-label',name);b.style.backgroundColor='#'+color.toString(16).padStart(6,'0');
     b.onclick=()=>{
       if(!available(i,season)){$('garageNote').textContent=unlock+' unlocks '+name+'.';return}
-      $('garageNote').textContent=save('paint',i)?name+' · Paint saved':'Paint needs browser storage.';
+      $('garageNote').textContent=save('paint',i)?name+' · Paint saved':saveNotice('paint');
       refresh();
     };
     $('swatches').appendChild(b);

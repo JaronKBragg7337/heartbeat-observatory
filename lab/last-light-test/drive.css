@@ -25,7 +25,8 @@ i{display:block;height:100%;background:var(--gold);transform-origin:left;transfo
 nav{gap:8px}
 nav button{width:42px;height:42px;border-radius:50%;background:#0b1521bb;border:1px solid #ffffff4d}
 .steering,.pedals,.dash{position:absolute;bottom:var(--foot)}
-.steering{left:var(--pad);gap:10px}
+/* Leave the host’s bottom-left 76px clear of driving controls. */
+.steering{left:max(80px,var(--pad));gap:10px}
 .steering button,.pedals button{width:var(--unit);height:var(--unit);background:linear-gradient(#18212bb0,#10161bcc);border:1.5px solid #ffffff82;box-shadow:inset 0 0 0 3px #ffffff0c,0 4px 8px #0002;border-radius:18px}
 .steering svg{width:53%;height:53%;stroke-width:4}
 .steering .down{color:var(--gold);background:#0a1521ee;border-color:var(--gold)}
@@ -80,18 +81,16 @@ body:has(#overlay:not([hidden])) #cockpit{visibility:hidden}
 #strategy button{height:42px;padding:0 10px;font-size:13px}
 #strategy button:last-child{grid-column:1/-1;color:var(--gold)}
 #alerts.yellow{background:var(--gold);color:#12181e;text-shadow:none}
-#cockpit.field #prompt{top:16%}
+#cockpit.field #prompt{top:max(54px,16%)}
 .field #prompt b{font-size:clamp(18px,3.3vw,36px)}
 .field #hint{margin-top:4px;font-size:11px}
-.field #alerts{top:17%}
+.field #alerts{top:max(55px,17%)}
 @media(max-width:740px){.field .event{display:none}.field nav{gap:4px}.field nav button{width:38px;height:38px}.field .clock{left:45%;font-size:17px;width:98px}.field #prompt{top:30%}.field #telemetry{gap:7px}.field #alerts{top:31%}}
 @media(max-height:340px){#strategy,#online,#radio,#telemetry{top:48px}.field #prompt{top:31%}}
 /* Event choices share the dashboard's lettering and colors. */
-#setup,#learn{position:absolute;top:107px}
+#setup{position:absolute;top:107px}
 #setup{right:var(--pad);background:#ffd441;color:var(--ink);height:40px;padding:0 15px;font:900 12px Arial,sans-serif;text-transform:uppercase}
-#learn{left:var(--pad);width:158px;background:#081724db;color:#fff;padding:8px 10px;border-left:3px solid var(--gold);font:700 12px/1.42 Arial,sans-serif;text-align:left}
-#learn b{color:var(--gold);display:block;font-size:10px;letter-spacing:1px;margin-bottom:3px}
-#cockpit:has(#strategy:not([hidden])) :is(#online,#setup,#learn){display:none}
+#cockpit:has(#strategy:not([hidden])) :is(#online,#setup,#prompt,#alerts){display:none}
 dialog{border:none;border-radius:14px;background:#101a24;color:white;padding:18px 22px;box-shadow:0 12px 46px #0008;width:min(540px,88vw);max-height:94dvh;overflow:auto;touch-action:pan-y}
 dialog::backdrop{background:#020912ae}
 dialog button{background:#1b2b39;min-height:42px;font:800 14px Arial,sans-serif}
@@ -107,19 +106,18 @@ dialog h2{font:italic 1000 27px/1 Arial,sans-serif;margin:0;text-transform:upper
 dialog [aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#2b3337;box-shadow:inset 0 0 0 1px var(--gold)}
 #instructions{border:none;background:none;color:#dbe6f0;padding:0 8px}
 #go,#guideBack{background:var(--gold);color:#0a1620;min-width:48%;font-weight:900}
+#go:disabled{background:#304352;color:#ccd9e5;cursor:default}
 #guide p{font-size:14px}
 @media(max-height:360px){
   dialog{padding:9px 17px}
   #courses,#formats{margin:7px auto}
   #courses svg{height:43px}
-  #setup,#learn{top:91px}
-  #learn{font-size:11px;width:139px}
+  #setup{top:105px}
   #guide p{font-size:13px}
 }
 @media(max-width:740px){
-  #cockpit.field #prompt{top:17%}
+  #cockpit.field #prompt{top:max(51px,17%)}
   #cockpit.field #hint{font-size:10px;padding:4px}
-  #learn{width:139px}
   #setup,#online{font-size:10px;padding:0 10px}
 }
 /* Garage inspection uses the existing camera and the same dashboard type. */
@@ -167,4 +165,21 @@ body:has(#garage:not([hidden])) :is(#cockpit,#overlay){visibility:hidden}
  #go{min-width:37%}
  #orbitTools{gap:4px}
  #orbitTools button{min-width:36px;padding:0 6px}
+}
+
+/* Landscape with the browser's address and tab rows expanded. */
+@media(max-height:340px){
+  #setup{top:91px}
+  #strategy{grid-template-columns:repeat(3,1fr);top:51px;padding:5px}
+  #strategy button:last-child{grid-column:span 2}
+  #strategy button{padding:0 7px}
+  #overlay{overflow:auto;place-content:safe center;touch-action:pan-y}
+  section{padding:4px}
+  h1{margin:3px auto}
+  .actions{gap:4px}
+}
+@media(max-width:610px){
+  .steering{gap:4px}
+  .dash{left:54%}
+  #cockpit.field #hint{font-size:9px}
 }
