@@ -9,7 +9,10 @@ const TYPES_BY_ROLE = {
 };
 const ANYONE = ['extinguish', 'serve', 'handout', 'throw', 'discard'];
 const KIND_LABEL = { fryer: 'Change oil', grill: 'Scrape grill', stove: 'Clean burners', oven: 'Clean oven', coffee: 'Descale machine', blender: 'Rinse blender' };
-const IDLE = { cashier: [LAYOUT.regX, -3.0], cook: [-2.4, -3.4], barista: [2.4, -3.4], server: [0.35, -1.2], busser: [3.2, 1.5], dish: [4.0, -3.3], stocker: [-4.3, -3.4], host: LAYOUT.hostStand, manager: [0.8, -3.2], window: [0, 0] };
+// 12/13 fix pass 2: idle homes are lists (each person takes the first one nobody is on) and sit OUT of the walkways (the counter gap lane x -1.0..1.8, and the middle of the kitchen aisle:
+// kitchen idlers stand mid-aisle at z -3.0 (hugging the appliances at -3.55 made cooks block each other's work spots and food burnt more)). Before, two cooks/servers shared one exact spot and shoved each other forever, right in the lane.
+const R = LAYOUT.regX, CZ = LAYOUT.counterZ, SX = 1.15;
+const IDLE = { cashier: [[R, CZ - 0.85], [R + 1.0, -3.0], [R + 1.9, -3.0]], cook: [[-3.0, -3.0], [-4.2, -3.0], [-1.8, -3.0], [-5.0, -3.0]], barista: [[3.2, -3.0], [4.2, -3.0], [R + 1.2, -2.7]], server: [[-1.2, CZ + 1.0], [-1.9, CZ + 1.5], [-0.9, CZ + 1.9]], busser: [[-1.2, 0.9], [-1.2, 1.7], [-1.2, 2.5]], dish: [[LAYOUT.sinkX + 0.1, -3.0], [LAYOUT.sinkX - 0.9, -3.0], [LAYOUT.sinkX - 1.8, -3.0]], stocker: [[-5.0, -3.0], [-5.8, -3.1], [-4.1, -3.0]], host: [LAYOUT.hostStand, [LAYOUT.hostStand[0] - 0.9, LAYOUT.hostStand[1]]], manager: [[-1.7, -3.0], [3.9, -3.0], [2.0, -2.7]], window: [[0, 0]] };
 
 export function installActions(Sim) {
   const P = Sim.prototype;
@@ -28,10 +31,14 @@ export function installActions(Sim) {
     let best = cands[0], bd = 1e9; for (const c of cands) { if (this.nav.isBlocked(c[0], c[1])) continue; const d = Math.hypot(a.x - c[0], a.z - c[1]); if (d < bd) { bd = d; best = c; } } return { x: best[0], z: best[1] };
   };
   P.tableStand = function (a, t) { return this.standNear(a, [[t.x + 0.95, t.z], [t.x - 0.95, t.z], [t.x, t.z + 1.0], [t.x, t.z - 1.0], [t.x + 0.95, t.z + 0.8], [t.x - 0.95, t.z + 0.8]]); };
+  // 12/13 fix pass 2: shared work spots offer a few places to stand, so two people don't need the exact same square metre.
+  P.pickFree = function (a, cands) { let best = null, bd = 1e9; for (const c of cands) { if (this.nav.isBlocked(c[0], c[1]) || this.spotTaken(c[0], c[1], a, 0.5)) continue; const d = Math.hypot(a.x - c[0], a.z - c[1]); if (d < bd) { bd = d; best = c; } } best = best || cands[0]; return { x: best[0], z: best[1] }; };
+  P.sinkStand = function (a) { const x = LAYOUT.sinkX; return this.pickFree(a, [[x, -3.5], [x - 0.6, -3.5], [x + 0.55, -3.5]]); };
+  P.counterStand = function (a) { const z = LAYOUT.counterZ - 0.85, x = -2.2 * SX; return this.pickFree(a, [[x, z], [x + 1.1, z], [x - 1.1, z]]); };
   P.claimed = function (key, a) { const c = this.claims[key]; return c && c.by !== a.id && c.t > this.timeNow() - 25; };
   P.claim = function (key, a) { this.claims[key] = { by: a.id, t: this.timeNow() }; };
   P.releaseClaims = function (a) { for (const k in this.claims) if (this.claims[k].by === a.id) delete this.claims[k]; };
-  P.dropCarry = function (a) { if (a.carry && a.carry.t === 'food') for (const i of a.carry.items) if (i.o && !i.o.void) { i.i.st = 'queued'; i.i.q = 'good'; } a.carry = null; };
+  P.dropCarry = function (a) { if (a.carry && a.carry.t === 'bus') this.sink.dirty += a.carry.dishes; /* plates conserved */ if (a.carry && a.carry.t === 'food') for (const i of a.carry.items) if (i.o && !i.o.void) { i.i.st = 'queued'; i.i.q = 'good'; } a.carry = null; };
   P.bestCan = function (a, needSpace) { let best = null, bd = 1e9; for (const k of this.activeCans()) { if (needSpace && k.fill >= EQUIP[k.type].cap) continue; const d = Math.hypot(a.x - k.x, a.z - k.z); if (d < bd) { bd = d; best = k; } } return best; };
   P.workerSkill = function (a) { return a.kind === 'player' ? 3 : a.lvl; };
 
@@ -54,7 +61,7 @@ export function installActions(Sim) {
         continue;
       }
       if (!e.cap) continue; if (onFire) continue;
-      if (ap.broken) { const cost = 20 + Math.round(e.price * 0.06); add({ type: 'repair', kind: e.kind, label: `Repair ($${cost})`, stand, face, r: 1.7, dur: 5, prio: 55, claim: 'rep' + ap.id, ok: () => ap.broken && this.moneyV >= cost, blocked: this.moneyV < cost ? 'Need $' + cost : null, run: () => { this.spend(cost); ap.broken = false; ap.wear = 0.3; this.sfx('fix'); } }); continue; }
+      if (ap.broken) { const cost = 20 + Math.round(e.price * 0.06); add({ type: 'repair', kind: e.kind, label: `Repair ($${cost})`, stand, face, r: 1.7, dur: 5, prio: 55, claim: 'rep' + ap.id, ok: () => ap.broken && this.moneyV >= cost, blocked: this.moneyV < cost ? 'Need $' + cost : null, run: () => { this.spend(cost, 'repairs'); ap.broken = false; ap.wear = 0.3; this.sfx('fix'); } }); continue; }
       // load
       if (ap.cook.length < e.cap && (!carry || carry.t === 'food')) {
         for (const p of pend) { const d = RECIPES[p.it.r]; if (d.kind !== e.kind) continue; if (d.need === 'espresso' && !e.espresso) continue; if (!this.stockOK(p.it.r)) continue; if (this.claimed('item' + p.o.id + p.i, a)) continue;
@@ -79,7 +86,7 @@ export function installActions(Sim) {
       if (good.length) {
         const trays = this.orders.filter(o => !o.void && o.items.some(i => i.st === 'placed')).length; const cap = EQUIP[this.counterType].trays;
         const hasTray = good.some(i => i.o.items.some(x => x.st === 'placed')); const full = trays >= cap && !hasTray;
-        if (!good.every(i => i.o.drive && false)) add({ type: 'place', label: full ? 'Counter is full' : 'Put on pickup counter', stand: { x: -2.2, z: -3.0 }, face: { x: -2.2, z: -2.2 }, r: 3.1, dur: 0.5, prio: 70, blocked: full ? 'Serve or collect orders to free space' : null, ok: () => a.carry && a.carry.t === 'food', run: () => this.doPlace(a) });
+        if (!good.every(i => i.o.drive && false)) add({ type: 'place', label: full ? 'Counter is full' : 'Put on pickup counter', stand: this.counterStand(a), face: { x: -2.2 * SX, z: CZ }, r: 3.1, dur: 0.5, prio: 70, blocked: full ? 'Serve or collect orders to free space' : null, ok: () => a.carry && a.carry.t === 'food', run: () => this.doPlace(a) });
         // serve at tables
         const byOrder = new Map(); for (const g of good) { if (!byOrder.has(g.o)) byOrder.set(g.o, []); byOrder.get(g.o).push(g); }
         for (const [o, arr] of byOrder) {
@@ -91,7 +98,7 @@ export function installActions(Sim) {
     }
     // register / vip tables / greet
     const c0 = this.queue[0]; const E = this.regDef();
-    if (c0 && c0.atreg && !c0.order && !carry) add({ type: 'order', label: `Take order`, stand: { x: LAYOUT.regX, z: -3.0 }, face: { x: LAYOUT.regX, z: -2.1 }, r: 2.0, dur: 1.6 * E.speed, prio: 90, claim: 'reg', ok: () => c0.atreg && !c0.order && this.customers.includes(c0), run: () => this.takeOrder(c0) });
+    if (c0 && c0.atreg && !c0.order && !carry) add({ type: 'order', label: `Take order`, stand: { x: LAYOUT.regX, z: CZ - 0.85 }, face: { x: LAYOUT.regX, z: CZ + 0.1 }, r: 2.0, dur: 1.6 * E.speed, prio: 90, claim: 'reg', ok: () => c0.atreg && !c0.order && this.customers.includes(c0), run: () => this.takeOrder(c0) });
     for (const c of this.customers) {
       if (c.state === 'greet' && !c.greeted && c.kind !== 'vip' && !carry) add({ type: 'greet', label: 'Greet guest', stand: { x: LAYOUT.doorX - 0.9, z: 2.5 }, face: c, r: 2.3, dur: 0.6, prio: 40, claim: 'greet' + c.id, ok: () => c.state === 'greet', run: () => { c.greeted = true; c.happy += 0.05; this.sfx('hello', c.x, c.z); } });
       if (c.state === 'greet' && c.kind === 'vip' && !carry) { const fs = this.freeSeat(true); add({ type: 'seat', label: fs ? 'Seat VIP guest' : 'No clean VIP table', stand: { x: LAYOUT.doorX - 0.9, z: 2.5 }, face: c, r: 2.3, dur: 1.0, prio: 92, blocked: fs ? null : 'Clean a VIP table', claim: 'seat' + c.id, ok: () => c.state === 'greet' && !!this.freeSeat(true), run: () => { const f = this.freeSeat(true); if (f) { c.greeted = true; this.assignSeat(c, f[0], f[1]); } } }); }
@@ -101,7 +108,7 @@ export function installActions(Sim) {
     for (const car of this.cars) if (car.spot === 0 && !car.moving && !car.order && !carry && this.lot >= 3) add({ type: 'driveorder', label: 'Take drive-thru order', stand: { x: hw - 0.9, z: LAYOUT.windowZ }, face: { x: hw, z: LAYOUT.windowZ }, r: 1.7, dur: 2.0, prio: 88, claim: 'car' + car.id, ok: () => !car.order && this.cars.includes(car), run: () => this.carOrder(car) });
     // trays (pick up ready orders)
     if (!carry) for (const o of this.orders) { if (o.void || !o.ready || o.done) continue; if (!(o.table || o.drive)) continue; if (o.drive && !(o.car && o.car.spot === 0) && !(a.role === 'server' || a.kind === 'player' || a.role === 'manager')) { }
-      add({ type: 'pickup', label: o.drive ? 'Pick up drive-thru order' : `Pick up tray (${o.table ? 'table' : ''})`.replace(' ()', ''), stand: { x: -2.2, z: -3.0 }, face: { x: -2.2, z: -2.2 }, r: 3.1, dur: 0.5, prio: 74 + (this.timeNow() - (o.readyAt || 0)) * 0.0, claim: 'pick' + o.id, ok: () => o.ready && !o.void && !a.carry, run: () => this.doPickup(a, o) }); }
+      add({ type: 'pickup', label: o.drive ? 'Pick up drive-thru order' : `Pick up tray (${o.table ? 'table' : ''})`.replace(' ()', ''), stand: this.counterStand(a), face: { x: -2.2 * SX, z: CZ }, r: 3.1, dur: 0.5, prio: 74 + (this.timeNow() - (o.readyAt || 0)) * 0.0, claim: 'pick' + o.id, ok: () => o.ready && !o.void && !a.carry, run: () => this.doPickup(a, o) }); }
     // table mess
     const bus = carry && carry.t === 'bus' ? carry : null;
     for (const t of this.activeTables()) {
@@ -110,13 +117,13 @@ export function installActions(Sim) {
     }
     if (bus) {
       if (bus.trash > 0) { const k = this.bestCan(a, true); if (k) add({ type: 'dump', label: 'Put trash in bin', stand: { x: k.x + (k.x > 0 ? -0.7 : 0.7), z: k.z + (k.z > 0 ? -0.6 : 0.5) }, face: k, r: 1.6, dur: 0.7, prio: 76, claim: null, ok: () => a.carry && a.carry.t === 'bus' && a.carry.trash > 0 && k.fill < EQUIP[k.type].cap, run: () => { const n = a.carry.trash; k.fill = Math.min(EQUIP[k.type].cap, k.fill + n); a.carry.trash = 0; if (!a.carry.dishes) a.carry = null; this.sfx('trash', k.x, k.z); } }); else add({ type: 'dump', label: 'All bins are full!', blocked: 'Empty a bin', stand: { x: a.x, z: a.z }, face: { x: a.x, z: a.z }, r: 99, dur: 1, prio: 1, ok: () => false, run: () => { } }); }
-      if (bus.dishes > 0) add({ type: 'drop', label: 'Drop dishes at sink', stand: { x: LAYOUT.sinkX, z: -3.5 }, face: { x: LAYOUT.sinkX, z: -4.4 }, r: 1.8, dur: 0.7, prio: 76, ok: () => a.carry && a.carry.t === 'bus' && a.carry.dishes > 0, run: () => { this.sink.dirty += a.carry.dishes; a.carry.dishes = 0; if (!a.carry.trash) a.carry = null; this.sfx('dishes', LAYOUT.sinkX, -4.4); } });
+      if (bus.dishes > 0) add({ type: 'drop', label: 'Drop dishes at sink', stand: this.sinkStand(a), face: { x: LAYOUT.sinkX, z: -4.4 }, r: 1.8, dur: 0.7, prio: 76, ok: () => a.carry && a.carry.t === 'bus' && a.carry.dishes > 0, run: () => { this.sink.dirty += a.carry.dishes; a.carry.dishes = 0; if (!a.carry.trash) a.carry = null; this.sfx('dishes', LAYOUT.sinkX, -4.4); } });
     }
     if (carry && carry.t === 'bag') add({ type: 'throw', label: 'Throw bag in dumpster', stand: { x: -hw - 0.7, z: -3.3 }, face: { x: -hw - 1.8, z: -3.3 }, r: 2.4, dur: 0.8, prio: 92, ok: () => a.carry && a.carry.t === 'bag', run: () => { a.carry = null; this.sfx('dumpster'); } });
     if (!carry) for (const k of this.activeCans()) { const cap = EQUIP[k.type].cap; if (k.fill >= cap * 0.6) add({ type: 'emptycan', label: 'Empty bin', stand: { x: k.x + (k.x > 0 ? -0.7 : 0.7), z: k.z + (k.z > 0 ? -0.6 : 0.5) }, face: k, r: 1.6, dur: 2.0, prio: 35 + (k.fill / cap) * 50, claim: 'ec' + k.id, ok: () => k.fill > 0, run: () => { k.fill = 0; a.carry = { t: 'bag' }; this.sfx('bag', k.x, k.z); } }); }
     if (!carry) for (const s of this.spills) add({ type: 'mop', label: s.kind === 'mud' ? 'Mop up mud' : 'Mop spill', stand: { x: s.x, z: s.z + 0.5 }, face: s, r: 1.5, dur: 1.5, prio: 44 + Math.min(10, s.age * 0.1), claim: 'mop' + s.id, ok: () => this.spills.includes(s), run: () => { this.spills = this.spills.filter(x => x !== s); this.sfx('wipe', s.x, s.z); } });
     // dishes
-    if (this.sink.dirty > 0 && this.sink.clean < 26 && !carry) { const sk = EQUIP[this.sinkType]; const n = Math.min(4, this.sink.dirty); add({ type: 'wash', label: 'Wash dishes', stand: { x: LAYOUT.sinkX, z: -3.5 }, face: { x: LAYOUT.sinkX, z: -4.4 }, r: 1.8, dur: 1.3 * n * sk.speed, prio: 48 + this.sink.dirty * 2 + (this.sink.clean < 4 ? 25 : 0), claim: 'wash', ok: () => this.sink.dirty > 0, run: () => { const m = Math.min(n, this.sink.dirty); this.sink.dirty -= m; this.sink.clean += m; this.sfx('wash', LAYOUT.sinkX, -4.4); } }); }
+    if (this.sink.dirty > 0 && this.sink.clean < 26 && !carry) { const sk = EQUIP[this.sinkType]; const n = Math.min(4, this.sink.dirty); add({ type: 'wash', label: 'Wash dishes', stand: this.sinkStand(a), face: { x: LAYOUT.sinkX, z: -4.4 }, r: 1.8, dur: 1.3 * n * sk.speed, prio: 48 + this.sink.dirty * 2 + (this.sink.clean < 4 ? 25 : 0), claim: 'wash', ok: () => this.sink.dirty > 0, run: () => { const m = Math.min(n, this.sink.dirty); this.sink.dirty -= m; this.sink.clean += m; this.sfx('wash', LAYOUT.sinkX, -4.4); } }); }
     // stock
     if (!carry && this.boxes.length) { const b = this.boxes[0]; add({ type: 'fetchbox', label: `Pick up ${SUPPLIES[b.cat].name} crate`, stand: { x: -hw + 1.0, z: -3.3 }, face: { x: -hw + 0.7, z: -3.5 }, r: 1.8, dur: 0.8, prio: 64, claim: 'box' + b.id, ok: () => this.boxes.includes(b) && !a.carry, run: () => { this.boxes = this.boxes.filter(x => x !== b); a.carry = { t: 'box', cat: b.cat, units: b.units }; this.sfx('box'); } }); }
     if (carry && carry.t === 'box') add({ type: 'shelve', label: 'Shelve crate in pantry', stand: { x: LAYOUT.pantryX + 0.2, z: -3.5 }, face: { x: LAYOUT.pantryX, z: -4.4 }, r: 1.8, dur: 0.8, prio: 93, ok: () => a.carry && a.carry.t === 'box', run: () => { this.stock[a.carry.cat] += a.carry.units; a.carry = null; this.sfx('shelf'); this.toast('Pantry restocked.'); } });
@@ -161,7 +168,7 @@ export function installActions(Sim) {
   // keep walking people from standing inside each other (soft push, never into solids)
   P.separate = function (dt) {
     const list = [this.player, ...this.workers, ...this.customers.filter(c => c.state !== 'inspector')]; const mov = a => a.speed > 0.1 || (a.path && a.path.length);
-    for (let i = 0; i < list.length; i++) { const a = list[i]; if (a.sat || a.state === 'eating' || a.state === 'seated' || a.state === 'vipseated') continue; for (let j = i + 1; j < list.length; j++) { const b = list[j]; if (b.sat) continue; const dx = b.x - a.x, dz = b.z - a.z; const d2 = dx * dx + dz * dz; if (d2 > 0.2 || d2 < 1e-6) continue; const d = Math.sqrt(d2); const push = (0.45 - d) * Math.min(1, dt * 6); const ux = dx / d, uz = dz / d; const ma = mov(a), mb = mov(b); const wa = ma && !mb ? 1 : ma === mb ? 0.5 : 0, wb = 1 - wa;
+    for (let i = 0; i < list.length; i++) { const a = list[i]; if (a.sat || a.ghost > 0 || a.state === 'eating' || a.state === 'seated' || a.state === 'vipseated') continue; for (let j = i + 1; j < list.length; j++) { const b = list[j]; if (b.sat || b.ghost > 0) continue; const dx = b.x - a.x, dz = b.z - a.z; const d2 = dx * dx + dz * dz; if (d2 > 0.2 || d2 < 1e-6) continue; const d = Math.sqrt(d2); const push = (0.45 - d) * Math.min(1, dt * 6); const ux = dx / d, uz = dz / d; const ma = mov(a), mb = mov(b); const wa = ma && !mb ? 1 : ma === mb ? 0.5 : 0, wb = 1 - wa;
         const mv = (o, sx, sz) => { if (o === this.player && o.busy) return; const nx = o.x + sx, nz = o.z + sz; if (!this.nav.collides(nx, nz, 0.2)) { o.x = nx; o.z = nz; } };
         if (a !== this.player) mv(a, -ux * push * wa * 1.0, -uz * push * wa * 1.0); if (b !== this.player) mv(b, ux * push * wb * 1.0, uz * push * wb * 1.0); } }
   };
@@ -185,10 +192,12 @@ export function installActions(Sim) {
   };
   P.tickWorker = function (w, dt) {
     if (this.phase === 'summary') return; w.lastDt = dt;
-    if (w.onBreak > 0) { w.onBreak -= dt; this.moveAlong(w, dt, 1.6); if (w.onBreak <= 0) { w.breakAt = this.clock + 180 + this.r() * 200; w.path = []; } return; }
-    if (this.phase === 'open' && this.clock >= w.breakAt && !w.busy && !w.carry) { w.onBreak = 9 + this.r() * 6 * (w.trait === 'lazy' ? 1.6 : 1); w.target = null; this.releaseClaims(w); this.goTo(w, -4.6, -3.0, null); this.emit('break', { id: w.id }); return; }
+    if (w.onBreak > 0) { w.onBreak -= dt; this.moveAlong(w, dt, 1.6); if (w.onBreak <= 0) { w.onBreak = 0; /* 12/13 fix pass 2: was left slightly negative = 'still on break' forever for roleCovered and auto-ordering */ w.breakAt = this.clock + 180 + this.r() * 200; w.path = []; } return; }
+    if (this.phase === 'open' && this.clock >= w.breakAt && !w.busy && !w.carry) { w.onBreak = 9 + this.r() * 6 * (w.trait === 'lazy' ? 1.6 : 1); w.target = null; this.releaseClaims(w); this.goTo(w, -5.3, -3.2, null); this.emit('break', { id: w.id }); return; }
     if (w.busy) { w.busy.t += dt; w.speed = 0; if (w.busy.t >= w.busy.dur) { const b = w.busy; w.busy = null; this.finishAction(w, b.act); } return; }
-    if (w.path.length || w.cb) { this.moveAlong(w, dt, 2.15 * Math.min(1.25, this.speedMul(w))); w.recheck = (w.recheck || 0) - dt; if (w.recheck < 0) { w.recheck = 0.5; if (w.target && !w.target.ok()) { w.path = []; w.cb = null; w.target = null; this.releaseClaims(w); } } return; }
+    if (w.path.length || w.cb) { this.moveAlong(w, dt, 2.15 * Math.min(1.25, this.speedMul(w))); w.recheck = (w.recheck || 0) - dt; if (w.recheck < 0) { w.recheck = 0.5; if (w.target && !w.target.ok()) { w.path = []; w.cb = null; w.target = null; this.releaseClaims(w); } }
+      // 12/13 fix pass 2: someone walking to an idle spot (no job) keeps looking for work every ~0.4 s instead of finishing the stroll first (was one reason food sat and burnt)
+      if (!w.target && !w.cb) { w.think -= dt; if (w.think <= 0) { w.think = 0.3 + this.r() * 0.25; this.chooseAction(w); } } return; }
     w.speed = 0;
     if (w.target) { const t = w.target; if (Math.hypot(w.x - t.stand.x, w.z - t.stand.z) < 0.35 || this.reachOK(w, t)) { w.target = null; if (t.ok()) { w.busy = { t: 0, dur: Math.max(0.2, t.dur / this.speedMul(w)), act: t }; w.faceTo = t.face; } else this.releaseClaims(w); return; } w.target = null; }
     w.think -= dt; if (w.think > 0) { this.faceIdle(w, dt); return; } w.think = 0.3 + this.r() * 0.25;
@@ -202,8 +211,9 @@ export function installActions(Sim) {
     for (const x of list) { let s = x.prio - Math.hypot(w.x - x.stand.x, w.z - x.stand.z) * 1.4; if ((x.type === 'serve' || x.type === 'handout') && !['server', 'manager', 'window'].includes(w.role) && (this.roleCovered('server') || this.roleCovered('manager')) && list.some(y => y.type === 'place' && !y.blocked)) s -= 60; if (mgr) { const owner = Object.keys(TYPES_BY_ROLE).find(r => r !== 'manager' && TYPES_BY_ROLE[r] && TYPES_BY_ROLE[r].includes(x.type) && (!x.kind || (r === 'cook' ? COOK_KINDS.includes(x.kind) : r === 'barista' ? BAR_KINDS.includes(x.kind) : true))); if (owner && this.roleCovered(owner)) s -= 40; } if (s > bs) { bs = s; best = x; } }
     if (best && bs > -30) { if (best.claim) this.claim(best.claim, w); w.target = best; w.lastAct = best.type; this.goTo(w, best.stand.x, best.stand.z, null); w.path.length || (w.cb = null); return; }
     // idle: go to home spot
-    const h = IDLE[w.role] || IDLE.manager; const home = w.role === 'window' ? { x: this.halfW - 0.9, z: -3.3 } : { x: h[0], z: h[1] };
-    if (Math.hypot(w.x - home.x, w.z - home.z) > 0.8) this.goTo(w, home.x, home.z, null);
+    const hl = IDLE[w.role] || IDLE.manager; const cl = w.role === 'window' ? [[this.halfW - 0.9, -3.3]] : hl;
+    const mine = cl.find(c => Math.hypot(w.x - c[0], w.z - c[1]) < 0.5); const hp = mine && !this.spotTaken(mine[0], mine[1], w, 0.4, false) ? mine : cl.find(c => !this.nav.isBlocked(c[0], c[1]) && !this.spotTaken(c[0], c[1], w, 0.55)) || cl[0]; const home = { x: hp[0], z: hp[1] };
+    if (Math.hypot(w.x - home.x, w.z - home.z) > 0.5 && !(w.path.length && w.dest && Math.hypot(w.dest.x - home.x, w.dest.z - home.z) < 0.3)) this.goTo(w, home.x, home.z, null);
     w.faceTo = w.role === 'host' ? { x: LAYOUT.doorX, z: 5 } : w.role === 'cashier' ? { x: LAYOUT.regX, z: 0 } : { x: w.x, z: -9 };
   };
   P.finishAction = function (a, act) {
@@ -237,7 +247,7 @@ export function installActions(Sim) {
   };
   // ---------- save / load ----------
   P.serialize = function () {
-    return { v: VERSION, day: this.day, lot: this.lot, money: Math.round(this.moneyV * 100) / 100, stars: this.stars, grade: this.grade, stock: this.stock, prepped: this.prepped, chair: this.chair, counter: this.counterType, reg: this.regType, sink: this.sinkType, sinkClean: this.sink.clean, autoOrder: this.autoOrder, totals: this.totals,
+    return { v: VERSION, day: this.day, lot: this.lot, money: Math.round(this.moneyV * 100) / 100, stars: this.stars, grade: this.grade, stock: this.stock, prepped: this.prepped, chair: this.chair, counter: this.counterType, reg: this.regType, sink: this.sinkType, sinkClean: this.sink.clean, sinkDirty: this.sink.dirty + this.tables.reduce((n, t) => n + t.mess.dishes, 0) + [this.player, ...this.workers].reduce((n, a) => n + (a.carry && a.carry.t === 'bus' ? a.carry.dishes : 0), 0) + this.customers.reduce((n, c) => n + (c.order && !c.order.done && !c.order.platesBack && c.table ? c.order.items.filter(i => i.st === 'served').length : 0), 0), autoOrder: this.autoOrder, totals: this.totals,
       apps: this.apps.map(a => ({ type: a.type, wear: a.wear, broken: a.broken })), tables: this.tables.map(t => t.type), cans: this.cans.map(c => c.type), decor: this.decor.map(d => d.type),
       workers: this.workers.map(w => ({ id: w.id, role: w.role, name: w.name, look: w.look, trait: w.trait, lvl: w.lvl, xp: w.xp, wage: w.wage, uniform: w.uniform })),
       regulars: this.regulars.map(r => ({ loyalty: r.loyalty, lost: r.lost, visits: r.visits })), settings: this.settings, reviews: this.reviews.slice(0, 12), inspectorDay: this.inspectorDay, ts: Date.now() };
@@ -247,7 +257,7 @@ export function installActions(Sim) {
     this.day = Math.max(1, num(s.day, 1)); this.lot = Math.min(3, Math.max(0, num(s.lot, 0))); this.moneyV = num(s.money, 260); this.stars = Math.min(5, Math.max(1, num(s.stars, 3.6))); this.grade = ['A', 'B', 'C', 'D'].includes(s.grade) ? s.grade : 'B';
     if (s.stock) for (const k in this.stock) this.stock[k] = Math.max(0, num(s.stock[k], 10)); if (s.prepped) for (const k in this.prepped) this.prepped[k] = Math.max(0, num(s.prepped[k], 0));
     const okId = id => (id && EQUIP[id] ? id : null);
-    if (EQUIP[s.chair]) this.chair = s.chair; if (EQUIP[s.counter]) this.counterType = s.counter; if (EQUIP[s.reg]) this.regType = s.reg; if (EQUIP[s.sink]) this.sinkType = s.sink; this.sink.clean = Math.max(4, num(s.sinkClean, 14)); this.autoOrder = !!s.autoOrder; if (s.totals) this.totals = { served: num(s.totals.served, 0), earned: num(s.totals.earned, 0), days: num(s.totals.days, 0) };
+    if (EQUIP[s.chair]) this.chair = s.chair; if (EQUIP[s.counter]) this.counterType = s.counter; if (EQUIP[s.reg]) this.regType = s.reg; if (EQUIP[s.sink]) this.sinkType = s.sink; this.sink.clean = Math.max(4, num(s.sinkClean, 14)); this.sink.dirty = Math.max(0, Math.min(40, num(s.sinkDirty, 0))); /* 12/13 fix pass 2: dirty plates are saved too (they used to vanish on reload) */ this.autoOrder = !!s.autoOrder; if (s.totals) this.totals = { served: num(s.totals.served, 0), earned: num(s.totals.earned, 0), days: num(s.totals.days, 0) };
     if (Array.isArray(s.apps)) s.apps.forEach((a, i) => { if (this.apps[i]) { this.apps[i].type = okId(a.type); this.apps[i].wear = Math.min(1, Math.max(0, num(a.wear, 0))); this.apps[i].broken = !!a.broken; this.apps[i].cook = []; } });
     if (Array.isArray(s.tables)) s.tables.forEach((t, i) => { if (this.tables[i]) this.setTable(i, okId(t)); }); if (Array.isArray(s.cans)) s.cans.forEach((t, i) => { if (this.cans[i]) this.cans[i].type = okId(t); }); if (Array.isArray(s.decor)) s.decor.forEach((t, i) => { if (this.decor[i]) this.decor[i].type = okId(t); });
     this.workers = []; if (Array.isArray(s.workers)) for (const w of s.workers) { if (!ROLES[w.role] || !w.look) continue; const a = this.makeActor('worker', w); a.id = w.id || this.id(); a.uniform = w.uniform; a.x = LAYOUT.doorX; a.z = 4.8; a.breakAt = DAY_START + 200; this.workers.push(a); this.uid = Math.max(this.uid, (a.id | 0) + 1); }

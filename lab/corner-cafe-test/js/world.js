@@ -4,7 +4,7 @@ import { RGBELoader } from 'three/addons/RGBELoader.js';
 import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/RoundedBoxGeometry.js';
 import { pbr, tex, signTex, contactShadow, aoStrip, paint, canvas, puffTex, stainTex, antiTile, worldUV, metreUV } from './tex.js';
-import { LAYOUT, EQUIP, SUPPLIES } from './data.js';
+import { LAYOUT, EQUIP, SUPPLIES, SX } from './data.js';
 import { get as asset, has as hasAsset } from './assets.js';
 import { mat, rbox, buildEquip, buildSink, buildPantry, buildDumpster, buildExtinguisher, buildTable, buildChair, buildBin, buildDecor, buildCar } from './models.js';
 
@@ -26,7 +26,7 @@ export class World {
     this.sun = new THREE.DirectionalLight(0xffe2b8, 3.2); this.sun.position.set(-9, 12, 9); this.sun.target.position.set(0, 0, -0.5); sc.add(this.sun, this.sun.target);
     const sh = this.sun.shadow; sh.mapSize.set(this.q === 'low' ? 1024 : 2048, this.q === 'low' ? 1024 : 2048); const c = sh.camera; c.left = -15; c.right = 15; c.top = 11; c.bottom = -11; c.near = 1; c.far = 45; sh.bias = -0.0004; sh.normalBias = 0.03; sh.radius = 3.5; this.sun.castShadow = true;
     this.hemi = new THREE.HemisphereLight(0xa9c3e0, 0x7a6450, 0.5); sc.add(this.hemi);
-    this.lamps = []; const lp = [[-4.2, 2.5, 1.4], [3.6, 2.5, 1.4], [-2, 2.3, -3.4], [3, 2.3, -3.4]];
+    this.lamps = []; const lp = [[-4.2 * SX, 2.5, 1.4], [3.6 * SX, 2.5, 1.4], [-2 * SX, 2.3, -3.4], [3 * SX, 2.3, -3.4]]; /* 12/13 fix pass 2: x stretched with the room */
     for (const p of lp) { const l = new THREE.PointLight(0xffb86b, 0, 11, 2); l.position.set(...p); sc.add(l); this.lamps.push(l); }
     this.buildGround(); this.buildNeighbors(); this.buildStreet(); this.buildFixtures();
     this.makeWeather(); this.rebuildShell(); this.syncPlaced(true);
@@ -87,7 +87,7 @@ export class World {
     // worn path from door to the register
     const wp = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 4.2), new THREE.MeshBasicMaterial({ map: stainTex(8, '230,215,190'), transparent: true, opacity: 0.18, depthWrite: false })); wp.rotation.x = -Math.PI / 2; wp.position.set(1.0, 0.004, 1.1); wp.renderOrder = 1; 
     // back wall (brick + plaster overlay + backsplash + windows)
-    const wins = [-3.9, -0.6, 2.7].filter(x => Math.abs(x) < hw - 1).concat(lot >= 1 ? [-7.0, 6.2] : []); const holes = wins.map(x => [x - 0.8, x + 0.8, 1.75, 2.85]);
+    const wins = [-3.9 * SX, -0.6 * SX, 2.7 * SX].filter(x => Math.abs(x) < hw - 1).concat(lot >= 1 ? [-7.0 * SX, 6.2 * SX] : []); /* 12/13 fix pass 2: x stretched */ const holes = wins.map(x => [x - 0.8, x + 0.8, 1.75, 2.85]);
     const bs = this.wallShape(-hw - T, hw + T, H, holes); const bg = new THREE.ExtrudeGeometry(bs, { depth: T, bevelEnabled: false }); const back = new THREE.Mesh(bg, brick); back.position.z = -5.0 - T; back.castShadow = true; back.receiveShadow = true; G.add(back);
     const ps = this.wallShape(-hw, hw, H, holes.map(h => [h[0], h[1], h[2], h[3]])); const pshape = new THREE.Shape(); pshape.moveTo(-hw, 1.5); pshape.lineTo(hw, 1.5); pshape.lineTo(hw, H); pshape.lineTo(-hw, H); pshape.lineTo(-hw, 1.5); for (const h of holes) { const p = new THREE.Path(); p.moveTo(h[0] - 0.06, h[2] - 0.06); p.lineTo(h[0] - 0.06, h[3] + 0.06); p.lineTo(h[1] + 0.06, h[3] + 0.06); p.lineTo(h[1] + 0.06, h[2] - 0.06); p.lineTo(h[0] - 0.06, h[2] - 0.06); pshape.holes.push(p); }
     const pg = new THREE.ExtrudeGeometry(pshape, { depth: 0.012, bevelEnabled: false }); const pl = new THREE.Mesh(pg, plaster); pl.position.z = -5.0; pl.receiveShadow = true; G.add(pl);
@@ -95,9 +95,9 @@ export class World {
     G.add(this.railMesh(hw * 2, 0.06, -4.97, 0.9)); G.add(this.railMesh(hw * 2, 0.07, -4.97, 1.5));
     for (const x of wins) G.add(this.windowFrame(x, 2.3, -5.0, 1.6, 1.1, 0));
     // shelves with jars / plates between windows
-    for (const x of [-2.25, 1.05]) if (Math.abs(x) < hw - 0.6) G.add(this.shelf(x, 1.55, -4.88, 1.1));
+    for (const x of [-2.25 * SX, 1.05 * SX]) if (Math.abs(x) < hw - 0.6) G.add(this.shelf(x, 1.55, -4.88, 1.1));
     // menu / name plaque
-    const plaque = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.62), new THREE.MeshStandardMaterial({ map: signTex(1024, 270, (x, w, h) => { x.fillStyle = '#23302a'; x.fillRect(0, 0, w, h); x.strokeStyle = '#c9a24a'; x.lineWidth = 8; x.strokeRect(10, 10, w - 20, h - 20); x.fillStyle = '#f1e6c9'; x.font = '700 120px Fredoka'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Corner Cafe', w / 2, h / 2 + 6); }), roughness: 0.55 })); plaque.position.set(hw > 6 ? 5.4 : 3.9, 2.5, -4.97); plaque.visible = false; G.add(plaque);
+    const plaque = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.62), new THREE.MeshStandardMaterial({ map: signTex(1024, 270, (x, w, h) => { x.fillStyle = '#23302a'; x.fillRect(0, 0, w, h); x.strokeStyle = '#c9a24a'; x.lineWidth = 8; x.strokeRect(10, 10, w - 20, h - 20); x.fillStyle = '#f1e6c9'; x.font = '700 120px Fredoka'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Corner Cafe', w / 2, h / 2 + 6); }), roughness: 0.55 })); plaque.position.set(hw > 7 ? 5.4 * SX : 3.9 * SX, 2.5, -4.97); plaque.visible = false; G.add(plaque);
     // side walls
     const holesS = [[-0.5, 0.9, 1.0, 2.35], [1.8, 3.0, 1.0, 2.35]].map(h => h);
     for (const side of [-1, 1]) {
@@ -190,7 +190,7 @@ export class World {
     this.vip = this.vip || new THREE.Group(); if (!this.vip.parent) this.placed.add(this.vip); this.vip.visible = sim.lot >= 2; const vk = sim.lot >= 2 ? 'vip' + sim.lot : null; if (this.vipKey !== vk || force) { this.clearGroup(this.vip); this.vipKey = vk; if (vk) this.buildVip(this.vip, hw); }
     // cans
     for (const c of sim.cans) { const on = c.type && c.minLot <= sim.lot; rebuild(on ? c.type : null, c.id, () => { const o = buildBin(c.type); o.position.set(c.x, 0, c.z); return o; }, this.placed, this.nodes.cans); }
-    for (const d of sim.decor) { const on = d.type && d.minLot <= sim.lot; rebuild(on ? d.type : null, d.id, () => { const o = buildDecor(d.type); const mount = d.type === 'decor_clock'; o.position.set(d.x, 0, d.type === 'decor_clock' ? -4.93 : d.type === 'decor_lamp' ? d.z - 0.5 : d.z); if (d.type === 'decor_clock') o.position.x = d.x > 0 ? 1.8 : -3.1; return o; }, this.placed, this.nodes.decor); }
+    for (const d of sim.decor) { const on = d.type && d.minLot <= sim.lot; rebuild(on ? d.type : null, d.id, () => { const o = buildDecor(d.type); const mount = d.type === 'decor_clock'; o.position.set(d.x, 0, d.type === 'decor_clock' ? -4.93 : d.type === 'decor_lamp' ? d.z - 0.5 : d.z); if (d.type === 'decor_clock') o.position.x = d.x > 0 ? 1.8 * SX : -3.1 * SX; return o; }, this.placed, this.nodes.decor); }
     // register, sink, pantry, counter
     rebuild('reg' + sim.regType, 'REG', () => { const g = new THREE.Group(); const e = EQUIP[sim.regType]; if (e.kiosk) { const base = rbox(0.5, 1.2, 0.3, 0.03, mat('black')); base.position.set(0, 0.6, 0); g.add(base); const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.5), new THREE.MeshStandardMaterial({ color: 0x0c1e2c, emissive: 0x3aa0d0, emissiveIntensity: 0.9, roughness: 0.2 })); scr.position.set(0, 0.88, 0.155); g.add(scr); g.position.set(LAYOUT.regX + 1.0, 0, LAYOUT.counterZ + 0.95); const own = new THREE.Group(); own.add(g); const reg = hasAsset('register') ? asset('register') : new THREE.Group(); reg.position.set(LAYOUT.regX, 0.95, LAYOUT.counterZ + 0.02); own.add(reg); return own; }
       const reg = hasAsset('register') ? asset('register') : new THREE.Group(); reg.position.set(LAYOUT.regX, 0.95, LAYOUT.counterZ + 0.02); { const cs = contactShadow(0.7, 0.6, 0.7); cs.position.set(LAYOUT.regX, 0.953, LAYOUT.counterZ + 0.02); g.add(cs); } if (sim.regType === 'reg_pos') { const t = rbox(0.34, 0.26, 0.03, 0.01, mat('black')); const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ color: 0x0c1e2c, emissive: 0x3aa0d0, emissiveIntensity: 0.8 })); sc.position.z = 0.017; t.add(sc); t.position.set(LAYOUT.regX + 0.3, 1.15, LAYOUT.counterZ - 0.05); t.rotation.x = -0.3; g.add(t); } g.add(reg); return g; }, this.placed, this.nodes);
@@ -201,10 +201,10 @@ export class World {
     this.sim.player && 0;
   }
   buildVip(g, hw) {
-    const carpet = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 4.6), new THREE.MeshStandardMaterial({ color: 0x5a1f26, roughness: 0.95, map: tex('tex/herringbone_parquet_nor_gl.jpg', false, 1, 1) })); carpet.material.map = null; carpet.rotation.x = -Math.PI / 2; carpet.position.set(7.0, 0.012, 1.3); carpet.receiveShadow = true; g.add(carpet);
-    const rim = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 4.8), new THREE.MeshBasicMaterial({ color: 0xc9a24a, transparent: true, opacity: 0.5 })); rim.rotation.x = -Math.PI / 2; rim.position.set(7.0, 0.01, 1.3); g.add(rim);
+    const carpet = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 4.6), new THREE.MeshStandardMaterial({ color: 0x5a1f26, roughness: 0.95, map: tex('tex/herringbone_parquet_nor_gl.jpg', false, 1, 1) })); carpet.material.map = null; carpet.rotation.x = -Math.PI / 2; carpet.position.set(LAYOUT.vipX, 0.012, 1.3); carpet.receiveShadow = true; g.add(carpet);
+    const rim = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 4.8), new THREE.MeshBasicMaterial({ color: 0xc9a24a, transparent: true, opacity: 0.5 })); rim.rotation.x = -Math.PI / 2; rim.position.set(LAYOUT.vipX, 0.01, 1.3); g.add(rim);
     // brass posts with rope along the lounge edge
-    const posts = [[5.2, -0.9], [5.2, 0.5], [5.2, 1.9], [5.2, 3.2]]; for (const [x, z] of posts) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.95, 14), mat('brass')); p.position.set(x, 0.475, z); p.castShadow = true; g.add(p); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.15, 0.04, 20), mat('brass')); b.position.set(x, 0.02, z); g.add(b); const k = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 10), mat('brass')); k.position.set(x, 0.98, z); g.add(k); }
+    const px = LAYOUT.vipX - 1.8; const posts = [[px, -0.9], [px, 0.5], [px, 1.9], [px, 3.2]]; for (const [x, z] of posts) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.95, 14), mat('brass')); p.position.set(x, 0.475, z); p.castShadow = true; g.add(p); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.15, 0.04, 20), mat('brass')); b.position.set(x, 0.02, z); g.add(b); const k = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 10), mat('brass')); k.position.set(x, 0.98, z); g.add(k); }
     for (let i = 0; i < posts.length - 1; i++) { const a = posts[i], b = posts[i + 1]; const len = b[1] - a[1]; const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, len, 8), paint(0x8c1f2c, { rough: 0.7 })); rope.rotation.x = Math.PI / 2; rope.position.set(a[0], 0.8, (a[1] + b[1]) / 2); rope.scale.y = 1; g.add(rope); }
     const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.4), new THREE.MeshStandardMaterial({ map: signTex(512, 170, (x, w, h) => { x.fillStyle = '#2a1a1c'; x.fillRect(0, 0, w, h); x.strokeStyle = '#c9a24a'; x.lineWidth = 6; x.strokeRect(8, 8, w - 16, h - 16); x.fillStyle = '#e9c76a'; x.font = '700 90px Fredoka'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('V.I.P.', w / 2, h / 2 + 4); }), roughness: 0.4 })); sign.position.set(hw - 0.05, 2.0, 1.4); sign.rotation.y = -Math.PI / 2; g.add(sign);
     g.traverse(o => { if (o.isMesh) o.receiveShadow = true; });

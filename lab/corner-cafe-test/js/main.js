@@ -45,7 +45,7 @@ async function boot() {
   // picture down by part of the top bar's height (a lens shift, no extra zoom) so the back wall sits below the bar.
   function fitView() { const w = innerWidth, h = innerHeight;
     const hudB = Math.max(...['topl', 'topr'].map(id => { const e = $(id); return e ? e.getBoundingClientRect().bottom : 0; }));
-    const shift = w >= h ? Math.round(Math.min(h * 0.16, hudB * 0.6)) : 0; if (shift > 0) camera.setViewOffset(w, h, 0, -shift, w, h); else camera.clearViewOffset();
+    const shift = w >= h ? Math.round(Math.min(h * 0.16, hudB * 0.6)) : 0; if (w < h) { /* 12/13 fix pass 2: portrait sets its own lens shift every frame (js/view.js portraitCamera) */ } else if (shift > 0) camera.setViewOffset(w, h, 0, -shift, w, h); else camera.clearViewOffset();
     camera.updateProjectionMatrix(); }
   addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 200)); resize(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitView);
   if (window.visualViewport) visualViewport.addEventListener('resize', resize);

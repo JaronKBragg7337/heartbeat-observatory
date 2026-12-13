@@ -10,7 +10,10 @@ export class Nav {
     for (let i = Math.max(0, cx(x0 - m)); i <= Math.min(NX - 1, cx(x1 + m)); i++) for (let j = Math.max(0, cz(z0 - m)); j <= Math.min(NZ - 1, cz(z1 + m)); j++) { const x = wx(i), z = wz(j); if (x >= x0 - m && x <= x1 + m && z >= z0 - m && z <= z1 + m) this.blocked[j * NX + i] = 1; }
   }
   collides(x, z, r) { for (const b of this.boxes) { const px = Math.max(b.x0, Math.min(x, b.x1)), pz = Math.max(b.z0, Math.min(z, b.z1)); if ((x - px) ** 2 + (z - pz) ** 2 < r * r) return b; } return null; }
-  isBlocked(x, z) { const i = cx(x), j = cz(z); return i < 0 || j < 0 || i >= NX || j >= NZ || this.blocked[j * NX + i] === 1; }
+  isBlocked(x, z) { const i = cx(x), j = cz(z); return i < 0 || j < 0 || i >= NX || j >= NZ || this.blocked[j * NX + i] > 0; }
+  // 12/13 fix pass 2: temporary "someone is standing there" cells (value 2) so a walker can plan a route around people who are standing still.
+  tmpBlock(circles) { this._tmp = []; for (const [x, z, r] of circles) for (let i = Math.max(0, cx(x - r)); i <= Math.min(NX - 1, cx(x + r)); i++) for (let j = Math.max(0, cz(z - r)); j <= Math.min(NZ - 1, cz(z + r)); j++) { if (Math.hypot(wx(i) - x, wz(j) - z) <= r && !this.blocked[j * NX + i]) { this.blocked[j * NX + i] = 2; this._tmp.push(j * NX + i); } } }
+  tmpClear() { if (this._tmp) for (const k of this._tmp) this.blocked[k] = 0; this._tmp = []; }
   nearestFree(x, z) {
     let i0 = cx(x), j0 = cz(z); if (i0 >= 0 && j0 >= 0 && i0 < NX && j0 < NZ && !this.blocked[j0 * NX + i0]) return [i0, j0];
     for (let r = 1; r < 12; r++) { let best = null, bd = 1e9; for (let i = i0 - r; i <= i0 + r; i++) for (let j = j0 - r; j <= j0 + r; j++) { if (i < 0 || j < 0 || i >= NX || j >= NZ || this.blocked[j * NX + i]) continue; const d = (i - i0) ** 2 + (j - j0) ** 2; if (d < bd) { bd = d; best = [i, j]; } } if (best) return best; }

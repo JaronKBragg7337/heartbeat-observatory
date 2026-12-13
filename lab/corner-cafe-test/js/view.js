@@ -141,15 +141,44 @@ export class View {
   // ---------- action marker ----------
   setMarker(act) { if (!act) { this.marker.visible = false; return; } this.marker.visible = true; this.marker.position.set(act.face.x, 0.03, act.face.z); this.marker.userData.arrow.position.y = 0.6 + Math.sin(this.t * 5) * 0.06; const r = act.blocked ? 0xe8604c : 0xffe08a; this.marker.children.forEach(c => c.material.color.setHex(r)); }
   // ---------- camera ----------
-  updateCamera(dt, aspect, snap) {
+  updateCamera(dt, aspect, snap, W, H) {
     if (this.override) { const o = this.override; this.cam.position.set(o.x, o.y, o.z); this.cam.lookAt(o.tx, o.ty, o.tz); return; }
     const sim = this.sim; const p = sim.player; const hw = sim.halfW; const portrait = aspect < 1;
+    if (portrait && W && H) return this.portraitCamera(dt, snap, W, H);
+    this.portraitOn = false;
     const span = portrait ? 8.5 : 16.4; /* landscape 14.8 -> 16.4: zoomed out a bit (Jaron 12/13) */ const tanH = Math.tan(THREE.MathUtils.degToRad(this.cam.fov / 2)) * aspect; let dist = Math.max(8, span / (2 * tanH));
     const lim = Math.max(0, hw + (sim.lot >= 3 ? 4.6 : 1.2) - span / 2); let tx = Math.max(-lim, Math.min(lim, p.x * 0.9)); let tz = Math.max(-0.9, Math.min(2.0, p.z * 0.5 + 0.35)); if (portrait) { tz = Math.max(-2.2, Math.min(2.4, p.z * 0.8)); }
     const k = snap ? 1 : 1 - Math.pow(0.0015, dt); this.camTarget.x += (tx - this.camTarget.x) * k; this.camTarget.z += (tz - this.camTarget.z) * k; this.camDist += (dist - this.camDist) * (snap ? 1 : 0.08);
     const pit = this.camPitch; this.cam.position.set(this.camTarget.x, Math.sin(pit) * this.camDist, this.camTarget.z + Math.cos(pit) * this.camDist); this.cam.lookAt(this.camTarget.x, 0.4, this.camTarget.z);
   }
+  // 12/13 fix pass 2 (Jaron, phone held upright: the cafe filled only the top half, empty street below, right side cut off):
+  // in portrait the camera is steeper (looks more down at the room) and is zoomed until the cafe, from the top of the back wall to the front wall, exactly fills the strip
+  // between the top bar and the bottom controls (a lens shift centres it in that strip). The cafe is wider than a phone is, so the view follows the player sideways, and
+  // starts on the player at the door side; its edges stop at the real walls.
+  portraitBand(W, H) {
+    const now = performance.now(); if (this.band && this.band.W === W && this.band.H === H && now - this.band.t < 400) return this.band;
+    const el = id => document.getElementById(id); let top = 0; for (const id of ['topl', 'topr']) { const e = el(id); if (e) top = Math.max(top, e.getBoundingClientRect().bottom); }
+    let bot = H; for (const id of ['stick', 'actA', 'openBtn']) { const e = el(id); if (e && e.offsetParent !== null) { const r = e.getBoundingClientRect(); if (r.height > 0) bot = Math.min(bot, r.top); } }
+    top = Math.max(top + 6, 60); bot = Math.max(top + 120, Math.min(bot - 6, H - 40)); this.band = { W, H, t: now, top, bot }; return this.band;
+  }
+  portraitCamera(dt, snap, W, H) {
+    const sim = this.sim, p = sim.player, hw = sim.halfW, cam = this.cam; const band = this.portraitBand(W, H); const bandH = band.bot - band.top;
+    const pit = THREE.MathUtils.degToRad(56); const tzc = -0.75; const tanV = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)); const aspect = W / H;
+    // zoom: project the top of the back wall and the foot of the front wall, scale the distance until they are bandH pixels apart
+    cam.clearViewOffset(); let dist = this.portraitDist || 14; let k0 = null; const A = new THREE.Vector3(), B = new THREE.Vector3();
+    for (let it = 0; it < 4; it++) { cam.position.set(this.camTarget.x, Math.sin(pit) * dist, tzc + Math.cos(pit) * dist); cam.lookAt(this.camTarget.x, 0.4, tzc); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+      A.set(this.camTarget.x, 3.2, -5.0).project(cam); B.set(this.camTarget.x, 0, 3.7).project(cam); const ext = Math.abs(A.y - B.y) / 2 * H; dist *= ext / (bandH * 0.94); k0 = { A: A.y, B: B.y }; }
+    // never zoom in past ~6 m of room width or out past ~11 m (the strip is then just not filled)
+    const spanAt = d => 2 * d * tanV * aspect; dist = Math.max(6.0 / (2 * tanV * aspect), Math.min(11 / (2 * tanV * aspect), dist)); this.portraitDist = dist;
+    const span = spanAt(dist); const lim = Math.max(0, hw + (sim.lot >= 3 ? 4.6 : 0.3) - span / 2);
+    const tx = Math.max(-lim, Math.min(lim, p.x * 0.95)); const k = (snap || !this.portraitOn) ? 1 : 1 - Math.pow(0.0015, dt); this.portraitOn = true;
+    this.camTarget.x += (tx - this.camTarget.x) * k; this.camTarget.z += (tzc - this.camTarget.z) * k; this.camDist += (dist - this.camDist) * (snap ? 1 : 0.1);
+    cam.position.set(this.camTarget.x, Math.sin(pit) * this.camDist, this.camTarget.z + Math.cos(pit) * this.camDist); cam.lookAt(this.camTarget.x, 0.4, this.camTarget.z); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+    // lens shift so the cafe's middle sits in the middle of the strip
+    A.set(this.camTarget.x, 3.2, -5.0).project(cam); B.set(this.camTarget.x, 0, 3.7).project(cam); const midPx = (1 - (A.y + B.y) / 2) / 2 * H; const want = (band.top + band.bot) / 2; const shift = Math.round(want - midPx);
+    if (Math.abs(shift) > 1) cam.setViewOffset(W, H, 0, -shift, W, H); else cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+  }
   update(dt, aspect, w, h, snap = false) {
-    this.tagsEl.classList.toggle('crowd', this.sim.customers.length > 9); this.syncPeople(dt); this.syncPeds(dt); this.syncItems(dt); this.updateCamera(dt, aspect, snap); this.cam.updateMatrixWorld(); this.projectTags(w, h);
+    this.tagsEl.classList.toggle('crowd', this.sim.customers.length > 9); this.syncPeople(dt); this.syncPeds(dt); this.syncItems(dt); this.updateCamera(dt, aspect, snap, w, h); this.cam.updateMatrixWorld(); this.projectTags(w, h);
   }
 }
