@@ -1,0 +1,29 @@
+Corner Cafe - credits and licences
+==================================
+
+Everything below that came from outside is CC0 / public domain or MIT-licensed. Nothing here uses a real brand, logo or another game's art.
+
+CODE
+- Three.js r170 (MIT) - vendor/three/ (pinned local copy of three.module.js and the examples/jsm files GLTFLoader, RGBELoader,
+  RoomEnvironment, RoundedBoxGeometry, BufferGeometryUtils). https://threejs.org
+- Everything else (game rules, worker AI, UI, procedural models, procedural sound) is original code written for this project.
+
+PHOTO TEXTURES, SKY, PROPS - Poly Haven (CC0): https://polyhaven.com/license
+  Textures (tex/): red_brick_03, beige_wall_001, herringbone_parquet, white_oak_veneer, long_white_tiles, granite_tile,
+  concrete_floor_worn_001, asphalt_02, dark_wood, marble_01, floor_tiles_06.   Sky: kloofendal_48d_partly_cloudy_puresky (tex/sky.hdr).
+  Models (models/): dining_chair_02, round_wooden_table_01, CashRegister_01, potted_plant_04, standing_chalkboard_01, wall_clock,
+  hanging_industrial_lamp, mid_century_lounge_chair, sofa_03, cardboard_box_01, street_lamp_01, pot_enamel_01, wooden_cutting_board,
+  trashbag, strawberry_chocolate_cake.   (Textures inside the model folders were re-compressed to 512 px JPEG for download size.)
+
+PEOPLE - MakeHuman system assets pack (CC0): base meshes, clothes, hair, skins, shoes, eyes
+  https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+  Copyright holders at release to CC0 (Sept 2020): Data Collection AB, Joel Palmius, Jonas Hauquier.
+  Used from the unpacked pack on this machine; meshes were reduced with Blender's decimate modifier, then converted to people/people.bin by
+  a script (_dev/mkpeople.py), skins/clothes/hair re-compressed to JPEG/WebP. Skinning to the walk/sit/carry skeleton is done in code (js/people.js).
+  Only clothes without the MakeHuman logo were kept in the game.
+
+FONTS - Fredoka and Nunito (SIL Open Font License 1.1), via Fontsource: fonts/*.woff2.
+
+SOUND - none shipped. Every sound is synthesised at run time with the Web Audio API (js/audio.js).
+
+NOT USED: Kenney packs, any other game's code or levels.
