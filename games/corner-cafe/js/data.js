@@ -124,6 +124,9 @@ export const ROLES = {
   manager: { name: 'Manager', wage: 70, tip: 'Covers any gap, speeds everyone up, orders supplies. Needs the Bigger Shop.', lot: 1 },
   window: { name: 'Window Attendant', wage: 27, tip: 'Runs the drive-thru window.', lot: 3 },
 };
+// 12/13 (Jaron: "what we pay people might be what's too high"): every base wage x0.75. Old saves get the same cut ONCE on their hired workers (save flag wageV).
+export const WAGE_K = 0.75, WAGE_V = 2;
+for (const k of Object.keys(ROLES)) ROLES[k].wage = Math.round(ROLES[k].wage * WAGE_K);
 export const ROLE_COLORS = { cashier: '#3f7fb5', cook: '#c64b3c', barista: '#7a5a3a', server: '#3f8f6a', busser: '#8c6bb0', dish: '#4f98a3', stocker: '#c58b2d', host: '#222a3a', manager: '#2d2d2d', window: '#d06a2a' };
 export const TRAITS = {
   quick: { name: 'Quick', speed: 1.25, mess: 1.5, text: 'Fast hands, a few slips.' },
@@ -177,3 +180,21 @@ export const REVIEW_ALTS = {
 };
 export const WEATHER = { sun: { name: 'Sunny', mult: 1.0, hot: 0.0 }, cloud: { name: 'Cloudy', mult: 0.95, hot: 0.1 }, rain: { name: 'Rainy', mult: 0.85, hot: 0.35 } };
 export const CLOSE_TIPS = ['Tip: workers who keep working gain skill and get faster.', 'Tip: a fryer with dark oil can catch fire. Scrape and clean regularly.', 'Tip: the health inspector never gives notice.', 'Tip: your regulars remember how you treated them.'];
+
+// ---------- Daily deals (12/13, Jaron): each game day 2-3 shop items per category go 35/25/15% off. Seeded by cafe seed + day, so a reload shows the same deals. ----------
+// Independent of what is owned (so buying a deal never reshuffles the rest); the shop hides the tag on owned single-slot items. Lot expansions are never on sale.
+export const DEAL_PCTS = [35, 25, 15];
+export function dealsForDay(seed, day) {
+  let a = (((seed | 0) * 73856093) ^ ((day | 0) * 19349663) ^ 0x5bd1e995) >>> 0;
+  const r = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  for (let i = 0; i < 4; i++) r();
+  const out = {}; // id -> pct
+  const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+  for (const [, , kinds] of SHOP_TABS) {
+    const pool = Object.keys(EQUIP).filter(id => EQUIP[id].price > 0 && kinds.includes(EQUIP[id].kind));
+    const n = Math.min(pool.length, r() < 0.5 ? 2 : 3); const pcts = shuffle([...DEAL_PCTS]);
+    shuffle(pool).slice(0, n).forEach((id, i) => { out[id] = pcts[i % pcts.length]; });
+  }
+  return out;
+}
+export function salePrice(id, pct) { const d = EQUIP[id]; return pct ? Math.max(1, Math.round(d.price * (100 - pct) / 100)) : d.price; }

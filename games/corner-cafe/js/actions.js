@@ -1,5 +1,5 @@
 // Actions: everything an actor (the player or a hired worker) can do, plus worker AI, movement and saving.
-import { RECIPES, EQUIP, LAYOUT, ROLES, TRAITS, SUPPLIES, VERSION, DAY_START } from './data.js';
+import { RECIPES, EQUIP, LAYOUT, ROLES, TRAITS, SUPPLIES, VERSION, DAY_START, WAGE_K, WAGE_V } from './data.js';
 
 const COOK_KINDS = ['fryer', 'grill', 'stove', 'oven'], BAR_KINDS = ['coffee', 'blender'];
 const TYPES_BY_ROLE = {
@@ -257,7 +257,7 @@ export function installActions(Sim) {
   P.serialize = function () {
     return { v: VERSION, day: this.day, lot: this.lot, money: Math.round(this.moneyV * 100) / 100, stars: this.stars, grade: this.grade, stock: this.stock, prepped: this.prepped, chair: this.chair, counter: this.counterType, reg: this.regType, sink: this.sinkType, sinkClean: this.sink.clean, sinkDirty: this.sink.dirty + this.tables.reduce((n, t) => n + t.mess.dishes, 0) + [this.player, ...this.workers].reduce((n, a) => n + (a.carry && a.carry.t === 'bus' ? a.carry.dishes : 0), 0) + this.customers.reduce((n, c) => n + (c.order && !c.order.done && !c.order.platesBack && c.table ? c.order.items.filter(i => i.st === 'served').length : 0), 0), autoOrder: this.autoOrder, totals: this.totals,
       apps: this.apps.map(a => ({ type: a.type, wear: a.wear, broken: a.broken })), tables: this.tables.map(t => t.type), cans: this.cans.map(c => c.type), decor: this.decor.map(d => d.type),
-      workers: this.workers.map(w => ({ id: w.id, role: w.role, name: w.name, look: w.look, trait: w.trait, lvl: w.lvl, xp: w.xp, wage: w.wage, uniform: w.uniform })),
+      wageV: WAGE_V, workers: this.workers.map(w => ({ id: w.id, role: w.role, name: w.name, look: w.look, trait: w.trait, lvl: w.lvl, xp: w.xp, wage: w.wage, uniform: w.uniform })),
       regulars: this.regulars.map(r => ({ loyalty: r.loyalty, lost: r.lost, visits: r.visits })), settings: this.settings, reviews: this.reviews.slice(0, 12), inspectorDay: this.inspectorDay, history: this.rep.days.slice(-14), histV: 1, ts: Date.now() };
   };
   P.load = function (s) {
@@ -268,7 +268,7 @@ export function installActions(Sim) {
     if (EQUIP[s.chair]) this.chair = s.chair; if (EQUIP[s.counter]) this.counterType = s.counter; if (EQUIP[s.reg]) this.regType = s.reg; if (EQUIP[s.sink]) this.sinkType = s.sink; this.sink.clean = Math.max(4, num(s.sinkClean, 14)); this.sink.dirty = Math.max(0, Math.min(40, num(s.sinkDirty, 0))); /* 12/13 fix pass 2: dirty plates are saved too (they used to vanish on reload) */ this.autoOrder = !!s.autoOrder; if (s.totals) this.totals = { served: num(s.totals.served, 0), earned: num(s.totals.earned, 0), days: num(s.totals.days, 0) };
     if (Array.isArray(s.apps)) s.apps.forEach((a, i) => { if (this.apps[i]) { this.apps[i].type = okId(a.type); this.apps[i].wear = Math.min(1, Math.max(0, num(a.wear, 0))); this.apps[i].broken = !!a.broken; this.apps[i].cook = []; } });
     if (Array.isArray(s.tables)) s.tables.forEach((t, i) => { if (this.tables[i]) this.setTable(i, okId(t)); }); if (Array.isArray(s.cans)) s.cans.forEach((t, i) => { if (this.cans[i]) this.cans[i].type = okId(t); }); if (Array.isArray(s.decor)) s.decor.forEach((t, i) => { if (this.decor[i]) this.decor[i].type = okId(t); });
-    this.workers = []; if (Array.isArray(s.workers)) for (const w of s.workers) { if (!ROLES[w.role] || !w.look) continue; const a = this.makeActor('worker', w); a.id = w.id || this.id(); a.uniform = w.uniform; a.x = LAYOUT.doorX; a.z = 4.8; a.breakAt = DAY_START + 200; this.workers.push(a); this.uid = Math.max(this.uid, (a.id | 0) + 1); }
+    const wageOld = num(s.wageV, 1) < WAGE_V; /* 12/13: one-time x0.75 wage cut for old saves; the flag wageV is saved from now on */ this.workers = []; if (Array.isArray(s.workers)) for (let w of s.workers) { if (!ROLES[w.role] || !w.look) continue; if (wageOld) w = { ...w, wage: Math.max(1, Math.round(num(w.wage, ROLES[w.role].wage) * WAGE_K)) }; const a = this.makeActor('worker', w); a.id = w.id || this.id(); a.uniform = w.uniform; a.x = LAYOUT.doorX; a.z = 4.8; a.breakAt = DAY_START + 200; this.workers.push(a); this.uid = Math.max(this.uid, (a.id | 0) + 1); }
     if (Array.isArray(s.regulars)) s.regulars.forEach((r, i) => { if (this.regulars[i]) { this.regulars[i].loyalty = num(r.loyalty, 40); this.regulars[i].lost = num(r.lost, 0); this.regulars[i].visits = num(r.visits, 0); } });
     if (s.settings) Object.assign(this.settings, s.settings); if (Array.isArray(s.reviews)) this.reviews = s.reviews.filter(r => r && r.text).slice(0, 12); this.inspectorDay = num(s.inspectorDay, 0); this.loadRep(s.history);
     if (!this.apps.some(a => a.type && ['fryer', 'grill', 'stove', 'oven'].includes(EQUIP[a.type].kind))) { const f = this.apps.find(a => !a.type); if (f) f.type = 'grill_flat'; }

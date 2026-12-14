@@ -1,5 +1,5 @@
 // Game simulation: pure logic (no rendering). One source of truth for the cafe.
-import { VERSION, DAY_START, DAY_END, LAST_ORDER, MIN_PER_SEC, SUPPLIES, RECIPES, EQUIP, LAYOUT, LOTS, ROLES, TRAITS, FIRST, LAST, REGULARS, REVIEW_LINES, REVIEW_ALTS, WEATHER } from './data.js';
+import { VERSION, DAY_START, DAY_END, LAST_ORDER, MIN_PER_SEC, SUPPLIES, RECIPES, EQUIP, LAYOUT, LOTS, ROLES, TRAITS, FIRST, LAST, REGULARS, REVIEW_LINES, REVIEW_ALTS, WEATHER, WAGE_K, WAGE_V, dealsForDay, salePrice } from './data.js';
 import { Nav } from './nav.js';
 import { installActions } from './actions.js';
 import { installReports } from './reports.js';
@@ -164,16 +164,18 @@ export class Sim {
     if (this.deliveries.filter(d => d.cat === cat).length >= 2) { if (!auto) this.toast('Two crates of that are already on the way.', 'info'); return false; }
     this.spend(cost, 'crates'); this.deliveries.push({ cat, t: 14 }); if (!auto) this.toast(`${s.name} crate ordered. Truck in about 15 seconds.`); this.sfx('coin'); return true;
   }
+  deals() { if (!this._deals || this._dealsKey !== this.seed + ':' + this.day) { this._dealsKey = this.seed + ':' + this.day; this._deals = dealsForDay(this.seed, this.day); } return this._deals; }
+  priceOf(id) { const d = EQUIP[id]; return d ? salePrice(id, this.deals()[id]) : 0; } // today's price (sale price if on sale)
   buy(id, slotKind, index) { // returns error string or null
-    const d = EQUIP[id]; if (!d) return 'Unknown item';
+    const d0 = EQUIP[id]; if (!d0) return 'Unknown item'; const d = Object.create(d0); d.price = this.priceOf(id); const half = oid => Math.round(EQUIP[oid].price * 0.5); // d.price = what you pay today
     if (this.moneyV < d.price) return 'Not enough cash.';
     const k = d.kind;
     if (k === 'register' && this.regType === id) return 'Already installed.'; if (k === 'sink' && this.sinkType === id) return 'Already installed.'; if (k === 'counter' && this.counterType === id) return 'Already installed.'; if (k === 'chair' && this.chair === id) return 'Already installed.';
     if (['fryer', 'grill', 'stove', 'oven', 'coffee', 'blender', 'prep'].includes(k)) {
-      const a = this.apps[index]; if (!a || a.minLot > this.lot) return 'Pick an open slot.'; const old = a.type; this.spend(d.price - (old ? Math.round(EQUIP[old].price * 0.5) : 0), 'shop'); a.type = id; a.wear = 0; a.broken = false; a.cook = [];
-    } else if (k === 'table') { const t = this.tables[index]; if (!t || t.minLot > this.lot) return 'Pick a table spot.'; if (!!t.vip !== !!d.vip) return d.vip ? 'VIP booths go in the VIP lounge.' : 'That spot is for VIP booths.'; if (t.seats.some(s => s.c)) return 'Guests are sitting there.'; const old = t.type; this.spend(d.price - (old ? Math.round(EQUIP[old].price * 0.5) : 0), 'shop'); this.sink.dirty += t.mess.dishes; /* 12/13 fix pass 2: the old table's dirty plates go to the sink, not into thin air */ this.setTable(index, id); t.mess = { dishes: 0, trash: 0, crumb: false }; }
-    else if (k === 'can') { const c = this.cans[index]; if (!c || c.minLot > this.lot) return 'Pick a bin spot.'; const old = c.type; this.spend(d.price - (old ? Math.round(EQUIP[old].price * 0.5) : 0), 'shop'); c.type = id; }
-    else if (k === 'decor') { const c = this.decor[index]; if (!c || c.minLot > this.lot) return 'Pick a spot.'; const old = c.type; this.spend(d.price - (old ? Math.round(EQUIP[old].price * 0.5) : 0), 'shop'); c.type = id; }
+      const a = this.apps[index]; if (!a || a.minLot > this.lot) return 'Pick an open slot.'; const old = a.type; this.spend(d.price - (old ? half(old) : 0), 'shop'); a.type = id; a.wear = 0; a.broken = false; a.cook = [];
+    } else if (k === 'table') { const t = this.tables[index]; if (!t || t.minLot > this.lot) return 'Pick a table spot.'; if (!!t.vip !== !!d.vip) return d.vip ? 'VIP booths go in the VIP lounge.' : 'That spot is for VIP booths.'; if (t.seats.some(s => s.c)) return 'Guests are sitting there.'; const old = t.type; this.spend(d.price - (old ? half(old) : 0), 'shop'); this.sink.dirty += t.mess.dishes; /* 12/13 fix pass 2: the old table's dirty plates go to the sink, not into thin air */ this.setTable(index, id); t.mess = { dishes: 0, trash: 0, crumb: false }; }
+    else if (k === 'can') { const c = this.cans[index]; if (!c || c.minLot > this.lot) return 'Pick a bin spot.'; const old = c.type; this.spend(d.price - (old ? half(old) : 0), 'shop'); c.type = id; }
+    else if (k === 'decor') { const c = this.decor[index]; if (!c || c.minLot > this.lot) return 'Pick a spot.'; const old = c.type; this.spend(d.price - (old ? half(old) : 0), 'shop'); c.type = id; }
     else if (k === 'register') { this.spend(d.price, 'shop'); this.regType = id; } else if (k === 'sink') { this.spend(d.price, 'shop'); this.sinkType = id; }
     else if (k === 'counter') { this.spend(d.price, 'shop'); this.counterType = id; } else if (k === 'chair') { this.spend(d.price, 'shop'); this.chair = id; }
     this.rebuildNav(); this.sfx('coin'); this.emit('rebuild'); this.emit('save'); return null;

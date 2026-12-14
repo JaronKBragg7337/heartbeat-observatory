@@ -119,7 +119,8 @@ export class Manager {
       register: s.regType, sink: s.sinkType, counter: s.counterType, chair: s.chair,
     };
     const owned = new Set([s.regType, s.sinkType, s.counterType, s.chair, ...s.apps.map(a => a.type), ...s.tables.map(t => t.type), ...s.cans.map(c => c.type), ...s.decor.map(d => d.type)].filter(Boolean));
-    const catalog = Object.keys(EQUIP).filter(id => EQUIP[id].price > 0 && EQUIP[id].price <= s.moneyV * 1.6 && !(['register', 'sink', 'counter', 'chair'].includes(EQUIP[id].kind) && owned.has(id))).map(id => ({ id, kind: EQUIP[id].kind, vip: !!EQUIP[id].vip, name: EQUIP[id].name, price: EQUIP[id].price, perk: EQUIP[id].perk }));
+    const catalog = Object.keys(EQUIP).filter(id => EQUIP[id].price > 0 && s.priceOf(id) <= s.moneyV * 1.6 && !(['register', 'sink', 'counter', 'chair'].includes(EQUIP[id].kind) && owned.has(id))).map(id => ({ id, kind: EQUIP[id].kind, vip: !!EQUIP[id].vip, name: EQUIP[id].name, price: s.priceOf(id), ...(s.deals()[id] ? { list_price: EQUIP[id].price, off_pct: s.deals()[id] } : {}), perk: EQUIP[id].perk }));
+    const dl = s.deals(); const todays_deals = Object.keys(dl).map(id => ({ item: id, name: EQUIP[id].name, category: EQUIP[id].kind, off_pct: dl[id], price: s.priceOf(id), list_price: EQUIP[id].price })); // 12/13: items on sale today (the same prices buy() charges)
     const supplies = {}; for (const c of Object.keys(SUPPLIES)) supplies[c] = { shelf: s.stock[c], prepped: s.prepped[c], crate_cost: Math.round(SUPPLIES[c].crate * SUPPLIES[c].unit), crate_units: SUPPLIES[c].crate, on_the_way: s.deliveries.filter(d => d.cat === c).length + s.boxes.filter(b => b.cat === c).length };
     const wages = s.workers.reduce((n, w) => n + w.wage, 0); const rent = 25 + lot * 25;
     const snap = {
@@ -130,7 +131,7 @@ export class Manager {
       reviews_today: (st.reviewsToday || []).slice(-4).map(r => ({ stars: r.stars, text: r.text })),
       supplies, auto_order: s.autoOrder, staff, roles_unlocked: roles, roles_with_nobody: roles.filter(r => !s.workers.some(w => w.role === r)).map(r => ({ role: r, wage: ROLES[r].wage })),
       candidates: s.candidates.filter(c => roles.includes(c.role)).map(c => ({ id: c.id, role: c.role, name: c.name, level: c.lvl, trait: c.trait, wage: c.wage, fee: c.fee })),
-      equipment, shop_catalog_affordable: catalog, floor: s.messNow(), health: this.health(point),
+      equipment, shop_catalog_affordable: catalog, todays_deals, floor: s.messNow(), health: this.health(point),
       week: this.safe(() => weekCompact(s)), roles_table: this.safe(() => rolesCompact(s)),
     };
     return snap;
@@ -175,7 +176,7 @@ export class Manager {
       case 'fire': { const w = s.workers.find(x => x.id === a.worker_id); if (!w) return fail('fire #' + a.worker_id, 'no such worker'); const label = `fire ${w.name} (${ROLES[w.role].name})`; s.fire(w); this.ui.toast(`Manager let ${w.name} go.`, 'bad'); return ok(label); }
       case 'order': { if (!SUPPLIES[a.category]) return fail('order ' + a.category, 'unknown category'); const n = Math.max(1, Math.min(2, a.count | 0 || 1)); let done = 0; for (let i = 0; i < n; i++) if (s.supplyOrder(a.category, true)) done++; const label = `order ${done}/${n} crate(s) of ${SUPPLIES[a.category].name}`; return done ? ok(label) : fail(label, 'not enough cash, or two crates already on the way'); }
       case 'auto_order': { s.autoOrder = !!a.on; return ok('auto-order ' + (s.autoOrder ? 'on' : 'off')); }
-      case 'buy': { const d = EQUIP[a.item]; if (!d) return fail('buy ' + a.item, 'unknown item'); const single = ['register', 'sink', 'counter', 'chair'].includes(d.kind); const label = `buy ${d.name} (${money(d.price)})${single ? '' : ' in slot ' + a.slot}`; if (!single && !Number.isInteger(a.slot)) return fail(label, 'needs a slot number'); const e = s.buy(a.item, d.kind, single ? undefined : a.slot); return e ? fail(label, e) : ok(label); }
+      case 'buy': { const d = EQUIP[a.item]; if (!d) return fail('buy ' + a.item, 'unknown item'); const single = ['register', 'sink', 'counter', 'chair'].includes(d.kind); const label = `buy ${d.name} (${money(s.priceOf(a.item))}${s.deals()[a.item] ? ', ' + s.deals()[a.item] + '% off' : ''})${single ? '' : ' in slot ' + a.slot}`; if (!single && !Number.isInteger(a.slot)) return fail(label, 'needs a slot number'); const e = s.buy(a.item, d.kind, single ? undefined : a.slot); return e ? fail(label, e) : ok(label); }
       case 'expand_lot': { const nl = LOTS[s.lot + 1]; const label = 'expand the lot' + (nl ? ' to ' + nl.name : ''); const e = s.upgradeLot(); return e ? fail(label, e) : ok(label); }
       default: return fail(String(a.type), 'unknown action type');
     }
