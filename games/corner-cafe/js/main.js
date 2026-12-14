@@ -11,6 +11,7 @@ import { Audio } from './audio.js';
 import { loadSave, writeSave, clearSave } from './save.js';
 import { MIN_PER_SEC } from './data.js';
 import { validate } from './validate.js';
+import { Manager } from './manager.js';
 
 const Q = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -39,6 +40,8 @@ async function boot() {
   window.CAFE = { sim, world, view, ui, renderer, camera, THREE, audio, validate: () => validate(sim, world) };
   setLoad(1, 'Ready'); await new Promise(r => setTimeout(r, 120)); $('loading').style.display = 'none';
   if (sim.saveError) ui.toast(sim.saveError, 'bad');
+  // CEO manager seat: only builds itself for the signed-in owner (or ?ceo=test on a dev host). Never blocks the game.
+  const ceo = new Manager(sim, ui); ui.ceo = ceo; window.CAFE.ceo = ceo; ceo.init().then(() => { if (ceo.available && ceo.on && sim.phase === 'prep') ceo.point('day_start'); }).catch(() => { });
 
   function resize() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1 ? 38 : 32; ui.onResize(w, h); fitView(); }
   // 12/13 (Jaron, on his iPhone): the top bar hid the tops of the kitchen appliances. When the phone is sideways, shift the
@@ -72,7 +75,7 @@ async function boot() {
     if (sim.events.length) ui.handleEvents(sim.events.splice(0));
     world.setTime(sim.clock / 60, sim.weather, dt); world.update(dt, t);
     if (sim._lotSeen !== sim.lot || sim._rebuild) { sim._lotSeen = sim.lot; sim._rebuild = false; world.rebuildShell(); world.syncPlaced(true); }
-    ui.update(dt);
+    ui.update(dt); if (ceo.available && !paused) ceo.update(dt);
     const ac = ui.currentAction; view.setMarker(ui.settings && ui.currentAction && !sim.player.busy ? ui.currentAction : null);
     view.update(dt, camera.aspect, innerWidth, innerHeight, frames < 3);
     audio.update(dt, sim, view);

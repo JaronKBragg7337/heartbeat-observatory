@@ -50,6 +50,7 @@ export class UI {
   handleEvents(evs) {
     const sim = this.sim;
     for (const e of evs) {
+      if (this.ceo) { try { this.ceo.onEvent(e); } catch (x) { } }
       if (e.t === 'toast') this.toast(e.text, e.kind); else if (e.t === 'sfx') this.audio.play(e.n, e.x, e.z);
       else if (e.t === 'review') { if (e.stars >= 4 || e.stars <= 2) this.toast(`<b style="color:${e.stars >= 4 ? '#c98d2d' : '#c0392b'}">${starsHtml(e.stars)}</b> ${e.text} <i style="opacity:.6">- ${e.who}</i>`, 'rev'); }
       else if (e.t === 'rebuild') { sim._rebuild = true; this.world.setGrade(sim.grade); }
@@ -111,7 +112,7 @@ export class UI {
     const L = $('layer'); const P = $('panel'); this.panel = name; this.releaseAll(); L.classList.add('show'); P.innerHTML = '';
     const head = (title, sub) => { const h = el('header'); h.appendChild(el('h2', '', title)); if (sub) h.appendChild(sub); const x = el('button', 'x', '×'); x.onclick = () => this.closePanel(); h.appendChild(x); P.appendChild(h); };
     this.audio.unlock();
-    if (name === 'shop') this.panelShop(P, head); else if (name === 'staff') this.panelStaff(P, head); else if (name === 'sup') this.panelSupplies(P, head); else if (name === 'map') this.panelMap(P, head); else if (name === 'menu') this.panelMenu(P, head); else if (name === 'help') this.panelHelp(P, head, first); else if (name === 'info') this.panelInfo(P, head); else if (name === 'settings') this.panelSettings(P, head);
+    if (name === 'shop') this.panelShop(P, head); else if (name === 'staff') this.panelStaff(P, head); else if (name === 'sup') this.panelSupplies(P, head); else if (name === 'map') this.panelMap(P, head); else if (name === 'menu') this.panelMenu(P, head); else if (name === 'help') this.panelHelp(P, head, first); else if (name === 'info') this.panelInfo(P, head); else if (name === 'settings') this.panelSettings(P, head); else if (name === 'manager' && this.ceo) this.ceo.panel(P, head);
   }
   tabs(P, defs, cur, cb) { const t = el('div', 'tabs'); for (const [id, label] of defs) { const b = el('button', 'tab' + (id === cur ? ' on' : ''), label); b.onclick = () => cb(id); t.appendChild(b); } P.appendChild(t); }
   // preview picture of an equipment piece, rendered from the real model
@@ -183,6 +184,7 @@ export class UI {
     const sw = (label, key, cb) => { const r = el('div', 'set', `<span>${label}</span>`); const b = el('button', 'sw' + (s[key] ? ' on' : '')); b.onclick = () => { s[key] = !s[key]; b.classList.toggle('on'); if (cb) cb(s[key]); }; r.appendChild(b); body.appendChild(r); };
     sw('Sound', 'sound', v => this.audio.setEnabled(v)); sw('Background music', 'music'); sw('Reduce motion (fewer particles)', 'reduced', v => { this.view.steam.sp.forEach(p => p.visible = false); });
     sw('Debug view (grid, IDs, coordinates)', 'debug', v => this.setDebug(v)); sw('Clay view (plain grey, real lights)', 'clay'); sw('Flat-light view (real materials, even light)', 'flat', v => this.world.setFlat && this.world.setFlat(v));
+    if (this.ceo && this.ceo.available) { const r0 = el('div', 'set', '<span>Manager seat (owner only: an AI runs the business side)</span>'); const b0 = el('button', 'sw' + (this.ceo.on ? ' on' : '')); b0.onclick = () => { this.ceo.setOn(!this.ceo.on); b0.classList.toggle('on', this.ceo.on); }; r0.appendChild(b0); body.appendChild(r0); }
     const r = el('div', 'set', '<span>Start a brand-new cafe (erases the save)</span>'); const b = el('button', 'btn red', 'Erase & restart'); b.onclick = () => { if (b.dataset.sure) { this.hooks.clearSave(); location.href = location.pathname + '?fresh'; } else { b.dataset.sure = 1; b.textContent = 'Tap again to confirm'; } }; r.appendChild(b); body.appendChild(r);
     body.appendChild(el('p', '', `Build 1.0 · art credits: Poly Haven (CC0), MakeHuman CC0 asset pack, Three.js (MIT). Details in CREDITS.txt.`));
   }
