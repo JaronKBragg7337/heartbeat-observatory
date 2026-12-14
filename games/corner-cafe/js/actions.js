@@ -136,11 +136,11 @@ export function installActions(Sim) {
     let tot = this.slotTotal(ap, it.r); if (usedPrep) tot *= 0.82; it.prepped = !!usedPrep; it.st = 'cooking'; it.eq = ap.type; ap.cook.push({ o, item: it, p: 0, total: tot });
     ap.wear = Math.min(1, ap.wear + e.wear * (a.kind === 'worker' ? 0.9 + 0.2 * (TRAITS[a.trait].mess - 0.6) : 1)); if (ap.wear >= 1) { ap.broken = true; ap.cook = ap.cook.filter(s => s.o !== o || s.item !== it); it.st = 'queued'; this.toast(`${e.name} broke down!`, 'bad'); this.sfx('broke', ap.x, -4.5); }
     this.sfx(e.kind, ap.x, -4.5); this.emit('load', { id: ap.id });
-    if (a.kind === 'worker' && this.r() < 0.05 * TRAITS[a.trait].mess / (1 + 0.3 * a.lvl) && d.cat === 'drink') this.spills.push({ id: this.id(), x: ap.x + (this.r() - 0.5), z: -3.2, kind: 'drink', age: 0 });
+    if (a.kind === 'worker' && this.r() < 0.05 * TRAITS[a.trait].mess / (1 + 0.3 * a.lvl) && d.cat === 'drink') this.addSpill(ap.x + (this.r() - 0.5), -3.2, 'drink');
   };
   P.doTake = function (ap, s, a) {
     const e = EQUIP[ap.type]; const f = s.p / s.total; const it = s.item; ap.cook = ap.cook.filter(x => x !== s); const o = s.o;
-    it.q = f >= 1 + e.forgive ? 'burnt' : f >= 1 ? 'good' : 'under'; if (it.q === 'burnt') { this.stats.burnt++; this.stats.wasted++; if (o.c) o.c.flags.burnt = true; this.sfx('trash', ap.x, -4.4); this.toast('Burnt food scraped into the bin. It has to be remade.', 'bad'); it.st = 'queued'; it.q = 'good'; return; }
+    it.q = f >= 1 + e.forgive ? 'burnt' : f >= 1 ? 'good' : 'under'; if (RECIPES[it.r].cat === 'drink') this.tally(a, 'drinks'); else this.tally(a, 'cooked'); if (it.q === 'burnt') this.tally(a, 'burnt'); else if (it.q === 'under') this.tally(a, 'undercooked'); if (it.q === 'burnt') { this.stats.burnt++; this.stats.wasted++; if (o.c) o.c.flags.burnt = true; this.sfx('trash', ap.x, -4.4); this.toast('Burnt food scraped into the bin. It has to be remade.', 'bad'); it.st = 'queued'; it.q = 'good'; return; }
     it.st = 'carried'; if (!a.carry) a.carry = { t: 'food', items: [] }; a.carry.items.push({ o, i: it }); this.sfx('pick', ap.x, -3.8);
   };
   P.doDiscard = function (a) { const keep = []; for (const x of a.carry.items) { if (x.i.q === 'burnt') { x.i.st = 'queued'; x.i.q = 'good'; this.stats.wasted++; } else keep.push(x); } a.carry.items = keep; if (!keep.length) a.carry = null; this.sfx('trash'); };
@@ -158,7 +158,7 @@ export function installActions(Sim) {
     if (!o.drive) { if (this.sink.clean < mine.length) { this.toast('No clean plates! Wash dishes.', 'bad'); if (c) c.flags.noPlates = true; return; } this.sink.clean -= mine.length; }
     // wrong-order mistake by a weak worker
     if (a.kind === 'worker' && this.r() < 0.05 * TRAITS[a.trait].mess / (1 + 0.25 * a.lvl)) { for (const x of mine) { x.i.st = 'queued'; x.i.wrong = true; } a.carry.items = a.carry.items.filter(x => x.o !== o); if (!a.carry.items.length) a.carry = null; if (c) { c.flags.wrong = true; c.pat -= 12; } this.toast('Wrong order! It goes back to the kitchen.', 'bad'); this.sfx('bad'); if (!o.drive) this.sink.clean += mine.length; return; }
-    for (const x of mine) x.i.st = 'served'; a.carry.items = a.carry.items.filter(x => x.o !== o); if (!a.carry.items.length) a.carry = null; this.sfx('plate', c && c.x, c && c.z);
+    this.tally(a, 'served', mine.length); for (const x of mine) x.i.st = 'served'; a.carry.items = a.carry.items.filter(x => x.o !== o); if (!a.carry.items.length) a.carry = null; this.sfx('plate', c && c.x, c && c.z);
     if (o.items.filter(i => i.st !== 'void').every(i => i.st === 'served')) {
       if (o.drive) { this.handoutCar(o.car); return; }
       if (c) { c.state = 'eating'; c.eatT = (c.kind === 'vip' ? 26 : 15) + this.r() * 14; c.servedAt = this.timeNow(); this.emit('served', { id: o.id }); }
@@ -216,8 +216,16 @@ export function installActions(Sim) {
     if (Math.hypot(w.x - home.x, w.z - home.z) > 0.5 && !(w.path.length && w.dest && Math.hypot(w.dest.x - home.x, w.dest.z - home.z) < 0.3)) this.goTo(w, home.x, home.z, null);
     w.faceTo = w.role === 'host' ? { x: LAYOUT.doorX, z: 5 } : w.role === 'cashier' ? { x: LAYOUT.regX, z: 0 } : { x: w.x, z: -9 };
   };
+  // 12/13 shift report: count what each actor finished. Burnt/undercooked and drinks are counted in doTake; plates in doServe.
+  P.tallyAct = function (a, act, dirty0) {
+    switch (act.type) {
+      case 'order': case 'vorder': case 'driveorder': this.tally(a, 'orders'); break;
+      case 'clear': this.tally(a, 'cleared'); break; case 'wipe': this.tally(a, 'wiped'); break; case 'emptycan': this.tally(a, 'trash'); break;
+      case 'mop': this.tally(a, 'mopped'); break; case 'wash': this.tally(a, 'washed', Math.max(0, dirty0 - this.sink.dirty)); break; case 'shelve': this.tally(a, 'shelved'); break;
+    }
+  };
   P.finishAction = function (a, act) {
-    this.releaseClaims(a); if (!act.ok()) { return; } act.run();
+    this.releaseClaims(a); if (!act.ok()) { return; } const dirty0 = this.sink.dirty; act.run(); this.tallyAct(a, act, dirty0);
     if (a.kind === 'worker') { a.xp += (TRAITS[a.trait].learn || 1) * (act.dur / 2 + 0.6); const need = 40 * a.lvl; if (a.xp >= need && a.lvl < 5) { a.xp -= need; a.lvl++; this.toast(`${a.name} reached skill ${a.lvl}!`, 'good'); this.sfx('good'); } }
     else { a.xp += act.dur; }
     this.emit('acted', { id: a.id, type: act.type });

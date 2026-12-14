@@ -80,15 +80,15 @@ export class Manager {
     if (!this.on) return;
     if (e.t === 'summary') this.point('day_end'); else if (e.t === 'newday') { this.resetHealth(); this.point('day_start'); }
   }
-  resetHealth() { this.h = { stuckSec: 0, overlapSec: 0, idleWorkSec: 0, fires: 0, breakdowns: 0, soldOutToasts: [], nearWalk: 0, maxLine: 0 }; }
+  resetHealth() { this.shiftSoldBase = 0; this.h = { stuckSec: 0, overlapSec: 0, idleWorkSec: 0, fires: 0, breakdowns: 0, soldOutToasts: [], nearWalk: 0, maxLine: 0 }; }
   update(dt) {
     if (!this.available) return; const sim = this.sim; this.t += dt;
     if (sim.phase === 'open' && !this.ui.modalOpen()) { // cheap health sampling twice a second
       this.sampT += dt; if (this.sampT >= 0.5) { const d = this.sampT; this.sampT = 0; const ppl = [sim.player, ...sim.workers];
-        for (const w of sim.workers) if ((w.blockT || 0) > 0.5) this.h.stuckSec += d;
+        for (const w of sim.workers) if ((w.blockT || 0) > 0.5) { this.h.stuckSec += d; sim.tally(w, 'stuck_s', d); }
         for (let i = 0; i < ppl.length; i++) for (let j = i + 1; j < ppl.length; j++) if (Math.hypot(ppl[i].x - ppl[j].x, ppl[i].z - ppl[j].z) < 0.25) this.h.overlapSec += d;
         this.h.maxLine = Math.max(this.h.maxLine, sim.queue.length); }
-      this.idleT += dt; if (this.idleT >= 2) { this.idleT = 0; try { for (const w of sim.workers) { if (w.busy || w.onBreak > 0 || (w.path && w.path.length) || w.carry) continue; if (sim.actions(w).some(a => a.prio >= 50 && !a.blocked && sim.allowed(w, a) && (!a.claim || !sim.claimed(a.claim, w)))) this.h.idleWorkSec += 2; } } catch (e) { } }
+      this.idleT += dt; if (this.idleT >= 2) { this.idleT = 0; try { for (const w of sim.workers) { if (w.busy || w.onBreak > 0 || (w.path && w.path.length) || w.carry) continue; if (sim.actions(w).some(a => a.prio >= 50 && !a.blocked && sim.allowed(w, a) && (!a.claim || !sim.claimed(a.claim, w)))) { this.h.idleWorkSec += 2; sim.tally(w, 'idle_s', 2); } } } catch (e) { } }
       if (!this.sent[this.cafeId + ':' + sim.day + ':midday'] && sim.clock >= MIDDAY && this.on) this.point('midday');
     }
   }
@@ -96,6 +96,9 @@ export class Manager {
   async point(kind) {
     const sim = this.sim; const key = this.cafeId + ':' + sim.day + ':' + kind; if (this.sent[key] || !this.tr) return; this.sent[key] = 1; try { localStorage.setItem('cafeCeo.sent', JSON.stringify(this.pruneSent())); } catch (e) { }
     const snap = this.snapshot(kind); if (kind === 'day_end') this.lines = snap.today;
+    // 12/13 shift report: midday closes the morning shift, day_end closes the afternoon shift; every point starts a fresh window.
+    if (kind !== 'day_start') snap.shift = this.sim.shiftReport(kind === 'midday' ? 'morning (open to midday)' : 'afternoon (midday to close)', this.h.soldOutToasts.length - (this.shiftSoldBase || 0));
+    this.sim.resetShift(); this.shiftSoldBase = this.h.soldOutToasts.length;
     if (kind !== 'day_end') { this.status = 'thinking...'; this.refreshBadge(); }
     try { await this.tr.send(kind, sim.day, snap); } catch (e) { this.status = 'offline'; this.refreshBadge(); delete this.sent[key]; }
   }
@@ -126,7 +129,7 @@ export class Manager {
       reviews_today: (st.reviewsToday || []).slice(-4).map(r => ({ stars: r.stars, text: r.text })),
       supplies, auto_order: s.autoOrder, staff, roles_unlocked: roles, roles_with_nobody: roles.filter(r => !s.workers.some(w => w.role === r)).map(r => ({ role: r, wage: ROLES[r].wage })),
       candidates: s.candidates.filter(c => roles.includes(c.role)).map(c => ({ id: c.id, role: c.role, name: c.name, level: c.lvl, trait: c.trait, wage: c.wage, fee: c.fee })),
-      equipment, shop_catalog_affordable: catalog, health: this.health(point),
+      equipment, shop_catalog_affordable: catalog, floor: s.messNow(), health: this.health(point),
     };
     return snap;
   }
