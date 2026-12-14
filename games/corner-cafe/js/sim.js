@@ -429,7 +429,7 @@ export class Sim {
   finishEating(c) {
     const t = c.table; const o = c.order; const n = o ? o.items.filter(i => i.st === 'served').length : 1; /* 12/13 fix pass 2: only plates actually served (was every item, even refunded ones = free plates) */ if (o) o.platesBack = true;
     if (t) { t.mess.dishes += n; t.mess.trash += 1; t.mess.crumb = true; if (this.r() < 0.12 + (this.weather === 'rain' ? 0 : 0)) this.spills.push({ id: this.id(), x: t.x + (this.r() - 0.5), z: t.z + 1.0, kind: 'drink', age: 0 }); this.emit('messy', { id: t.id }); }
-    if (o) { o.done = true; this.removeTray(o); }
+    if (o) { this.finishOrder(c, o); /* 12/13 fix (Astra's check): dine-in guests now tip, review and count as served, like to-go and drive-thru */ o.done = true; this.removeTray(o); }
     this.leave(c, false);
   }
   removeTray(o) { this.orders = this.orders.filter(x => x !== o); }
