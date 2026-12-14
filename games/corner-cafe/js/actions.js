@@ -178,13 +178,13 @@ export function installActions(Sim) {
     for (const c of Object.keys(SUPPLIES)) if (this.stock[c] + this.prepped[c] < 5 && !this.boxes.some(b => b.cat === c) && this.moneyV > 120) this.supplyOrder(c, true);
   };
   P.lowStockWarn = function () {
-    this.warned = this.warned || {}; for (const c of Object.keys(SUPPLIES)) { const n = this.stock[c] + this.prepped[c]; const k = c + this.day; if (n <= 4 && !this.warned[k + 'a'] && !this.boxes.some(b => b.cat === c) && !this.deliveries.some(d => d.cat === c)) { this.warned[k + 'a'] = 1; this.toast(`Running low on ${SUPPLIES[c].name}. Open Supplies to order a crate.`, 'bad'); } if (n === 0 && !this.warned[k + 'b']) { this.warned[k + 'b'] = 1; this.toast(`Out of ${SUPPLIES[c].name}: dishes using it are off the menu.`, 'bad'); } }
+    this.warned = this.warned || {}; for (const c of Object.keys(SUPPLIES)) { const n = this.stock[c] + this.prepped[c]; const k = c + this.day; if (n <= 4 && !this.warned[k + 'a'] && !this.boxes.some(b => b.cat === c) && !this.deliveries.some(d => d.cat === c)) { this.warned[k + 'a'] = 1; this.toast(`Running low on ${SUPPLIES[c].name}. Open Supplies to order a crate.`, 'bad'); } if (n === 0 && !this.warned[k + 'b']) { this.warned[k + 'b'] = 1; this.repStock('supply', SUPPLIES[c].name, c); this.toast(`Out of ${SUPPLIES[c].name}: dishes using it are off the menu.`, 'bad'); } }
   };
   P.checkSoldOut = function (dt) {
     this.soT = (this.soT || 0) + dt; if (this.soT < 1) return; const d = this.soT; this.soT = 0; this.lowStockWarn();
     for (const p of this.pendingItems()) {
       if (this.stockOK(p.it.r)) { p.it.soldT = 0; continue; } p.it.soldT = (p.it.soldT || 0) + d; if (p.it.soldT < 12) continue;
-      const price = RECIPES[p.it.r].price; p.it.st = 'void'; this.moneyV -= price; this.stats.earned -= price; p.o.price -= price; this.toast(`Sold out of ${RECIPES[p.it.r].name}! Refunded.`, 'bad'); const c = p.o.c; if (c) c.pat -= 12;
+      const price = RECIPES[p.it.r].price; p.it.st = 'void'; this.moneyV -= price; this.stats.earned -= price; p.o.price -= price; this.toast(`Sold out of ${RECIPES[p.it.r].name}! Refunded.`, 'bad'); this.repStock('item', RECIPES[p.it.r].name); const c = p.o.c; if (c) c.pat -= 12;
       const live = p.o.items.filter(i => i.st !== 'void'); if (!live.length) { if (c && c.state !== 'leaving') this.walkout(c, 'Sold out of what I wanted.'); }
       else if (live.every(i => i.st === 'served') && c && c.state === 'seated') { c.state = 'eating'; c.eatT = 14 + this.r() * 10; }
       else if (live.every(i => i.st === 'placed')) { p.o.ready = true; p.o.readyAt = this.timeNow(); }
@@ -219,7 +219,7 @@ export function installActions(Sim) {
   // 12/13 shift report: count what each actor finished. Burnt/undercooked and drinks are counted in doTake; plates in doServe.
   P.tallyAct = function (a, act, dirty0) {
     switch (act.type) {
-      case 'order': case 'vorder': case 'driveorder': this.tally(a, 'orders'); break;
+      case 'order': case 'vorder': case 'driveorder': this.tally(a, 'orders'); break; case 'greet': case 'seat': this.tally(a, 'seated'); break; case 'handout': this.tally(a, 'handed'); break;
       case 'clear': this.tally(a, 'cleared'); break; case 'wipe': this.tally(a, 'wiped'); break; case 'emptycan': this.tally(a, 'trash'); break;
       case 'mop': this.tally(a, 'mopped'); break; case 'wash': this.tally(a, 'washed', Math.max(0, dirty0 - this.sink.dirty)); break; case 'shelve': this.tally(a, 'shelved'); break;
     }
@@ -258,7 +258,7 @@ export function installActions(Sim) {
     return { v: VERSION, day: this.day, lot: this.lot, money: Math.round(this.moneyV * 100) / 100, stars: this.stars, grade: this.grade, stock: this.stock, prepped: this.prepped, chair: this.chair, counter: this.counterType, reg: this.regType, sink: this.sinkType, sinkClean: this.sink.clean, sinkDirty: this.sink.dirty + this.tables.reduce((n, t) => n + t.mess.dishes, 0) + [this.player, ...this.workers].reduce((n, a) => n + (a.carry && a.carry.t === 'bus' ? a.carry.dishes : 0), 0) + this.customers.reduce((n, c) => n + (c.order && !c.order.done && !c.order.platesBack && c.table ? c.order.items.filter(i => i.st === 'served').length : 0), 0), autoOrder: this.autoOrder, totals: this.totals,
       apps: this.apps.map(a => ({ type: a.type, wear: a.wear, broken: a.broken })), tables: this.tables.map(t => t.type), cans: this.cans.map(c => c.type), decor: this.decor.map(d => d.type),
       workers: this.workers.map(w => ({ id: w.id, role: w.role, name: w.name, look: w.look, trait: w.trait, lvl: w.lvl, xp: w.xp, wage: w.wage, uniform: w.uniform })),
-      regulars: this.regulars.map(r => ({ loyalty: r.loyalty, lost: r.lost, visits: r.visits })), settings: this.settings, reviews: this.reviews.slice(0, 12), inspectorDay: this.inspectorDay, ts: Date.now() };
+      regulars: this.regulars.map(r => ({ loyalty: r.loyalty, lost: r.lost, visits: r.visits })), settings: this.settings, reviews: this.reviews.slice(0, 12), inspectorDay: this.inspectorDay, history: this.rep.days.slice(-14), histV: 1, ts: Date.now() };
   };
   P.load = function (s) {
     if (!s || typeof s !== 'object') throw new Error('bad save'); const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
@@ -270,7 +270,7 @@ export function installActions(Sim) {
     if (Array.isArray(s.tables)) s.tables.forEach((t, i) => { if (this.tables[i]) this.setTable(i, okId(t)); }); if (Array.isArray(s.cans)) s.cans.forEach((t, i) => { if (this.cans[i]) this.cans[i].type = okId(t); }); if (Array.isArray(s.decor)) s.decor.forEach((t, i) => { if (this.decor[i]) this.decor[i].type = okId(t); });
     this.workers = []; if (Array.isArray(s.workers)) for (const w of s.workers) { if (!ROLES[w.role] || !w.look) continue; const a = this.makeActor('worker', w); a.id = w.id || this.id(); a.uniform = w.uniform; a.x = LAYOUT.doorX; a.z = 4.8; a.breakAt = DAY_START + 200; this.workers.push(a); this.uid = Math.max(this.uid, (a.id | 0) + 1); }
     if (Array.isArray(s.regulars)) s.regulars.forEach((r, i) => { if (this.regulars[i]) { this.regulars[i].loyalty = num(r.loyalty, 40); this.regulars[i].lost = num(r.lost, 0); this.regulars[i].visits = num(r.visits, 0); } });
-    if (s.settings) Object.assign(this.settings, s.settings); if (Array.isArray(s.reviews)) this.reviews = s.reviews.filter(r => r && r.text).slice(0, 12); this.inspectorDay = num(s.inspectorDay, 0);
+    if (s.settings) Object.assign(this.settings, s.settings); if (Array.isArray(s.reviews)) this.reviews = s.reviews.filter(r => r && r.text).slice(0, 12); this.inspectorDay = num(s.inspectorDay, 0); this.loadRep(s.history);
     if (!this.apps.some(a => a.type && ['fryer', 'grill', 'stove', 'oven'].includes(EQUIP[a.type].kind))) { const f = this.apps.find(a => !a.type); if (f) f.type = 'grill_flat'; }
     if (!this.apps.some(a => a.type && EQUIP[a.type].kind === 'coffee')) { const f = this.apps.find(a => !a.type && a.minLot <= this.lot); if (f) f.type = 'coffee_drip'; }
     if (!this.tables.some(t => t.type && t.minLot <= this.lot)) this.setTable(0, 'table_2');

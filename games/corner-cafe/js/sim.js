@@ -2,6 +2,7 @@
 import { VERSION, DAY_START, DAY_END, LAST_ORDER, MIN_PER_SEC, SUPPLIES, RECIPES, EQUIP, LAYOUT, LOTS, ROLES, TRAITS, FIRST, LAST, REGULARS, REVIEW_LINES, REVIEW_ALTS, WEATHER } from './data.js';
 import { Nav } from './nav.js';
 import { installActions } from './actions.js';
+import { installReports } from './reports.js';
 
 export function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -25,7 +26,7 @@ export class Sim {
     this.boxes = []; this.deliveries = []; this.autoOrder = true;
     this.stats = { served: 0, walkouts: 0, earned: 0, tips: 0, spent: 0, wages: 0, burnt: 0, under: 0, wasted: 0, reviewsToday: [] };
     this.totals = { served: 0, earned: 0, days: 0 };
-    this.work = {}; this.shiftLoad = { spills: 0, mud: 0, arrived: 0, orders: 0 }; this.shiftBase = { walkouts: 0, served: 0 }; this.claims = {}; this.orders = []; this.customers = []; this.queue = []; this.spills = []; this.cars = []; this.fires = [];
+    this.rep = { days: [], cur: null, todayShifts: [] }; this.work = {}; this.shiftLoad = { spills: 0, mud: 0, arrived: 0, orders: 0 }; this.shiftBase = { walkouts: 0, served: 0 }; this.claims = {}; this.orders = []; this.customers = []; this.queue = []; this.spills = []; this.cars = []; this.fires = [];
     this.actors = []; this.workers = []; this.candidates = []; this.chair = 'chair_wood'; this.counterType = 'counter_basic'; this.regType = 'reg_drawer'; this.sinkType = 'sink_dw' === 'x' ? '' : 'sink_basic';
     this.sink = { dirty: 0, clean: 14, prog: 0 };
     this.apps = LAYOUT.apps.map((a, i) => ({ id: 'A' + i, i, x: a[0], minLot: a[1], type: null, wear: 0, cook: [], broken: false }));
@@ -106,11 +107,15 @@ export class Sim {
       rg.today = r() < p ? (rg.when === 'am' ? 7.7 + r() * 2.3 : rg.when === 'noon' ? 11.6 + r() * 2 : 14 + r() * 3) * 60 : null; rg.spawned = false;
     }
     this.inspector = null; this.inspectorAt = (this.day >= 2 && r() < 0.4 && this.day - this.inspectorDay >= 2) ? (10 + r() * 7) * 60 : null;
-    this.arrAcc = 0; this.carAcc = 0; this.crowdSm = null; this.stats.rainMud = 0; this.msgTutorial = null; this.resetShift();
+    this.arrAcc = 0; this.carAcc = 0; this.crowdSm = null; this.stats.rainMud = 0; this.msgTutorial = null; this.resetShift(); this.beginDayRep();
   }
   // ---------- shift report (12/13): who did what, per decision-point window. Counters live on the sim so they work with or without the CEO seat. ----------
-  tally(a, key, n = 1) { if (!a || !n) return; const id = a === this.player ? 'owner' : String(a.id); const w = this.work[id] || (this.work[id] = { id, name: a === this.player ? 'Owner' : a.name, role: a === this.player ? 'owner' : a.role, orders: 0, cooked: 0, burnt: 0, undercooked: 0, drinks: 0, served: 0, cleared: 0, wiped: 0, trash: 0, mopped: 0, washed: 0, shelved: 0, idle_s: 0, stuck_s: 0 }); w[key] = (w[key] || 0) + n; }
-  addSpill(x, z, kind) { this.spills.push({ id: this.id(), x, z, kind, age: 0 }); this.shiftLoad.spills++; if (kind === 'mud') this.shiftLoad.mud++; }
+  tally(a, key, n = 1, scope) { // scope: undefined = both the CEO window and the Reports; 'ceo' = CEO window only; 'rep' = Reports only
+    if (!a || !n) return; const id = a === this.player ? 'owner' : String(a.id); const mk = () => ({ id, name: a === this.player ? 'Owner' : a.name, role: a === this.player ? 'owner' : a.role, orders: 0, cooked: 0, burnt: 0, undercooked: 0, drinks: 0, served: 0, cleared: 0, wiped: 0, trash: 0, mopped: 0, washed: 0, shelved: 0, seated: 0, handed: 0, idle_s: 0, stuck_s: 0 });
+    if (scope !== 'rep') { const w = this.work[id] || (this.work[id] = mk()); w[key] = (w[key] || 0) + n; }
+    if (scope !== 'ceo' && this.rep.cur) { const w = this.rep.cur.work[id] || (this.rep.cur.work[id] = mk()); w[key] = (w[key] || 0) + n; }
+  }
+  addSpill(x, z, kind) { this.spills.push({ id: this.id(), x, z, kind, age: 0 }); this.shiftLoad.spills++; if (kind === 'mud') this.shiftLoad.mud++; if (this.rep.cur) { this.rep.cur.load.spills++; if (kind === 'mud') this.rep.cur.load.mud++; } }
   resetShift() { this.work = {}; this.shiftLoad = { spills: 0, mud: 0, arrived: 0, orders: 0 }; this.shiftBase = { walkouts: this.stats.walkouts, served: this.stats.served }; }
   /** What is lying around right now (cheap; used in every snapshot and at the end of each shift). */
   messNow() {
@@ -183,7 +188,7 @@ export class Sim {
   closeDay() {
     // pay wages, summary
     let wages = 0; for (const w of this.workers) wages += w.wage; const rent = 25 + this.lot * 25; this.spend(wages, 'wages'); this.spend(rent, 'rent'); this.stats.wages = wages; this.stats.rent = rent; this.stats.endCash = this.moneyV; this.prevEndCash = this.moneyV; /* the cash this summary ends on */
-    this.totals.days++; this.stats.stars = this.stars; this.phase = 'summary'; this.emit('summary', { stats: this.stats }); this.emit('save');
+    this.totals.days++; this.stats.stars = this.stars; try { this.finishDayRep(); } catch (e) { } this.phase = 'summary'; this.emit('summary', { stats: this.stats }); this.emit('save');
     for (const rg of this.regulars) { if (rg.loyalty <= 8 && !rg.lost) { rg.lost = 3; this.toast(`${rg.name} has stopped coming.`, 'bad'); } }
     if (this.moneyV < 0) { for (const w of [...this.workers]) if (this.moneyV < 0 && this.r() < 0.5) { this.fire(w); this.toast(`${w.name} quit - wages unpaid.`, 'bad'); } }
   }
@@ -200,6 +205,8 @@ export class Sim {
     if (this.phase === 'open') {
       this.clock += dt * MIN_PER_SEC;
       this.spawnArrivals(dt);
+      if (this.clock >= 12 * 60 && this.rep.cur && this.rep.cur.key === 'am') this.closeShift();
+      this.repSample(dt);
       if (this.inspectorAt && this.clock >= this.inspectorAt && !this.inspector) this.spawnInspector();
       if (this.clock >= DAY_END + 20 || (this.clock >= LAST_ORDER && !this.customers.length && !this.cars.length)) this.closeDay();
     }
@@ -274,7 +281,7 @@ export class Sim {
     const c = { id: this.id(), kind, reg, look, x: side * 14.5, z: 6.2 + r() * 0.5, ang: 0, path: [], speed: 0, state: 'walkin', t: 0, pat: 0, patMax: 0, order: null, seat: null, table: null, happy: 0.8, togo: false, greeted: false, flags: {}, tipMul: 1, queueT: 0, waitT: 0, rainy: this.weather === 'rain' };
     c.patMax = c.pat = (kind === 'vip' ? 70 : 105) * (0.8 + r() * 0.5) + (reg ? 25 : 0);
     c.togo = kind !== 'vip' && r() < (this.hour() < 10 ? 0.42 : 0.3);
-    this.shiftLoad.arrived++; this.customers.push(c); this.goTo(c, LAYOUT.doorX, 5.0, () => { const gs = this.greetSpot(c); this.goTo(c, gs[0], gs[1], () => { c.state = 'greet'; c.t = 0; }); });
+    this.shiftLoad.arrived++; this.repNote('arrived'); this.customers.push(c); this.goTo(c, LAYOUT.doorX, 5.0, () => { const gs = this.greetSpot(c); this.goTo(c, gs[0], gs[1], () => { c.state = 'greet'; c.t = 0; }); });
     this.emit('custnew', { id: c.id });
   }
   // 12/13 fix pass 2 (plates leak): plates already on a guest's table go back to the table as dirty dishes when the guest leaves early (walked out mid-meal, or the day ended on them); they used to vanish.
@@ -375,7 +382,7 @@ export class Sim {
     this.queue.forEach((c, i) => { const s = this.queueSpot(i); if (!c.qs || c.qs.x !== s.x || c.qs.z !== s.z) { c.qs = s; c.atreg = false; this.goTo(c, s.x, s.z, () => { c.atreg = (this.queue[0] === c); c.qdone = true; }); } if (i === 0 && c.qdone && !c.atreg) c.atreg = true; });
   }
   takeOrder(c) {
-    if (c.order) return; this.shiftLoad.orders++; const cust = c; const items = this.rollOrder(c);
+    if (c.order) return; this.shiftLoad.orders++; this.repNote('orders'); const cust = c; const items = this.rollOrder(c);
     if (!items.length) { this.walkout(c, 'Nothing on the menu I wanted.'); return; }
     const o = { id: this.id(), c, items: items.map(r => ({ r, st: 'queued', q: 'good', t: 0, prepped: false })), togo: c.togo, table: null, seat: null, t: 0, ready: false, void: false, done: false, price: items.reduce((s, r) => s + RECIPES[r].price, 0), placed: false, drive: !!c.car, tc: this.timeNow() };
     cust.order = o; this.orders.push(o); this.gain(o.price); this.sfx('coin'); this.emit('order', { id: o.id });
@@ -400,7 +407,7 @@ export class Sim {
     this.orders = this.orders.filter(x => x !== o);
   }
   walkout(c, why) {
-    if (c.state === 'leaving') return; this.stats.walkouts++; const o = c.order;
+    if (c.state === 'leaving') return; this.stats.walkouts++; this.repNote('walk', why); const o = c.order;
     this.releasePlates(c, o); if (o && !o.done) { const served = o.items.filter(i => i.st === 'served').length; if (!served) { this.moneyV -= o.price; this.stats.earned -= o.price; } this.voidOrder(o); }
     this.review(c, 1, why, 'walkout'); this.toast(`${c.reg ? c.reg.name : 'A customer'} walked out.`, 'bad');
     if (c.reg) c.reg.loyalty = Math.max(0, c.reg.loyalty - 12);
@@ -457,8 +464,8 @@ export class Sim {
       c.spot = i; const tz = this.carSpot(i); c.t += dt;
       if (c.state === 'leave') { c.z -= 5 * dt; if (c.z < -12) this.cars = this.cars.filter(x => x !== c); return; }
       if (Math.abs(c.z - tz) > 0.05) { const st = 5 * dt; c.z += Math.sign(tz - c.z) * Math.min(st, Math.abs(tz - c.z)); c.moving = true; } else c.moving = false;
-      if (i === 0 && !c.moving && !c.order) { c.pat -= dt; if (c.pat <= 0) { this.stats.walkouts++; this.review({ reg: null, kind: 'normal' }, 1, 'Drive-thru took forever.', 'walkout'); c.state = 'leave'; } }
-      if (c.order) { c.waitT += dt; c.pat -= dt * 0.5; if (c.pat <= 0 && !c.order.ready) { const o = c.order; this.moneyV -= o.price; this.stats.earned -= o.price; this.voidOrder(o); c.state = 'leave'; this.stats.walkouts++; this.review({ reg: null, kind: 'normal' }, 1, 'Drive-thru order never arrived.', 'walkout'); } }
+      if (i === 0 && !c.moving && !c.order) { c.pat -= dt; if (c.pat <= 0) { this.stats.walkouts++; this.repNote('walk', 'Drive-thru took forever.'); this.review({ reg: null, kind: 'normal' }, 1, 'Drive-thru took forever.', 'walkout'); c.state = 'leave'; } }
+      if (c.order) { c.waitT += dt; c.pat -= dt * 0.5; if (c.pat <= 0 && !c.order.ready) { const o = c.order; this.moneyV -= o.price; this.stats.earned -= o.price; this.voidOrder(o); c.state = 'leave'; this.stats.walkouts++; this.repNote('walk', 'Drive-thru order never arrived.'); this.review({ reg: null, kind: 'normal' }, 1, 'Drive-thru order never arrived.', 'walkout'); } }
     });
     // cars beyond window (after leave) are filtered; ordering list
     this.cars = this.cars.filter(c => c.state !== 'leave' || c.z > -12);
@@ -512,3 +519,4 @@ export class Sim {
   }
 }
 installActions(Sim);
+installReports(Sim);

@@ -4,6 +4,7 @@
 // Nobody else gets any DOM, any network request, or any code path from here. Everything is wrapped so the game never depends on it.
 import { SUPPLIES, EQUIP, LOTS, ROLES, TRAITS, APPLIANCE_KINDS, DAY_START } from './data.js';
 import { money } from './sim.js';
+import { weekCompact, rolesCompact } from './reports.js';
 
 const SUPA_URL = 'https://ygjpnvrwhkrowkrskftk.supabase.co';
 const SUPA_KEY = 'sb_publishable_Y-duV64ayMMEvVwMs5PWuw_6kvzbOrN'; // public key, same as the site shell
@@ -85,10 +86,10 @@ export class Manager {
     if (!this.available) return; const sim = this.sim; this.t += dt;
     if (sim.phase === 'open' && !this.ui.modalOpen()) { // cheap health sampling twice a second
       this.sampT += dt; if (this.sampT >= 0.5) { const d = this.sampT; this.sampT = 0; const ppl = [sim.player, ...sim.workers];
-        for (const w of sim.workers) if ((w.blockT || 0) > 0.5) { this.h.stuckSec += d; sim.tally(w, 'stuck_s', d); }
+        for (const w of sim.workers) if ((w.blockT || 0) > 0.5) { this.h.stuckSec += d; sim.tally(w, 'stuck_s', d, 'ceo'); }
         for (let i = 0; i < ppl.length; i++) for (let j = i + 1; j < ppl.length; j++) if (Math.hypot(ppl[i].x - ppl[j].x, ppl[i].z - ppl[j].z) < 0.25) this.h.overlapSec += d;
         this.h.maxLine = Math.max(this.h.maxLine, sim.queue.length); }
-      this.idleT += dt; if (this.idleT >= 2) { this.idleT = 0; try { for (const w of sim.workers) { if (w.busy || w.onBreak > 0 || (w.path && w.path.length) || w.carry) continue; if (sim.actions(w).some(a => a.prio >= 50 && !a.blocked && sim.allowed(w, a) && (!a.claim || !sim.claimed(a.claim, w)))) { this.h.idleWorkSec += 2; sim.tally(w, 'idle_s', 2); } } } catch (e) { } }
+      this.idleT += dt; if (this.idleT >= 2) { this.idleT = 0; try { for (const w of sim.workers) { if (w.busy || w.onBreak > 0 || (w.path && w.path.length) || w.carry) continue; if (sim.actions(w).some(a => a.prio >= 50 && !a.blocked && sim.allowed(w, a) && (!a.claim || !sim.claimed(a.claim, w)))) { this.h.idleWorkSec += 2; sim.tally(w, 'idle_s', 2, 'ceo'); } } } catch (e) { } }
       if (!this.sent[this.cafeId + ':' + sim.day + ':midday'] && sim.clock >= MIDDAY && this.on) this.point('midday');
     }
   }
@@ -130,9 +131,11 @@ export class Manager {
       supplies, auto_order: s.autoOrder, staff, roles_unlocked: roles, roles_with_nobody: roles.filter(r => !s.workers.some(w => w.role === r)).map(r => ({ role: r, wage: ROLES[r].wage })),
       candidates: s.candidates.filter(c => roles.includes(c.role)).map(c => ({ id: c.id, role: c.role, name: c.name, level: c.lvl, trait: c.trait, wage: c.wage, fee: c.fee })),
       equipment, shop_catalog_affordable: catalog, floor: s.messNow(), health: this.health(point),
+      week: this.safe(() => weekCompact(s)), roles_table: this.safe(() => rolesCompact(s)),
     };
     return snap;
   }
+  safe(f) { try { return f(); } catch (e) { return null; } }
   health(point) {
     const s = this.sim, st = s.stats, h = this.h; const names = {}; for (const w of s.workers) names[w.name] = (names[w.name] || 0) + 1; const rt = {}; for (const r of (st.reviewsToday || [])) rt[r.text] = (rt[r.text] || 0) + 1;
     const near = s.customers.filter(c => c.patMax && c.pat < c.patMax * 0.2 && !['leaving', 'eating'].includes(c.state)).length; this.h.nearWalk = Math.max(h.nearWalk, near);

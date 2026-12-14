@@ -98,6 +98,16 @@ body.fire::after{content:'';position:fixed;inset:0;pointer-events:none;box-shado
 .help li{margin:6px 0;font-weight:600;font-size:14px;line-height:1.35}.help b{color:var(--brass)}
 .st{color:#ffc94d}.st.off{color:currentColor;opacity:.22}
 .rev{padding:6px 8px;border-radius:10px;background:rgba(255,240,210,.07);margin:4px 0;font-size:13px;font-weight:600}.rev b{color:#ffd36a;font-family:Fredoka;margin-right:6px}
+.rtw{overflow-x:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;border-radius:10px;background:rgba(0,0,0,.14)}
+.rt{border-collapse:collapse;font-size:12px;font-weight:700;min-width:100%}.rt th{font-family:Fredoka;font-weight:600;font-size:11px;opacity:.8;text-align:right;padding:5px 7px;white-space:nowrap;position:sticky;top:0;background:#3a2f27}
+.rt td{padding:4px 7px;text-align:right;white-space:nowrap;border-top:1px dashed rgba(255,240,210,.12)}.rt th:first-child,.rt td:first-child{text-align:left;position:sticky;left:0;background:#33281f;z-index:1}
+.rt small{opacity:.65;font-weight:600}.rt .neg{color:#ff9d8a}.rt .pos{color:#9fe0a0}.rt tr.best td{background:rgba(108,174,110,.16)}.rt tr.worst td{background:rgba(212,85,63,.16)}.rt tr.tot td{border-top:2px solid rgba(255,240,210,.3);background:rgba(255,240,210,.05)}
+.tg{font-size:9px;border-radius:6px;padding:1px 5px;font-family:Fredoka}.tg.g{background:#6cae6e;color:#10300f}.tg.b{background:#d4553f;color:#fff}
+.rp h3{font-family:Fredoka;font-size:15px;margin:12px 0 4px}.rn{font-size:12px;opacity:.75;font-weight:600;margin:4px 0}
+.rl{padding:6px 10px;border-radius:10px;margin:4px 0;font-size:13px;font-weight:700;background:rgba(255,240,210,.07);border-left:4px solid #8a8a8a}.rl.g{border-left-color:#6cae6e}.rl.b{border-left-color:#d4553f}
+.rl.g::before{content:"\2713  ";color:#9fe0a0}.rl.b::before{content:"!  ";color:#ff9d8a;font-family:Fredoka}
+.rsum{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 14px;font-size:13px}.rsum .bad b{color:#ff9d8a}.rsum span{opacity:.85;font-weight:600}
+.rchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}.rc.empty{border-color:rgba(212,85,63,.55)}.rc p{font-size:12px;margin:3px 0}.rc .hl{color:#ffd36a}.chip.nob{background:#d4553f;color:#fff}
 select,input[type=range]{font-family:Nunito;font-weight:700}
 .set{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,240,210,.12);font-weight:700;font-size:14px}
 .sw{width:50px;height:28px;border-radius:14px;background:rgba(255,240,210,.18);position:relative;border:0}.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--cream);transition:.15s}.sw.on{background:var(--green)}.sw.on::after{left:25px}
@@ -126,6 +136,7 @@ select,input[type=range]{font-family:Nunito;font-weight:700}
   <div id="topr">
     <button class="ib" id="bShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/><path d="M10 20v-6h4v6"/></svg><span>Shop</span></button>
     <button class="ib" id="bStaff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14.2c2.7.2 4.5 2 4.5 4.8"/></svg><span>Staff</span><i class="dot" id="dotStaff"></i></button>
+    <button class="ib" id="bRep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 17v-4M12 17V9M16 17v-6"/></svg><span>Reports</span></button>
     <button class="ib" id="bSup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg><span>Supplies</span><i class="dot" id="dotSup"></i></button>
     <button class="ib" id="bMap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6.5v14L9 18l6 2.5 6-2.5v-14L15 6.5z"/><path d="M9 4v14M15 6.5v14"/></svg><span>Map</span></button>
     <button class="ib" id="bMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>

@@ -5,6 +5,7 @@ import { hours, money } from './sim.js';
 import { buildEquip, buildSink, buildTable, buildChair, buildBin, buildDecor, rbox, mat } from './models.js';
 import { get as asset, has as hasAsset } from './assets.js';
 import { storageOK, lastError } from './save.js';
+import { mergeShifts, mergeWork, shiftLines, weekRows, weekPatterns, rolesTable } from './reports.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
@@ -36,7 +37,7 @@ export class UI {
     if (!act) { return; } if (sim.startPlayerAction(act)) { this.audio.play('click'); this.lastAct = this.t; }
   }
   bindButtons() {
-    $('bShop').onclick = () => this.togglePanel('shop'); $('bStaff').onclick = () => this.togglePanel('staff'); $('bSup').onclick = () => this.togglePanel('sup'); $('bMap').onclick = () => this.togglePanel('map'); $('bMenu').onclick = () => this.togglePanel('menu');
+    $('bShop').onclick = () => this.togglePanel('shop'); $('bStaff').onclick = () => this.togglePanel('staff'); $('bRep').onclick = () => this.togglePanel('reports'); $('bSup').onclick = () => this.togglePanel('sup'); $('bMap').onclick = () => this.togglePanel('map'); $('bMenu').onclick = () => this.togglePanel('menu');
     $('openBtn').onclick = () => { this.audio.unlock(); if (this.sim.phase === 'prep') { this.sim.open(); this.refreshOpenBtn(); } };
     $('layer').addEventListener('pointerdown', e => { if (e.target.id === 'layer') this.closePanel(); });
     $('rotSkip').onclick = () => { this.rotSkipped = true; $('rot').style.display = 'none'; };
@@ -112,7 +113,7 @@ export class UI {
     const L = $('layer'); const P = $('panel'); this.panel = name; this.releaseAll(); L.classList.add('show'); P.innerHTML = '';
     const head = (title, sub) => { const h = el('header'); h.appendChild(el('h2', '', title)); if (sub) h.appendChild(sub); const x = el('button', 'x', '×'); x.onclick = () => this.closePanel(); h.appendChild(x); P.appendChild(h); };
     this.audio.unlock();
-    if (name === 'shop') this.panelShop(P, head); else if (name === 'staff') this.panelStaff(P, head); else if (name === 'sup') this.panelSupplies(P, head); else if (name === 'map') this.panelMap(P, head); else if (name === 'menu') this.panelMenu(P, head); else if (name === 'help') this.panelHelp(P, head, first); else if (name === 'info') this.panelInfo(P, head); else if (name === 'settings') this.panelSettings(P, head); else if (name === 'manager' && this.ceo) this.ceo.panel(P, head);
+    if (name === 'shop') this.panelShop(P, head); else if (name === 'staff') this.panelStaff(P, head); else if (name === 'reports') this.panelReports(P, head); else if (name === 'sup') this.panelSupplies(P, head); else if (name === 'map') this.panelMap(P, head); else if (name === 'menu') this.panelMenu(P, head); else if (name === 'help') this.panelHelp(P, head, first); else if (name === 'info') this.panelInfo(P, head); else if (name === 'settings') this.panelSettings(P, head); else if (name === 'manager' && this.ceo) this.ceo.panel(P, head);
   }
   tabs(P, defs, cur, cb) { const t = el('div', 'tabs'); for (const [id, label] of defs) { const b = el('button', 'tab' + (id === cur ? ' on' : ''), label); b.onclick = () => cb(id); t.appendChild(b); } P.appendChild(t); }
   // preview picture of an equipment piece, rendered from the real model
@@ -141,6 +142,59 @@ export class UI {
     if (d.vip && sim.lot < 2) body.appendChild(el('p', '', 'Build the VIP Lounge first (Expand lot).'));
     for (const s of slots) { const c = el('div', 'card'); const cur = s.cur ? EQUIP[s.cur].name : 'Empty'; const same = s.cur === id; c.innerHTML = `<div style="flex:1"><h3>${s.label}</h3><p>${cur}</p></div>`; const b = el('button', 'btn' + (same ? ' dis' : ''), s.cur ? 'Replace' : 'Place here'); b.onclick = () => { if (same) return; const e = sim.buy(id, d.kind, s.i); if (e) { this.toast(e, 'bad'); this.audio.play('bad'); } else { this.toast(d.name + ' installed.', 'good'); this.panelShop(P, head, tab); } }; c.appendChild(b); g.appendChild(c); }
     const back = el('button', 'btn ghost', 'Back'); back.onclick = () => this.panelShop(P, head, tab); body.appendChild(back);
+  }
+  // ---------- Reports (12/13): Today / Week / Roles. Everyone gets it. Numbers come from sim.rep (js/reports.js); the sentences are rule-based. ----------
+  panelReports(P, head, tab) {
+    tab = tab || this.repTab || 'today'; this.repTab = tab; P.innerHTML = ''; const sim = this.sim; head('Reports', el('div', 'pill', `<span>Day ${sim.day}</span>`));
+    this.tabs(P, [['today', 'Today'], ['week', 'Week'], ['roles', 'Roles']], tab, id => this.panelReports(P, head, id)); const body = el('div', 'body rp'); P.appendChild(body);
+    const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const hm = hours; const sg = v => (v < 0 ? '-' : '+') + money(Math.abs(v));
+    if (tab === 'today') this.repToday(P, head, body, esc, hm);
+    else if (tab === 'week') {
+      const { rows, best, worst } = weekRows(sim.rep.days);
+      if (!rows.length) body.appendChild(el('p', '', 'No finished days yet. Close a day and the week table starts filling in here (it keeps the last 14 days).'));
+      else {
+        const WN = { sun: 'Sun', cloud: 'Cloud', rain: 'Rain' }; const cols = ['Day', 'Weather', 'Served', 'Walk', 'Burnt', 'Sales', 'Tips', 'Wages', 'Rent', 'Crates', 'Hires', 'Shop', 'Cash', 'Stars', 'Grade'];
+        let h = `<div class="rtw"><table class="rt"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>`;
+        rows.forEach((d, i) => { const cls = i === best ? 'best' : i === worst ? 'worst' : ''; h += `<tr class="${cls}"><td>Day ${d.day}${i === best ? ' <b class="tg g">best</b>' : i === worst ? ' <b class="tg b">worst</b>' : ''}</td><td>${WN[d.weather] || d.weather}</td><td>${d.served}</td><td class="${d.walkouts ? 'neg' : ''}">${d.walkouts}</td><td class="${d.burnt ? 'neg' : ''}">${d.burnt}</td><td>${money(d.sales)}</td><td>${money(d.tips)}</td><td>${money(d.wages)}</td><td>${money(d.rent)}</td><td>${money(d.crates)}</td><td>${money(d.hires)}</td><td>${money(d.shop)}</td><td class="${d.cash < 0 ? 'neg' : 'pos'}"><b>${sg(d.cash)}</b></td><td>${d.stars.toFixed(1)}</td><td>${d.grade}</td></tr>`; });
+        const tot = (f) => rows.reduce((n, d) => n + f(d), 0); h += `<tr class="tot"><td>Total</td><td></td><td>${tot(d => d.served)}</td><td>${tot(d => d.walkouts)}</td><td>${tot(d => d.burnt)}</td><td>${money(tot(d => d.sales))}</td><td>${money(tot(d => d.tips))}</td><td>${money(tot(d => d.wages))}</td><td>${money(tot(d => d.rent))}</td><td>${money(tot(d => d.crates))}</td><td>${money(tot(d => d.hires))}</td><td>${money(tot(d => d.shop))}</td><td><b>${sg(tot(d => d.cash))}</b></td><td></td><td></td></tr></tbody></table></div>`;
+        body.appendChild(el('div', '', h));
+        body.appendChild(el('h3', '', 'Patterns')); for (const t of weekPatterns(sim.rep.days)) body.appendChild(el('div', 'rl', esc(t)));
+        body.appendChild(el('p', 'rn', `The last ${rows.length} closed day${rows.length > 1 ? 's' : ''}. Best and worst are by change in cash. Today is added once you close the day.`));
+      }
+    } else {
+      const roles = rolesTable(sim); body.appendChild(el('p', 'rn', 'Every role: who covers it, the work it did over the last 7 days (plus today so far), and for an empty role what fell to you.'));
+      const g = el('div', 'grid'); body.appendChild(g);
+      for (const r of roles) {
+        const c = el('div', 'card rc' + (r.nobody ? ' empty' : '')); let h = `<div style="flex:1;min-width:0"><h3><span style="color:${ROLE_COLORS[r.role]}">●</span> ${esc(r.name)} <span class="chip">${money(r.wage)}/day</span> ${r.locked ? `<span class="chip">Needs ${esc(LOTS[ROLES[r.role].lot].name)}</span>` : r.people.length ? '' : '<span class="chip nob">Nobody</span>'}</h3>`;
+        if (r.locked) h += `<p>${esc(r.hire)}</p>`;
+        else if (r.people.length) h += `<p><b>Covered by:</b> ${r.people.map(p => `${esc(p.name)} (skill ${p.level}, ${money(p.wage)})`).join(', ')}</p><p><b>This week:</b> ${esc(r.didText)}${r.burnt ? `, ${r.burnt} burnt` : ''}${r.idle ? `. Idle with work waiting ${r.idle} s` : ''}${r.stuck ? `, stuck ${r.stuck} s` : ''}.</p>`;
+        else { h += `<p><b>Covered by:</b> nobody${r.bareDays ? ` (${r.bareDays} day${r.bareDays > 1 ? 's' : ''} in this report)` : ''}</p>`; if (r.role !== 'manager') h += `<p><b>You did:</b> ${esc(r.ownerText)}.</p>`; h += `<p><b>Left undone:</b> ${r.left.length ? esc(r.left.join('; ')) : 'nothing that stands out'}.</p><p class="hl">${esc(r.hire)}</p>`; }
+        c.innerHTML = h + '</div>'; g.appendChild(c);
+      }
+    }
+  }
+  repToday(P, head, body, esc, hm) {
+    const sim = this.sim; let shifts = sim.todayShifts(), note = ''; const idle0 = sim.phase === 'prep' && !shifts.some(s => s.live && (s.load.arrived || Object.keys(s.work).length));
+    if (idle0) { const last = sim.rep.days.filter(d => d.day < sim.day).slice(-1)[0]; if (last) { shifts = last.shifts; note = `Day ${sim.day} has not opened yet. Showing Day ${last.day} (yesterday).`; } else { body.appendChild(el('p', '', 'Open the cafe and the report fills in as the day goes: morning (open to midday), afternoon (midday to close), and the shift running right now.')); return; } }
+    if (!shifts.length) { body.appendChild(el('p', '', 'Nothing yet today.')); return; }
+    const crewRoles = idle0 ? ((sim.rep.days.filter(d => d.day < sim.day).slice(-1)[0] || {}).staffed || []) : sim.workers.map(w => w.role);
+    const opts = shifts.map(s => ({ s, label: (s.key === 'am' ? 'Morning' : 'Afternoon') + (s.live ? ' (so far)' : '') })); if (shifts.length > 1) opts.push({ s: mergeShifts(shifts, shifts.some(x => x.live) ? 'Whole day so far' : 'Whole day'), label: shifts.some(x => x.live) ? 'Day so far' : 'Whole day' });
+    let sel = this.repSel; if (sel == null || sel >= opts.length || this.repSelDay !== (idle0 ? -1 : sim.day)) sel = shifts.length > 1 && !shifts.some(x => x.live) ? opts.length - 1 : shifts.length - 1; this.repSel = sel; this.repSelDay = idle0 ? -1 : sim.day;
+    const chips = el('div', 'rchips'); opts.forEach((o, i) => { const b = el('button', 'tab' + (i === sel ? ' on' : ''), o.label); b.onclick = () => { this.repSel = i; this.panelReports(P, head, 'today'); }; chips.appendChild(b); }); body.appendChild(chips);
+    const sh = opts[sel].s; if (note) body.appendChild(el('p', 'rn', esc(note)));
+    body.appendChild(el('p', 'rn', `${hm(sh.from)} to ${sh.live || sh.to == null ? 'now' : hm(sh.to)}${sh.live ? ' (still running)' : ''}`));
+    // who did what
+    const ppl = mergeWork([sh]); if (!ppl.some(p => p.role === 'owner')) ppl.unshift({ id: 'owner', name: 'Owner', role: 'owner' }); const v = (p, k) => p[k] || 0;
+    let t = `<h3>Who did what</h3><div class="rtw"><table class="rt"><thead><tr><th>Who</th><th>Orders</th><th>Cooked</th><th>Burnt</th><th>Raw</th><th>Drinks</th><th>Served</th><th>Cleared</th><th>Wiped</th><th>Bins</th><th>Mopped</th><th>Washed</th><th>Shelved</th><th>Idle</th><th>Stuck</th></tr></thead><tbody>`;
+    for (const p of ppl) t += `<tr><td>${p.role === 'owner' ? '<b>Owner (you)</b>' : `${esc(p.name)} <small>${esc(ROLES[p.role] ? ROLES[p.role].name : p.role)}</small>`}</td><td>${v(p, 'orders')}</td><td>${v(p, 'cooked')}</td><td class="${v(p, 'burnt') ? 'neg' : ''}">${v(p, 'burnt')}</td><td class="${v(p, 'undercooked') ? 'neg' : ''}">${v(p, 'undercooked')}</td><td>${v(p, 'drinks')}</td><td>${v(p, 'served')}</td><td>${v(p, 'cleared')}</td><td>${v(p, 'wiped')}</td><td>${v(p, 'trash')}</td><td>${v(p, 'mopped')}</td><td>${v(p, 'washed')}</td><td>${v(p, 'shelved')}</td><td>${p.role === 'owner' ? '-' : Math.round(v(p, 'idle_s')) + ' s'}</td><td>${p.role === 'owner' ? '-' : Math.round(v(p, 'stuck_s')) + ' s'}</td></tr>`;
+    body.appendChild(el('div', '', t + '</tbody></table></div><p class="rn">Raw = undercooked. Idle = standing with work waiting. Stuck = blocked by other people.</p>'));
+    // left undone
+    const u = sh.undone || sim.messNow(), so = sh.stockouts; const soTxt = so.length ? so.map(x => `${esc(x.name)} ${x.kind === 'item' ? `sold out${x.n > 1 ? ' x' + x.n : ''}` : 'ran out'} ${hm(x.t)}`).join('; ') : 'none';
+    const cell = (label, val, bad) => `<div class="${bad ? 'bad' : ''}"><span>${label}</span><b>${val}</b></div>`;
+    body.appendChild(el('div', '', `<h3>Left undone${sh.live ? ' right now' : ' at the end'}</h3><div class="sum rsum">${cell('Spills on floor', u.spills_on_floor, u.spills_on_floor)}${cell('Mud', u.mud_spills, u.mud_spills)}${cell('Dirty tables', u.dirty_tables, u.dirty_tables > 1)}${cell('Full bins', `${u.bins_full}/${u.bins_total}`, u.bins_full)}${cell('Dishes dirty at sink', u.dirty_dishes, u.dirty_dishes > 6)}${cell('Guests near walking out', u.guests_past_patience, u.guests_past_patience)}${cell('Walkouts', sh.walkouts, sh.walkouts)}${cell('Dish pile peak', sh.peaks.dishes, sh.peaks.dishes >= 8)}</div><div class="rl ${so.length ? 'b' : 'g'}">Stock-outs: ${soTxt}</div>`));
+    body.appendChild(el('div', '', `<h3>The load</h3><div class="sum rsum">${cell('Guests arrived', sh.load.arrived)}${cell('Guests served', sh.served)}${cell('Orders taken', sh.load.orders)}${cell('Spills created', `${sh.load.spills}${sh.load.mud ? ` (${sh.load.mud} mud)` : ''}`)}${cell('Longest line', sh.peaks.line)}${cell('Burnt / raw', `${sh.burnt} / ${sh.under}`)}</div>`));
+    body.appendChild(el('h3', '', 'What worked, what did not')); for (const l of shiftLines(sh, crewRoles)) body.appendChild(el('div', 'rl ' + (l.good ? 'g' : 'b'), esc(l.text)));
   }
   panelStaff(P, head, tab) {
     tab = tab || this.staffTab || 'team'; this.staffTab = tab; P.innerHTML = ''; const sim = this.sim; head('Staff', el('div', 'pill', `<span>${money(sim.moneyV)}</span>`)); this.tabs(P, [['team', `Team (${sim.workers.length})`], ['hire', 'Hire']], tab, id => this.panelStaff(P, head, id)); const body = el('div', 'body'); P.appendChild(body);
