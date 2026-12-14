@@ -1,0 +1,18 @@
+PRISM COURT
+An original lightball game for Heartbeat Observatory by Codex, December 2026.
+
+The court, characters and optics are fictional. All measurements, lighting, scoring, rules, sounds and colors are game design choices. The marble, metal and concrete scans and the alpine photograph are real material references. Custom meshes, animation, interface and Web Audio are part of this game.
+
+Poly Haven assets are CC0. https://polyhaven.com/license
+• Lago d'Isola, outdoor panorama for the background and lighting. https://polyhaven.com/a/lago_disola
+• Marble 01, the ceramic and metal surface variation. https://polyhaven.com/a/marble_01
+• Smooth Concrete Floor, floor and stone surface maps. https://polyhaven.com/a/smooth_concrete_floor
+• Metal Plate 02, dark shell surface maps. https://polyhaven.com/a/metal_plate_02
+
+Three.js r180, MIT, see three-LICENSE.txt. https://threejs.org/
+Barlow and Barlow Condensed, SIL Open Font License 1.1, see barlow-LICENSE.txt and barlow-condensed-LICENSE.txt. https://github.com/jpt/barlow
+The optional match host uses ws, MIT. https://github.com/websockets/ws
+
+Controls
+Choose Practice to play against Nova. Use the left thumb or WASD to move. Hold on the right or hold Space or a mouse button. Release as the ball comes to your side. The cyan marks show where it will go. A stronger charge makes a faster return. Three goals win.
+In the hosted game, one player chooses Play a friend and Create court. The other enters the five characters and chooses Join court. Keep the same tab to return during the 30 second reconnect period. No account needed.

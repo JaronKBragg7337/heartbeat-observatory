@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- hb:no-phone --><!-- hb:no-editor --><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#071c2a"><title>Prism Court · Heartbeat Observatory</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="art" aria-label="Prism Court. Charge light and play the ball through the orange arch."></canvas>
+<div id="shade"></div>
+<div id="tags" hidden><span id="coords"></span></div>
+<main id="stage">
+ <div id="load"><div class="crest"></div><div id="progress">Opening the court</div></div>
+ <section id="menu" hidden>
+  <div class="edition"><span class="crest"></span>HEARTBEAT OBSERVATORY</div>
+  <h1>PRISM<br><em>COURT</em></h1>
+  <div class="sub">LIGHTBALL &nbsp; / &nbsp; FIRST TO THREE</div>
+  <div id="buttons">
+   <button class="hot" id="play">Practice <span aria-hidden="true">↗</span></button>
+   <button id="pvp">Play a friend <svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><path d="M2 19v-2a6 5 0 0 1 12 0v2M15 4a3 3 0 0 1 0 6m2 3q5 0 5 6"/></svg></button>
+   <div class="links"><button class="link" id="learn">How to play</button><button class="link" id="inspect">Inspect prism</button></div>
+  </div>
+ </section>
+ <section id="bench" hidden>
+  <div id="spin"></div>
+  <div id="benchtitle"><div class="overline">OPTICS &nbsp; / &nbsp; 01</div><h2>Tideglass</h2></div>
+  <div id="benchbottom"><button id="closebench">Back</button><span>Drag to turn</span><button class="hot" id="ignite">Charge</button></div>
+ </section>
+ <div id="tools" hidden>
+  <button class="round" id="sound" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path id="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+  <button class="round" id="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10" cy="7" r="2.6"/><circle cx="15" cy="17" r="2.6"/></svg></button>
+ </div>
+ <div id="game" hidden>
+  <button class="round" id="stop" aria-label="Pause or leave"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
+  <div class="score"><span id="myname">YOU</span><b id="mypts">0</b><i></i><b id="theirpts">0</b><span id="theirname">NOVA</span></div>
+  <div id="notice" aria-live="polite"></div>
+  <div id="touch"></div>
+  <div id="stick" hidden><div></div></div>
+  <div id="fire"><div><svg viewBox="0 0 40 40"><path d="M20 3 35 30H5ZM20 14l7 12H13Z"/></svg></div></div>
+  <button id="tip" hidden>Slide left to move · Hold right, then release &nbsp; ×</button>
+ </div>
+ <div id="overlay" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="paneltitle"></section></div>
+</main>
+<script type="module" src="./game.js"></script>
+</body></html>
