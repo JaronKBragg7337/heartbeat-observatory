@@ -1,7 +1,7 @@
 // Reports (12/13, Jaron: "Claude and I should get to see more details on what worked, didn't, happened ... a menu that we can see weekly things.
 // What roles didn't have people and things that were needed for that specific thing."). Pure bookkeeping + rule-based text. No AI, no network.
 // Data lives on the sim (sim.rep) and is saved (last 14 days). The Reports panel (ui.js) and the CEO snapshot (manager.js) both read it from here.
-import { ROLES, SUPPLIES, LOTS, DAY_START } from './data.js';
+import { ROLES, SUPPLIES, LOTS, DAY_START, weekday } from './data.js';
 
 export const REP_DAYS = 14, REP_V = 1, MIDDAY = 12 * 60;
 const R0 = v => Math.round(v || 0);
@@ -51,7 +51,8 @@ export function installReports(Sim) {
   P.finishDayRep = function () {
     this.closeShift(); if (this.rep.cur) this.closeShift(); const st = this.stats, C = st.cats || {};
     const shifts = this.rep.todayShifts.slice(); const staffed = [...new Set(this.workers.map(w => w.role))];
-    const rec = { v: REP_V, day: this.day, weather: this.weather, lot: this.lot, served: st.served, walkouts: st.walkouts, turned: shifts.reduce((n, s) => n + num(s.load && s.load.turned), 0), burnt: st.burnt, under: st.under, sales: R0(st.earned - st.tips), tips: R0(st.tips), wages: R0(st.wages), rent: R0(st.rent), crates: R0(C.crates), hires: R0(C.hires), shop: R0(C.shop), repairs: R0(C.repairs),
+    const rec = { v: REP_V, day: this.day, weekday: weekday(this.day), supply_used: { ...st.supplyUsed },
+      weather: this.weather, lot: this.lot, served: st.served, walkouts: st.walkouts, turned: shifts.reduce((n, s) => n + num(s.load && s.load.turned), 0), burnt: st.burnt, under: st.under, sales: R0(st.earned - st.tips), tips: R0(st.tips), wages: R0(st.wages), rent: R0(st.rent), crates: R0(C.crates), hires: R0(C.hires), shop: R0(C.shop), repairs: R0(C.repairs),
       cash: R0((st.endCash != null ? st.endCash : this.moneyV) - (st.startCash != null ? st.startCash : this.moneyV)), stars: Math.round(this.stars * 10) / 10, grade: this.grade, staffed, crew: this.workers.map(w => ({ n: w.name, r: w.role, l: w.lvl })), shifts };
     this.rep.days = this.rep.days.filter(d => d.day !== rec.day); this.rep.days.push(rec); this.rep.days.sort((a, b) => a.day - b.day); if (this.rep.days.length > REP_DAYS) this.rep.days = this.rep.days.slice(-REP_DAYS);
   };

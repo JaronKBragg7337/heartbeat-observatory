@@ -1,6 +1,6 @@
 // UI: HUD, controls, panels, map, tutorial, debug.
 import * as THREE from 'three';
-import { RECIPES, EQUIP, LOTS, ROLES, TRAITS, SUPPLIES, SHOP_TABS, LAYOUT, WEATHER, CLOSE_TIPS, ROLE_COLORS, APPLIANCE_KINDS, salePrice } from './data.js';
+import { RECIPES, EQUIP, LOTS, ROLES, TRAITS, SUPPLIES, SHOP_TABS, LAYOUT, WEATHER, CLOSE_TIPS, ROLE_COLORS, APPLIANCE_KINDS, salePrice, weekday } from './data.js';
 import { hours, money } from './sim.js';
 import { buildEquip, buildSink, buildTable, buildChair, buildBin, buildDecor, rbox, mat } from './models.js';
 import { get as asset, has as hasAsset } from './assets.js';
@@ -69,7 +69,7 @@ export class UI {
       else if (e.t === 'summary') this.openSummary(e.stats);
       else if (e.t === 'inspection') { this.world.setGrade(e.grade); this.openInspection(e); }
       else if (e.t === 'open') { this.refreshOpenBtn(); }
-      else if (e.t === 'newday') { this.refreshOpenBtn(); this.world.setGrade(sim.grade); this.toast(`Day ${sim.day}: ${WEATHER[sim.weather].name}. Get ready!`); }
+      else if (e.t === 'newday') { this.refreshOpenBtn(); this.world.setGrade(sim.grade); this.toast(`${weekday(sim.day)} · Day ${sim.day} · ${WEATHER[sim.weather].name}. Get ready!`); }
       else if (e.t === 'hired') { this.toast('Hired!', 'good'); } else if (e.t === 'order') { if (!this.tutDone && this.hintStep === 2) this.hintStep = 3; } else if (e.t === 'acted') { if (e.id === sim.player.id) this.tutAct(e.type); }
     }
   }
@@ -82,7 +82,7 @@ export class UI {
     if (this.aHeld && !sim.player.busy && this.t - this.lastAct > 0.18) this.doAction(0);
     // hud
     const m = $('moneyV'); const mv = money(sim.moneyV); if (m.textContent !== mv) { m.textContent = mv; }
-    $('timeV').textContent = sim.phase === 'prep' ? 'Opens 7:00 AM' : hours(sim.clock); $('dayV').textContent = `Day ${sim.day} · ${WEATHER[sim.weather].name}`;
+    $('timeV').textContent = sim.phase === 'prep' ? 'Opens 7:00 AM' : hours(sim.clock); $('dayV').textContent = `${weekday(sim.day)} · Day ${sim.day} · ${WEATHER[sim.weather].name}`;
     const wi = $('wicon'); if (wi.dataset.w !== sim.weather) { wi.dataset.w = sim.weather; wi.innerHTML = W_ICON[sim.weather]; }
     const pl = $('platesV'); const pk = sim.sink.clean + '/' + sim.sink.dirty; if (pl.dataset.k !== pk) { pl.dataset.k = pk; pl.innerHTML = `<b>${sim.sink.clean}</b> clean <i></i><b>${sim.sink.dirty}</b> dirty`; $('platesP').classList.toggle('low', sim.sink.clean < 3); }
     $('starV').textContent = sim.stars.toFixed(1); $('gradeV').textContent = 'Grade ' + sim.grade;
@@ -196,7 +196,7 @@ export class UI {
   }
   // ---------- Reports (12/13): Today / Week / Roles. Everyone gets it. Numbers come from sim.rep (js/reports.js); the sentences are rule-based. ----------
   panelReports(P, head, tab) {
-    tab = tab || this.repTab || 'today'; this.repTab = tab; P.innerHTML = ''; const sim = this.sim; head('Reports', el('div', 'pill', `<span>Day ${sim.day}</span>`));
+    tab = tab || this.repTab || 'today'; this.repTab = tab; P.innerHTML = ''; const sim = this.sim; head('Reports', el('div', 'pill', `<span>${weekday(sim.day)} · Day ${sim.day}</span>`));
     this.tabs(P, [['today', 'Today'], ['week', 'Week'], ['roles', 'Roles']], tab, id => this.panelReports(P, head, id)); const body = el('div', 'body rp'); P.appendChild(body);
     const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const hm = hours; const sg = v => (v < 0 ? '-' : '+') + money(Math.abs(v));
@@ -205,9 +205,9 @@ export class UI {
       const { rows, best, worst } = weekRows(sim.rep.days);
       if (!rows.length) body.appendChild(el('p', '', 'No finished days yet. Close a day and the week table starts filling in here (it keeps the last 14 days).'));
       else {
-        const WN = { sun: 'Sun', cloud: 'Cloud', rain: 'Rain' }; const cols = ['Day', 'Weather', 'Served', 'Walk', 'Full', 'Burnt', 'Sales', 'Tips', 'Wages', 'Rent', 'Crates', 'Hires', 'Shop', 'Cash', 'Stars', 'Grade'];
+        const WN = { sun: 'Sunny', cloud: 'Cloudy', rain: 'Rainy' }; const cols = ['Day', 'Weather', 'Served', 'Walk', 'Full', 'Burnt', 'Sales', 'Tips', 'Wages', 'Rent', 'Crates', 'Hires', 'Shop', 'Cash', 'Stars', 'Grade'];
         let h = `<div class="rtw"><table class="rt"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>`;
-        rows.forEach((d, i) => { const cls = i === best ? 'best' : i === worst ? 'worst' : ''; h += `<tr class="${cls}"><td>Day ${d.day}${i === best ? ' <b class="tg g">best</b>' : i === worst ? ' <b class="tg b">worst</b>' : ''}</td><td>${WN[d.weather] || d.weather}</td><td>${d.served}</td><td class="${d.walkouts ? 'neg' : ''}">${d.walkouts}</td><td class="${d.turned ? 'neg' : ''}">${d.turned || 0}</td><td class="${d.burnt ? 'neg' : ''}">${d.burnt}</td><td>${money(d.sales)}</td><td>${money(d.tips)}</td><td>${money(d.wages)}</td><td>${money(d.rent)}</td><td>${money(d.crates)}</td><td>${money(d.hires)}</td><td>${money(d.shop)}</td><td class="${d.cash < 0 ? 'neg' : 'pos'}"><b>${sg(d.cash)}</b></td><td>${d.stars.toFixed(1)}</td><td>${d.grade}</td></tr>`; });
+        rows.forEach((d, i) => { const cls = i === best ? 'best' : i === worst ? 'worst' : ''; h += `<tr class="${cls}"><td>${weekday(d.day)} · ${d.day}${i === best ? ' <b class="tg g">best</b>' : i === worst ? ' <b class="tg b">worst</b>' : ''}</td><td>${WN[d.weather] || d.weather}</td><td>${d.served}</td><td class="${d.walkouts ? 'neg' : ''}">${d.walkouts}</td><td class="${d.turned ? 'neg' : ''}">${d.turned || 0}</td><td class="${d.burnt ? 'neg' : ''}">${d.burnt}</td><td>${money(d.sales)}</td><td>${money(d.tips)}</td><td>${money(d.wages)}</td><td>${money(d.rent)}</td><td>${money(d.crates)}</td><td>${money(d.hires)}</td><td>${money(d.shop)}</td><td class="${d.cash < 0 ? 'neg' : 'pos'}"><b>${sg(d.cash)}</b></td><td>${d.stars.toFixed(1)}</td><td>${d.grade}</td></tr>`; });
         const tot = (f) => rows.reduce((n, d) => n + f(d), 0); h += `<tr class="tot"><td>Total</td><td></td><td>${tot(d => d.served)}</td><td>${tot(d => d.walkouts)}</td><td>${tot(d => d.turned || 0)}</td><td>${tot(d => d.burnt)}</td><td>${money(tot(d => d.sales))}</td><td>${money(tot(d => d.tips))}</td><td>${money(tot(d => d.wages))}</td><td>${money(tot(d => d.rent))}</td><td>${money(tot(d => d.crates))}</td><td>${money(tot(d => d.hires))}</td><td>${money(tot(d => d.shop))}</td><td><b>${sg(tot(d => d.cash))}</b></td><td></td><td></td></tr></tbody></table></div>`;
         body.appendChild(el('div', '', h));
         { const pct = Math.round(((sim.wom || 1) - 1) * 100); body.appendChild(el('div', 'rl', pct > 0 ? `Word of mouth: +${pct}% more guests` : 'Word of mouth: no boost yet (good days build it)')); }
@@ -296,7 +296,7 @@ export class UI {
   }
   // ---------- day summary ----------
   openSummary(st) {
-    const sim = this.sim; this.openPanel('summary'); const P = $('panel'); P.innerHTML = ''; this.panel = 'summary'; const h = el('header'); h.appendChild(el('h2', '', `Day ${sim.day} complete`)); P.appendChild(h); const body = el('div', 'body'); P.appendChild(body);
+    const sim = this.sim; this.openPanel('summary'); const P = $('panel'); P.innerHTML = ''; this.panel = 'summary'; const h = el('header'); h.appendChild(el('h2', '', `${weekday(sim.day)} · Day ${sim.day} complete`)); P.appendChild(h); const body = el('div', 'body'); P.appendChild(body);
     // 12/13 fix pass 2: the money lines now add up to the change in cash. Every dollar out is tagged (wages, rent, supply crates, new hires, shop/upgrades, repairs);
     // whole dollars, with Sales taking up any cents so the column sums exactly to the cash change shown.
     const C = st.cats || {}; const R = v => Math.round(v || 0); const known = ['crates', 'hires', 'shop', 'repairs', 'wages', 'rent'];
@@ -309,7 +309,7 @@ export class UI {
       + `<div style="grid-column:1/-1;border-top:2px solid rgba(255,240,210,.35)"><span>Change in cash</span><b>${sg(change)}</b></div></div><p class="big" style="margin:10px 0 4px">Cash at close: ${money(end)}${R(sim.moneyV) !== end ? ' <small>(now ' + money(sim.moneyV) + ')</small>' : ''}</p>`;
     if (st.reviewsToday.length) { body.appendChild(el('h3', '', "Today's reviews")); for (const r of st.reviewsToday.slice(-3)) body.appendChild(el('div', 'rev', `<b>${starsHtml(r.stars)}</b>${r.text}`)); }
     body.appendChild(el('p', '', CLOSE_TIPS[sim.day % CLOSE_TIPS.length])); const row = el('div', 'row'); row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap'; const shop = el('button', 'btn ghost', 'Shop'); shop.onclick = () => { this.panel = 'shop'; this.panelShop(P, (t, sub) => { const hh = el('header'); hh.appendChild(el('h2', '', t)); if (sub) hh.appendChild(sub); const x = el('button', 'x', '←'); x.onclick = () => this.openSummary(st); hh.appendChild(x); P.appendChild(hh); }); };
-    const nxt = el('button', 'btn green', `Start Day ${sim.day + 1}`); nxt.onclick = () => { sim.nextDay(); this.closePanel(); }; const staff = el('button', 'btn ghost', 'Staff'); staff.onclick = () => { this.panelStaff(P, (t, sub) => { const hh = el('header'); hh.appendChild(el('h2', '', t)); if (sub) hh.appendChild(sub); const x = el('button', 'x', '←'); x.onclick = () => this.openSummary(st); hh.appendChild(x); P.appendChild(hh); }); };
+    const nxt = el('button', 'btn green', `Start Day ${sim.day + 1} · ${weekday(sim.day + 1)}`); nxt.onclick = () => { sim.nextDay(); this.closePanel(); }; const staff = el('button', 'btn ghost', 'Staff'); staff.onclick = () => { this.panelStaff(P, (t, sub) => { const hh = el('header'); hh.appendChild(el('h2', '', t)); if (sub) hh.appendChild(sub); const x = el('button', 'x', '←'); x.onclick = () => this.openSummary(st); hh.appendChild(x); P.appendChild(hh); }); };
     row.append(nxt, shop, staff); body.appendChild(row);
   }
   openInspection(e) {

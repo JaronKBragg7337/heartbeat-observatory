@@ -1,5 +1,7 @@
 // Game data: recipes, equipment catalog, layout slots, roles, names. Units: metres, seconds.
 export const VERSION = 1;
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+export const weekday = day => WEEKDAYS[(day - 1) % 7];
 export const DAY_START = 7 * 60, DAY_END = 21 * 60, LAST_ORDER = 20 * 60; // game minutes
 export const MIN_PER_SEC = 2; // 1 real second = 2 game minutes (a 14h day is 7 real minutes)
 
@@ -97,8 +99,10 @@ export const LAYOUT = {
   trayX: [-3.6, -2.7, -1.8, -0.9, -5.4, -4.5].map(X),
   sinkX: X(4.6), pantryX: X(-5.0),
   tables: [ // [x, z, minLot, vip]
-    [-4.3, 0.5, 0], [-2.2, 0.5, 0], [-4.3, 2.4, 0], [-2.2, 2.4, 0], [4.0, 0.5, 0], [4.0, 2.4, 0],
-    [-6.8, 0.5, 1], [-6.8, 2.4, 1], [7.0, 0.3, 2, true], [7.0, 2.3, 2, true],
+    // Keep the z=3.0 walking lane open between the front tables and the wall, even with both corner bins.
+    // The counter row sits farther back to leave room for the chairs between the two rows.
+    [-4.3, 0.1, 0], [-2.2, 0.1, 0], [-4.3, 2.3, 0], [-2.2, 2.3, 0], [4.0, 0.1, 0], [4.0, 2.3, 0],
+    [-6.8, 0.1, 1], [-6.8, 2.3, 1], [7.0, 0.3, 2, true], [7.0, 2.3, 2, true],
   ].map(([x, z, l, v]) => v ? [X(x), z, l, v] : [X(x), z, l]),
   cans: [[4.7, -1.15, 0], [-5.2, 1.45, 0], [5.2, 1.45, 0], [-8.2, 1.45, 1]].map(([x, z, l]) => [X(x), z, l]),
   decor: [[-5.2, -1.2, 0], [5.3, -1.0, 0], [-0.9, 3.0, 0], [-8.2, -1.2, 1], [3.0, 3.1, 0], [8.1, -1.2, 2]].map(([x, z, l]) => [X(x), z, l]),

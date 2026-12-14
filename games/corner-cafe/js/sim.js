@@ -1,10 +1,11 @@
 // Game simulation: pure logic (no rendering). One source of truth for the cafe.
-import { VERSION, DAY_START, DAY_END, LAST_ORDER, MIN_PER_SEC, SUPPLIES, RECIPES, EQUIP, LAYOUT, LOTS, ROLES, TRAITS, FIRST, LAST, REGULARS, REVIEW_LINES, REVIEW_ALTS, WEATHER, WAGE_K, WAGE_V, dealsForDay, salePrice } from './data.js';
+import { VERSION, DAY_START, DAY_END, LAST_ORDER, MIN_PER_SEC, SUPPLIES, RECIPES, EQUIP, LAYOUT, LOTS, ROLES, TRAITS, FIRST, LAST, REGULARS, REVIEW_LINES, REVIEW_ALTS, WEATHER, WAGE_K, WAGE_V, dealsForDay, salePrice, weekday } from './data.js';
 import { Nav } from './nav.js';
 import { installActions } from './actions.js';
 import { installReports } from './reports.js';
 
 export function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const DEMAND = { Mon: 0.93, Tue: 0.95, Wed: 1, Thu: 1, Fri: 1.09, Sat: 1.13, Sun: 1 };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const hours = m => { const h = Math.floor(m / 60) % 24, mi = Math.floor(m % 60); return `${((h + 11) % 12) + 1}:${String(mi).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`; };
 export const money = v => (v < 0 ? '-$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US');
@@ -95,7 +96,9 @@ export class Sim {
     const r = this.r; const wr = r();
     this.weather = this.day <= 1 ? 'sun' : (wr < 0.55 ? 'sun' : wr < 0.78 ? 'cloud' : 'rain');
     this.clock = DAY_START; this.dayStats = { served: 0 };
-    this.stats = { served: 0, walkouts: 0, turned: 0, earned: 0, tips: 0, spent: 0, wages: 0, burnt: 0, under: 0, wasted: 0, reviewsToday: [], lines: [], cats: this.pendingCats || {}, startCash: this.prevEndCash != null ? this.prevEndCash : this.moneyV }; this.pendingCats = null;
+    // One independent draw per day. Keep the usual weather, staff and deal random sequences intact.
+    this.demandVariation = 0.96 + 0.08 * rng(this.seed ^ Math.imul(this.day, 0x9e3779b1))();
+    this.stats = { supplyUsed: Object.fromEntries(Object.keys(SUPPLIES).map(k => [k, 0])), served: 0, walkouts: 0, turned: 0, earned: 0, tips: 0, spent: 0, wages: 0, burnt: 0, under: 0, wasted: 0, reviewsToday: [], lines: [], cats: this.pendingCats || {}, startCash: this.prevEndCash != null ? this.prevEndCash : this.moneyV }; this.pendingCats = null;
     // candidates
     this.candidates = [];
     const roleKeys = Object.keys(ROLES);
@@ -301,9 +304,10 @@ export class Sim {
   curve() {
     const h = this.hour(); const bump = (c, w, a) => a * Math.exp(-(((h - c) / w) ** 2));
     // 12/13 fix (Jaron's report): rushes ramped 0.4 -> 2.0 in ~1.5 game hours (under a minute real time), so guests felt like a sudden flood. Wider, lower bumps with the same daily total: the rush still peaks ~4x the quiet rate but ramps in over ~3 game hours.
-    return 0.35 + bump(8.6, 1.6, 0.9) + bump(12.6, 1.8, 1.0) + bump(17.8, 1.6, 0.45);
+    const breakfast = weekday(this.day) === 'Sun' ? 0.65 : 0.9;
+    return 0.35 + bump(8.6, 1.6, breakfast) + bump(12.6, 1.8, 1.0) + bump(17.8, 1.6, 0.45);
   }
-  crowdMult() { return clamp(0.55 + (this.stars - 1) * 0.22, 0.5, 1.5) * ({ A: 1.1, B: 1.0, C: 0.85, D: 0.6 }[this.grade] || 1) * WEATHER[this.weather].mult * (1 + this.lot * 0.18) * (1 + this.ambience() * 0.5) * (this.wom || 1) * this.seatBoost(); }
+  crowdMult() { return clamp(0.55 + (this.stars - 1) * 0.22, 0.5, 1.5) * ({ A: 1.1, B: 1.0, C: 0.85, D: 0.6 }[this.grade] || 1) * WEATHER[this.weather].mult * (1 + this.lot * 0.18) * (1 + this.ambience() * 0.5) * (this.wom || 1) * this.seatBoost() * DEMAND[weekday(this.day)] * this.demandVariation; }
   /** 12/14: seating is a real lever. Seats in the regular dining room (VIP booths are separate). */
   seatCount() { let n = 0; for (const t of this.activeTables()) if (!t.vip) n += t.seats.length; return n; }
   /** A fuller-looking cafe draws a few more people in: +0.6% per seat above the starting 8, at most +8%. */

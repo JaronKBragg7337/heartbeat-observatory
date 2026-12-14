@@ -2,7 +2,7 @@
 // answers with actions. Every action goes through the same Sim functions the Shop / Staff / Supplies panels use (same money checks).
 // Seat is built ONLY when (a) a signed-in owner (public.seam_room_is_owner()), or (b) ?ceo=test on a non-production host with a test bridge.
 // Nobody else gets any DOM, any network request, or any code path from here. Everything is wrapped so the game never depends on it.
-import { SUPPLIES, EQUIP, LOTS, ROLES, TRAITS, APPLIANCE_KINDS, DAY_START } from './data.js';
+import { SUPPLIES, EQUIP, LOTS, ROLES, TRAITS, APPLIANCE_KINDS, DAY_START, weekday } from './data.js';
 import { money } from './sim.js';
 import { weekCompact, rolesCompact } from './reports.js';
 
@@ -123,7 +123,16 @@ export class Manager {
     const dl = s.deals(); const todays_deals = Object.keys(dl).map(id => ({ item: id, name: EQUIP[id].name, category: EQUIP[id].kind, off_pct: dl[id], price: s.priceOf(id), list_price: EQUIP[id].price })); // 12/13: items on sale today (the same prices buy() charges)
     const supplies = {}; for (const c of Object.keys(SUPPLIES)) supplies[c] = { shelf: s.stock[c], prepped: s.prepped[c], crate_cost: Math.round(SUPPLIES[c].crate * SUPPLIES[c].unit), crate_units: SUPPLIES[c].crate, on_the_way: s.deliveries.filter(d => d.cat === c).length + s.boxes.filter(b => b.cat === c).length };
     const wages = s.workers.reduce((n, w) => n + w.wage, 0); const rent = 25 + lot * 25;
+    // The just-closed day is already in history at day_end. Only compare against earlier days.
+    const today = weekday(s.day);
+    const last = s.rep.days.filter(d => d.day < s.day && weekday(d.day) === today).sort((a, b) => b.day - a.day)[0];
     const snap = {
+      weekday: today, supply_used: { ...st.supplyUsed },
+      same_weekday_last: last ? {
+        day: last.day, weekday: today, weather: last.weather,
+        guests: { served: last.served, walkouts: last.walkouts, turned_away_full: last.turned || 0 },
+        supply_used: last.supply_used ? { ...last.supply_used } : null, // older saves didn't count usage
+      } : null,
       cafe_id: this.cafeId, seed: s.seed, day: s.day, point, clock: Math.round(s.clock), weather: s.weather, cash: R(s.moneyV), cash_floor_hint: R(wages + rent), daily_wages: wages, daily_rent: rent,
       stars: Math.round(s.stars * 100) / 100, grade: s.grade, word_of_mouth: { guest_boost_pct: Math.round(((s.wom || 1) - 1) * 100), multiplier: Math.round((s.wom || 1) * 1000) / 1000, note: 'slow reputation, 0 to +25% guests, moves at each day close' }, lot, lot_name: LOTS[lot].name, next_lot: nl ? { name: nl.name, cost: nl.cost, needs_cash: nl.cost } : null,
       today: this.linesOf(st, point === 'day_end'), yesterday: this.lines,

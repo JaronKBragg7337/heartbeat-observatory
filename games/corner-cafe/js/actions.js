@@ -133,7 +133,10 @@ export function installActions(Sim) {
   // ---- action effects ----
   P.doLoad = function (ap, p, a) {
     const it = p.it, o = p.o; if (it.st !== 'queued') return; const d = RECIPES[it.r]; const e = EQUIP[ap.type]; let usedPrep = 0;
-    for (const [c, n] of Object.entries(d.sup)) { let need = n; const fromP = Math.min(this.prepped[c], need); this.prepped[c] -= fromP; usedPrep += fromP; need -= fromP; this.stock[c] -= need; }
+    for (const [c, n] of Object.entries(d.sup)) { let need = n; const fromP = Math.min(this.prepped[c], need); this.prepped[c] -= fromP; usedPrep += fromP; need -= fromP; this.stock[c] -= need;
+      // Count each unit when it goes into a recipe, including remakes. Prep only moves it between shelves.
+      this.stats.supplyUsed[c] += n;
+    }
     let tot = this.slotTotal(ap, it.r); if (usedPrep) tot *= 0.82; it.prepped = !!usedPrep; it.st = 'cooking'; it.eq = ap.type; ap.cook.push({ o, item: it, p: 0, total: tot });
     ap.wear = Math.min(1, ap.wear + e.wear * (a.kind === 'worker' ? 0.9 + 0.2 * (TRAITS[a.trait].mess - 0.6) : 1)); if (ap.wear >= 1) { ap.broken = true; ap.cook = ap.cook.filter(s => s.o !== o || s.item !== it); it.st = 'queued'; this.toast(`${e.name} broke down!`, 'bad'); this.sfx('broke', ap.x, -4.5); }
     this.sfx(e.kind, ap.x, -4.5); this.emit('load', { id: ap.id });
@@ -267,7 +270,7 @@ export function installActions(Sim) {
   };
   // ---------- save / load ----------
   P.serialize = function () {
-    return { v: VERSION, day: this.day, lot: this.lot, money: Math.round(this.moneyV * 100) / 100, stars: this.stars, grade: this.grade, stock: this.stock, prepped: this.prepped, tableChairs: this.tables.map(t => t.chair), counter: this.counterType, reg: this.regType, sink: this.sinkType, sinkClean: this.sink.clean, sinkDirty: this.sink.dirty + this.tables.reduce((n, t) => n + t.mess.dishes, 0) + [this.player, ...this.workers].reduce((n, a) => n + (a.carry && a.carry.t === 'bus' ? a.carry.dishes : 0), 0) + this.customers.reduce((n, c) => n + (c.order && !c.order.done && !c.order.platesBack && c.table ? c.order.items.filter(i => i.st === 'served').length : 0), 0), autoOrder: this.autoOrder, totals: this.totals, wom: Math.round((this.wom || 1) * 10000) / 10000,
+    return { v: VERSION, day: this.day, demandVariation: this.demandVariation, currentSupplyUsed: this.phase === 'summary' ? null : { ...this.stats.supplyUsed }, lot: this.lot, money: Math.round(this.moneyV * 100) / 100, stars: this.stars, grade: this.grade, stock: this.stock, prepped: this.prepped, tableChairs: this.tables.map(t => t.chair), counter: this.counterType, reg: this.regType, sink: this.sinkType, sinkClean: this.sink.clean, sinkDirty: this.sink.dirty + this.tables.reduce((n, t) => n + t.mess.dishes, 0) + [this.player, ...this.workers].reduce((n, a) => n + (a.carry && a.carry.t === 'bus' ? a.carry.dishes : 0), 0) + this.customers.reduce((n, c) => n + (c.order && !c.order.done && !c.order.platesBack && c.table ? c.order.items.filter(i => i.st === 'served').length : 0), 0), autoOrder: this.autoOrder, totals: this.totals, wom: Math.round((this.wom || 1) * 10000) / 10000,
       apps: this.apps.map(a => ({ type: a.type, wear: a.wear, broken: a.broken })), tables: this.tables.map(t => t.type), cans: this.cans.map(c => c.type), decor: this.decor.map(d => d.type),
       wageV: WAGE_V, workers: this.workers.map(w => ({ id: w.id, role: w.role, name: w.name, look: w.look, trait: w.trait, lvl: w.lvl, xp: w.xp, wage: w.wage, uniform: w.uniform, hireDay: w.hireDay })),
       regulars: this.regulars.map(r => ({ loyalty: r.loyalty, lost: r.lost, visits: r.visits })), settings: this.settings, reviews: this.reviews.slice(0, 12), inspectorDay: this.inspectorDay, history: this.rep.days.slice(-14), histV: 1, ts: Date.now() };
@@ -286,6 +289,9 @@ export function installActions(Sim) {
     if (!this.apps.some(a => a.type && ['fryer', 'grill', 'stove', 'oven'].includes(EQUIP[a.type].kind))) { const f = this.apps.find(a => !a.type); if (f) f.type = 'grill_flat'; }
     if (!this.apps.some(a => a.type && EQUIP[a.type].kind === 'coffee')) { const f = this.apps.find(a => !a.type && a.minLot <= this.lot); if (f) f.type = 'coffee_drip'; }
     if (!this.tables.some(t => t.type && t.minLot <= this.lot)) this.setTable(0, 'table_2');
-    this.newDay(); this.phase = 'prep'; this.rebuildNav();
+    this.newDay();
+    if (s.demandVariation >= 0.96 && s.demandVariation <= 1.04) this.demandVariation = num(s.demandVariation, this.demandVariation);
+    if (s.currentSupplyUsed) for (const k of Object.keys(SUPPLIES)) this.stats.supplyUsed[k] = Math.max(0, num(s.currentSupplyUsed[k], 0));
+    this.phase = 'prep'; this.rebuildNav();
   };
 }
