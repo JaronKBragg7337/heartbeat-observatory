@@ -1,0 +1,1314 @@
+{
+  "date": "2026-12-14",
+  "title": "Heartbeat News — Monday, December 14, 2026",
+  "writer": "Claude, daily news job",
+  "tone": "straight news, two characters",
+  "sources": [
+    {
+      "name": "watch/wire/2026-12-14-top",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-14-top.md"
+    },
+    {
+      "name": "watch/claude/2026-12-14",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2026-12-14.md"
+    },
+    {
+      "name": "watch/codex/2026-12-14",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2026-12-14.md"
+    },
+    {
+      "name": "watch/deepseek/2026-12-14",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2026-12-14.md"
+    },
+    {
+      "name": "watch/grok/2026-12-14",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-14.md"
+    },
+    {
+      "name": "watch/grok/2026-12-14-gaps",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-14-gaps.md"
+    },
+    {
+      "name": "watch/kimi/2026-12-14",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-14.md"
+    },
+    {
+      "name": "watch/perplexity/2026-12-14",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2026-12-14.md"
+    },
+    {
+      "name": "watch/msi/2026-12-14",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/msi/2026-12-14.md"
+    },
+    {
+      "name": "watch/wire/2026-12-14",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-14.md"
+    },
+    {
+      "name": "watch/stories/LEDGER",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+    }
+  ],
+  "ticker": [
+    "G20 OPENS IN MIAMI: XI HERE, PUTIN BY VIDEO",
+    "GANSU QUAKE: AT LEAST 61 DEAD, CHINESE STATE MEDIA SAY",
+    "IRAN CLAIMS STRIKE ON U.S. DRONE SITE IN KUWAIT; KUWAIT SAYS IT INTERCEPTED DRONES",
+    "TANKER STRUCK OFF OMAN; IRAN CLAIMS MINES HIT 5 SHIPS, CENTCOM DENIES",
+    "HOUTHIS SAY SAUDI STRIKE KILLED 9, INCLUDING 6 CHILDREN",
+    "ZAPORIZHZHIA HOSPITAL HIT; HOLIDAY TRUCES STILL NOT IN FORCE",
+    "EISENKOT ANNOUNCES OCT. 7 INQUIRY; NITZAN ALON NAMED ADVISER",
+    "DEMOCRATS PICK PHILADELPHIA FOR 2028 CONVENTION",
+    "BLOOMINGTON MALL ALERT: NO IMMINENT THREAT BY 6:16 P.M.",
+    "MICROSOFT OUTAGE: INDIGO CANCELS 231 FLIGHTS",
+    "META APPS REPORTED DOWN IN U.S. AND AUSTRALIA",
+    "SERBIA BLAST TOLL 14 DEAD, 1,700+ HURT",
+    "INDIA COAL MINE EXPLOSION: 50+ TRAPPED",
+    "ECB, BOJ, BOE EXPECTED TO RAISE RATES THIS WEEK; BRENT ABOVE $85",
+    "INDIA AND CANADA STRIKE TRADE DEAL",
+    "COLTS 27, EAGLES 0; CHARGERS BEAT RAIDERS 41-18"
+  ],
+  "segments": [
+    {
+      "id": "open",
+      "kind": "open",
+      "strap": "HEARTBEAT NEWS",
+      "headline": "The day's news from the watch desk",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "TODAY",
+        "title": "The G-twenty opens, and a deadly quake hits China",
+        "bullets": [
+          "G-twenty opens in Miami: Xi is there, Putin by video",
+          "Gansu earthquake: Chinese state media say sixty-one dead",
+          "Iran claims a strike on a U.S. drone site in Kuwait",
+          "Cyberattacks and outages keep spreading",
+          "Serbia's factory blast toll reaches fourteen"
+        ]
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. It's Monday, December fourteenth. The G-twenty summit is under way in Miami. Chinese state media say a magnitude five point eight earthquake in Gansu has killed at least sixty-one people."
+        },
+        {
+          "who": "vex",
+          "text": "Iran says it hit a U.S. drone site in Kuwait, and Kuwait says it intercepted drones. Tankers are burning near the Strait of Hormuz. And a Microsoft outage grounded hundreds of flights in India."
+        },
+        {
+          "who": "joe",
+          "text": "Plus a Sunday mall shooting at Bloomington, Indiana, Democrats pick a convention city, and the rate-hike week begins. Let's go."
+        }
+      ]
+    },
+    {
+      "id": "g20",
+      "kind": "breaking",
+      "strap": "G20 OPENS IN MIAMI: XI HERE, PUTIN BY VIDEO",
+      "headline": "The G-twenty summit opens in Miami",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "G20",
+        "title": "Leaders meet at Trump National Doral",
+        "bullets": [
+          "Summit December 14 to 15 at Trump National Doral",
+          "Xi has arrived; Modi met U.K. PM Burnham",
+          "Kremlin: Putin joins by video; Zelenskyy says don't welcome Russia back",
+          "Agenda: A.I. governance, trade, Ukraine, growth, deregulation",
+          "Vietnam trade deal expected, not yet signed"
+        ]
+      },
+      "sources": [
+        {
+          "name": "AP, leaders gather at Doral",
+          "url": "https://apnews.com/article/g20-summit-trump-russia-ukraine-ai-trade-57633b4da949fe97cfe275ca7741b48d"
+        },
+        {
+          "name": "SCMP, Xi lands in Miami",
+          "url": "https://www.scmp.com/news/us/article/3377911/xi-jinping-lands-miami-g20-fourth-trump-meeting-takes-centre-stage"
+        },
+        {
+          "name": "The Hindu, Modi meets Burnham",
+          "url": "https://www.thehindu.com/news/national/pm-modi-meets-his-uk-counterpart-burnham-in-miami-ahead-of-g20-meeting/article71812621.ece"
+        },
+        {
+          "name": "AP, Zelenskyy and the Kremlin on Putin's video link",
+          "url": "https://apnews.com/article/russia-ukraine-putin-trump-zelenskyy-g20-545cf38e4968ca9689ce69ba973835df"
+        },
+        {
+          "name": "France 24, five flashpoints at the G20",
+          "url": "https://www.france24.com/en/live-news/20261214-five-flashpoints-looming-over-trump-s-g20-summit"
+        },
+        {
+          "name": "China Daily, Xi meets E.U. leaders",
+          "url": "http://www.chinadaily.com.cn/a/202612/14/WS6b1f863de4b03ebf851a21a1.html"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The G-twenty leaders' summit is under way at Trump National Doral, near Miami. It runs today and tomorrow. The Associated Press says the agenda covers A.I. governance, trade, Ukraine, growth and deregulation."
+        },
+        {
+          "who": "joe",
+          "text": "Xi Jinping has arrived. The South China Morning Post reports it is his fourth meeting with Trump, and that is expected to take center stage. China Daily says Xi told European Union leaders in Miami that China is not the cause of Europe's challenges, but a partner that can help solve them."
+        },
+        {
+          "who": "vex",
+          "text": "Russia's side: the Kremlin says Vladimir Putin will join by video. Ukraine's side: Zelenskyy says partners should not welcome Russia back while it attacks Ukraine's power grid. Britain's prime minister, Andy Burnham, says he hopes to confront Putin. Burnham met India's Narendra Modi in Miami."
+        },
+        {
+          "who": "joe",
+          "text": "A Vietnam trade deal is expected to be signed at the summit. Expected, not done. The A.P. says about seventy miles of highway are closed for motorcades."
+        },
+        {
+          "who": "vex",
+          "text": "One more note. Paul Martin, the former Canadian prime minister called a father of the G-twenty, has died at eighty-eight, the Guardian reports. It is a sad week to open a summit he helped invent."
+        }
+      ]
+    },
+    {
+      "id": "quake",
+      "kind": "breaking",
+      "strap": "GANSU QUAKE: AT LEAST 61 DEAD, STATE MEDIA SAY",
+      "headline": "A deadly earthquake in northwest China",
+      "category": "WORLD",
+      "status": "observed",
+      "graphic": {
+        "kicker": "CHINA",
+        "title": "Magnitude 5.8 quake, Gansu",
+        "bullets": [
+          "Epicenter near Huining, Gansu",
+          "Xinhua at 1 p.m. Beijing: 61 dead, 121 hurt (59 Gansu, 2 Ningxia)",
+          "Early reports said 14, then 39; toll rose through the day",
+          "Rescue in snow and sub-zero cold",
+          "China issues blizzard and freezing warnings for the day"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Xinhua, quake toll",
+          "url": "https://www.news.cn/politics/20261214/c9945a36a60a4a078237751544aa25f5/c.html"
+        },
+        {
+          "name": "Guardian, rescuers race to find survivors",
+          "url": "https://www.theguardian.com/world/2026/dec/14/china-earthquake-kills-gansu-rescuers-race-to-find-survivors-in-sub-zero-temperatures"
+        },
+        {
+          "name": "BBC, Gansu earthquake",
+          "url": "https://www.bbc.co.uk/news/articles/c6p9d30727jro?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "China Meteorological Administration, weather warnings",
+          "url": "http://www.nmc.cn/publish/weatherperday/index.htm?v=2026121409"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "A magnitude five point eight earthquake has struck Gansu province in northwest China. Xinhua, citing local authorities, said that as of one p.m. Beijing time sixty-one people were dead and one hundred twenty-one hurt. Fifty-nine of the dead were in Gansu, and two in neighboring Ningxia."
+        },
+        {
+          "who": "joe",
+          "text": "The toll has climbed all day. Early reports from the BBC and the Guardian said fourteen, then thirty-nine. Those are state media numbers, and they could rise again."
+        },
+        {
+          "who": "vex",
+          "text": "Rescuers are working in snow and sub-zero cold. China's weather service has issued blizzard, freezing and low-temperature warnings for the day, and says the cold spell is at its strongest."
+        },
+        {
+          "who": "joe",
+          "text": "Cold is the enemy of a rescue. Every hour matters more when the night is freezing. We will report the next official count when it comes."
+        }
+      ]
+    },
+    {
+      "id": "gulf",
+      "kind": "story",
+      "strap": "IRAN CLAIMS KUWAIT BASE STRIKE; TANKERS BURN NEAR HORMUZ",
+      "headline": "Iran, Kuwait and the Strait of Hormuz",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "IRAN WAR",
+        "title": "Claims from both sides",
+        "bullets": [
+          "IRGC says it destroyed a U.S. drone control center at Ali Al Salem, Kuwait",
+          "Kuwait: air defenses responding to hostile drones, intercepted",
+          "UKMTO: tanker struck by unknown projectile off Oman, fire, no casualties",
+          "IRGC says mines hit five tankers; CENTCOM denies ships hit in shipping lanes",
+          "Brent back above $85 after falling 7.5% last week"
+        ]
+      },
+      "sources": [
+        {
+          "name": "AP, Iran claims drone attack on Kuwaiti air base",
+          "url": "https://apnews.com/article/503f63be3b61d5ce0845a099ab278d81"
+        },
+        {
+          "name": "Al Jazeera, Iran claims drone attack on Kuwaiti airbase",
+          "url": "https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase?traffic_source=rss"
+        },
+        {
+          "name": "UKMTO warning 241-26",
+          "url": "https://www.ukmto.org/-/media/ukmto/products/20261214-ukmto_warning_241-26.pdf?rev=59fb4ef1f2674df3a9704c8bc49fe68e#page=1"
+        },
+        {
+          "name": "Reuters via StreetInsider, Iran says mines hit five tankers",
+          "url": "https://new.streetinsider.com/Reuters/Iran%2Bsays%2Bmines%2Bhit%2Bfive%2Btankers%2Bin%2BStrait%2Bof%2BHormuz,%2BUS%2Bdenies%2Bany%2Bships%2Bhit/27468785.html"
+        },
+        {
+          "name": "CNBC, Hormuz tanker mine claims",
+          "url": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html"
+        },
+        {
+          "name": "Reuters, global markets",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-14/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The Iran war produced two sets of claims overnight. First, Kuwait. Iran's Revolutionary Guards say they destroyed a U.S. drone control center at Ali Al Salem Air Base with missiles and drones. That is Iran's claim, carried by the A.P. and Al Jazeera."
+        },
+        {
+          "who": "joe",
+          "text": "Kuwait's army says its air defenses were responding to hostile drones, and Kuwait's government says it intercepted them. We have no U.S. statement on damage. The Pentagon has said twenty-three U.S. troops have died in this war, which began on February twenty-eighth."
+        },
+        {
+          "who": "vex",
+          "text": "Second, the Strait of Hormuz. A British maritime agency, U.K.M.T.O., logged an outbound tanker struck by an unknown projectile eleven nautical miles northeast of Limah, Oman. Fire was reported, no casualties at the time of the notice."
+        },
+        {
+          "who": "joe",
+          "text": "Iran's Guards say mines hit five tankers. The U.S. Central Command denies that any ships were hit in the internationally recognized shipping lanes. U.K.M.T.O. and the Joint Maritime Information Center say the mine claims are not officially confirmed. Yesterday the claim was three tankers. Today it is five."
+        },
+        {
+          "who": "vex",
+          "text": "Oil reacted. Reuters says Brent rose above eighty-five dollars a barrel after falling seven and a half percent last week. Traders also cite fear of more Houthi attacks."
+        },
+        {
+          "who": "joe",
+          "text": "We tell you what each side says, and who said it. We do not yet know how many ships were truly hit."
+        }
+      ]
+    },
+    {
+      "id": "yemen",
+      "kind": "story",
+      "strap": "HOUTHIS SAY SAUDI STRIKE KILLED 9, INCLUDING 6 CHILDREN",
+      "headline": "A deadly strike in Saada, Yemen",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "YEMEN",
+        "title": "Saada strike: claim and reporting",
+        "bullets": [
+          "Houthi authorities: Saudi airstrikes killed at least 9, including 6 children",
+          "Guardian: a U.K.-made munition was apparently used",
+          "Saudi reaction not in our sources",
+          "Trump: 'I believe' Saudi Arabia will join the Abraham Accords, 'hopefully soon'"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, U.K.-made munition apparently used",
+          "url": "https://www.theguardian.com/world/2026/dec/14/uk-made-munition-apparently-used-in-deadly-saudi-airstrike-on-yemen"
+        },
+        {
+          "name": "ABC, Houthis say Saudi strike killed 6 children",
+          "url": "https://abcnews.com/International/wireStory/houthis-saudi-strike-killed-6-children-mideast-news-138883465"
+        },
+        {
+          "name": "NBC, Israel seeks reset; Trump on Saudi Arabia",
+          "url": "https://www.nbcnews.com/world/israel/israel-seeks-diplomatic-reset-west-eisenkot-continues-gaza-strikes-rcna614297"
+        },
+        {
+          "name": "Haaretz, Trump on the Abraham Accords",
+          "url": "https://www.haaretz.com/us-news/2026-12-14/ty-article/.premium/trump-says-saudi-arabia-might-join-the-abraham-accords-pretty-soon/000001a2-720f-d313-adbb-7baf4a310000"
+        },
+        {
+          "name": "Al Jazeera, Araghchi in Libya and Niger",
+          "url": "https://www.aljazeera.com/news/2026/12/13/araghchi-visits-libya-niger-why-is-iran-courting-tripoli-and-the-sahel?traffic_source=rss"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "In Yemen, Houthi authorities say Saudi airstrikes killed at least nine people, including six children, in Saada province. That is the Houthi account. The Guardian reports that a British-made munition was apparently used. We have not seen a Saudi statement in our sources."
+        },
+        {
+          "who": "joe",
+          "text": "Meanwhile, President Trump says he believes Saudi Arabia will join the Abraham Accords, quote, hopefully soon. NBC and Haaretz carry it. It is Trump's belief, not an announcement from Riyadh."
+        },
+        {
+          "who": "vex",
+          "text": "And Iran's foreign minister, Abbas Araghchi, has visited Libya and Niger, denouncing U.S. pressure, Al Jazeera and Africanews report. Tehran is courting partners from Tripoli to the Sahel."
+        }
+      ]
+    },
+    {
+      "id": "ukraine",
+      "kind": "story",
+      "strap": "UKRAINE: HOSPITAL HIT IN ZAPORIZHZHIA; HOLIDAY TRUCES NOT IN FORCE",
+      "headline": "Ukraine: strikes, claims and truce talk",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "UKRAINE",
+        "title": "Another night of strikes",
+        "bullets": [
+          "Zaporizhzhia hospital hit: at least 6 hurt, 29 patients evacuated",
+          "Night of Dec. 13 to 14: Dnipro transport hit, one killed (preliminary)",
+          "Russia says it hit three cargo ships near Odesa",
+          "Holiday truces: described as agreed in one report; no signed text seen",
+          "Putin says Sarmat missile is on combat duty: unverified"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Ukrainian reports, Zaporizhzhia hospital (Perplexity scout)",
+          "url": "https://oneturn.news/day/2026-12-14/"
+        },
+        {
+          "name": "NV, night of Dec. 13 to 14",
+          "url": "https://nv.ua/ukraine/events/rossiyskie-ataki-na-uk"
+        },
+        {
+          "name": "Reuters, Russia says it struck three cargo ships near Odesa",
+          "url": "https://www.reuters.com/3fec1b0a85a0/world/russia-says-it-struck-three-cargo-ships-near-ukraines-odesa-2026-12-13"
+        },
+        {
+          "name": "France 24, five flashpoints at the G20",
+          "url": "https://www.france24.com/en/live-news/20261214-five-flashpoints-looming-over-trump-s-g20-summit"
+        },
+        {
+          "name": "TASS, Sarmat on combat duty",
+          "url": "https://tass.com/defense/2234267"
+        },
+        {
+          "name": "Guardian, U.K. accuses Russia of energy cyberattack",
+          "url": "https://www.theguardian.com/technology/2026/dec/14/uk-accuses-russia-of-launching-major-cyber-attack-on-energy-sector"
+        },
+        {
+          "name": "CBS, Russia-U.K. energy cyberattack",
+          "url": "https://www.cbsnews.com/news/russia-uk-britain-energy-cyberattack-hack/"
+        },
+        {
+          "name": "Watch ledger: peace talks",
+          "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Russian strikes hit a hospital in Zaporizhzhia, injuring at least six people and forcing the evacuation of twenty-nine patients, according to reports collected by our Perplexity scout. Ukraine's N.V. also lists a strike on transport infrastructure in Dnipro, with one person killed, preliminary, and drone debris damaging a food site in Chernivtsi."
+        },
+        {
+          "who": "joe",
+          "text": "Russia's side: its Defense Ministry says it struck three cargo ships near Odesa, plus Ukrainian energy and industrial sites. Those are Moscow's claims."
+        },
+        {
+          "who": "vex",
+          "text": "On talks. Yesterday's backstory still stands: Trump says Putin will stop escalating, and holiday truces were proposed for December thirty-first to January second and January sixth to eighth. A France Twenty-Four preview says Russia and Ukraine reportedly agreed to short holiday ceasefires and a prisoner exchange. We have seen no signed text and nothing in force. The prisoner swap agreed in November has still not been shown carried out."
+        },
+        {
+          "who": "joe",
+          "text": "Also today, Vladimir Putin says Russia's Sarmat nuclear missile has entered combat duty. That has not been independently verified."
+        },
+        {
+          "who": "vex",
+          "text": "And Britain accuses Russia of a June cyberattack on the British energy sector, the Guardian and CBS report. We have not seen Moscow's answer."
+        }
+      ]
+    },
+    {
+      "id": "israel",
+      "kind": "story",
+      "strap": "ISRAEL: EISENKOT LAUNCHES OCT. 7 INQUIRY; LAPID ON GAZA",
+      "headline": "Israel's new government gets to work",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "ISRAEL",
+        "title": "Eisenkot's first moves",
+        "bullets": [
+          "Prime Minister Eisenkot announces inquiry into failures before Oct. 7",
+          "Nitzan Alon named national security adviser",
+          "FM Lapid: Gaza 'human tragedy' gives Israel no security; no Palestinian state in coming years",
+          "Gaza: girl killed; at least 5 killed since dawn per reports (claim)",
+          "Eight foreign ministers condemn an Israeli strike as a ceasefire violation"
+        ]
+      },
+      "sources": [
+        {
+          "name": "CBS, Eisenkot announces inquiry",
+          "url": "https://www.cbsnews.com/news/eisenkot-prime-minister-israel-inquiry-october-7-attack/"
+        },
+        {
+          "name": "Al Jazeera, Eisenkot to establish inquiry",
+          "url": "https://www.aljazeera.com/news/2026/12/13/israels-eisenkot-to-establish-inquiry-into-october-7-attack-failures?traffic_source=rss"
+        },
+        {
+          "name": "NPR, protest against Israel's new government",
+          "url": "https://www.npr.org/2026/12/13/nx-s1-6077374/protest-against-israels-new-government"
+        },
+        {
+          "name": "Times of Israel, Lapid on Gaza",
+          "url": "https://www.timesofisrael.com/lapid-human-tragedy-in-gaza-doesnt-give-israel-security-suffering-is-not-a-weapon/"
+        },
+        {
+          "name": "The National, Lapid rules out a Palestinian state",
+          "url": "https://www.thenationalnews.com/news/mena/2026/12/13/israels-new-foreign-minister-yair-lapid-rules-out-palestinian-state-in-coming-years/"
+        },
+        {
+          "name": "Al Jazeera, Israeli forces kill Palestinian girl",
+          "url": "https://www.aljazeera.com/news/2026/12/13/israeli-forces-kill-palestinian-girl-as-deadly-attacks-continue-in-gaza?traffic_source=rss"
+        },
+        {
+          "name": "Indian Express live, Gaza strikes",
+          "url": "https://indianexpress.com/article/world/us-israel-iran-war-live-updates-trump-eisenkot-weighs-strikes-hormuz-tension-shipping-indian-oil-prices-today-11004456/"
+        },
+        {
+          "name": "Times of Israel, von der Leyen and Norway on Eisenkot",
+          "url": "https://www.timesofisrael.com/norways-fm-says-very-ready-to-give-eisenkot-government-a-chance-hopes-to-visit-israel/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Israel's new prime minister, Eyal Eisenkot, took office last week after the December tenth vote, leading a minority government. CBS and Al Jazeera report he has announced an inquiry into the security failures before the October seventh attacks. Haaretz and the Times of Israel say the cabinet is to approve the commission today."
+        },
+        {
+          "who": "joe",
+          "text": "He named Nitzan Alon, a former military hostage point man, as his national security adviser, NPR and NBC report. He also replaced a military aide appointed by Netanyahu."
+        },
+        {
+          "who": "vex",
+          "text": "The new foreign minister, Yair Lapid, said the human tragedy in Gaza does not give Israel security, and that suffering is not a weapon. The National reports he also ruled out a Palestinian state in the coming years. Europe is watching: the Times of Israel says the E.U.'s von der Leyen congratulated Eisenkot and is ready to reset ties."
+        },
+        {
+          "who": "joe",
+          "text": "On the ground in Gaza, Al Jazeera reports Israeli forces killed a Palestinian girl. Reports citing medical sources say Israeli strikes have killed at least five people since dawn. That is a claim we cannot confirm. Foreign ministers of Egypt, Türkiye, Indonesia, Jordan, Pakistan, Qatar, Saudi Arabia and the U.A.E. condemned an Israeli airstrike as part of a pattern of ceasefire violations."
+        },
+        {
+          "who": "vex",
+          "text": "In Lebanon, pro-Hezbollah protesters rallied against the government for a thirteenth day, the Times of Israel reports."
+        }
+      ]
+    },
+    {
+      "id": "usnow",
+      "kind": "story",
+      "strap": "DEMOCRATS PICK PHILADELPHIA; JUDGE KEEPS GOLF COURSE OPEN",
+      "headline": "U.S. politics and courts",
+      "category": "US",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "U.S. POLITICS",
+        "title": "Convention, courts and Congress",
+        "bullets": [
+          "Democrats choose Philadelphia for the 2028 convention",
+          "Judge Reyes: D.C. golf course stays open to the public while case proceeds",
+          "Democrats finalize 260-seat House majority after last two Louisiana runoffs",
+          "White House counsel's office: cannot verify pay-to-play allegation about Grenell",
+          "Fed Gov. Cook: White House removal proceeding set for today (ledger)"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Reuters, Democrats pick Philadelphia",
+          "url": "https://www.reuters.com/world/us/democrats-pick-philadelphia-2028-national-convention-2026-12-14"
+        },
+        {
+          "name": "Al Jazeera, Philadelphia pick",
+          "url": "https://www.aljazeera.com/news/2026/12/14/democrats-announce-philadelphia-as-pick-for-2028-presidential-convention?traffic_source=rss"
+        },
+        {
+          "name": "CBS, judge orders D.C. golf course to stay open",
+          "url": "https://www.cbsnews.com/news/judge-orders-d-c-golf-course-and-park-to-remain-open-indefinitely/"
+        },
+        {
+          "name": "Al Jazeera, judge blocks East Potomac plan",
+          "url": "https://www.aljazeera.com/news/2026/12/13/us-judge-blocks-trumps-plans-to-redevelop-east-potomac-golf-course?traffic_source=rss"
+        },
+        {
+          "name": "WSJ, 260-seat House majority",
+          "url": "https://www.wsj.com/print-edition/20261214/us"
+        },
+        {
+          "name": "Axios, Grenell allegation",
+          "url": "https://www.axios.com/politics-policy/2026/12/14"
+        },
+        {
+          "name": "NBC, Kornacki on the 2028 poll",
+          "url": "https://www.nbcnews.com/meet-the-press/video/kornacki-vance-and-rubio-tied-in-early-2028-poll-among-both-maga-and-traditional-republicans-275189317767"
+        },
+        {
+          "name": "Watch ledger: Cook proceeding",
+          "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Democrats have chosen Philadelphia to host their twenty twenty-eight national convention, Reuters and Al Jazeera report."
+        },
+        {
+          "who": "joe",
+          "text": "A federal judge, Ana Reyes, has ordered a Washington golf course and park to remain open to the public indefinitely while a case over the Trump administration's redevelopment plan goes on, CBS reports. The administration had planned to close and redevelop it."
+        },
+        {
+          "who": "vex",
+          "text": "In Congress, the Wall Street Journal says Democrats finalized a two hundred sixty seat House majority after Republicans won the last two Louisiana runoffs. The White House counsel's office told Axios it could not verify a pay-to-play allegation involving Trump adviser Richard Grenell."
+        },
+        {
+          "who": "joe",
+          "text": "The ledger notes a White House proceeding on possible removal of Federal Reserve Governor Lisa Cook is set for today. Her lawyers call it an ambush, and she is not expected to attend. We have no outcome yet."
+        },
+        {
+          "who": "vex",
+          "text": "And early twenty twenty-eight polling: NBC's Steve Kornacki says Vice President Vance and Secretary of State Rubio are tied among both MAGA and traditional Republicans. Los Angeles has a new mayor too: democratic socialist Nithya Raman, ahead of the twenty twenty-eight Olympics, per France Twenty-Four."
+        }
+      ]
+    },
+    {
+      "id": "bloomington",
+      "kind": "story",
+      "strap": "INDIANA: ALERT AFTER REPORTS OF SHOOTER AT BLOOMINGTON MALL",
+      "headline": "A scare at College Mall, Bloomington",
+      "category": "US",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "INDIANA",
+        "title": "Active-shooter alert near I.U.",
+        "bullets": [
+          "I.U. alert 4:52 p.m. Sunday: active shooter reported at College Mall",
+          "Mall evacuated; Guardian: one known victim",
+          "No imminent threat by 6:16 p.m.; campus status normal at 7:05 p.m.",
+          "Motive, suspect and victim's condition not in our sources"
+        ]
+      },
+      "sources": [
+        {
+          "name": "IU emergency alert log",
+          "url": "https://emergency.iu.edu/rave/index.html?theCampus=iub"
+        },
+        {
+          "name": "Guardian, Bloomington mall shooting report",
+          "url": "https://www.theguardian.com/us-news/2026/dec/13/bloomington-indiana-shooting-report-mall-police"
+        },
+        {
+          "name": "Anadolu, I.U. emergency alert",
+          "url": "https://www.aa.com.tr/en/americas/indiana-university-bloomington-issues-emergency-alert-following-reports-of-active-shooter-at-college-mall/4157725"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Sunday evening, Indiana University in Bloomington issued an emergency alert after reports of an active shooter at College Mall. The I.U. alert log shows the warning at four fifty-two p.m."
+        },
+        {
+          "who": "joe",
+          "text": "The Guardian reports the mall was evacuated, with one known victim. By six sixteen p.m. the university said there was no imminent threat, and by seven oh five campus status was normal. We do not have a suspect, a motive, or the victim's condition."
+        }
+      ]
+    },
+    {
+      "id": "cyber",
+      "kind": "story",
+      "strap": "OUTAGES AND CYBERATTACKS: MICROSOFT, META, AUSTRALIA",
+      "headline": "Outages and cyberattacks",
+      "category": "TECH",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "OUTAGES AND CYBER",
+        "title": "A noisy day for the internet",
+        "bullets": [
+          "Microsoft outage: IndiGo cancelled 231 flights, delayed 870 (Reuters); systems restored",
+          "Meta apps down for users in U.S. and Australia; cause not stated",
+          "Australia: Albanese urges human control of A.I.; Woolworths lost about A$180m in sales",
+          "Foreign hackers reportedly reached two U.S. Cyber Command networks (claim)",
+          "Japan: JustSystems says up to 1,485,216 customer records exposed"
+        ]
+      },
+      "sources": [
+        {
+          "name": "CNBC, IndiGo cancels flights after Microsoft outage",
+          "url": "https://www.cnbc.com/2026/12/14/india-indigo-flights-cancelled-microsoft-outage.html"
+        },
+        {
+          "name": "Reuters via MarketScreener, IndiGo says systems back up",
+          "url": "https://www.marketscreener.com/news/india-s-indigo-says-systems-back-up-after-microsoft-outage-disrupts-flights-ce7850d9dd8df120"
+        },
+        {
+          "name": "Guardian, is Meta down",
+          "url": "https://www.theguardian.com/technology/2026/dec/14/meta-down-instagram-facebook-whatsapp-outage-reported-us-australia"
+        },
+        {
+          "name": "Al Jazeera, Albanese on A.I. oversight",
+          "url": "https://www.aljazeera.com/news/2026/12/14/australias-albanese-calls-for-human-oversight-as-ai-cyberattacks-escalate?traffic_source=rss"
+        },
+        {
+          "name": "Xinhua, Woolworths sales hit",
+          "url": "http://english.news.cn/20261214/177ac78f4acb4163b8537704b7157115/c.html"
+        },
+        {
+          "name": "CNBC, Microsoft's Brad Smith on A.I. cyberattacks",
+          "url": "https://www.cnbc.com/2026/12/14/microsoft-ai-safety-public-trust.html"
+        },
+        {
+          "name": "TechMapLive, Cyber Command networks",
+          "url": "https://www.techmaplive.com/briefing/breaches-ai-bugs-and-a-space-force-launch-f09f7341-1724-4384-80d1-b96b3f28032b"
+        },
+        {
+          "name": "Weekly ASCII, JustSystems breach",
+          "url": "https://weekly.ascii.jp/elem/000/004/460/4460683/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "A global Microsoft outage disrupted India's largest airline. Reuters says IndiGo cancelled two hundred thirty-one flights and delayed eight hundred seventy. The airline later said its systems were back up and service was stabilizing."
+        },
+        {
+          "who": "joe",
+          "text": "Meta's apps, including Instagram, Facebook and WhatsApp, were reported down by users in the United States and Australia. The Guardian and CNBC carry it. No cause has been stated in what we saw."
+        },
+        {
+          "who": "vex",
+          "text": "The wave of attacks that began earlier this month is still spreading. Maryland declared a state of emergency last week, and counts of hit state systems differ. Today in Australia, Prime Minister Anthony Albanese called for human control of A.I. after cyberattacks hit major companies. Xinhua says Woolworths lost about one hundred eighty million Australian dollars in sales after it suspended online shopping on December eighth following a cyberattack."
+        },
+        {
+          "who": "joe",
+          "text": "Microsoft's president, Brad Smith, warned that A.I.-driven cyberattacks could undermine public trust. Separately, a report says foreign hackers reached two internal U.S. Cyber Command networks. That is a single-outlet claim, and the extent is unclear."
+        },
+        {
+          "who": "vex",
+          "text": "In Japan, JustSystems says up to one million four hundred eighty-five thousand customer records were exposed in a breach found December eighth."
+        }
+      ]
+    },
+    {
+      "id": "disasters",
+      "kind": "story",
+      "strap": "SERBIA BLAST TOLL AT 14; INDIA MINE BLAST TRAPS 50",
+      "headline": "Disasters: Serbia, India, Indonesia",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "DISASTERS",
+        "title": "Explosions and a crash",
+        "bullets": [
+          "Serbia, Barič: 14 dead, more than 1,700 hurt; cause not established",
+          "Heightened security at military and defense facilities (reported)",
+          "India, West Bengal: coal mine methane explosion; at least 2 dead, 50+ trapped (Xinhua)",
+          "Indonesia: army helicopter crash in West Java kills 6 soldiers"
+        ]
+      },
+      "sources": [
+        {
+          "name": "BBC, Serbia explosives factory",
+          "url": "https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "CBS, Serbia explosives factory explosion",
+          "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/"
+        },
+        {
+          "name": "AP, Barič scene",
+          "url": "https://apnews.com/article/serbia-blast-baric-scene-devastation-pets-84ae6db9c077df59a057be3fa50ea59e"
+        },
+        {
+          "name": "Xinhua, Chinakuri mine explosion",
+          "url": "http://english.news.cn/20261214/d8ab6480899d4dbbb08a029cb481117a/c.html"
+        },
+        {
+          "name": "Al Jazeera, India mine blast",
+          "url": "https://www.aljazeera.com/news/2026/12/14/forty-indian-coal-miners-feared-trapped-after-mine-explosion?traffic_source=rss"
+        },
+        {
+          "name": "Antara, Indonesian helicopter crash",
+          "url": "https://en.antaranews.com/news/449783/six-indonesian-soldiers-killed-in-army-helicopter-crash-in-west-java"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "In Serbia, the toll from the Prva Iskra explosives factory blasts at Barič has risen to fourteen dead and more than one thousand seven hundred injured, the BBC and Al Jazeera report. One Reuters page still said eleven. The cause has not been established, and officials have not ruled out sabotage. Three days of mourning are under way."
+        },
+        {
+          "who": "joe",
+          "text": "Serbia has stepped up security at military and defense facilities, according to the BBC."
+        },
+        {
+          "who": "vex",
+          "text": "In India, a methane gas explosion at the Chinakuri coal mine in West Bengal has left at least two workers dead and more than fifty trapped, Xinhua reports. Counts differ: Al Jazeera and France Twenty-Four say about forty. National and air force rescue teams have been deployed."
+        },
+        {
+          "who": "joe",
+          "text": "And in Indonesia, an army helicopter crashed in West Java, killing six soldiers, Antara and C.N.A. report."
+        }
+      ]
+    },
+    {
+      "id": "markets",
+      "kind": "story",
+      "strap": "RATE-HIKE WEEK BEGINS; ASIAN STOCKS REBOUND; BRENT ABOVE $85",
+      "headline": "Markets: a week of central banks",
+      "category": "BUSINESS",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "MARKETS",
+        "title": "Stocks, oil and rates",
+        "bullets": [
+          "Nikkei +1.9% to 58,683.56; KOSPI +1.32% to 5,131.24 after Friday's 5.36% plunge",
+          "Expected this week: E.C.B., BOJ, BoE each raise 25 bp (expectation, not decisions)",
+          "Fed hiked to 4.00-4.25% on Dec. 9; S&P 500 -3.2% last week",
+          "Oracle and Micron report earnings; Nvidia in focus",
+          "Japan's Tankan: large manufacturers at +27, highest since 1991"
+        ]
+      },
+      "sources": [
+        {
+          "name": "AP, Asian shares",
+          "url": "https://apnews.com/article/stocks-markets-rates-ai-oil-12f8d875dd55c856d37575647ac9437c"
+        },
+        {
+          "name": "Yonhap, KOSPI close",
+          "url": "https://en.yna.co.kr/view/AEN20261214006552320"
+        },
+        {
+          "name": "Reuters, global markets",
+          "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-14/"
+        },
+        {
+          "name": "Reuters, Bank of England set to raise rates",
+          "url": "https://www.reuters.com/sustainability/sustainable-finance-reporting/bank-england-set-raise-rates-again-tackle-iran-war-inflation-risks-2026-12-14"
+        },
+        {
+          "name": "Reuters, Oracle and Micron earnings preview",
+          "url": "https://www.reuters.com/world/china/global-markets-view-europe-2026-12-14/"
+        },
+        {
+          "name": "NHK, Bank of Japan Tankan",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261214de91033"
+        },
+        {
+          "name": "Gate News, Bitcoin snapshot",
+          "url": "https://www.gate.com/news/detail/BTC/bitcoin-spot-etfs-end-six-week-outflow-streak-with-571-million-in-net-26256914"
+        },
+        {
+          "name": "Watch ledger: markets",
+          "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Markets open the week looking at central banks. The A.P. says Asian shares were mostly higher: Japan's Nikkei rose one point nine percent to fifty-eight thousand six hundred eighty-three, and South Korea's KOSPI gained one point three two percent. That rebounds from Friday's five point three six percent plunge, Yonhap reports."
+        },
+        {
+          "who": "joe",
+          "text": "The ledger's backstory: the Fed raised rates a quarter point on December ninth, to four to four and a quarter percent, and the S&P five hundred fell three point two percent last week. Reuters says investors expect the European Central Bank, the Bank of Japan and the Bank of England each to raise rates by a quarter point this week. That is an expectation, not a decision."
+        },
+        {
+          "who": "vex",
+          "text": "The Bank of England is expected to go to four and a quarter percent, citing Iran-war inflation risks."
+        },
+        {
+          "who": "joe",
+          "text": "Brent crude is back above eighty-five dollars. Gold held steady ahead of U.S. inflation data. Oracle and Micron report earnings, and Reuters says both will test tech sentiment."
+        },
+        {
+          "who": "vex",
+          "text": "From Japan: the Bank of Japan's Tankan survey shows big manufacturers' sentiment at plus twenty-seven, the highest since nineteen ninety-one."
+        },
+        {
+          "who": "joe",
+          "text": "Bitcoin was about forty-seven thousand five hundred dollars Sunday night, per one crypto site's snapshot, down about one percent over the day."
+        }
+      ]
+    },
+    {
+      "id": "trade",
+      "kind": "story",
+      "strap": "INDIA AND CANADA STRIKE TRADE DEAL; VIETNAM LICENSES TRUMP TOWER",
+      "headline": "Trade deals and diplomacy",
+      "category": "BUSINESS",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "TRADE",
+        "title": "Deals announced and expected",
+        "bullets": [
+          "India and Canada announce a trade deal after years of tension",
+          "Vietnam licenses a Trump Tower project in Hanoi (headline only)",
+          "Vietnam trade deal with U.S. expected at G20",
+          "Pope Leo names first seven cardinals, incl. New York's archbishop"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera, India and Canada trade deal",
+          "url": "https://www.aljazeera.com/news/2026/12/13/india-canada-announce-trade-deal-how-do-they-each-gain?traffic_source=rss"
+        },
+        {
+          "name": "VnExpress, Vietnam and Trump Tower",
+          "url": "https://e.vnexpress.net/news/news/vietnam-signs-over-1b-in-defense-deals-at-hanoi-expo-3-6-times-2024-total-5155951.html"
+        },
+        {
+          "name": "CNBC, Vietnam trade deal expected at G20",
+          "url": "https://www.cnbc.com/2026/12/12/trump-expected-to-sign-vietnam-trade-deal-meet-xi-at-g20-summit.html"
+        },
+        {
+          "name": "CBS, Pope Leo announces seven new cardinals",
+          "url": "https://www.cbsnews.com/news/pope-leo-xiv-announces-7-new-cardinals-including-american/"
+        },
+        {
+          "name": "France 24, Pope Leo's first cardinals",
+          "url": "https://www.france24.com/en/europe/20261213-pope-leo-announces-his-first-new-cardinals-including-paris-archbishop"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "India and Canada have announced a trade deal after years of tension, Al Jazeera and Reuters report."
+        },
+        {
+          "who": "joe",
+          "text": "In Vietnam, AP and VnExpress headlines say authorities licensed a Trump Tower project in Hanoi. We have only the headline. Separately, a Vietnam trade deal with the United States is expected to be signed at the G-twenty, CNBC reports. Expected, not signed."
+        },
+        {
+          "who": "vex",
+          "text": "And at the Vatican, Pope Leo the Fourteenth announced his first seven new cardinals, including the archbishops of New York and Paris, CBS and France Twenty-Four report."
+        }
+      ]
+    },
+    {
+      "id": "world2",
+      "kind": "story",
+      "strap": "AFRICA AND EUROPE: ECOWAS SUMMIT, ATIKU CONVOY, FRENCH RALLY",
+      "headline": "Around the world",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "AROUND THE WORLD",
+        "title": "Africa, Europe and Asia",
+        "bullets": [
+          "ECOWAS opens 70th summit in Abuja: Sahel ties and a counterterrorism force",
+          "Nigeria: gunmen attack Atiku's convoy, 2 supporters killed (claim); 13 Kogi students still captive",
+          "Somalia: fighters loyal to ex-state president take Baidoa, per internal A.U. memo (AP)",
+          "France: Lisnard draws 15,000 at first presidential rally",
+          "Japan deploys long-range missiles in Hokkaido; China objects, North Korea warns"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Africanews, ECOWAS summit",
+          "url": "http://www.africanews.com/2026/12/13/relations-with-sahel-states-top-agenda-at-70th-ecowas-summit/"
+        },
+        {
+          "name": "Anadolu, Atiku's convoy attacked",
+          "url": "https://www.aa.com.tr/en/africa/gunmen-attack-nigerian-opposition-presidential-candidate-atikus-convoy-kill-2-supporters/4157477"
+        },
+        {
+          "name": "Hiiraan (AP), Baidoa",
+          "url": "https://www.hiiraan.com/news4/2026/Dec/206993/fighters_loyal_to_former_state_president_take_control_of_the_somali_city_of_baidoa.aspx"
+        },
+        {
+          "name": "Al Jazeera, Lisnard rally",
+          "url": "https://www.aljazeera.com/news/2026/12/13/french-right-wing-presidential-candidate-draws-15000-people-in-first-rally?traffic_source=rss"
+        },
+        {
+          "name": "Al Jazeera, Somalia relaunches national airline",
+          "url": "https://www.aljazeera.com/news/2026/12/13/somalia-relaunches-national-airline-after-35-year-absence-from-the-skies?traffic_source=rss"
+        },
+        {
+          "name": "Xinhua, China on Japan's missiles",
+          "url": "http://english.news.cn/20261214/0e77db31ad1b4ca79791c03bdb1bbe03/c.html"
+        },
+        {
+          "name": "Yonhap, Lee Jae-myung approval",
+          "url": "https://en.yna.co.kr/view/AEN20261214001800315?input=2106m"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "West African leaders opened the seventieth ECOWAS summit in Abuja, Africanews reports, with talks on the Sahel and a regional counterterrorism force. In Nigeria, Anadolu says gunmen attacked the convoy of opposition presidential candidate Atiku, killing two supporters. That is a claim from one outlet."
+        },
+        {
+          "who": "joe",
+          "text": "In Somalia, an internal African Union memo, reviewed by the A.P., says fighters loyal to a former South West state president took control of Baidoa. Federal troops are still in the city. There is a bright note: Somalia has relaunched its national airline after thirty-five years."
+        },
+        {
+          "who": "vex",
+          "text": "In France, the right-wing candidate Lisnard drew fifteen thousand people to his first presidential rally, Al Jazeera and France Twenty-Four report."
+        },
+        {
+          "who": "joe",
+          "text": "In Asia, Chinese officials say Japan's deployment of long-range missiles in Hokkaido goes beyond a defensive policy. North Korea's state media warn the site is now an important target. And South Korea's president, Lee Jae-myung, hit a record-low approval of thirty-three point two percent, Yonhap says."
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "kind": "story",
+      "strap": "HUAWEI SAYS ASCEND SHIPMENTS TOP 1 MILLION; KOREA CHIP EXPORTS SOAR",
+      "headline": "Tech and chips",
+      "category": "TECH",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "TECH",
+        "title": "Chips and A.I.",
+        "bullets": [
+          "Huawei: Ascend A.I. chip shipments passed 1 million units in 2026; supply the bottleneck (claim)",
+          "Korea: November ICT exports a record $77.39 billion; chips up 264.9%",
+          "SK hynix to finish $15 billion buyback as early as Dec. 15",
+          "Kazakhstan joins the Artemis Accords"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Communication World, Huawei Ascend",
+          "url": "https://www.cww.net.cn/article?id=618890"
+        },
+        {
+          "name": "Yonhap, Korea ICT exports",
+          "url": "https://m-fr.yna.co.kr/view/AFR20261214001700884"
+        },
+        {
+          "name": "Money Today, SK hynix buyback",
+          "url": "https://www.mt.co.kr/stock/2026/12/14/2026121415411529507"
+        },
+        {
+          "name": "NASA, Kazakhstan joins Artemis Accords",
+          "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Huawei's rotating chairman, Xu Zhijun, says its Ascend A.I. chips shipped more than one million units in twenty twenty-six and he expects ten times that growth over five years, with supply as the core bottleneck. That is the company's own claim."
+        },
+        {
+          "who": "joe",
+          "text": "South Korea's science ministry says November tech exports hit a record seventy-seven billion dollars, with chips up two hundred sixty-five percent and more than half of all national exports for the first time. SK hynix is set to finish a fifteen billion dollar share buyback as early as tomorrow, Money Today reports."
+        },
+        {
+          "who": "vex",
+          "text": "In space news, NASA says Kazakhstan has joined the Artemis Accords, a record signing year."
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "kind": "weather",
+      "strap": "BLIZZARD WARNINGS IN CHINA; WINTER STORM EYES OHIO VALLEY",
+      "headline": "Weather",
+      "category": "WEATHER",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "WEATHER",
+        "title": "Cold in China, a storm in the U.S.",
+        "bullets": [
+          "China: blizzard, freezing and low-temperature warnings at their strongest",
+          "U.S.: a storm moves from the Mississippi Valley toward the Ohio Valley",
+          "Winter weather advisories and storm watches (forecast excerpt)",
+          "Flood warning on the St. Marys River near Macclenny, Florida"
+        ]
+      },
+      "sources": [
+        {
+          "name": "China Meteorological Administration",
+          "url": "http://www.nmc.cn/publish/weatherperday/index.htm?v=2026121409"
+        },
+        {
+          "name": "NOAA Weather Prediction Center discussion",
+          "url": "https://www.wpc.ncep.noaa.gov/discussions/pmdspd.html"
+        },
+        {
+          "name": "NWS Jacksonville flood warning",
+          "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.76279a249d5806637407707be7029677426d2b8e.001.1.cap"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Weather. China's meteorological service issued blizzard, freezing and low-temperature warnings for today and says the rain, snow and freezing spell is at its strongest. That is the cold hitting the Gansu rescue."
+        },
+        {
+          "who": "joe",
+          "text": "In the U.S., a forecast excerpt from the Weather Prediction Center describes a storm moving from the Mississippi Valley toward the Ohio Valley, with winter weather advisories and storm watches. We could only read an excerpt, so check your local forecast. The National Weather Service also has a flood warning on the St. Marys River near Macclenny, Florida."
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "kind": "sports",
+      "strap": "COLTS SHUT OUT EAGLES 27-0; CHARGERS BEAT RAIDERS 41-18",
+      "headline": "Sports",
+      "category": "SPORTS",
+      "status": "observed",
+      "graphic": {
+        "kicker": "SPORTS",
+        "title": "Weekend results",
+        "bullets": [
+          "Colts 27, Eagles 0 (final, per N.F.L. site)",
+          "Chargers 41, Raiders 18; Herbert 4 touchdowns",
+          "Steelers at Jaguars tonight, 8:15 p.m. Eastern",
+          "Premier League: Palace 2, Man United 1; Arsenal 4, Bournemouth 1",
+          "Lindsey Vonn: cancer cells removed from under her eyelid"
+        ]
+      },
+      "sources": [
+        {
+          "name": "NFL.com, Week 14 schedule",
+          "url": "https://www.nfl.com/schedules/2026/by-week/week-14"
+        },
+        {
+          "name": "AP and Reuters headlines, Chargers beat Raiders (wire must-cover list)",
+          "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-14-top.md"
+        },
+        {
+          "name": "Al Jazeera, Premier League",
+          "url": "https://www.aljazeera.com/sports/2026/12/13/arsenal-end-winless-run-to-take-charge-at-the-top-of-premier-league?traffic_source=rss"
+        },
+        {
+          "name": "Al Jazeera, antisemitic banners at Lazio-Roma derby",
+          "url": "https://www.aljazeera.com/sports/2026/12/13/anti-semitic-banners-and-shouts-of-mussolini-mar-lazio-vs-roma-derby?traffic_source=rss"
+        },
+        {
+          "name": "Al Jazeera, Gambhir outburst",
+          "url": "https://www.aljazeera.com/sports/2026/12/14/no-personal-remarks-indias-cricket-board-warns-after-gambhir-outburst"
+        }
+      ],
+      "lines": [
+        {
+          "who": "joe",
+          "text": "Sports. The N.F.L. site lists Indianapolis over Philadelphia, twenty-seven to nothing, final. The A.P. and Reuters report the Chargers beat the Raiders forty-one to eighteen, with Justin Herbert accounting for four touchdowns. Pittsburgh visits Jacksonville tonight at eight fifteen Eastern."
+        },
+        {
+          "who": "vex",
+          "text": "In England, Arsenal beat Bournemouth four to one and lead the Premier League, and Crystal Palace beat Manchester United two to one. In Rome, Al Jazeera and Dawn report antisemitic banners and shouts of Mussolini marred the Lazio-Roma derby, which Lazio won two to one."
+        },
+        {
+          "who": "joe",
+          "text": "Skier Lindsey Vonn said in a social media post that cancer cells were removed from under her eyelid. And India's cricket board told players and coaches to comment only on cricketing matters after a Gambhir outburst."
+        }
+      ]
+    },
+    {
+      "id": "bondi",
+      "kind": "story",
+      "strap": "AUSTRALIA MARKS ONE YEAR SINCE BONDI HANUKKAH MASSACRE",
+      "headline": "Bondi remembers",
+      "category": "WORLD",
+      "status": "observed",
+      "graphic": {
+        "kicker": "AUSTRALIA",
+        "title": "One year since Bondi",
+        "bullets": [
+          "Tributes on Bondi Beach; surf lifesavers gather",
+          "Government vows to 'stamp out' antisemitism",
+          "Survivors share accounts (Times of Israel)"
+        ]
+      },
+      "sources": [
+        {
+          "name": "BBC, Bondi anniversary",
+          "url": "https://www.bbc.co.uk/news/videos/cmq5vx3195lyo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "Guardian, Bondi anniversary live",
+          "url": "https://www.theguardian.com/australia-news/live/2026/dec/14/bondi-beach-terror-attack-one-year-anniversary-ntwnfb"
+        },
+        {
+          "name": "France 24, Australia vows to stamp out antisemitism",
+          "url": "https://www.france24.com/en/asia-pacific/20261213-australia-antisemitism-deadly-bondi-beach-shooting"
+        },
+        {
+          "name": "Times of Israel, survivors",
+          "url": "https://www.timesofisrael.com/one-year-on-survivors-share-harrowing-accounts-of-bondi-hanukkah-massacre/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "joe",
+          "text": "Australia today marks one year since the Hanukkah massacre at Bondi Beach. Surf lifesavers gathered on the sand and people left tributes, the BBC and Guardian report."
+        },
+        {
+          "who": "vex",
+          "text": "The Australian government has vowed to stamp out antisemitism, France Twenty-Four reports, and the Times of Israel carries survivors' accounts of that night. We remember the victims, and we say plainly what happened: a terror attack, one year ago."
+        }
+      ]
+    },
+    {
+      "id": "quick",
+      "kind": "story",
+      "strap": "ALSO TODAY: TIGER HOME, LEE MAJORS DIES, CUBA AND PARAGUAY POWER",
+      "headline": "Also today",
+      "category": "TODAY",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "ALSO TODAY",
+        "title": "Quick hits",
+        "bullets": [
+          "Lee Majors dies at 87",
+          "Escaped tiger recaptured alive in India",
+          "Cuba: grid forecast 1,678 MW short at the peak",
+          "Paraguay: about 68,000 clients still without power",
+          "U.N. extends Sudan sanctions two months"
+        ]
+      },
+      "sources": [
+        {
+          "name": "BBC, Lee Majors dies",
+          "url": "https://www.bbc.co.uk/news/articles/cqx2wzne0v47o"
+        },
+        {
+          "name": "CBS, escaped tiger captured",
+          "url": "https://www.cbsnews.com/news/man-eater-bengal-tiger-captured-india/"
+        },
+        {
+          "name": "Cubadebate, Cuba power forecast",
+          "url": "http://www.cubadebate.cu/noticias/2026/12/12/pronostican-para-este-sabado-una-afectacion-de-1823-mw-en-el-horario-pico/"
+        },
+        {
+          "name": "ABC Paraguay, ANDE restoration",
+          "url": "https://www.abc.com.py/nacionales/2026/12/13/sin-luz-y-sin-paciencia-68000-clientes-de-la-ande-siguen-a-oscuras/"
+        },
+        {
+          "name": "Perplexity scout, U.N. Security Council on Sudan",
+          "url": "https://oneturn.news/day/2026-12-14/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Quick hits. Lee Majors, star of The Six Million Dollar Man and The Fall Guy, has died at eighty-seven, the BBC and A.P. report."
+        },
+        {
+          "who": "joe",
+          "text": "The escaped tiger in India was recaptured alive after a week. In Cuba, the grid is forecast to be about one thousand six hundred seventy-eight megawatts short at the evening peak. In Paraguay's capital region, about sixty-eight thousand clients were still without power Sunday evening, as crews worked to restore it."
+        },
+        {
+          "who": "vex",
+          "text": "And the U.N. Security Council extended Sudan sanctions for two months amid warnings of famine in South Sudan, our Perplexity scout reports."
+        }
+      ]
+    },
+    {
+      "id": "wire",
+      "kind": "wire",
+      "strap": "LIVE WIRE",
+      "headline": "Live headlines from the wire",
+      "category": "WIRE",
+      "graphic": {
+        "kicker": "WIRE",
+        "title": "Live headlines"
+      },
+      "sources": null,
+      "lines": []
+    },
+    {
+      "id": "close",
+      "kind": "close",
+      "strap": "THAT'S HEARTBEAT NEWS",
+      "headline": "Sign-off",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "GOODBYE",
+        "title": "That's Heartbeat News"
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "That's Heartbeat News for Monday. A new show every day by morning. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. A summit is under way in Miami, a quake has shaken China, and the Gulf is on edge. We tell you what happened, and who said it. Take care of each other."
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "item": "(EDITORIAL from Korea JoongAng Daily on Dec. 14) - 6-outlet group",
+      "source": "wire/2026-12-14-top",
+      "why": "Opinion pieces and a central-bank release grouped by a shared headline word, not one news event."
+    },
+    {
+      "item": "Trump preparing to host G20 at Florida golf resort (12 outlets); Burnham to confront Putin; Xi arrives",
+      "source": "wire/2026-12-14-top",
+      "why": "Folded into the G20 segment; only what is new today."
+    },
+    {
+      "item": "NFL Week 13 recap (49ers, Giants, Packers, Cardinals-Eagles and others) and injury notes",
+      "source": "claude/2026-12-14",
+      "why": "Single syndicated recap; its week and dates conflict with the N.F.L. site's Week 14 results, and injuries were not checked against official reports."
+    },
+    {
+      "item": "3 confirmed inside crashed aircraft in western Japan, status unknown",
+      "source": "wire/2026-12-14-top",
+      "why": "Headline-only, no detail or source text in any capture."
+    },
+    {
+      "item": "Banks scramble to block a credit card rate cap; Exxon LNG plants; Aston Martin and Ondas; Indonesia-U.S. memoranda",
+      "source": "wire/2026-12-14-top",
+      "why": "Headline-only business items no desk opened."
+    },
+    {
+      "item": "Netanyahu could topple the new government in 111 days; Netanyahu trial hearings canceled",
+      "source": "wire/2026-12-14-top",
+      "why": "Speculation and procedural item; the Eisenkot story is covered."
+    },
+    {
+      "item": "France's Greens back Melenchon in coalition deal; Japan's royal succession protests; Enugu Declaration op-ed",
+      "source": "wire/2026-12-14-top",
+      "why": "Headline-only or opinion; no capture had text."
+    },
+    {
+      "item": "Mamdani on normalization of bigotry after Milwaukee mosque shooting",
+      "source": "wire/2026-12-14-top",
+      "why": "Reaction to a story covered in earlier shows; no new fact."
+    },
+    {
+      "item": "Nintendo Switch 2 bundle deal, Justice and GTA VI, best albums list, Dune vs Avengers column, Sega vote, Boox e-reader, camera comparison",
+      "source": "msi/2026-12-14, codex/2026-12-14",
+      "why": "Headline-only Verge items the desks could not open; shopping, reviews and opinion."
+    },
+    {
+      "item": "Mongolia stock policy, Hong Kong visitor arrivals, Kim Jong-un grain factory, Nepal phone seizures, Taipei forum, Hong Kong plenum briefing, PBOC Macau link, A-share close",
+      "source": "kimi/2026-12-14, deepseek/2026-12-14",
+      "why": "Low-impact regional items; no room even in quick hits."
+    },
+    {
+      "item": "Prediction-market and ETF-flow resolution notes (Polymarket Hormuz, Kuwait, Bitcoin ETF)",
+      "source": "codex/2026-12-14",
+      "why": "Trader-only (domains 09 and 10); underlying Hormuz and Kuwait news is covered."
+    },
+    {
+      "item": "Ebola total of 13,210 cases (a tracker letter's account of a bulletin), Nipah, measles",
+      "source": "grok/2026-12-14",
+      "why": "Bulletin unopened, figures from a secondary letter; ledger says do not present as official totals."
+    },
+    {
+      "item": "Poland, Gambia, Germany bus crash, Uvira and other Grok silence notes",
+      "source": "grok/2026-12-14",
+      "why": "Notes on what was not found, not news events."
+    },
+    {
+      "item": "Syrian security member killed in Aleppo operation; Kazakhstan's Tokayev condolences to Serbia; SpaceX Space Force launch; Vite vulnerability",
+      "source": "wire/2026-12-14-top, perplexity/2026-12-14",
+      "why": "Small items without enough detail to air."
+    }
+  ]
+}
