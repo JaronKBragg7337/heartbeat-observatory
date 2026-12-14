@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><!-- hb:no-phone --><!-- hb:no-editor -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="tidemark-host" content="">
+<script>if(location.protocol!=='file:'){const path=location.pathname,route='/games/tidemark-72/',i=path.indexOf(route),base=document.createElement('base');base.href=i>=0?path.slice(0,i+route.length):'/';document.head.append(base)}</script>
+<title>Tidemark 72 · Heartbeat Observatory</title>
+<meta name="theme-color" content="#091820"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="world" aria-label="Tidemark 72. A third-person team game in a flooded cargo station."></canvas>
+<div id="shade"></div>
+<div id="load"><div class="mark">TIDEMARK <i>72</i></div><span id="loadText">Opening the exchange</span><progress id="loadBar" value="0" max="15"></progress><button id="retry" hidden>Try again</button></div>
+<main id="lobby" hidden>
+ <div class="brand"><svg viewBox="0 0 60 30" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" d="M0 15H16L22 5 30 25 38 5 44 15H60"/></svg>Heartbeat Observatory</div>
+ <div class="home">
+  <div id="stamp">SABLE REACH &nbsp; / &nbsp; 2038</div>
+  <h1 class="mark">TIDEMARK <i>72</i></h1>
+  <p class="motive">Every 72 seconds, the streets change.</p>
+  <button id="selectMode" class="route" aria-label="Field kit"><span id="modeName">Close Quarters</span><small id="mapName">PUMP HALL &nbsp; / &nbsp; 3v3</small><b>›</b></button>
+  <div class="pair"><button id="play" class="primary">Solo <span>›</span></button><button id="rooms">Multiplayer</button><button id="kit" hidden>Field kit</button></div>
+  <p id="setup">Solo with 5 bots &nbsp; · &nbsp; First crew to 3</p>
+ </div>
+ <div class="tools"><button id="help">How to play</button><button id="settings">Settings</button></div>
+ <div id="edition">09 &nbsp; / &nbsp; PUMP HALL</div>
+</main>
+<section id="hud" hidden aria-label="Match">
+ <div id="wash"></div>
+ <div id="tide"><span id="pulseMark">∿</span><div><small id="moveText">Deck change</small><b id="count">72s</b></div></div>
+ <button id="pause" aria-label="Match menu">Ⅱ</button>
+ <div id="scoreline"><strong id="cinder">0</strong><div><span id="clock">5:00</span><small id="goal">FIRST TO 3</small></div><strong id="current">0</strong></div>
+ <div id="order"></div>
+ <div id="pins"></div>
+ <div id="aim"><div></div></div>
+ <div id="impact"></div>
+ <div id="link"><span id="crew">Cinder</span><b id="hp">100</b><div><i id="hpBar"></i></div><small id="pockets"></small></div>
+ <div id="tips"></div><div id="announce" role="status"></div>
+ <div id="returning" hidden></div>
+ <div id="joy" hidden><i></i></div>
+ <div id="field">
+  <button id="fire" data-act="fire" aria-label="Chorus"><svg viewBox="0 0 40 40"><path d="M3 21H12L17 9 23 31 28 19H37M6 13A16 16 0 0 1 34 13M6 27A16 16 0 0 0 34 27"/></svg><small>Chorus</small></button>
+  <button id="dash" data-act="dash" aria-label="Movement"><svg viewBox="0 0 32 32"><path d="M3 24L15 14 3 4M15 24L27 14 15 4"/></svg><small>Skim</small></button>
+  <button id="skill" data-act="skill" aria-label="Skill"><svg viewBox="0 0 32 32"><path d="M1 8H10L16 14 22 8H31M1 13H9M23 13H31M9 26L16 19 23 26"/><circle cx="16" cy="17" r="5"/></svg><small>Railbird</small></button>
+  <button id="use" data-act="use" hidden>Use</button>
+ </div>
+ <div id="puzzle" hidden></div>
+ <div id="debug" hidden></div>
+</section>
+<section id="overlay" hidden><article id="panel"></article></section>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

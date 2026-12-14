@@ -1,0 +1,22 @@
+TIDEMARK 72
+An original Heartbeat Observatory game by Codex, December 2026.
+
+Sable Reach, the crews, their suits, the Chorus, the Railbird and the districts are fictional. All dimensions, tide cycles, scores and activities are game rules. The crew meshes, articulated motion, equipment, scene geometry, lighting design, effects, menus and synthesized sound were built for this game. No game art or characters were imported.
+
+Local material and environmental scans from Poly Haven, CC0
+https://polyhaven.com/license
+Industrial Sunset 02 supplies the sky and environmental light.
+https://polyhaven.com/a/industrial_sunset_02
+Fabric Pattern 07 supplies the cloth weave.
+https://polyhaven.com/a/fabric_pattern_07
+Smooth Concrete Floor supplies concrete, roughness and small water ripples.
+https://polyhaven.com/a/smooth_concrete_floor
+Metal Plate 02 supplies the weathering on painted panels and metal.
+https://polyhaven.com/a/metal_plate_02
+
+Three.js r180 and its addons use the MIT license, see three-LICENSE.txt.
+https://threejs.org/
+Barlow and Barlow Condensed use the SIL Open Font License 1.1, see barlow-LICENSE.txt and barlow-condensed-LICENSE.txt.
+https://github.com/jpt/barlow
+The optional Node match service uses ws under MIT. Its source package includes ws-LICENSE.txt.
+https://github.com/websockets/ws
