@@ -136,7 +136,7 @@ export const TRAITS = {
   lazy: { name: 'Laid-back', speed: 0.8, mess: 1, text: 'Takes extra breaks.' },
   keen: { name: 'Keen', speed: 1.1, mess: 1, text: 'Learns quickly.', learn: 1.6 },
 };
-export const FIRST = ['Maya', 'Leo', 'Priya', 'Sam', 'Dani', 'Omar', 'Hana', 'Theo', 'Rosa', 'Kai', 'Ines', 'Marcus', 'June', 'Felix', 'Nia', 'Owen', 'Talia', 'Gus', 'Mina', 'Jonah', 'Lucia', 'Dev', 'Cleo', 'Abel'];
+export const FIRST = ['Maya', 'Leo', 'Priya', 'Sam', 'Dani', 'Omar', 'Hana', 'Theo', 'Rosa', 'Kai', 'Ines', 'Marcus', 'June', 'Felix', 'Nia', 'Owen', 'Talia', 'Gus', 'Mina', 'Jonah', 'Lucia', 'Dev', 'Cleo', 'Abel', 'Noor', 'Ravi', 'Elsa', 'Mateo', 'Yuki', 'Zara', 'Tobias', 'Amara', 'Silas', 'Wren', 'Isaac', 'Paloma', 'Hugo', 'Leila', 'Ben', 'Tessa'];
 export const LAST = ['Okafor', 'Lindqvist', 'Reyes', 'Park', 'Marsh', 'Doyle', 'Ahmed', 'Novak', 'Brandt', 'Silva', 'Haddad', 'Quinn', 'Tran', 'Bell', 'Moreau', 'Ito'];
 
 export const REGULARS = [

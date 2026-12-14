@@ -111,7 +111,7 @@ export class Manager {
   snapshot(point) {
     const s = this.sim, st = s.stats; const lot = s.lot; const nl = LOTS[lot + 1];
     const roles = Object.keys(ROLES).filter(r => ROLES[r].lot === undefined || lot >= ROLES[r].lot);
-    const staff = s.workers.map(w => ({ id: w.id, role: w.role, name: w.name, level: w.lvl, trait: w.trait, wage: w.wage }));
+    const staff = s.workers.map(w => ({ id: w.id, role: w.role, name: w.name, level: w.lvl, trait: w.trait, wage: w.wage, days_on_staff: Math.max(0, s.day - (w.hireDay == null ? s.day : w.hireDay)) }));
     const slot = (arr, f) => arr.map((x, i) => f(x, i)).filter(Boolean);
     const equipment = {
       appliances: slot(s.apps, (a, i) => a.minLot <= lot ? { slot: i, type: a.type, name: a.type ? EQUIP[a.type].name : null, kind: a.type ? EQUIP[a.type].kind : null, broken: a.broken, wear: Math.round(a.wear * 100) / 100 } : null),
@@ -125,7 +125,7 @@ export class Manager {
     const wages = s.workers.reduce((n, w) => n + w.wage, 0); const rent = 25 + lot * 25;
     const snap = {
       cafe_id: this.cafeId, seed: s.seed, day: s.day, point, clock: Math.round(s.clock), weather: s.weather, cash: R(s.moneyV), cash_floor_hint: R(wages + rent), daily_wages: wages, daily_rent: rent,
-      stars: Math.round(s.stars * 100) / 100, grade: s.grade, lot, lot_name: LOTS[lot].name, next_lot: nl ? { name: nl.name, cost: nl.cost, needs_cash: nl.cost } : null,
+      stars: Math.round(s.stars * 100) / 100, grade: s.grade, word_of_mouth: { guest_boost_pct: Math.round(((s.wom || 1) - 1) * 100), multiplier: Math.round((s.wom || 1) * 1000) / 1000, note: 'slow reputation, 0 to +25% guests, moves at each day close' }, lot, lot_name: LOTS[lot].name, next_lot: nl ? { name: nl.name, cost: nl.cost, needs_cash: nl.cost } : null,
       today: this.linesOf(st, point === 'day_end'), yesterday: this.lines,
       guests: { served: st.served, walkouts: st.walkouts, burnt: st.burnt, undercooked: st.under, wasted: st.wasted },
       reviews_today: (st.reviewsToday || []).slice(-4).map(r => ({ stars: r.stars, text: r.text })),

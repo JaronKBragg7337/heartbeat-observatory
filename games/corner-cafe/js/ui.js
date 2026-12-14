@@ -40,11 +40,19 @@ export class UI {
     $('bShop').onclick = () => this.togglePanel('shop'); $('bStaff').onclick = () => this.togglePanel('staff'); $('bRep').onclick = () => this.togglePanel('reports'); $('bSup').onclick = () => this.togglePanel('sup'); $('bMap').onclick = () => this.togglePanel('map'); $('bMenu').onclick = () => this.togglePanel('menu');
     $('openBtn').onclick = () => { this.audio.unlock(); if (this.sim.phase === 'prep') { this.sim.open(); this.refreshOpenBtn(); } };
     $('layer').addEventListener('pointerdown', e => { if (e.target.id === 'layer') this.closePanel(); });
-    $('rotSkip').onclick = () => { this.rotSkipped = true; $('rot').style.display = 'none'; };
+    this.initTopLayout(); $('rotSkip').onclick = () => { this.rotSkipped = true; $('rot').style.display = 'none'; };
     // panels scroll: allow touch scroll inside .body
     $('layer').addEventListener('touchmove', e => { if (!e.target.closest('.body, .tabs')) e.preventDefault(); }, { passive: false });
   }
-  onResize(w, h) { const portrait = h > w; $('rot').style.display = portrait && !this.rotSkipped && w < 700 ? 'flex' : 'none'; if (this.map) this.drawMap(); }
+  onResize(w, h) { const portrait = h > w; $('rot').style.display = portrait && !this.rotSkipped && w < 700 ? 'flex' : 'none'; if (this.map) this.drawMap(); this.layoutTop(); }
+  /** 12/13: toasts, alerts, review pop-ups and the order rail sit below the REAL height of the top bar. Upright, the icon buttons get their own row under the stats row (and the manager chip), so nothing overlaps. */
+  layoutTop() {
+    const tl = $('topl'), tr = $('topr'), hud = $('hud'); if (!tl || !tr || !hud) return; const portrait = innerHeight > innerWidth;
+    const sat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0;
+    tr.style.top = portrait ? Math.ceil(tl.getBoundingClientRect().bottom + 4) + 'px' : ''; const b = Math.max(tl.getBoundingClientRect().bottom, tr.getBoundingClientRect().bottom, 44 + sat);
+    const v = Math.ceil(b) + 'px'; if (this._topH !== v) { this._topH = v; hud.style.setProperty('--topH', v); }
+  }
+  initTopLayout() { try { const f = () => this.layoutTop(); if (window.ResizeObserver) { const ro = new ResizeObserver(f); ro.observe($('topl')); ro.observe($('topr')); } addEventListener('resize', f); setInterval(f, 700); f(); } catch (e) { } }
   modalOpen() { return $('layer').classList.contains('show'); }
   // ---------- toasts / floaters ----------
   toast(text, kind = 'info') { const t = el('div', 'toast ' + kind, text); const box = $('toasts'); box.appendChild(t); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => t.remove(), kind === 'rev' ? 4200 : 3200); }
@@ -160,6 +168,7 @@ export class UI {
         rows.forEach((d, i) => { const cls = i === best ? 'best' : i === worst ? 'worst' : ''; h += `<tr class="${cls}"><td>Day ${d.day}${i === best ? ' <b class="tg g">best</b>' : i === worst ? ' <b class="tg b">worst</b>' : ''}</td><td>${WN[d.weather] || d.weather}</td><td>${d.served}</td><td class="${d.walkouts ? 'neg' : ''}">${d.walkouts}</td><td class="${d.burnt ? 'neg' : ''}">${d.burnt}</td><td>${money(d.sales)}</td><td>${money(d.tips)}</td><td>${money(d.wages)}</td><td>${money(d.rent)}</td><td>${money(d.crates)}</td><td>${money(d.hires)}</td><td>${money(d.shop)}</td><td class="${d.cash < 0 ? 'neg' : 'pos'}"><b>${sg(d.cash)}</b></td><td>${d.stars.toFixed(1)}</td><td>${d.grade}</td></tr>`; });
         const tot = (f) => rows.reduce((n, d) => n + f(d), 0); h += `<tr class="tot"><td>Total</td><td></td><td>${tot(d => d.served)}</td><td>${tot(d => d.walkouts)}</td><td>${tot(d => d.burnt)}</td><td>${money(tot(d => d.sales))}</td><td>${money(tot(d => d.tips))}</td><td>${money(tot(d => d.wages))}</td><td>${money(tot(d => d.rent))}</td><td>${money(tot(d => d.crates))}</td><td>${money(tot(d => d.hires))}</td><td>${money(tot(d => d.shop))}</td><td><b>${sg(tot(d => d.cash))}</b></td><td></td><td></td></tr></tbody></table></div>`;
         body.appendChild(el('div', '', h));
+        { const pct = Math.round(((sim.wom || 1) - 1) * 100); body.appendChild(el('div', 'rl', pct > 0 ? `Word of mouth: +${pct}% more guests` : 'Word of mouth: no boost yet (good days build it)')); }
         body.appendChild(el('h3', '', 'Patterns')); for (const t of weekPatterns(sim.rep.days)) body.appendChild(el('div', 'rl', esc(t)));
         body.appendChild(el('p', 'rn', `The last ${rows.length} closed day${rows.length > 1 ? 's' : ''}. Best and worst are by change in cash. Today is added once you close the day.`));
       }

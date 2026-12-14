@@ -25,7 +25,7 @@ export class Sim {
     this.stock = { beans: 20, dairy: 20, meat: 18, produce: 20, flour: 20 }; this.prepped = { beans: 0, dairy: 0, meat: 0, produce: 0, flour: 0 };
     this.boxes = []; this.deliveries = []; this.autoOrder = true;
     this.stats = { served: 0, walkouts: 0, earned: 0, tips: 0, spent: 0, wages: 0, burnt: 0, under: 0, wasted: 0, reviewsToday: [] };
-    this.totals = { served: 0, earned: 0, days: 0 };
+    this.totals = { served: 0, earned: 0, days: 0 }; this.wom = 1.0; /* word of mouth, 1.0-1.25 (12/13) */
     this.rep = { days: [], cur: null, todayShifts: [] }; this.work = {}; this.shiftLoad = { spills: 0, mud: 0, arrived: 0, orders: 0 }; this.shiftBase = { walkouts: 0, served: 0 }; this.claims = {}; this.orders = []; this.customers = []; this.queue = []; this.spills = []; this.cars = []; this.fires = [];
     this.actors = []; this.workers = []; this.candidates = []; this.chair = 'chair_wood'; this.counterType = 'counter_basic'; this.regType = 'reg_drawer'; this.sinkType = 'sink_dw' === 'x' ? '' : 'sink_basic';
     this.sink = { dirty: 0, clean: 14, prog: 0 };
@@ -128,10 +128,22 @@ export class Sim {
     const done = Object.values(this.work).map(w => ({ ...w })); const L = this.shiftLoad;
     return { label, done, left_undone: { ...this.messNow(), walkouts: Math.max(0, this.stats.walkouts - this.shiftBase.walkouts), stock_outs: soldOut || 0 }, load: { spills_created: L.spills, mud_spills_created: L.mud, guests_arrived: L.arrived, orders_taken: L.orders, guests_served: Math.max(0, this.stats.served - this.shiftBase.served) } };
   }
+  freshFirst() { // 12/13: never offer a first name a current worker (or another candidate in the pool) already has
+    const fn = w => String(w.name).split(' ')[0]; const wk = new Set(this.workers.map(fn)), all = new Set([...this.workers, ...this.candidates].map(fn)); let n = this.pick(FIRST); for (let i = 0; i < 60 && all.has(n); i++) n = this.pick(FIRST); for (let i = 0; i < 60 && wk.has(n); i++) n = this.pick(FIRST); return n;
+  }
+  /** Word of mouth (12/13): moves a little at each day's close. Good days (many served, few walkouts, good reviews) add; bad days take a little. Floor 1.0, ceiling 1.25, about 15-20 good days from bottom to top. */
+  updateWom() {
+    const st = this.stats, served = st.served || 0, walks = st.walkouts || 0, rv = st.reviewsToday || []; const tot = served + walks; const wr = tot ? walks / tot : 0; const avg = rv.length ? rv.reduce((n, r) => n + r.stars, 0) / rv.length : 3.5;
+    let d = 0; const gradeOk = this.grade === 'A' || this.grade === 'B';
+    if (tot >= 8 && (wr > 0.22 || avg < 2.9 || !gradeOk || this.stars < 3.0)) d = -0.02;
+    else if (served >= 14 && wr <= 0.13 && avg >= 3.8 && gradeOk && this.stars >= 3.5) d = served >= 24 ? 0.018 : 0.013;
+    else if (served >= 8 && wr <= 0.2 && avg >= 3.3 && gradeOk) d = 0.007;
+    const before = this.wom || 1; this.wom = Math.min(1.25, Math.max(1.0, before + d)); st.womDelta = Math.round((this.wom - before) * 1000) / 1000; return d;
+  }
   makeCandidate(role) {
     const r = this.r; const sex = r() < 0.5 ? 'm' : 'f'; const traitKey = this.pick(Object.keys(TRAITS)); const skill = 1 + Math.floor(r() * 2.2);
     const look = this.makeLook(sex);
-    return { id: this.id(), role, name: this.pick(FIRST) + ' ' + this.pick(LAST), sex, trait: traitKey, lvl: skill, xp: 0, wage: Math.round(ROLES[role].wage * (0.85 + skill * 0.15) * (0.95 + r() * 0.12)), fee: Math.round(ROLES[role].wage * 1.5), look };
+    return { id: this.id(), role, name: this.freshFirst() + ' ' + this.pick(LAST), sex, trait: traitKey, lvl: skill, xp: 0, wage: Math.round(ROLES[role].wage * (0.85 + skill * 0.15) * (0.95 + r() * 0.12)), fee: Math.round(ROLES[role].wage * 1.5), look };
   }
   makeLook(sex, uniform) {
     const r = this.r; const m = sex === 'm';
@@ -147,8 +159,8 @@ export class Sim {
   hire(c) {
     if (this.moneyV < c.fee) return 'Not enough cash for the signing fee.'; if (this.workers.length >= 12) return 'The shop is full of staff.';
     const R = ROLES[c.role]; if (R.lot !== undefined && this.lot < R.lot) return 'Needs a bigger shop first.';
-    this.spend(c.fee, 'hires'); const w = this.makeActor('worker', c); w.id = c.id; w.x = LAYOUT.doorX + (this.r() - 0.5) * 2.4; w.z = 5.0 + this.r() * 1.4; w.breakAt = this.clock + 120 + this.r() * 240; w.uniform = SHIRT[this.workers.length % SHIRT.length];
-    this.workers.push(w); this.candidates = this.candidates.filter(x => x !== c); this.emit('hired', { id: w.id }); this.sfx('coin'); return null;
+    this.spend(c.fee, 'hires'); const w = this.makeActor('worker', c); w.id = c.id; w.hireDay = this.day; w.x = LAYOUT.doorX + (this.r() - 0.5) * 2.4; w.z = 5.0 + this.r() * 1.4; w.breakAt = this.clock + 120 + this.r() * 240; w.uniform = SHIRT[this.workers.length % SHIRT.length];
+    this.workers.push(w); const fn = n => String(n).split(' ')[0]; this.candidates = this.candidates.filter(x => x !== c && fn(x.name) !== fn(c.name)); this.emit('hired', { id: w.id }); this.sfx('coin'); return null;
   }
   fire(w) { this.workers = this.workers.filter(x => x !== w); this.releaseClaims(w); this.dropCarry(w); this.emit('fired', { id: w.id }); }
   roleCovered(role) { return this.workers.some(w => w.role === role && !w.onBreak); }
@@ -190,7 +202,7 @@ export class Sim {
   closeDay() {
     // pay wages, summary
     let wages = 0; for (const w of this.workers) wages += w.wage; const rent = 25 + this.lot * 25; this.spend(wages, 'wages'); this.spend(rent, 'rent'); this.stats.wages = wages; this.stats.rent = rent; this.stats.endCash = this.moneyV; this.prevEndCash = this.moneyV; /* the cash this summary ends on */
-    this.totals.days++; this.stats.stars = this.stars; try { this.finishDayRep(); } catch (e) { } this.phase = 'summary'; this.emit('summary', { stats: this.stats }); this.emit('save');
+    this.totals.days++; this.stats.stars = this.stars; try { this.updateWom(); } catch (e) { } try { this.finishDayRep(); } catch (e) { } this.phase = 'summary'; this.emit('summary', { stats: this.stats }); this.emit('save');
     for (const rg of this.regulars) { if (rg.loyalty <= 8 && !rg.lost) { rg.lost = 3; this.toast(`${rg.name} has stopped coming.`, 'bad'); } }
     if (this.moneyV < 0) { for (const w of [...this.workers]) if (this.moneyV < 0 && this.r() < 0.5) { this.fire(w); this.toast(`${w.name} quit - wages unpaid.`, 'bad'); } }
   }
@@ -257,7 +269,7 @@ export class Sim {
     // 12/13 fix (Jaron's report): rushes ramped 0.4 -> 2.0 in ~1.5 game hours (under a minute real time), so guests felt like a sudden flood. Wider, lower bumps with the same daily total: the rush still peaks ~4x the quiet rate but ramps in over ~3 game hours.
     return 0.35 + bump(8.6, 1.6, 0.9) + bump(12.6, 1.8, 1.0) + bump(17.8, 1.6, 0.45);
   }
-  crowdMult() { return clamp(0.55 + (this.stars - 1) * 0.22, 0.5, 1.5) * ({ A: 1.1, B: 1.0, C: 0.85, D: 0.6 }[this.grade] || 1) * WEATHER[this.weather].mult * (1 + this.lot * 0.18) * (1 + this.ambience() * 0.5); }
+  crowdMult() { return clamp(0.55 + (this.stars - 1) * 0.22, 0.5, 1.5) * ({ A: 1.1, B: 1.0, C: 0.85, D: 0.6 }[this.grade] || 1) * WEATHER[this.weather].mult * (1 + this.lot * 0.18) * (1 + this.ambience() * 0.5) * (this.wom || 1); }
   ambience() { let a = 0; for (const d of this.decor) if (d.type && d.minLot <= this.lot) a += EQUIP[d.type].amb; return a; }
   cleanliness() {
     let d = 0; for (const t of this.activeTables()) if (t.mess.dishes || t.mess.trash || t.mess.crumb) d++;
@@ -445,7 +457,8 @@ export class Sim {
     // 12/13 fix pass 2: never repeat a review line within one day (pick a fresh one; only when every line of that mood is used up does it repeat)
     const used = new Set(this.stats.reviewsToday.map(r => r.text)); const fresh = arr => arr.filter(t => !used.has(t));
     let line = text; if (line && used.has(line)) { let f = fresh(REVIEW_ALTS[line] || []); if (!f.length && stars <= 2) f = fresh(REVIEW_LINES.sour.concat(REVIEW_LINES.walkout)); if (f.length) line = this.pick(f); }
-    if (!line) { const pool = REVIEW_LINES[cat || (stars >= 4 ? 'great' : 'ok')] || REVIEW_LINES.ok; let f = fresh(pool); if (!f.length) f = fresh(stars <= 2 ? REVIEW_LINES.sour : stars >= 4 ? REVIEW_LINES.ok.concat(REVIEW_LINES.great) : REVIEW_LINES.great.concat(REVIEW_LINES.ok)); line = this.pick(f.length ? f : pool); }
+    let pool0 = null; if (!line) { const pool = REVIEW_LINES[cat || (stars >= 4 ? 'great' : 'ok')] || REVIEW_LINES.ok; pool0 = pool; let f = fresh(pool); if (!f.length) f = fresh(stars <= 2 ? REVIEW_LINES.sour : stars >= 4 ? REVIEW_LINES.ok.concat(REVIEW_LINES.great) : REVIEW_LINES.great.concat(REVIEW_LINES.ok)); line = this.pick(f.length ? f : pool); }
+    if (used.has(line)) { /* every line of every nearby mood is used today: add an opener so the text is still different */ const ops = stars >= 4 ? ['Honestly,', 'Second visit:', 'Stopped in at lunch.', 'Brought a friend.', 'On my way to work:', 'Weekend treat:'] : stars <= 2 ? ['Sadly,', 'Second visit:', 'Stopped in at lunch.', 'Brought a friend.', 'Not my day:', 'Hmm.', 'Honestly,', 'Update:', 'Third time lucky? No.', 'Tried again today.'] : ['Honestly,', 'Second visit:', 'Stopped in at lunch.', 'On my way to work:', 'Overall:', 'Quick note:']; const bases = [line].concat(pool0 || []); const cand = []; for (const o of ops) for (const pl of bases) { const t = o + ' ' + pl.charAt(0).toLowerCase() + pl.slice(1); if (!used.has(t)) cand.push(t); } if (cand.length) line = this.pick(cand); }
     const rv = { stars, text: line, who: c.reg ? c.reg.name : (c.kind === 'vip' ? 'VIP guest' : this.pick(FIRST) + ' ' + this.pick(LAST).charAt(0) + '.'), day: this.day };
     this.reviews.unshift(rv); this.reviews.length = Math.min(this.reviews.length, 40); this.stats.reviewsToday.push(rv);
     this.stars = this.stars * 0.93 + stars * 0.07; this.emit('review', rv);
