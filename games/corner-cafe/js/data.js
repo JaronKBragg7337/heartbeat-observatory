@@ -12,21 +12,21 @@ export const SUPPLIES = {
 };
 
 // kind = which equipment makes it. cook = seconds at speed 1.0. window forgiveness lives on the equipment.
-export const RECIPES = {
-  drip:    { name: 'Drip Coffee',    kind: 'coffee',  cook: 5,  price: 4,  sup: { beans: 1 },            cat: 'drink', hot: true,  need: null },
-  tea:     { name: 'Pot of Tea',     kind: 'coffee',  cook: 4,  price: 4,  sup: { beans: 1 },            cat: 'drink', hot: true,  need: null },
-  latte:   { name: 'Latte',          kind: 'coffee',  cook: 8,  price: 6,  sup: { beans: 1, dairy: 1 },  cat: 'drink', hot: true,  need: 'espresso' },
-  shake:   { name: 'Milkshake',      kind: 'blender', cook: 8,  price: 7,  sup: { dairy: 1 },            cat: 'drink', hot: false, need: null },
-  smoothie:{ name: 'Berry Smoothie', kind: 'blender', cook: 7,  price: 7,  sup: { produce: 1 },          cat: 'drink', hot: false, need: null },
-  fries:   { name: 'Fries',          kind: 'fryer',   cook: 8,  price: 5,  sup: { produce: 1 },          cat: 'food' },
-  chicken: { name: 'Fried Chicken',  kind: 'fryer',   cook: 13, price: 11,  sup: { meat: 1 },             cat: 'food' },
-  burger:  { name: 'Burger',         kind: 'grill',   cook: 12, price: 11,  sup: { meat: 1, flour: 1 },   cat: 'food' },
-  pancakes:{ name: 'Pancake Stack',  kind: 'grill',   cook: 9, price: 9,  sup: { flour: 1, dairy: 1 },  cat: 'food', morning: true },
-  soup:    { name: 'Tomato Soup',    kind: 'stove',   cook: 10, price: 8,  sup: { produce: 1 },          cat: 'food' },
-  pasta:   { name: 'Pasta Bowl',     kind: 'stove',   cook: 12, price: 12, sup: { flour: 1, dairy: 1 },  cat: 'food' },
-  muffin:  { name: 'Berry Muffin',   kind: 'oven',    cook: 10, price: 5,  sup: { flour: 1 },            cat: 'food', morning: true },
-  cake:    { name: 'Cake Slice',     kind: 'oven',    cook: 13, price: 8,  sup: { flour: 1, dairy: 1 },  cat: 'food' },
-  pizza:   { name: 'Pizza',          kind: 'oven',    cook: 15, price: 15, sup: { flour: 1, meat: 1 },   cat: 'food' },
+export const RECIPES = { // 12/13 (Jaron): menu prices raised ~25% ("what customers pay should be a bit more")
+  drip:    { name: 'Drip Coffee',    kind: 'coffee',  cook: 5,  price: 5,  sup: { beans: 1 },            cat: 'drink', hot: true,  need: null },
+  tea:     { name: 'Pot of Tea',     kind: 'coffee',  cook: 4,  price: 5,  sup: { beans: 1 },            cat: 'drink', hot: true,  need: null },
+  latte:   { name: 'Latte',          kind: 'coffee',  cook: 8,  price: 7.5,  sup: { beans: 1, dairy: 1 },  cat: 'drink', hot: true,  need: 'espresso' },
+  shake:   { name: 'Milkshake',      kind: 'blender', cook: 8,  price: 9,  sup: { dairy: 1 },            cat: 'drink', hot: false, need: null },
+  smoothie:{ name: 'Berry Smoothie', kind: 'blender', cook: 7,  price: 9,  sup: { produce: 1 },          cat: 'drink', hot: false, need: null },
+  fries:   { name: 'Fries',          kind: 'fryer',   cook: 8,  price: 6,  sup: { produce: 1 },          cat: 'food' },
+  chicken: { name: 'Fried Chicken',  kind: 'fryer',   cook: 13, price: 14,  sup: { meat: 1 },             cat: 'food' },
+  burger:  { name: 'Burger',         kind: 'grill',   cook: 12, price: 14,  sup: { meat: 1, flour: 1 },   cat: 'food' },
+  pancakes:{ name: 'Pancake Stack',  kind: 'grill',   cook: 9, price: 11,  sup: { flour: 1, dairy: 1 },  cat: 'food', morning: true },
+  soup:    { name: 'Tomato Soup',    kind: 'stove',   cook: 10, price: 10,  sup: { produce: 1 },          cat: 'food' },
+  pasta:   { name: 'Pasta Bowl',     kind: 'stove',   cook: 12, price: 15, sup: { flour: 1, dairy: 1 },  cat: 'food' },
+  muffin:  { name: 'Berry Muffin',   kind: 'oven',    cook: 10, price: 6,  sup: { flour: 1 },            cat: 'food', morning: true },
+  cake:    { name: 'Cake Slice',     kind: 'oven',    cook: 13, price: 10,  sup: { flour: 1, dairy: 1 },  cat: 'food' },
+  pizza:   { name: 'Pizza',          kind: 'oven',    cook: 15, price: 19, sup: { flour: 1, meat: 1 },   cat: 'food' },
 };
 
 // Equipment catalog. speed = cook time multiplier (lower = faster); cap = items at once; wear = wear gained per use (lower = sturdier);
