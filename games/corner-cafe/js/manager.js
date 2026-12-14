@@ -115,11 +115,11 @@ export class Manager {
     const slot = (arr, f) => arr.map((x, i) => f(x, i)).filter(Boolean);
     const equipment = {
       appliances: slot(s.apps, (a, i) => a.minLot <= lot ? { slot: i, type: a.type, name: a.type ? EQUIP[a.type].name : null, kind: a.type ? EQUIP[a.type].kind : null, broken: a.broken, wear: Math.round(a.wear * 100) / 100 } : null),
-      tables: slot(s.tables, (t, i) => t.minLot <= lot && (!t.vip || lot >= 2) ? { slot: i, type: t.type, vip: !!t.vip } : null), bins: slot(s.cans, (c, i) => c.minLot <= lot ? { slot: i, type: c.type } : null), decor: slot(s.decor, (d, i) => d.minLot <= lot ? { slot: i, type: d.type } : null),
-      register: s.regType, sink: s.sinkType, counter: s.counterType, chair: s.chair,
+      tables: slot(s.tables, (t, i) => t.minLot <= lot && (!t.vip || lot >= 2) ? { slot: i, type: t.type, chair: t.chair, vip: !!t.vip } : null), bins: slot(s.cans, (c, i) => c.minLot <= lot ? { slot: i, type: c.type } : null), decor: slot(s.decor, (d, i) => d.minLot <= lot ? { slot: i, type: d.type } : null),
+      register: s.regType, sink: s.sinkType, counter: s.counterType,
     };
-    const owned = new Set([s.regType, s.sinkType, s.counterType, s.chair, ...s.apps.map(a => a.type), ...s.tables.map(t => t.type), ...s.cans.map(c => c.type), ...s.decor.map(d => d.type)].filter(Boolean));
-    const catalog = Object.keys(EQUIP).filter(id => EQUIP[id].price > 0 && s.priceOf(id) <= s.moneyV * 1.6 && !(['register', 'sink', 'counter', 'chair'].includes(EQUIP[id].kind) && owned.has(id))).map(id => ({ id, kind: EQUIP[id].kind, vip: !!EQUIP[id].vip, name: EQUIP[id].name, price: s.priceOf(id), ...(s.deals()[id] ? { list_price: EQUIP[id].price, off_pct: s.deals()[id] } : {}), perk: EQUIP[id].perk }));
+    const owned = new Set([s.regType, s.sinkType, s.counterType, ...s.apps.map(a => a.type), ...s.tables.map(t => t.type), ...s.cans.map(c => c.type), ...s.decor.map(d => d.type)].filter(Boolean));
+    const catalog = Object.keys(EQUIP).filter(id => EQUIP[id].price > 0 && s.priceOf(id) <= s.moneyV * 1.6 && !(['register', 'sink', 'counter'].includes(EQUIP[id].kind) && owned.has(id))).map(id => ({ id, kind: EQUIP[id].kind, vip: !!EQUIP[id].vip, name: EQUIP[id].name, price: s.priceOf(id), ...(s.deals()[id] ? { list_price: EQUIP[id].price, off_pct: s.deals()[id] } : {}), perk: EQUIP[id].perk }));
     const dl = s.deals(); const todays_deals = Object.keys(dl).map(id => ({ item: id, name: EQUIP[id].name, category: EQUIP[id].kind, off_pct: dl[id], price: s.priceOf(id), list_price: EQUIP[id].price })); // 12/13: items on sale today (the same prices buy() charges)
     const supplies = {}; for (const c of Object.keys(SUPPLIES)) supplies[c] = { shelf: s.stock[c], prepped: s.prepped[c], crate_cost: Math.round(SUPPLIES[c].crate * SUPPLIES[c].unit), crate_units: SUPPLIES[c].crate, on_the_way: s.deliveries.filter(d => d.cat === c).length + s.boxes.filter(b => b.cat === c).length };
     const wages = s.workers.reduce((n, w) => n + w.wage, 0); const rent = 25 + lot * 25;
@@ -161,7 +161,7 @@ export class Manager {
   onCmd(c) {
     if (!c || !this.on || c.id <= this.lastCmd || c.cafe_id !== this.cafeId) return; this.lastCmd = c.id; try { localStorage.setItem('cafeCeo.lastCmd', String(c.id)); } catch (e) { }
     if (c.manager) this.name = c.manager; if (c.brain) this.brain = c.brain; this.status = 'ready';
-    const acts = Array.isArray(c.actions) ? c.actions.slice(0, 8) : []; const stale = acts.length && c.day !== this.sim.day; const results = [];
+    const acts = Array.isArray(c.actions) ? c.actions.slice(0, 8) : []; const stale = acts.length && c.day !== this.sim.day && !(c.day === this.sim.day - 1 && this.sim.phase === 'prep' && /* 12/14: a day-N close decision that lands after Start Day N+1 was tapped but before Open for Day N+1 still applies */ !this.sim.totals.opened11 ); const results = [];
     for (const a of acts) { if (stale) { results.push({ type: a && a.type, ok: false, text: String(a && a.type), error: 'stale: that was for day ' + c.day }); continue; } let r; try { r = this.doAction(a); } catch (e) { r = { ok: false, text: String(a && a.type), error: 'crashed: ' + e.message }; } r.type = a && a.type; results.push(r); }
     this.feed.unshift({ day: c.day, point: c.point, say: c.say, why: c.why, results }); this.feed.length = Math.min(this.feed.length, 30);
     this.say(c.say || (results.length ? 'Done for now.' : ''), c.why); this.refreshBadge();
@@ -176,7 +176,7 @@ export class Manager {
       case 'fire': { const w = s.workers.find(x => x.id === a.worker_id); if (!w) return fail('fire #' + a.worker_id, 'no such worker'); const label = `fire ${w.name} (${ROLES[w.role].name})`; s.fire(w); this.ui.toast(`Manager let ${w.name} go.`, 'bad'); return ok(label); }
       case 'order': { if (!SUPPLIES[a.category]) return fail('order ' + a.category, 'unknown category'); const n = Math.max(1, Math.min(2, a.count | 0 || 1)); let done = 0; for (let i = 0; i < n; i++) if (s.supplyOrder(a.category, true)) done++; const label = `order ${done}/${n} crate(s) of ${SUPPLIES[a.category].name}`; return done ? ok(label) : fail(label, 'not enough cash, or two crates already on the way'); }
       case 'auto_order': { s.autoOrder = !!a.on; return ok('auto-order ' + (s.autoOrder ? 'on' : 'off')); }
-      case 'buy': { const d = EQUIP[a.item]; if (!d) return fail('buy ' + a.item, 'unknown item'); const single = ['register', 'sink', 'counter', 'chair'].includes(d.kind); const label = `buy ${d.name} (${money(s.priceOf(a.item))}${s.deals()[a.item] ? ', ' + s.deals()[a.item] + '% off' : ''})${single ? '' : ' in slot ' + a.slot}`; if (!single && !Number.isInteger(a.slot)) return fail(label, 'needs a slot number'); const e = s.buy(a.item, d.kind, single ? undefined : a.slot); return e ? fail(label, e) : ok(label); }
+      case 'buy': { const d = EQUIP[a.item]; if (!d) return fail('buy ' + a.item, 'unknown item'); const single = ['register', 'sink', 'counter'].includes(d.kind); const label = `buy ${d.name} (${money(s.priceOf(a.item))}${s.deals()[a.item] ? ', ' + s.deals()[a.item] + '% off' : ''})${single ? '' : ' in slot ' + a.slot}`; if (!single && !Number.isInteger(a.slot)) return fail(label, 'needs a slot number'); const e = s.buy(a.item, d.kind, single ? undefined : a.slot); return e ? fail(label, e) : ok(label); }
       case 'expand_lot': { const nl = LOTS[s.lot + 1]; const label = 'expand the lot' + (nl ? ' to ' + nl.name : ''); const e = s.upgradeLot(); return e ? fail(label, e) : ok(label); }
       default: return fail(String(a.type), 'unknown action type');
     }

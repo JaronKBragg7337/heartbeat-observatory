@@ -21,7 +21,7 @@ export function installReports(Sim) {
   const P = Sim.prototype;
   P.newShift = function (key) {
     const st = this.stats;
-    return { key, label: SHIFT_LABEL[key], from: Math.round(this.clock), to: null, work: {}, load: { arrived: 0, orders: 0, spills: 0, mud: 0 }, walk: {}, stockouts: [], peaks: { dishes: 0, spills: 0, mud: 0, line: 0, dirtyTables: 0, bins: 0, patience: 0 },
+    return { key, label: SHIFT_LABEL[key], from: Math.round(this.clock), to: null, work: {}, load: { arrived: 0, orders: 0, spills: 0, mud: 0, turned: 0 }, walk: {}, stockouts: [], peaks: { dishes: 0, spills: 0, mud: 0, line: 0, dirtyTables: 0, bins: 0, patience: 0 },
       base: { walkouts: st.walkouts, served: st.served, burnt: st.burnt, under: st.under }, served: 0, walkouts: 0, burnt: 0, under: 0, undone: null };
   };
   P.beginDayRep = function () { this.rep.todayShifts = []; this.rep.cur = this.newShift('am'); this.repT = 0; this.repIdleT = 0; };
@@ -35,7 +35,7 @@ export function installReports(Sim) {
   P.closeShift = function () { const c = this.rep.cur; if (!c) return; this.rep.todayShifts.push(this.shiftSnap(c, true)); this.rep.cur = c.key === 'am' ? this.newShift('pm') : null; };
   /** Everything the Reports panel needs for the running day: finished shifts + the live one. */
   P.todayShifts = function () { const l = this.rep.todayShifts.slice(); if (this.rep.cur && this.phase !== 'summary') l.push(this.shiftSnap(this.rep.cur, false)); return l; };
-  P.repNote = function (kind, v) { const c = this.rep.cur; if (!c) return; if (kind === 'walk') c.walk[v] = (c.walk[v] || 0) + 1; else if (kind === 'arrived' || kind === 'orders') c.load[kind]++; };
+  P.repNote = function (kind, v) { const c = this.rep.cur; if (!c) return; if (kind === 'walk') c.walk[v] = (c.walk[v] || 0) + 1; else if (kind === 'arrived' || kind === 'orders' || kind === 'turned') c.load[kind] = (c.load[kind] || 0) + 1; };
   P.repStock = function (kind, name, cat) {
     const c = this.rep.cur; if (!c || this.phase !== 'open') return; const e = c.stockouts.find(x => x.kind === kind && x.name === name); if (e) e.n++; else c.stockouts.push({ t: Math.round(this.clock), kind, name, cat: cat || null, n: 1 });
   };
@@ -44,14 +44,14 @@ export function installReports(Sim) {
     const c = this.rep.cur; if (!c) return; this.repT = (this.repT || 0) + dt; this.repIdleT = (this.repIdleT || 0) + dt; if (this.repT < 1) return; const d = this.repT; this.repT = 0;
     const m = this.messNow(), pk = c.peaks; let dishes = this.sink.dirty; for (const t of this.activeTables()) dishes += t.mess.dishes;
     pk.dishes = Math.max(pk.dishes, dishes); pk.spills = Math.max(pk.spills, m.spills_on_floor); pk.mud = Math.max(pk.mud, m.mud_spills); pk.line = Math.max(pk.line, this.queue.length); pk.dirtyTables = Math.max(pk.dirtyTables, m.dirty_tables); pk.bins = Math.max(pk.bins, m.bins_full); pk.patience = Math.max(pk.patience, m.guests_past_patience);
-    for (const w of this.workers) if ((w.blockT || 0) > 0.5) this.tally(w, 'stuck_s', d, 'rep');
+    for (const w of this.workers) { /* 12/14: bunched up in a huddle (trying to walk, barely moving, 2+ people within 0.9 m) counts as stuck too */ let jam = (w.blockT || 0) > 0.5; if (!jam && w.path && w.path.length && !(w.speed > 0.15)) { let n = 0; for (const b of this._ppl || []) if (b !== w && b.state !== 'inspector' && Math.hypot(b.x - w.x, b.z - w.z) < 0.9) n++; jam = n >= 2; } if (jam) this.tally(w, 'stuck_s', d, 'rep'); }
     if (this.repIdleT >= 2) { this.repIdleT = 0; try { for (const w of this.workers) { if (w.busy || w.onBreak > 0 || (w.path && w.path.length) || w.carry) continue; if (this.actions(w).some(a => a.prio >= 50 && !a.blocked && this.allowed(w, a) && (!a.claim || !this.claimed(a.claim, w)))) this.tally(w, 'idle_s', 2, 'rep'); } } catch (e) { } }
   };
   /** Called by closeDay after wages and rent are paid: closes the last shift and files the day (replacing a replay of the same day number). */
   P.finishDayRep = function () {
     this.closeShift(); if (this.rep.cur) this.closeShift(); const st = this.stats, C = st.cats || {};
     const shifts = this.rep.todayShifts.slice(); const staffed = [...new Set(this.workers.map(w => w.role))];
-    const rec = { v: REP_V, day: this.day, weather: this.weather, lot: this.lot, served: st.served, walkouts: st.walkouts, burnt: st.burnt, under: st.under, sales: R0(st.earned - st.tips), tips: R0(st.tips), wages: R0(st.wages), rent: R0(st.rent), crates: R0(C.crates), hires: R0(C.hires), shop: R0(C.shop), repairs: R0(C.repairs),
+    const rec = { v: REP_V, day: this.day, weather: this.weather, lot: this.lot, served: st.served, walkouts: st.walkouts, turned: shifts.reduce((n, s) => n + num(s.load && s.load.turned), 0), burnt: st.burnt, under: st.under, sales: R0(st.earned - st.tips), tips: R0(st.tips), wages: R0(st.wages), rent: R0(st.rent), crates: R0(C.crates), hires: R0(C.hires), shop: R0(C.shop), repairs: R0(C.repairs),
       cash: R0((st.endCash != null ? st.endCash : this.moneyV) - (st.startCash != null ? st.startCash : this.moneyV)), stars: Math.round(this.stars * 10) / 10, grade: this.grade, staffed, crew: this.workers.map(w => ({ n: w.name, r: w.role, l: w.lvl })), shifts };
     this.rep.days = this.rep.days.filter(d => d.day !== rec.day); this.rep.days.push(rec); this.rep.days.sort((a, b) => a.day - b.day); if (this.rep.days.length > REP_DAYS) this.rep.days = this.rep.days.slice(-REP_DAYS);
   };
@@ -70,8 +70,8 @@ export function mergeWork(shifts) {
 }
 /** Combine shifts into one "whole day" view. */
 export function mergeShifts(shifts, label) {
-  const o = { key: 'day', label: label || 'Whole day so far', live: shifts.some(s => s.live), work: {}, load: { arrived: 0, orders: 0, spills: 0, mud: 0 }, walk: {}, stockouts: [], peaks: { dishes: 0, spills: 0, mud: 0, line: 0, dirtyTables: 0, bins: 0, patience: 0 }, served: 0, walkouts: 0, burnt: 0, under: 0, undone: null, from: shifts.length ? shifts[0].from : DAY_START, to: shifts.length ? shifts[shifts.length - 1].to : null };
-  for (const s of shifts) { for (const k in s.load) o.load[k] += num(s.load[k]); for (const k in s.walk) o.walk[k] = (o.walk[k] || 0) + s.walk[k]; for (const k in s.peaks) o.peaks[k] = Math.max(o.peaks[k], num(s.peaks[k])); for (const x of s.stockouts) o.stockouts.push({ ...x }); o.served += s.served; o.walkouts += s.walkouts; o.burnt += s.burnt; o.under += s.under; o.undone = s.undone; }
+  const o = { key: 'day', label: label || 'Whole day so far', live: shifts.some(s => s.live), work: {}, load: { arrived: 0, orders: 0, spills: 0, mud: 0, turned: 0 }, walk: {}, stockouts: [], peaks: { dishes: 0, spills: 0, mud: 0, line: 0, dirtyTables: 0, bins: 0, patience: 0 }, served: 0, walkouts: 0, burnt: 0, under: 0, undone: null, from: shifts.length ? shifts[0].from : DAY_START, to: shifts.length ? shifts[shifts.length - 1].to : null };
+  for (const s of shifts) { for (const k in s.load) o.load[k] = num(o.load[k]) + num(s.load[k]); for (const k in s.walk) o.walk[k] = (o.walk[k] || 0) + s.walk[k]; for (const k in s.peaks) o.peaks[k] = Math.max(o.peaks[k], num(s.peaks[k])); for (const x of s.stockouts) o.stockouts.push({ ...x }); o.served += s.served; o.walkouts += s.walkouts; o.burnt += s.burnt; o.under += s.under; o.undone = s.undone; }
   o.work = Object.fromEntries(mergeWork(shifts).map(w => [w.id, w])); return o;
 }
 const sumKeys = (ppl, keys) => ppl.reduce((n, w) => n + keys.reduce((m, k) => m + num(w[k]), 0), 0);
@@ -85,6 +85,7 @@ export function shiftLines(sh, crewRoles) {
   else if (sh.walkouts > 0) { const top = Object.entries(sh.walk).sort((a, b) => b[1] - a[1])[0]; bad.push(`${sh.walkouts} guest${sh.walkouts > 1 ? 's' : ''} walked out${top ? ` (mostly: ${top[0].replace(/\.$/, '').toLowerCase()})` : ''}`); }
   const sup = sh.stockouts.filter(x => x.kind === 'supply'); for (const x of sup.slice(0, 2)) bad.push(`${x.name} ran out at ${hm(x.t)}`);
   const items = sh.stockouts.filter(x => x.kind === 'item').reduce((n, x) => n + x.n, 0); if (items) bad.push(`${items} order${items > 1 ? 's' : ''} refunded because an item was sold out`);
+  if (num(sh.load.turned) >= 2) bad.push(`${sh.load.turned} guests turned away: cafe full (more tables or seats would serve them)`);
   const created = sh.load.spills, mopT = sumKeys(W, ['mopped']), mopO = sumWork(sh, w => w.role === 'owner', ['mopped']);
   if (created >= 4) { if (mopT >= created * 0.8) good.push(`${mopO > 0 && mopO >= mopT * 0.5 ? 'Owner' : 'The crew'} mopped ${Math.min(mopT, created)} of ${created} spills`); else bad.push(`Only ${mopT} of ${created} spills got mopped${sh.undone && sh.undone.spills_on_floor ? ` (${sh.undone.spills_on_floor} still on the floor)` : ''}`); }
   const cooked = sumKeys(W, ['cooked', 'drinks']); if (sh.burnt + sh.under >= 3) bad.push(`${sh.burnt} burnt and ${sh.under} undercooked dishes`); else if (cooked >= 10 && sh.burnt === 0) good.push(`Nothing burnt in ${cooked} items cooked`);
@@ -147,7 +148,7 @@ export function rolesTable(sim) {
 }
 /** Compact versions for the CEO books (kept small on purpose). */
 export function weekCompact(sim) {
-  const rows = weekRows(sim.rep.days).rows; return { columns: ['day', 'weather', 'served', 'walkouts', 'burnt', 'sales', 'tips', 'wages', 'rent', 'cash', 'stars', 'grade'], days: rows.map(d => [d.day, d.weather, d.served, d.walkouts, d.burnt, d.sales, d.tips, d.wages, d.rent, d.cash, d.stars, d.grade]), patterns: weekPatterns(sim.rep.days) };
+  const rows = weekRows(sim.rep.days).rows; return { columns: ['day', 'weather', 'served', 'walkouts', 'turned_away_full', 'burnt', 'sales', 'tips', 'wages', 'rent', 'cash', 'stars', 'grade'], days: rows.map(d => [d.day, d.weather, d.served, d.walkouts, d.turned || 0, d.burnt, d.sales, d.tips, d.wages, d.rent, d.cash, d.stars, d.grade]), patterns: weekPatterns(sim.rep.days) };
 }
 export function rolesCompact(sim) {
   return rolesTable(sim).filter(r => !r.locked).map(r => r.people.length ? { role: r.role, staff: r.people.map(p => `${p.name} L${p.level} $${p.wage}`), did_week: r.did, idle_s: r.idle } : { role: r.role, staff: [], owner_did_week: r.ownerDid, owner_days_covering: r.bareDays, left_undone: r.left, hire: r.hire });

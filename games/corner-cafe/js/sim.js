@@ -27,10 +27,10 @@ export class Sim {
     this.stats = { served: 0, walkouts: 0, earned: 0, tips: 0, spent: 0, wages: 0, burnt: 0, under: 0, wasted: 0, reviewsToday: [] };
     this.totals = { served: 0, earned: 0, days: 0 }; this.wom = 1.0; /* word of mouth, 1.0-1.25 (12/13) */
     this.rep = { days: [], cur: null, todayShifts: [] }; this.work = {}; this.shiftLoad = { spills: 0, mud: 0, arrived: 0, orders: 0 }; this.shiftBase = { walkouts: 0, served: 0 }; this.claims = {}; this.orders = []; this.customers = []; this.queue = []; this.spills = []; this.cars = []; this.fires = [];
-    this.actors = []; this.workers = []; this.candidates = []; this.chair = 'chair_wood'; this.counterType = 'counter_basic'; this.regType = 'reg_drawer'; this.sinkType = 'sink_dw' === 'x' ? '' : 'sink_basic';
+    this.actors = []; this.workers = []; this.candidates = []; this.counterType = 'counter_basic'; this.regType = 'reg_drawer'; this.sinkType = 'sink_dw' === 'x' ? '' : 'sink_basic';
     this.sink = { dirty: 0, clean: 14, prog: 0 };
     this.apps = LAYOUT.apps.map((a, i) => ({ id: 'A' + i, i, x: a[0], minLot: a[1], type: null, wear: 0, cook: [], broken: false }));
-    this.tables = LAYOUT.tables.map((t, i) => ({ id: 'T' + i, i, x: t[0], z: t[1], minLot: t[2], vip: !!t[3], type: null, seats: [], mess: { dishes: 0, trash: 0, crumb: false } }));
+    this.tables = LAYOUT.tables.map((t, i) => ({ id: 'T' + i, i, x: t[0], z: t[1], minLot: t[2], vip: !!t[3], type: null, chair: 'chair_wood', seats: [], mess: { dishes: 0, trash: 0, crumb: false } }));
     this.cans = LAYOUT.cans.map((c, i) => ({ id: 'K' + i, i, x: c[0], z: c[1], minLot: c[2], type: null, fill: 0 }));
     this.decor = LAYOUT.decor.map((d, i) => ({ id: 'D' + i, i, x: d[0], z: d[1], minLot: d[2], type: null }));
     this.regulars = REGULARS.map((rg, i) => ({ ...rg, id: 'R' + i, loyalty: 40, lost: 0, visits: 0, today: null }));
@@ -95,7 +95,7 @@ export class Sim {
     const r = this.r; const wr = r();
     this.weather = this.day <= 1 ? 'sun' : (wr < 0.55 ? 'sun' : wr < 0.78 ? 'cloud' : 'rain');
     this.clock = DAY_START; this.dayStats = { served: 0 };
-    this.stats = { served: 0, walkouts: 0, earned: 0, tips: 0, spent: 0, wages: 0, burnt: 0, under: 0, wasted: 0, reviewsToday: [], lines: [], cats: this.pendingCats || {}, startCash: this.prevEndCash != null ? this.prevEndCash : this.moneyV }; this.pendingCats = null;
+    this.stats = { served: 0, walkouts: 0, turned: 0, earned: 0, tips: 0, spent: 0, wages: 0, burnt: 0, under: 0, wasted: 0, reviewsToday: [], lines: [], cats: this.pendingCats || {}, startCash: this.prevEndCash != null ? this.prevEndCash : this.moneyV }; this.pendingCats = null;
     // candidates
     this.candidates = [];
     const roleKeys = Object.keys(ROLES);
@@ -182,16 +182,47 @@ export class Sim {
     const d0 = EQUIP[id]; if (!d0) return 'Unknown item'; const d = Object.create(d0); d.price = this.priceOf(id); const half = oid => Math.round(EQUIP[oid].price * 0.5); // d.price = what you pay today
     if (this.moneyV < d.price) return 'Not enough cash.';
     const k = d.kind;
-    if (k === 'register' && this.regType === id) return 'Already installed.'; if (k === 'sink' && this.sinkType === id) return 'Already installed.'; if (k === 'counter' && this.counterType === id) return 'Already installed.'; if (k === 'chair' && this.chair === id) return 'Already installed.';
+    { const slotArr = ['fryer', 'grill', 'stove', 'oven', 'coffee', 'blender', 'prep'].includes(k) ? this.apps : k === 'table' ? this.tables : k === 'can' ? this.cans : k === 'decor' ? this.decor : null; if (slotArr && slotArr[index] && slotArr[index].type === id) return 'That spot already has one.'; } // 12/14: was charging half price for swapping a thing for itself
+    if (k === 'register' && this.regType === id) return 'Already installed.'; if (k === 'sink' && this.sinkType === id) return 'Already installed.'; if (k === 'counter' && this.counterType === id) return 'Already installed.';
     if (['fryer', 'grill', 'stove', 'oven', 'coffee', 'blender', 'prep'].includes(k)) {
       const a = this.apps[index]; if (!a || a.minLot > this.lot) return 'Pick an open slot.'; const old = a.type; this.spend(d.price - (old ? half(old) : 0), 'shop'); a.type = id; a.wear = 0; a.broken = false; a.cook = [];
     } else if (k === 'table') { const t = this.tables[index]; if (!t || t.minLot > this.lot) return 'Pick a table spot.'; if (!!t.vip !== !!d.vip) return d.vip ? 'VIP booths go in the VIP lounge.' : 'That spot is for VIP booths.'; if (t.seats.some(s => s.c)) return 'Guests are sitting there.'; const old = t.type; this.spend(d.price - (old ? half(old) : 0), 'shop'); this.sink.dirty += t.mess.dishes; /* 12/13 fix pass 2: the old table's dirty plates go to the sink, not into thin air */ this.setTable(index, id); t.mess = { dishes: 0, trash: 0, crumb: false }; }
     else if (k === 'can') { const c = this.cans[index]; if (!c || c.minLot > this.lot) return 'Pick a bin spot.'; const old = c.type; this.spend(d.price - (old ? half(old) : 0), 'shop'); c.type = id; }
     else if (k === 'decor') { const c = this.decor[index]; if (!c || c.minLot > this.lot) return 'Pick a spot.'; const old = c.type; this.spend(d.price - (old ? half(old) : 0), 'shop'); c.type = id; }
     else if (k === 'register') { this.spend(d.price, 'shop'); this.regType = id; } else if (k === 'sink') { this.spend(d.price, 'shop'); this.sinkType = id; }
-    else if (k === 'counter') { this.spend(d.price, 'shop'); this.counterType = id; } else if (k === 'chair') { this.spend(d.price, 'shop'); this.chair = id; }
+    else if (k === 'counter') { this.spend(d.price, 'shop'); this.counterType = id; }
+    else if (k === 'chair') { const t = this.tables[index]; if (!t || t.minLot > this.lot || (t.vip && this.lot < 2)) return 'Pick a table.'; if (!t.type) return 'Put a table there first.'; if (t.chair === id) return 'Those chairs are already at that table.'; const old = t.chair; this.spend(d.price - (old ? half(old) : 0), 'shop'); t.chair = id; } // 12/14: chairs belong to each table (not one cafe-wide style)
     this.rebuildNav(); this.sfx('coin'); this.emit('rebuild'); this.emit('save'); return null;
   }
+  // ---------- arrange (12/14, Jaron): move things between spots of the same kind, free, only before opening or after closing ----------
+  canArrange() { return this.phase === 'prep' || this.phase === 'summary'; }
+  /** kind: 'apps' | 'tables' | 'decor'. Moves item i into spot j (empty = move, occupied = swap). Tables take their chairs and mess along. Returns an error string or null. */
+  arrange(kind, i, j) {
+    if (!this.canArrange()) return 'Arranging is only possible before opening or after closing.';
+    const arr = kind === 'apps' ? this.apps : kind === 'tables' ? this.tables : kind === 'decor' ? this.decor : null; if (!arr) return 'Unknown kind.';
+    const a = arr[i], b = arr[j]; if (!a || !b || i === j) return 'Pick two different spots.'; if (a.minLot > this.lot || b.minLot > this.lot) return 'That spot is not built yet.';
+    if (!a.type) return 'Nothing there to move.';
+    if (kind === 'apps') { if (a.cook.length || b.cook.length || this.fires.length) return 'Wait for the cooking to finish.'; }
+    if (kind === 'tables') { if (!!a.vip !== !!b.vip && (a.type || b.type)) { if (a.vip !== b.vip) return 'VIP booths only fit VIP spots.'; } if (a.seats.some(s => s.c) || b.seats.some(s => s.c)) return 'Guests are sitting there.'; if (!!a.vip !== !!b.vip) return 'VIP booths only fit VIP spots.'; }
+    const snap = this.layoutSnap(kind); const was0 = this.layoutUnreachable(); const swap = (o, p, keys) => { for (const k of keys) { const t = o[k]; o[k] = p[k]; p[k] = t; } };
+    if (kind === 'apps') swap(a, b, ['type', 'wear', 'broken']);
+    else if (kind === 'decor') swap(a, b, ['type']);
+    else { swap(a, b, ['type', 'chair', 'mess']); this.setTable(i, a.type); this.setTable(j, b.type); }
+    this.rebuildNav(); const bad = this.layoutProblem(was0.filter(x => !x.startsWith('seat') || true)); if (bad) { this.layoutRestore(snap); this.rebuildNav(); return bad; }
+    this.sfx('coin'); this.emit('rebuild'); this.emit('save'); return null;
+  }
+  layoutSnap(kind) { return { kind, apps: this.apps.map(a => ({ type: a.type, wear: a.wear, broken: a.broken })), tables: this.tables.map(t => ({ type: t.type, chair: t.chair, mess: t.mess })), decor: this.decor.map(d => d.type) }; }
+  layoutRestore(s) { s.apps.forEach((o, i) => Object.assign(this.apps[i], o)); s.tables.forEach((o, i) => { this.tables[i].chair = o.chair; this.tables[i].mess = o.mess; this.setTable(i, o.type); }); s.decor.forEach((t, i) => { this.decor[i].type = t; }); }
+  /** The walk check: from the front door every seat, appliance spot, bin and the register must still be reachable. */
+  layoutUnreachable() {
+    const door = { x: LAYOUT.doorX, z: 4.6 }; const reach = (x, z) => !!this.nav.path(door.x, door.z, x, z); const bad = [];
+    for (const t of this.activeTables()) t.seats.forEach((s, k) => { if (!reach(s.x, s.z)) bad.push('seat:' + t.type + ':' + k + ':' + s.x.toFixed(2) + ',' + s.z.toFixed(2)); });
+    for (const a of this.apps) if (a.type && a.minLot <= this.lot && !reach(a.x, -3.5)) bad.push('kitchen:' + a.id);
+    for (const c of this.activeCans()) if (!reach(c.x + (c.x > 0 ? -0.7 : 0.7), c.z + (c.z > 0 ? -0.6 : 0.5))) bad.push('bin:' + c.id);
+    return bad;
+  }
+  /** Only NEW unreachable spots count (a spot that was already hard to reach before the move does not block rearranging). */
+  layoutProblem(before) { const was = new Set(before || []); const now = this.layoutUnreachable().filter(x => !was.has(x)); return now.length ? (now[0].startsWith('seat') ? 'That would block the way to a seat.' : now[0].startsWith('kitchen') ? 'That would block the way to the kitchen.' : 'That would block the way to a bin.') : null; }
   ownedId(d) { const id = Object.keys(EQUIP).find(k => EQUIP[k] === d); return id; }
   upgradeLot(target) {
     if (this.lot >= LOTS.length - 1) return 'Fully built.'; if (target !== undefined && target !== this.lot + 1) return 'Already built.'; const L = LOTS[this.lot + 1]; if (this.moneyV < L.cost) return 'Not enough cash.';
@@ -240,6 +271,8 @@ export class Sim {
   // ---------- equipment ----------
   tickDeliveries(dt) { for (const d of [...this.deliveries]) { d.t -= dt; if (d.t <= 0) { this.deliveries = this.deliveries.filter(x => x !== d); this.boxes.push({ id: this.id(), cat: d.cat, units: SUPPLIES[d.cat].crate }); this.emit('truck'); this.toast(`${SUPPLIES[d.cat].name} delivered by the back door.`); this.sfx('truck'); } } }
   tickSink(dt) { /* washing happens through the wash action */ }
+  /** 12/14: a dirty machine burns food sooner. The safe window after "done" shrinks as wear grows (clean = full window, wear 1.0 = about half). */
+  forgiveNow(a) { return EQUIP[a.type].forgive * (1 - 0.5 * clamp(a.wear, 0, 1)); }
   slotTotal(a, rec) { const e = EQUIP[a.type]; const wearSlow = 1 + 0.4 * a.wear * a.wear; let tot = RECIPES[rec].cook * e.speed * wearSlow; return tot; }
   tickEquipment(dt) {
     for (const a of this.apps) {
@@ -248,11 +281,12 @@ export class Sim {
         const o = s.o; if (o.void) { a.cook = a.cook.filter(x => x !== s); continue; }
         const was = s.p; s.p += dt;
         if (was < s.total && s.p >= s.total) { this.emit('done', { x: a.x, z: -4.5, id: a.id }); this.sfx('ding', a.x, -4.5); }
-        if (was < s.total * (1 + e.forgive) && s.p >= s.total * (1 + e.forgive)) { this.sfx('burn', a.x, -4.5); this.toast(`${RECIPES[s.item.r].name} is burning!`, 'bad'); }
+        const bt = s.total * (1 + this.forgiveNow(a)); if (was < bt && s.p >= bt) { this.sfx('burn', a.x, -4.5); this.toast(`${RECIPES[s.item.r].name} is burning!`, 'bad'); }
       }
       // fire hazard: dirty fryer/grill/stove while cooking
-      if (['fryer', 'grill', 'stove'].includes(e.kind) && a.cook.length && a.wear > 0.8 && !this.fires.some(f => f.a === a)) {
-        const risk = 0.06 * (a.wear - 0.8) / 0.2 + (a.cook.some(s => s.p > s.total * (1 + e.forgive) * 1.3) ? 0.05 : 0);
+      // 12/14: risk now grows smoothly with grease (was: nothing at all below 80%, so cleaning at 30% changed nothing). Clean = near zero, 80% = 1.5%/s, 100% = 6%/s; left-to-burn food adds more on a dirty machine.
+      if (['fryer', 'grill', 'stove'].includes(e.kind) && a.cook.length && !this.fires.some(f => f.a === a)) {
+        const risk = 0.06 * Math.pow(Math.max(0, a.wear - 0.6) / 0.4, 2) + (a.cook.some(s => s.p > s.total * (1 + this.forgiveNow(a)) * 1.3) ? 0.05 * (0.15 + 0.85 * a.wear) : 0);
         if (this.r() < risk * dt) { this.fires.push({ a, t: 0, id: this.id() }); this.toast('FIRE in the kitchen! Grab the extinguisher action!', 'bad'); this.sfx('alarm'); this.emit('fire', { id: a.id }); }
       }
     }
@@ -269,7 +303,14 @@ export class Sim {
     // 12/13 fix (Jaron's report): rushes ramped 0.4 -> 2.0 in ~1.5 game hours (under a minute real time), so guests felt like a sudden flood. Wider, lower bumps with the same daily total: the rush still peaks ~4x the quiet rate but ramps in over ~3 game hours.
     return 0.35 + bump(8.6, 1.6, 0.9) + bump(12.6, 1.8, 1.0) + bump(17.8, 1.6, 0.45);
   }
-  crowdMult() { return clamp(0.55 + (this.stars - 1) * 0.22, 0.5, 1.5) * ({ A: 1.1, B: 1.0, C: 0.85, D: 0.6 }[this.grade] || 1) * WEATHER[this.weather].mult * (1 + this.lot * 0.18) * (1 + this.ambience() * 0.5) * (this.wom || 1); }
+  crowdMult() { return clamp(0.55 + (this.stars - 1) * 0.22, 0.5, 1.5) * ({ A: 1.1, B: 1.0, C: 0.85, D: 0.6 }[this.grade] || 1) * WEATHER[this.weather].mult * (1 + this.lot * 0.18) * (1 + this.ambience() * 0.5) * (this.wom || 1) * this.seatBoost(); }
+  /** 12/14: seating is a real lever. Seats in the regular dining room (VIP booths are separate). */
+  seatCount() { let n = 0; for (const t of this.activeTables()) if (!t.vip) n += t.seats.length; return n; }
+  /** A fuller-looking cafe draws a few more people in: +0.6% per seat above the starting 8, at most +8%. */
+  seatBoost() { return 1 + clamp((this.seatCount() - 8) * 0.006, 0, 0.08); }
+  /** Is the dining room full for this dine-in guest? Seats taken + dine-in guests already on their way to a seat >= seats. */
+  diningFull(c) { const total = this.seatCount(); let taken = 0; for (const t of this.activeTables()) if (!t.vip) for (const s of t.seats) if (s.c || (t.mess.dishes || t.mess.trash || t.mess.crumb)) taken++; /* a table still waiting to be cleared is not a free seat */ let pending = 0; for (const o of this.customers) if (o !== c && !o.seat && !o.togo && o.kind !== 'vip' && o.kind !== 'inspector' && ['queue', 'greet'].includes(o.state) && !o.order) pending++; return taken + pending >= total - Math.round(total * 0.12); }
+  turnAway(c) { this.stats.turned = (this.stats.turned || 0) + 1; this.repNote('turned'); c.state = 'leaving'; this.leave(c, false); const now = this.timeNow(); if (!this._turnToast || now - this._turnToast > 7) { this._turnToast = now; this.toast('Cafe full: a guest left to come back later.', 'info'); } }
   ambience() { let a = 0; for (const d of this.decor) if (d.type && d.minLot <= this.lot) a += EQUIP[d.type].amb; return a; }
   cleanliness() {
     let d = 0; for (const t of this.activeTables()) if (t.mess.dishes || t.mess.trash || t.mess.crumb) d++;
@@ -374,7 +415,7 @@ export class Sim {
     switch (c.state) {
       case 'greet': {
         if (c.kind === 'vip') { c.pat -= dt * 0.9; if (c.pat <= 0) this.walkout(c, 'The host never came.'); break; }
-        if (c.greeted || c.t > 3) { c.state = 'queue'; this.queue.push(c); this.refreshQueue(); }
+        if (c.greeted || c.t > 3) { if (!c.togo && c.kind === 'normal' && !c.fullChecked) { c.fullChecked = true; if (this.diningFull(c) && this.r() < 0.9) { this.turnAway(c); break; } } c.state = 'queue'; this.queue.push(c); this.refreshQueue(); }
         break;
       }
       case 'queue': { c.pat -= dt * this.patDecay(c); c.queueT += dt; this.refreshQueue(); if (c.pat <= 0) this.walkout(c, 'Gave up waiting in line.'); else if (E.kiosk && this.queue[0] === c && c.atreg && !c.order) { c.kioskT = (c.kioskT || 0) + dt; if (c.kioskT > 3.5 * E.speed) this.takeOrder(c); } break; }
@@ -388,7 +429,7 @@ export class Sim {
     if (c.state === 'seated' && !c.order) c.state = 'vipseated';
   }
   patDecay(c) {
-    let d = 1; const cl = this.cleanliness(); d *= 1 + (1 - cl) * 0.5; const t = this.tables.find(t => t === c.table); if (t) d *= 1 - EQUIP[t.type].comfort - (EQUIP[this.chair].comfort); if (c.kind === 'vip') d *= 1.3;
+    let d = 1; const cl = this.cleanliness(); d *= 1 + (1 - cl) * 0.5; const t = this.tables.find(t => t === c.table); if (t) d *= 1 - EQUIP[t.type].comfort - (EQUIP[t.chair || 'chair_wood'].comfort); if (c.kind === 'vip') d *= 1.3;
     const chatty = this.workers.some(w => TRAITS[w.trait].cheer && !w.onBreak) ? 0.92 : 1; return d * chatty * (this.workers.some(w => w.role === 'host' && !w.onBreak) ? 0.95 : 1);
   }
   refreshQueue() {
@@ -442,7 +483,7 @@ export class Sim {
     if (c.queueT > 35) score -= c.queueT > 60 ? 1.5 : 0.7; if (waited > 55) score -= waited > 90 ? 1.8 : 0.8;
     if (c.flags.dirty) score -= 0.9; if (under) score -= 1.6; if (wrong) score -= 1.2; if (c.flags.noPlates) score -= 0.6; if (c.flags.noUsual) score -= 1;
     const cl = this.cleanliness(); if (cl < 0.65) score -= (0.65 - cl) * 2.2; const g = { A: 0.2, B: 0, C: -0.4, D: -0.9 }[this.grade] || 0; score += g * 0.5;
-    score += this.ambience() * 4 + (c.table ? EQUIP[c.table.type].comfort * 3 : 0) + (this.workers.some(w => TRAITS[w.trait].cheer) ? 0.2 : 0);
+    score += this.ambience() * 4 + (c.table ? (EQUIP[c.table.type].comfort + EQUIP[c.table.chair || 'chair_wood'].comfort) * 3 : 0) + (this.workers.some(w => TRAITS[w.trait].cheer) ? 0.2 : 0);
     score = clamp(Math.round(score + (this.r() - 0.5) * 0.6), 1, 5);
     const quality = o.items.reduce((s, it) => s + (EQUIP[it.eq || 'fryer_basic'] ? EQUIP[it.eq || 'fryer_basic'].quality : 0), 0) / o.items.length;
     let tipPct = [0, 0, 0.04, 0.1, 0.16, 0.24][score] + quality; if (c.kind === 'vip') tipPct *= 2; if (c.reg) tipPct *= (c.waitT < 40 && !under ? 2.2 : 1);
@@ -523,7 +564,7 @@ export class Sim {
     if (s.look === 'floor') { if (this.spills.length) note(Math.min(9, 3 * this.spills.length), 'Spills on the floor'); }
     if (s.look === 'can') { if (s.k.fill >= EQUIP[s.k.type].cap) note(7, 'Overflowing trash bin'); else if (s.k.fill > EQUIP[s.k.type].cap * 0.8) note(2, 'Bin nearly full'); }
     if (s.look === 'kitchen') {
-      let bad = 0; for (const a of this.apps) if (a.type && a.minLot <= this.lot) { if (a.wear > 0.8) { note(5, 'Greasy ' + EQUIP[a.type].name); } for (const k of a.cook) if (k.p > k.total * (1 + EQUIP[a.type].forgive)) { note(6, 'Burnt food left in the kitchen'); } else if (k.item.q === 'under') bad++; }
+      let bad = 0; for (const a of this.apps) if (a.type && a.minLot <= this.lot) { if (a.wear > 0.8) { note(5, 'Greasy ' + EQUIP[a.type].name); } for (const k of a.cook) if (k.p > k.total * (1 + this.forgiveNow(a))) { note(6, 'Burnt food left in the kitchen'); } else if (k.item.q === 'under') bad++; }
       if (this.sink.dirty > 8) note(4, 'Dishes piling up'); if (this.fires.length) note(25, 'FIRE'); if (this.sink.clean < 2) note(3, 'No clean plates');
       for (const a of [this.player, ...this.workers]) if (a.carry && a.carry.t === 'food' && a.carry.items.some(i => i.q === 'under')) { note(5, 'Undercooked food on a tray'); break; }
     }
