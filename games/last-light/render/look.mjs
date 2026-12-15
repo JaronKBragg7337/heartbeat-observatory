@@ -3,8 +3,10 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { packedTrack } from '../packed.mjs';
 import { createRoad } from '../road.mjs';
 import { createGround } from './ground.mjs';
+import { createWeather } from './weather.mjs';
 
 const TEX = {
   asphalt: { set: 'asphalt_track', color: 0xffffff, rough: 1.0, norm: 0.9, marks: 3.0 },
@@ -15,6 +17,8 @@ const TEX = {
   corrugated: { set: 'corrugated_iron', color: 0xd0d4d6, rough: 0.9, norm: 1.0, metal: 0.55 },
   concrete: { set: 'bridge_concrete', color: 0xffffff, tint: [1.55, 1.53, 1.48], rough: 1.0, norm: 0.9 },      // bridge structure (figure-8), tile = 4.8 m
 };
+
+const WET = { value: 0 };      // 1 on a rainy night: the asphalt shader darkens, goes glossy and shows puddles (weather.mjs sets it)
 
 export async function createLook(canvas, opts = {}) {
   const base = opts.assets || './assets/';
@@ -108,9 +112,16 @@ export async function createLook(canvas, opts = {}) {
       if (d.marks) {   // seams, rubber and tar lines, laid across the whole road width
         const marks = tex('road_marks.jpg', false);
         m.onBeforeCompile = sh => {
-          sh.uniforms.marks = { value: marks };
-          sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform sampler2D marks;\nvoid main() {')
-            .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= texture2D(marks, vMapUv * vec2(1.0/3.0, 1.0/12.0) + vec2(0.5, 0.0)).r * ' + d.marks.toFixed(2) + ';');
+          sh.uniforms.marks = { value: marks }; sh.uniforms.uWet = WET;
+          sh.fragmentShader = sh.fragmentShader.replace('void main() {', `uniform sampler2D marks; uniform float uWet;
+            float wetHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+            float wetNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(wetHash(i), wetHash(i + vec2(1.0, 0.0)), f.x), mix(wetHash(i + vec2(0.0, 1.0)), wetHash(i + vec2(1.0, 1.0)), f.x), f.y); }
+            void main() {`)
+            .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= texture2D(marks, vMapUv * vec2(1.0/3.0, 1.0/12.0) + vec2(0.5, 0.0)).r * ' + d.marks.toFixed(2) + `;
+              float puddle = uWet > 0.0 ? smoothstep(0.46, 0.74, wetNoise(vMapUv * 0.6) * 0.62 + wetNoise(vMapUv * 0.17 + 7.0) * 0.52) : 0.0;
+              diffuseColor.rgb *= mix(1.0, mix(0.62, 0.4, puddle), uWet);`)
+            .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, mix(0.36, 0.1, puddle), uWet);')
+            .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = normalize(mix(normal, nonPerturbedNormal, puddle * 0.85 * uWet));');
         };
       }
       return m;
@@ -159,11 +170,12 @@ export async function createLook(canvas, opts = {}) {
   }
 
   // ---------- track ----------
-  let road = null, world = null;
+  let road = null, world = null, worldMats = {}, focus = null;
+  const unlit = [];      // materials that ignore the lights (tree cards): the night dims them
   async function loadTrack(id) {
     const [data, g] = await Promise.all([
       fetch(new URL('../tracks/' + id + '.json', import.meta.url)).then(r => r.json()),
-      gltf.loadAsync(base + 'tracks/' + id + '.glb'),
+      id === 'eight' ? packedTrack(gltf, base + 'tracks/') : gltf.loadAsync(base + 'tracks/' + id + '.glb'),
     ]);
     road = createRoad(data);
     world = g.scene;
@@ -178,11 +190,12 @@ export async function createLook(canvas, opts = {}) {
       o.castShadow = (!flat && n !== 'fence' && !ground.hasSun) || /^(bridge$|deck$)/.test(o.name) || /^(bridge|deck)$/.test(o.parent?.name || '');   // a bridge shades the cars under it live
       if (n === 'fence' || n === 'lines' || n === 'lines_up') o.renderOrder = 2;
     });
+    worldMats = mats;
     scene.add(world);
     if (opts.grass !== false) await ground.addGrass(scene, road).catch(e => console.warn('no grass clumps', e.message));
     if (opts.trees !== false) await addTrees().catch(e => console.warn('no tree cards yet', e.message));
     // crowd, pit crew and trackside equipment live in their own module (people.mjs)
-    if (opts.people !== false) await import('./people.mjs').then(m => m.addPeople({ THREE, scene, road, gltf, texLoader, base, quality, id })).catch(e => console.warn('no people yet', e.message));
+    if (opts.people !== false) await import('./people.mjs').then(m => m.addPeople({ THREE, scene, road, gltf, texLoader, base, quality, id, cars, camera })).catch(e => console.warn('no people yet', e.message));
     return road;
   }
 
@@ -207,7 +220,7 @@ export async function createLook(canvas, opts = {}) {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
       const geo = new THREE.PlaneGeometry(1, 1); geo.translate(0, 0.5, 0);
       const mat = new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.45, side: THREE.DoubleSide });
-      mat.color.setRGB(1.25, 1.12, 0.62);
+      mat.color.setRGB(1.25, 1.12, 0.62); unlit.push(mat);
       const im = new THREE.InstancedMesh(geo, mat, spots.length);
       spots.forEach(([x, z, h, flip], i) => { q.setFromEuler(e.set(0, yaw, 0)); m4.compose(new THREE.Vector3(x, -0.4, z), q, new THREE.Vector3(h * meta.aspect * flip, h, 1)); im.setMatrixAt(i, m4); });
       scene.add(im);
@@ -407,13 +420,19 @@ export async function createLook(canvas, opts = {}) {
     camera.position.copy(tmp);
     tmp2.set(...c.look); car.root.localToWorld(tmp2);
     camera.up.set(0, 1, 0); camera.lookAt(tmp2);
-    aimSun(car.root.position);
+    aimSun(car.root.position); focus = car;
   }
+  // Rainy night (turn 12, weather.mjs). Astra's game calls setWeather(frame) every picture; a dry frame costs nothing.
+  const weather = createWeather({ THREE, scene, camera, renderer, sun, cars, WET, quality, getRoad: () => road, getMats: () => worldMats, unlit, getPeople: () => scene.getObjectByName('people'), getFocus: () => focus });
+  function setWeather(frame) { weather.set(frame); }
   function resize(w, h) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   function render() {
     for (const c of cars) if (c.sync && c.root.visible) c.sync();      // a part was hidden or shown: rebuild that car's merged meshes
     for (const c of cars) if (c.far) { const isFar = camera.position.distanceTo(c.root.position) > c.detailDistance; c.far.visible = isFar; c.full.visible = !isFar; }
+    weather.draw();
     renderer.render(scene, camera);
+    (people ||= scene.getObjectByName('people'))?.userData.endFrame?.();      // crew.mjs: a wheel taken off in a stop comes back when its mechanic stops asking
   }
-  return { THREE, renderer, scene, camera, ground, loadTrack, addCar, setCamera, resize, render, aimSun, sunDir, get road() { return road; }, info: () => renderer.info };
+  let people = null;
+  return { THREE, renderer, scene, camera, ground, cars, loadTrack, addCar, setCamera, setWeather, resize, render, aimSun, sunDir, get road() { return road; }, info: () => renderer.info };
 }

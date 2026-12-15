@@ -38,14 +38,19 @@ function reposition(c,road,s,l,v=0){
 function restore(c){
   c.damage=intact();c.temp=76;c.flat=c.missing=null;c.parts=[];c.impact=0;
 }
+// One rule for the pause action and the actual recovery, offline and live.
+export function towSeconds(c){
+  if(c.fuel<=0)return 24;
+  return c.missing!==null||c.temp>125||c.damage.engine>.8?16:0;
+}
 export function order(w,road,i,op,value){
   const c=w.cars[i];
   if(!c||w.finish[i]||c.pit||c.tow)return;
   if(op==='pit' && Number.isInteger(value) && value>=-1 && value<plans.length)c.plan=value;
   if(op==='reset'){
     c.recoveries++;
-    const tow=c.fuel<=0||c.missing!==null||c.temp>125||c.damage.engine>.8;
-    if(tow){c.tow=c.fuel<=0?24:16;c.brake=1;c.gas=c.speed=c.forward=c.vx=c.vz=0;c.turf.fill(null)}
+    const tow=towSeconds(c);
+    if(tow){c.tow=tow;c.brake=1;c.gas=c.speed=c.forward=c.vx=c.vz=0;c.turf.fill(null)}
     else rejoin(w,road,c);
   }
 }

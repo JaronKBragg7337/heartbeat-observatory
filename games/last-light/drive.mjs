@@ -8,7 +8,7 @@ import {DT,clamp} from './physics.mjs';
 import {start,advance,position,recover} from './duel.mjs';
 import {createMotor,dash} from './motor.mjs';
 import {createTurf} from './turf.mjs';
-import {race,rank,tick,order,plans,colors} from './race.mjs';
+import {race,rank,tick,order,plans,colors,towSeconds} from './race.mjs';
 import {raceView} from './race-view.mjs';
 import {connect} from './net.mjs';
 import {decode} from './wire.mjs';
@@ -31,7 +31,7 @@ function commit(){
 }
 let career=params.has('season')&&!['solo','online','duel','profile','weather'].some(k=>params.has(k));
 const venue=circuit(career?round(season).id:params.get('track')??saved('track'));
-document.title='Last Light Circuit • '+venue.name;
+document.title='Last Light Circuit • '+venue.name+' • Heartbeat Observatory';
 $('venue').textContent=$('menuVenue').textContent=venue.short.toUpperCase();
 $('track').setAttribute('aria-label',venue.name);
 $('status').textContent='Loading '+venue.name+'…';
@@ -54,10 +54,10 @@ async function main(){
   const look=await createLook($('track'),{quality,pixelRatio:Math.min(devicePixelRatio,quality==='high'?2:1.5)});
   const [road,models]=await Promise.all([look.loadTrack(venue.id),fetch('./cars.json').then(r=>r.json())]);
   const testing=params.has('test');
-  const sky=conditions(road,testing&&params.get('weather')==='rain');
+  const sky=conditions(road,params.get('weather')==='rain'); // Turn 12: rain night is a Race setup choice.
   const profile=testing?params.get('profile'):null;
   const model=models.find(m=>m.id===profile)??models[0];
-  const preview=sky.wet||model.id!=='coupe';
+  const preview=model.id!=='coupe';
   let weather;
   const views=[];
   for(const color of colors)views.push(await look.addCar('coupe',{color}));
@@ -79,7 +79,7 @@ async function main(){
     save('learned','1');phase='run';last=performance.now();
   }
   function join(){
-    if(net||!full||phase!=='grid'||preview||career)return;
+    if(net||!full||phase!=='grid'||preview||career||sky.wet)return;
     views[0].setPaint(colors[0]);
     $('online').textContent='Connecting…';
     net=connect(venue.id,packet=>{
@@ -103,7 +103,7 @@ async function main(){
       else notify(reason+' · Continuing offline');
     });
   }
-  let last=0,acc=0,dirty=true;
+  let last=0,acc=0,dirty=true,stalledAt=null;
   const cameras=['chase','bumper','hood'];
   let camera=cameras.includes(params.get('cam'))?params.get('cam'):'chase';
   const held=new Map();
@@ -144,7 +144,7 @@ async function main(){
   }
   function grid(){
     net?.stop();net=null;me=0;player=views[0];messageUntil=0;driver='';
-    turf.clear();fieldView.clear();
+    turf.clear();fieldView.clear();stalledAt=null;
     full=!solo&&!params.has('duel');
     w=full?race(road,model):start(road,model,solo); w.assist=assist;
     views[0].setPaint(paint(season));
@@ -155,14 +155,14 @@ async function main(){
     $('pit').hidden=$('online').hidden=$('telemetry').hidden=!full;
     $('radio').hidden=$('strategy').hidden=true;
     $('online').textContent='Join live';
-    if(preview||career)$('online').hidden=true;
+    if(preview||career||sky.wet)$('online').hidden=true;
     $('setup').hidden=false;
     phase='grid'; release(); acc=0; dirty=true;
     $('overlay').hidden=true; $('prompt').hidden=false;
     $('field').textContent='/ '+w.cars.length;
     $('event').textContent=solo?'TIME TRIAL':'SPRINT';
     $('hint').textContent=(touch?'Hold GAS':'Hold ↑ or W')+(assist?(solo?'  ·  Steering assist on':'  ·  Steer left for the inside line'):'  ·  Manual steering');
-    if(full)$('hint').textContent=(touch?'Hold GAS':'Hold ↑ or W')+'  ·  '+w.laps+' laps  ·  Pits '+(road.data.pit.side>0?'right':'left');
+    if(full)$('hint').textContent=(touch?'Hold GAS':'Hold ↑ or W')+'  ·  '+w.laps+' laps  ·  Pits '+(road.data.pit.side>0?'right':'left')+(sky.wet?'  ·  Rain':'');
     if(full&&saved('learned')!=='1')$('hint').textContent=(touch?'Hold GAS · Arrows steer':'Hold W · A/D steer')+' · PIT for fuel';
     if(career)$('hint').textContent='Round '+round(season).number+'/6 · '+round(season).title+' · Hold '+(touch?'GAS':'W');
     if(preview)$('hint').textContent='TEST · '+model.name+' · Coupe body'+(sky.wet?' · Wet grip':'');
@@ -183,7 +183,8 @@ async function main(){
     $('heading').textContent=finish?(solo?'Lap complete':pos===1?'First place':'Finished P'+pos):'Paused';
     $('note').textContent=finish?time(w.finish[me]):model.name+'  ·  '+(full?w.laps+' laps':'One lap')+'  ·  '+time(w.time);
     $('reset').disabled=!!(w.cars[me].pit||w.cars[me].tow);
-    $('reset').textContent=full?'Reset / tow':'Reset car';
+    const wait=full?towSeconds(w.cars[me]):0;
+    $('reset').textContent=wait?'Tow car · '+wait+' s':'Reset car';
     $('help').textContent=touch?'Use the arrows to steer. Hold GAS to accelerate and BRAKE to slow down.':'WASD or arrows to drive  ·  C camera  ·  R reset  ·  Esc pause';
     if(finish&&career){
       const result=finishRound(season,w.cars[0],pos);
@@ -192,7 +193,7 @@ async function main(){
       $('help').textContent=warning||((result.award||season.points+' season pts')+'   ·   '+(100-season.wear)+'% condition   ·   '+season.credits+' CR');
       $('change').textContent='Garage & setup';
     }else if(finish){
-      const key=venue.id+'-'+(full?'field':solo?'solo':'duel')+(assist?'-assist':'');
+      const key=venue.id+'-'+(full?'field':solo?'solo':'duel')+(assist?'-assist':'')+(sky.wet?'-rain':'');
       const resetUsed=full?w.cars[me].recoveries:w.recoveries;
       const previousBest=Number(saved(key));
       const best=previousBest>0?Math.min(previousBest,w.finish[me]):w.finish[me];
@@ -243,7 +244,7 @@ async function main(){
     else {views.forEach((v,i)=>v.root.visible=i<w.cars.length);dirty=true}
     back();
   });
-  const setup=bindSetup(road,{preview,season,duel:params.has('duel'),canOpen:()=>!net&&phase!=='run',
+  const setup=bindSetup(road,{preview,season,wet:sky.wet,duel:params.has('duel'),canOpen:()=>!net&&phase!=='run',
     mode:()=>career?'season':solo?'solo':'race',
     canInspect:()=>phase!=='paused'||pausedFrom==='grid',
     inspect(done){back=done;beforeGarage=phase;phase='garage';release();garage.open()},
@@ -356,21 +357,37 @@ async function main(){
       const pitClosed=c.s>=(w.laps-1)*road.length-160&&!c.pit;
       $('pit').disabled=pitClosed;
       if(c.pit||c.tow||pitClosed)$('strategy').hidden=true;
-      const radio=c.plan>=0&&!c.pit?'PIT · '+plans[c.plan]:net&&w.seats?driver+' · '+w.seats.length+' live':'';
-      $('radio').hidden=!radio||phase==='grid'||!$('strategy').hidden;
-      $('radio').textContent=radio;
       const event=w.events.filter(e=>e.i===me).at(-1);
+      // An already serviced car can have plenty of fuel for the last lap.
+      const needsFuel=c.fuel<(w.laps*road.length-c.s)*.025*(c.model.mass/1380)**.23+2;
+      if(phase==='run'&&!c.pit&&!c.tow&&pressed('gas')&&!pressed('brake')&&c.speed<1.5)
+        stalledAt??=w.time;
+      else stalledAt=null;
       if(c.tow)alert='Tow · '+Math.ceil(c.tow)+' s';
       else if(c.pit)alert=c.pit==='service'?plans[c.plan]+' · '+c.service.toFixed(1)+' s':c.pit==='in'?'Pit entry · Box '+(me+1):'Pit exit';
       else if(!c.fuel)alert='Out of fuel · Pause for tow';
       else if(c.missing!==null)alert='Wheel lost · Pause for tow';
       else if(c.temp>125&&c.speed<2)alert='Overheating · Pause for tow';
+      else if(stalledAt!==null&&w.time-stalledAt>2)alert=towSeconds(c)?'Stalled · Pause for tow':'Stalled · Pause to reset';
       else if(c.temp>120)alert=pitClosed?'Overheating · Ease off':'Overheating · Pit for repairs';
       else if(c.flat!==null)alert=pitClosed?'Puncture · Grip reduced':'Puncture · Pit for tires';
       else if(w.crew)alert='YELLOW · Debris cleanup';
       else if(event)alert=event.text;
-      else if(c.plan<0 && (c.fuel<25||c.s>(w.laps-1)*road.length-680) && !pitClosed)alert='Book fuel · PIT on '+(road.data.pit.side>0?'right':'left');
-      else if(performance.now()<messageUntil)alert=message;
+      // A cleanup can occupy the entire last pit window. Preserve the
+      // yellow/incident banner and put the fuel call just below PIT.
+      let radio=c.plan>=0&&!c.pit?'PIT · '+plans[c.plan]:net&&w.seats?driver+' · '+w.seats.length+' live':'';
+      let fuelCall='';
+      if(needsFuel&&!pitClosed&&!c.pit&&!c.tow&&c.fuel>0&&c.missing===null){
+        if(c.plan>=2)fuelCall='No fuel in stop · Tap PIT';
+        else if(c.plan<0&&(c.fuel<25||c.s>(w.laps-1)*road.length-680))
+          fuelCall='Book fuel · PIT on '+(road.data.pit.side>0?'right':'left');
+      }
+      if(fuelCall&&alert)radio=fuelCall;
+      else if(fuelCall)alert=fuelCall;
+      else if(!alert&&performance.now()<messageUntil)alert=message;
+      $('radio').hidden=!radio||phase==='grid'||!$('strategy').hidden;
+      $('radio').classList.toggle('warn',!!fuelCall&&radio===fuelCall);
+      $('radio').textContent=radio;
     }
     $('alerts').hidden=!alert;
     $('alerts').textContent=alert;

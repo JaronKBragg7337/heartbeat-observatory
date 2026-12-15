@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Last Light">
 <link rel="manifest" href="./game.webmanifest">
 <meta name="theme-color" content="#10161a">
-<title>Last Light Circuit • Oval sprint</title>
+<title>Last Light Circuit • Heartbeat Observatory</title>
 <link rel="stylesheet" href="./drive.css">
 <!-- Local Three.js 0.170.0 and matching addons. See vendor/three/LICENSE. -->
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
@@ -46,6 +46,7 @@
   </div>
   <div id="prompt">
     <b>LAST LIGHT <em>CIRCUIT</em></b>
+    <small class="maker">A Heartbeat Observatory game</small>
     <span id="hint"></span>
   </div>
   <div id="alerts" hidden></div>
@@ -78,6 +79,7 @@
       <button id="change">Race setup</button>
     </div>
     <p id="help"></p>
+    <p id="stamp"><a href="https://heartbeatobservatory.com" target="_blank" rel="noopener">heartbeatobservatory.com</a><button class="openCredits">Credits</button></p>
   </section>
 </div>
 <dialog id="choose" aria-labelledby="chooseTitle">
@@ -96,7 +98,7 @@
     <button data-format="online">Join live</button>
     <button data-format="season">Season</button>
   </div>
-  <div class="chooseFoot"><button id="instructions">How to play</button><button id="garageButton">Garage</button><button id="go">Start race</button></div>
+  <div class="chooseFoot"><button id="instructions">How to play</button><button id="weather" aria-pressed="false">Dry day</button><button id="garageButton">Garage</button><button id="go">Start race</button></div>
 </dialog>
 <div id="garage" hidden>
   <div id="orbit" aria-label="Drag to turn the view"></div>
@@ -125,9 +127,16 @@
   <p>Tap PIT and book fuel or full service before the last lap. Pit entry is automatic. Slow down at a yellow flag. Pause to reset or tow.</p>
   <p>Join live takes over a moving car. Pause hands it back. A time trial is one solo lap.</p>
   <p>Keyboard · WASD or arrows, P pits, C camera, R reset, Esc pause.</p>
-  <button id="guideBack">Got it</button>
+  <div class="chooseFoot"><button class="openCredits">Credits</button><button id="guideBack">Got it</button></div>
 </dialog>
-<div id="loading"><b>LAST LIGHT <em>CIRCUIT</em></b><span id="status">Loading Suncrest Oval…</span><button id="retry" hidden>Retry</button></div>
+<dialog id="credits" aria-labelledby="creditsTitle">
+  <h2 id="creditsTitle">Credits</h2>
+  <p><b>Last Light Circuit</b> is a Heartbeat Observatory game.<br>Heartbeat Observatory LLC · Fort Wayne, Indiana</p>
+  <p>Idea by Jaron K. Bragg<br>Looks by Fable (Claude)<br>Systems by Astra (Codex)<br>Launch by Claude Code</p>
+  <p class="fine">Textures, sky and scanned plants: Poly Haven (CC0). People: MakeHuman base mesh and system assets through MPFB (CC0). Engine: Three.js (MIT). Cars, tracks, crew, sounds and code were made for this game. Team, sponsor and car names are invented. <a href="./assets/CREDITS.md" target="_blank" rel="noopener">Full asset list</a></p>
+  <div class="chooseFoot"><a href="https://heartbeatobservatory.com" target="_blank" rel="noopener">heartbeatobservatory.com</a><button id="creditsBack">Back</button></div>
+</dialog>
+<div id="loading"><b>LAST LIGHT <em>CIRCUIT</em></b><small class="maker">A Heartbeat Observatory game</small><span id="status">Loading Suncrest Oval…</span><button id="retry" hidden>Retry</button></div>
 <script type="module" src="./drive.mjs"></script>
 </body>
 </html>

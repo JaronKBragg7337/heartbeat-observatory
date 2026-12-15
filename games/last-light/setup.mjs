@@ -25,7 +25,7 @@ function trace(svg,points){
 
 export function bindSetup(road,options){
   const modal=$('choose'),guide=$('guide');
-  let selected,mode;
+  let selected,mode,rain=!!options.wet;
   const tracks=[...document.querySelectorAll('[data-track]')];
   const formats=[...document.querySelectorAll('[data-format]')];
   function reflect(){
@@ -40,11 +40,14 @@ export function bindSetup(road,options){
     }
     for(const b of tracks)b.setAttribute('aria-pressed',String(b.dataset.track===selected));
     for(const b of formats)b.setAttribute('aria-pressed',String(b.dataset.format===mode));
+    $('weather').hidden=career||mode==='online';
+    $('weather').setAttribute('aria-pressed',String(rain));$('weather').textContent=rain?'Rain night':'Dry day';
     $('go').disabled=career&&scope('season')==='page'&&round(s).id!==road.data.id;
     $('go').textContent=$('go').disabled?'Storage required':career?'Start round '+round(s).number:mode==='solo'?'Start solo lap':mode==='online'?'Join live race':'Race '+circuit(selected).laps+' laps';
   }
   for(const b of tracks)b.onclick=()=>{selected=b.dataset.track;reflect()};
   for(const b of formats)b.onclick=()=>{mode=b.dataset.format;reflect()};
+  $('weather').onclick=()=>{rain=!rain;reflect()};
   function open(){
     if(!options.canOpen())return;
     selected=road.data.id;mode=options.mode();
@@ -64,6 +67,9 @@ export function bindSetup(road,options){
   $('garageButton').onclick=()=>{modal.close();options.inspect(()=>{reflect();modal.showModal()})};
   $('instructions').onclick=()=>guide.showModal();
   $('guideBack').onclick=()=>guide.close();
+  // Turn 12 stamp (P-0225): Credits opens from Pause, Results and How to play.
+  for(const b of document.querySelectorAll('.openCredits'))b.onclick=()=>$('credits').showModal();
+  $('creditsBack').onclick=()=>$('credits').close();
   function start(){
     if(mode==='season'&&scope('season')==='page'&&round(options.season).id!==road.data.id){
       open();mode='season';reflect();return;
@@ -73,9 +79,11 @@ export function bindSetup(road,options){
     for(const id of ['duel','solo','online','season','profile','weather'])url.searchParams.delete(id);
     url.searchParams.set('track',selected);
     if(mode!=='race')url.searchParams.set(mode,'1');
+    const wet=rain&&(mode==='race'||mode==='solo');
+    if(wet)url.searchParams.set('weather','rain');
     save('track',selected);
     modal.close();
-    if(selected===road.data.id&&!options.duel&&!options.preview){
+    if(selected===road.data.id&&!options.duel&&!options.preview&&wet===!!options.wet){
       history.replaceState(null,'',url);options.restart(mode);
     }else location.assign(url);
   }

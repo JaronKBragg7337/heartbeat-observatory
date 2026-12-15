@@ -38,3 +38,10 @@ Three.js 0.170.0 (MIT licence) is served from `game/vendor/three/` (Astra's loca
   `props/people.glb` (posed crew, marshal, spectators), `props/people_atlas.webp` (their skin, cloth, hair in one picture),
   `props/crowd_cards.webp` (eight seated people rendered from three sides).
   Two of the pack's T-shirts carry the MakeHuman figure logo; they appear only in the crowd pictures at a size where it cannot be read.
+
+## Turn 12 additions (all made here from the same CC0 sources; nothing new was downloaded)
+- `props/crew_rig.glb`: the moving pit crew. MakeHuman base mesh, `male_casualsuit01`, `shoes03` and the `game_engine` skeleton (CC0, same pack as above),
+  our own helmet, wheel gun and fuel churn. Made by `blender/build_crew_rig.py`. It uses the picture `props/people_atlas.webp`.
+- `props/stand_cards.webp` + `.json`: the same eight people as the seated crowd, standing, rendered from four sides (`blender/render_stand_cards.py`,
+  `blender/tools/prep_crowd.py stand`). The two MakeHuman-logo T-shirts appear here too, a few pixels across in the game.
+- Rain, spray, lamp glow, wet-road streaks, the night sky and the Highline spectator walkways are drawn in code (`render/weather.mjs`, `render/people.mjs`): no files.
