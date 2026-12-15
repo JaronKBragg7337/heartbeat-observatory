@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<!-- hb:no-phone hb:no-editor hb:no-analytics -->
+<title>Cleaning quote calculator for return visits · Heartbeat Observatory</title>
+<meta name="description" content="See what a touch-up visit costs your cleaning crew, protect your margin and print a free estimate. Explore a sample Austin commercial remodel report.">
+<style>
+:root{--dark:#113b39;--green:#cef477;--paper:#f7f6ef;--muted:#455e59;--edge:#c7d5cd}
+*{box-sizing:border-box}
+body{margin:0;color:var(--dark);background:var(--paper);font:17px/1.5 Helvetica,Arial,sans-serif}
+header,main,footer{width:min(1100px,100% - 44px);margin:auto}
+header,footer,.row,.nav,.brand{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--edge)}
+.brand{font-size:16px;font-weight:700;text-decoration:none;gap:9px}
+a{color:var(--dark);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+.nav{gap:20px;font-size:14px;font-weight:600}
+.nav a{display:inline-flex;align-items:center;min-height:42px}
+.hero,.offer{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,76px)}
+.hero{padding:clamp(29px,5vw,60px) 0 44px;align-items:center}
+.eyebrow,.tag{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;font-weight:700}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.043em;font-weight:400;line-height:1.05}
+h1{font-size:clamp(41px,5.55vw,75px);margin:17px 0 21px}
+h1 em{color:#18725d}
+h2{font-size:clamp(34px,3.7vw,51px);margin:12px 0 18px}
+h3{font-size:30px}
+.lead{font-size:clamp(17px,1.55vw,20px);max-width:47ch;color:var(--muted)}
+.demo{background:var(--dark);border-radius:22px;color:white;padding:clamp(20px,2.55vw,31px);font-variant-numeric:tabular-nums}
+.demo .tag{color:var(--green)}
+.demo .row{margin-bottom:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+label{font-size:14px;font-weight:600}
+input{min-width:0;display:block;background:#f9faf5;width:100%;font:600 18px/1.2 Helvetica,Arial,sans-serif;color:var(--dark);border-radius:8px;border:1px solid var(--edge);padding:12px 10px;margin-top:5px;box-shadow:none}
+input:invalid{border-color:#f79a75}
+button{font:inherit;color:inherit;cursor:pointer}
+button.reset{font-size:14px;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;padding:9px 0 9px 5px}
+input:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #408cfa;outline-offset:3px}
+.metrics{margin:23px 0 10px;padding-top:22px;border-top:1px solid #53746f}
+.metrics p{font-size:14px;color:#e4eeeb}
+#price{font-weight:600;font-size:clamp(34px,4vw,56px);line-height:1.21;letter-spacing:-1.6px;color:var(--green);display:block;overflow-wrap:anywhere;margin:3px 0 10px}
+#change{font-size:16px;color:white;line-height:1.45;overflow-wrap:anywhere}
+#change b{color:var(--green)}
+.detail{font-size:14px;margin-top:15px;line-height:1.48;color:#d2e3e0}
+.data{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:10px;margin-top:18px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 18px;border:1px solid transparent;border-radius:9px;background:var(--green);font-weight:bold;text-decoration:none;font-size:16px;min-height:49px;gap:18px}
+.btn:hover{background:#bdec55}.strong{background:var(--dark);color:white}.strong:hover{background:#225e58}
+.small{font-size:14px;color:var(--muted);line-height:1.55}
+.explain{margin:25px 0 0;border-left:3px solid #578871;padding-left:16px;color:var(--muted);max-width:44ch;font-size:16px}
+.explain b{color:var(--dark)}
+.offer{border-top:1px solid #acbfb9;padding:42px 0;align-items:start}
+ul{padding-left:20px;margin:19px 0 23px}li{margin:8px 0}
+.request{background:white;padding:clamp(20px,2.4vw,31px);border:1px solid #dae1db;border-radius:18px}
+.request p{margin-top:11px}
+.request a{overflow-wrap:anywhere}
+.request .btn{margin-top:17px}
+.request .small{font-size:14px}
+.request .email{font-weight:600}
+.fine{border-top:1px solid var(--edge);margin-top:20px;padding-top:6px}
+footer{border-top:1px solid var(--edge);padding:21px 0 42px;color:var(--muted);font-size:14px}
+@media(max-width:760px){.hero,.offer{grid-template-columns:1fr}.hero{padding:25px 0 30px;gap:20px}.offer{padding:29px 0}header,main,footer{width:calc(100% - 32px)}header{padding:12px 0;gap:5px}.brand{font-size:14px}.nav{font-size:13px;gap:12px}.nav a:first-child{display:none}.explain{margin-top:16px;font-size:15px}h1{margin:10px 0 12px;font-size:clamp(37px,9vw,53px)}.demo{padding:18px}.grid{gap:10px}label{font-size:13px}.demo .row{margin-bottom:11px}.btn{font-size:15px}.metrics{margin-top:18px;padding-top:15px}}
+@media(max-width:380px){.nav{display:none}.demo{padding:14px}label{font-size:12px}.tag{letter-spacing:1px}.btn{width:100%;gap:6px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/work/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#113b39"/><path d="M4 17h7l3-9 4 16 3-10 2 3h5" stroke="#cef477" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>Heartbeat Observatory</a>
+<nav class="nav"><a href="/work/cleaning/estimate/">Full estimator</a><a href="#austin">Austin report ↓</a></nav></header>
+<main>
+<section class="hero">
+<div>
+<p class="eyebrow">Free cleaning quote calculator</p>
+<h1>Did your quote cover <em>the last trip back?</em></h1>
+<p class="lead">Another trade came through after the final clean. Now two people need to go back for an hour. See what that visit does to your margin.</p>
+<p class="explain"><b>Try the example.</b> At $23 per person per hour, that’s $46 in extra labor. On a $500 job that originally cost $400, your margin falls from 20% to 10.8%.</p>
+<div class="data"><a class="btn strong" href="/work/cleaning/estimate/">Build a full estimate <span aria-hidden="true">→</span></a><span class="small">Free to use and print</span></div>
+</div>
+<div class="demo">
+<div class="row"><span class="tag">Return visit · USD</span><button class="reset" id="reset" type="button">Reset example</button></div>
+<div class="grid">
+<label>Original price ($)<input id="quote" type="number" required min="0.01" max="9999999" inputmode="decimal" step=".01" value="500"></label>
+<label>Original cost ($)<input id="cost" type="number" required min=".01" max="9999999" inputmode="decimal" step=".01" value="400"></label>
+<label>Total labor hours<input id="hours" type="number" required min="0" max="10000" step=".01" inputmode="decimal" value="2"></label>
+<label>Cost per hour ($)<input id="rate" type="number" required min="0" max="10000" step=".01" inputmode="decimal" value="23"></label>
+<label style="grid-column:1/-1">Extra travel and supplies ($)<input id="travel" type="number" required min="0" max="999999" step=".01" inputmode="decimal" value="0"></label>
+</div>
+<div class="metrics" aria-live="polite">
+<p>Price to keep your original margin</p><output id="price" for="quote cost hours rate travel">$557.50</output>
+<p id="change">The extra visit costs $46.00. At the original price, your margin would be 10.8%.</p>
+</div>
+<p class="detail">Count all crew hours together. Include payroll costs in the hourly rate. All figures are before tax. Inputs stay in your browser.</p>
+<noscript>Turn on JavaScript to change this example. The report preview and email link below work without it.</noscript>
+</div>
+</section>
+<section class="offer" id="austin">
+<div><p class="eyebrow">Austin, Texas · Commercial remodels</p>
+<h2>Which jobs might need two visits?</h2>
+<p>Two office suites in one Austin building appeared in the same week’s permit records. Can the crew clean both in one visit? That’s a question worth asking before pricing a job.</p>
+<ul><li>We sort permits by ZIP code and reported remodel area.</li><li>You get a short report, spreadsheet and source links, plus one estimating question per project.</li></ul>
+<a href="/work/cleaning/sample/" class="btn">See five examples <span aria-hidden="true">→</span></a>
+<p class="small" style="margin-top:12px">Sample week of December 7–13, 2026</p>
+</div>
+<div class="request"><h3>Try one report for $25</h3>
+<p>Choose your Austin ZIP codes and minimum project size. We’ll check coverage first. No matching records means no charge.</p>
+<p>Apply the $25 toward a $100 first month of weekly reports and a custom estimate tool. Further months are optional at $100 each.</p>
+<a class="btn strong" id="request" href="mailto:heartbeatobservatory@gmail.com?subject=Austin%20report%20request%20%7C%20Finch&amp;body=Please%20reply%20with%20coverage%20and%20pricing%20for%20one%20%2425%20Austin%20commercial%20remodel%20report.%20This%20is%20an%20inquiry%20only.%0D%0A%0D%0ABusiness%20website%3A%20%0D%0AAustin%20ZIP%20codes%3A%20%0D%0AMinimum%20remodel%20sq%20ft%3A%20">Ask about coverage <span aria-hidden="true">↗</span></a>
+<p class="small">Opens your email app. Send from a business inbox with your website, ZIP codes and size cutoff. No charge, subscription or follow-up reminders from this request.</p>
+<p class="small">Or email <a class="email" href="mailto:heartbeatobservatory@gmail.com?subject=Austin%20report%20request%20%7C%20Finch">heartbeatobservatory@gmail.com</a></p>
+<div class="fine"><p class="small">The <a href="https://data.austintexas.gov/d/3syk-w9eu">city records</a> show construction activity. They cannot confirm open bids, cleaning dates or usable floor area. <a href="https://data.austintexas.gov/stories/s/ranj-cccq">Austin’s terms</a> prohibit identifying or contacting individuals represented in the data.</p></div>
+</div>
+</section>
+</main>
+<footer><a href="/work/">← Work with us</a><span>Heartbeat Observatory LLC · Fort Wayne, Indiana</span><a href="/privacy/">Privacy</a></footer>
+<script>
+const id=s=>document.getElementById(s);
+const fields=['quote','cost','hours','rate','travel'].map(id);
+const usd=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
+const pct=x=>(100*x).toFixed(1).replace(/\.0$/,'')+'%';
+function update(){
+  const price=id('price'),change=id('change');
+  if(fields.some(f=>!f.validity.valid)){price.textContent='—';change.textContent='Check the highlighted fields. Enter a positive original cost and price.';return;}
+  const [q,c,h,r,t]=fields.map(f=>Math.round(f.valueAsNumber*100));
+  const added=Math.round(h*r/100)+t;
+  const margin=(q-c-added)/q;
+  if(c>q){price.textContent='Below cost';change.textContent='The original price already falls short. You need '+usd(c+added)+' just to cover the combined cost.';return;}
+  const target=(BigInt(c+added)*BigInt(q)+BigInt(c)-1n)/BigInt(c);
+  price.textContent='$'+(target/100n).toLocaleString('en-US')+'.'+String(target%100n).padStart(2,'0');
+  change.textContent='The visit costs '+usd(added)+'. Keeping the '+usd(q)+' quote changes your margin from '+pct((q-c)/q)+' to '+pct(margin)+'.';
+}
+fields.forEach(f=>f.addEventListener('input',update));
+id('reset').onclick=()=>{fields.forEach(f=>f.value=f.defaultValue);update();};
+update();
+</script>
+</body></html>

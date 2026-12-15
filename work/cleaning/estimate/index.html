@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- hb:no-phone hb:no-editor hb:no-analytics -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning quote desk • Heartbeat Observatory</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e32;--jade:#08685a;--hair:#ccd9d2;--paper:#f4f5ef}
+body{font:16px/1.48 system-ui,sans-serif;background:var(--paper);color:var(--ink);margin:0}
+main{max-width:1080px;margin:auto;padding:24px}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--hair);padding-bottom:16px}
+.brand{font-weight:730;font-size:15px;display:flex;align-items:center;gap:10px}
+svg{width:32px;height:32px}nav{justify-content:flex-start;gap:9px}
+button{cursor:pointer;background:transparent;border:1px solid #a0b6ae;border-radius:9px;padding:10px 14px;color:var(--ink);font:600 14px system-ui}
+button:hover{background:#dbe7db}
+h1{font:normal clamp(34px,5vw,53px)/1.06 Georgia,serif;letter-spacing:-1.5px;margin:25px 0 10px}
+p{margin:0 0 12px}small,.muted{font-size:14px;color:#516564}
+.grid{display:grid;grid-template-columns:1.32fr 1fr;gap:20px;margin:24px 0 14px;align-items:start}
+article,aside,#proposal{padding:25px;background:white;border:1px solid #dae3dd;border-radius:16px;min-width:0}
+aside{background:#123b3b;color:white;position:sticky;top:15px;border:0}
+h2{margin:0 0 14px;font-size:19px;letter-spacing:-.4px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+label{display:block;font-size:14px;font-weight:610}
+input,textarea{display:block;width:100%;padding:10px 11px;border:1px solid var(--hair);border-radius:7px;font:16px/1.4 system-ui;color:var(--ink);margin-top:5px;background:#fbfcfa}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid #5ab79f;outline-offset:2px}
+input:invalid{border-color:#b6553a}
+.wide{grid-column:1/-1}
+hr{height:1px;background:var(--hair);border:0;margin:22px 0}
+aside .mini,#proposal .mini{letter-spacing:1.65px;font-size:11px;font-weight:700;text-transform:uppercase}
+aside .mini{color:#bdea94}#price{font-size:clamp(30px,5vw,49px);line-height:1.2;margin:6px 0 2px;font-weight:660;letter-spacing:-1.6px}
+aside .line{border-top:1px solid #406261;padding:12px 0;font-size:14px}
+aside b,.num{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#unit{color:#c3d9d7;margin-bottom:19px;font-size:14px}
+#explain{color:#d4e3df;padding:7px 0 3px;font-size:13px}
+.action{background:#c8f59f;color:#132e32;border:0;padding:14px;font-weight:700;width:100%}
+.action:hover{background:#a2d976}
+button:disabled{opacity:.5;cursor:default}
+.cta{background:var(--jade);border:0;color:#fff}.cta:hover{background:#0a5248}
+#proposal{max-width:760px;margin:23px auto;border-radius:0;padding:clamp(18px,6vw,55px);color:var(--ink);overflow-wrap:anywhere}
+#proposal h2{font:32px Georgia,serif;margin:24px 0 5px}
+#proposal .mini{color:var(--jade)}#proposal .line{margin:8px 0}
+#scopeOut,#conditionsOut{white-space:pre-wrap}
+[hidden]{display:none!important}
+footer{padding-bottom:24px;font-size:13px;color:#4e625e}
+@media(max-width:760px){main{padding:16px}.grid{grid-template-columns:1fr}aside{position:static}article,aside{padding:18px}header{gap:16px}.fields{gap:11px}button{padding:10px;font-size:13px}label{font-size:13px}}
+@page{size:letter;margin:17mm}
+@media print{
+body{background:white}
+body *{visibility:hidden}main{display:none!important}
+#proposal,#proposal *{visibility:visible!important}
+#proposal{padding:0;margin:0;border:none}
+#proposal .line{break-inside:avoid}#proposal p{orphans:3;widows:3}
+}
+a{color:var(--jade);font-size:14px;font-weight:600} @media print{body:not(.preview) main{display:block!important;visibility:visible}body:not(.preview) main:before{content:"Open the customer preview before printing.";visibility:visible}}
+</style></head><body>
+<main>
+<header><a href="/work/cleaning/" aria-label="Return to the cleaning quote overview" class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b6254"/><path d="M4 17h7l3-9 4 16 3-10 2 3h5" stroke="#cff6a3" stroke-width="2.2" stroke-linejoin="round"/></svg>Heartbeat Observatory</a>
+<nav id="editNav"><button id="sample">Load example</button><button id="reset">Start blank</button></nav>
+<nav id="outputNav" hidden><button id="back">Edit estimate</button><button id="print" class="cta">Print or save PDF</button></nav>
+</header>
+<section id="builder">
+<h1>Cleaning quote desk</h1>
+<p class="muted">Price one job in USD. Check the margin, then print a customer estimate that leaves your costs out.</p>
+<div class="grid">
+<article>
+<form id="form" autocomplete="off">
+<h2>01 &nbsp; Crew and costs</h2>
+<div class="fields">
+<label>Final clean · crew size<input id="count" type="number" min="1" max="500" step="1" value="3" required></label>
+<label>Hours per person<input id="hours" type="number" min="0" max="5000" step=".01" value="5" required></label>
+<label>Rough clean · total hours<input id="rough" type="number" min="0" max="10000" step=".01" value="0" required></label>
+<label>Touch-up · total hours<input id="touch" type="number" min="0" max="10000" step=".01" value="0" required></label>
+<small class="wide">For each extra visit enter combined labor hours. Two people for three hours count as six. Enter zero to omit a stage.</small>
+<label>Cost per labor hour ($)<input id="rate" type="number" min="0" max="10000" step=".01" value="23" required></label>
+<label>Other job costs ($)<input id="other" type="number" min="0" max="1000000" step=".01" value="55" required></label>
+<small class="wide">Use the average hourly cost across all visits, including wages and employer costs. Include supplies, travel, equipment and allocated overhead in other costs.</small>
+<label>Target margin (%)<input id="margin" type="number" min="0" max="95" step=".1" value="20" required></label>
+<label>Minimum quote ($)<input id="floor" type="number" min="0" max="1000000" step=".01" value="0" required></label>
+<label class="wide">Confirmed cleaning area (sq ft, optional)<input id="area" type="number" min="1" max="100000000" step="1" value="4000" placeholder="Use the site walkthrough"></label>
+<small class="wide">A permit’s reported remodel area can include surfaces outside the cleaning scope. Confirm the area independently.</small>
+</div>
+<hr>
+<h2>02 &nbsp; Customer estimate</h2>
+<div class="fields">
+<label>Business name<input id="company" maxlength="92" value="Sample Cleaning Co." required></label>
+<label>Prepared for<input id="buyer" maxlength="92" value="Example office project" required></label>
+<label class="wide">Scope of work<textarea id="scope" rows="3" required maxlength="680">Agreed office areas, including floors, accessible surfaces and interior glass. Excludes debris hauling and exterior work.</textarea></label>
+<label class="wide">Terms and next step<textarea id="conditions" rows="2" maxlength="380">Subject to a site walkthrough and confirmed access. Please reply to confirm the scope and proposed service date.</textarea></label>
+</div>
+</form>
+</article>
+<aside>
+<div class="mini">Internal estimate &nbsp; / &nbsp; Before tax</div>
+<div id="price" class="num" aria-live="polite"></div><div id="unit"></div>
+<div class="line">Labor hours<b id="work"></b></div>
+<div class="line">Labor cost<b id="labor"></b></div>
+<div class="line">Total cost<b id="cost"></b></div>
+<div class="line">Price less costs<b id="profit"></b></div>
+<div class="line">Margin at this price<b id="actual"></b></div>
+<p id="explain"></p>
+<button class="action" id="preview">Preview customer estimate →</button>
+</aside>
+</div>
+<footer>Example numbers are fictional. This file runs locally and sends no data. Changes disappear on reload. Print from the preview to keep a copy. Sales tax is excluded. Review scope, terms and tax treatment before sharing.<p style="margin-top:12px"><a href="/work/cleaning/#austin">See the Austin remodel report and pricing →</a></p></footer>
+</section>
+<p id="check" class="muted" hidden style="margin-top:20px">Check all details before sending. Use the print button and disable browser headers and footers in the print dialog.</p>
+</main>
+<section id="proposal" hidden>
+<div class="line mini"><span id="companyOut"></span><span id="dateOut"></span></div>
+<h2>Cleaning estimate</h2>
+<p>Prepared for <strong id="buyerOut"></strong></p><hr>
+<p class="mini">Scope of work</p><p><b id="stagesOut"></b></p><p id="scopeOut"></p><hr>
+<div class="line"><b>Estimated price before tax</b><strong id="publicPrice" style="font:30px Georgia,serif"></strong></div>
+<p class="muted">Any applicable sales tax is additional.</p><hr>
+<p id="conditionsOut"></p>
+</section>
+<script>
+const el=id=>document.getElementById(id), put=(id,text)=>el(id).textContent=text;
+const usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+const n=id=>el(id).valueAsNumber, cents=id=>Math.round(100*n(id));
+const ids=['count','hours','rough','touch','rate','other','margin','floor','area'];
+function refresh(){
+  const valid=ids.every(id=>el(id).validity.valid);
+  el('preview').disabled=!valid;
+  if(!valid){
+    ['price','work','labor','cost','profit','actual','unit'].forEach(id=>put(id,'—'));
+    put('explain','Complete the highlighted cost fields. Use a margin between 0% and 95%.');return;
+  }
+  const hundredths=n('count')*Math.round(n('hours')*100)+cents('rough')+cents('touch');
+  const labor=Math.round(hundredths*cents('rate')/100);
+  const cost=labor+cents('other');
+  const target=Math.ceil(cost*1000/(1000-Math.round(n('margin')*10)));
+  const price=Math.max(target,cents('floor'));
+  el('preview').disabled=price<=0||hundredths===0;
+  put('price',usd(price));put('work',(hundredths/100).toLocaleString('en-US'));
+  put('unit',n('area')?'About '+usd(price/n('area'))+' per confirmed sq ft':'No area entered');
+  put('labor',usd(labor));put('cost',usd(cost));put('profit',usd(price-cost));
+  put('actual',price?((price-cost)*100/price).toFixed(1)+'%':'—');
+  put('explain',hundredths===0?'Enter labor hours for at least one cleaning stage.':price===0?'Enter a cost or a minimum price to quote.':target<price?'Your minimum sets the price. The margin may exceed the target.':'Total cost divided by (1 − target margin), rounded up to the next cent if needed. Margin is the share of the price left after entered costs.');
+}
+function show(output){
+  document.body.classList.toggle('preview',output);
+  ['editNav','builder'].forEach(id=>el(id).hidden=output);
+  ['outputNav','proposal','check'].forEach(id=>el(id).hidden=!output);window.scrollTo(0,0);
+}
+el('form').addEventListener('submit',e=>e.preventDefault());
+el('form').addEventListener('input',refresh);
+el('sample').onclick=()=>{el('form').reset();refresh()};
+el('reset').onclick=()=>{for(const f of el('form').elements)f.value=['other','floor','rough','touch'].includes(f.id)?'0':'';refresh()};
+el('preview').onclick=()=>{
+  if(!el('form').reportValidity())return;
+  for(const id of ['company','buyer','scope','conditions']){
+    const t=el(id).value.trim(); if(id!=='conditions'&&!t){el(id).focus();return}put(id+'Out',t)
+  }
+  put('stagesOut',[n('rough')>0?'Rough clean':'',n('hours')>0?'Final clean':'',n('touch')>0?'Touch-up':''].filter(Boolean).join(' · '));
+  put('dateOut',new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}));
+  put('publicPrice',el('price').textContent);show(true);
+};
+el('back').onclick=()=>show(false);el('print').onclick=()=>window.print();
+refresh();
+</script>
+</body></html>
