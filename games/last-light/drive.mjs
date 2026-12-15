@@ -10,7 +10,7 @@ import {createMotor,dash} from './motor.mjs';
 import {createTurf} from './turf.mjs';
 import {race,rank,tick,order,plans,colors,towSeconds} from './race.mjs';
 import {raceView} from './race-view.mjs';
-import {connect} from './net.mjs';
+import {connect,canRejoin} from './net.mjs';
 import {decode} from './wire.mjs';
 
 const $=id=>document.getElementById(id);
@@ -201,10 +201,10 @@ async function main(){
         save(key,best)?'Personal best  '+time(best):saveNotice(key);
     }
   }
-  function pause(){
+  function pause(hold=false){
     if(phase==='finished'||phase==='paused') return;
     const live=!!net;
-    net?.stop();net=null;
+    net?.stop(hold===true);net=null;
     $('strategy').hidden=true;
     pausedFrom=phase; phase='paused'; menu();
     if(live)$('help').textContent='An NPC took your seat. Resume offline or restart to join live again.';
@@ -260,7 +260,7 @@ async function main(){
   };
   function suspend(){
     release();
-    if(phase==='run'||net)pause();
+    if(phase==='run'||net)pause(true);
   }
   addEventListener('pagehide',suspend);
   addEventListener('pageshow',e=>{
@@ -416,7 +416,7 @@ async function main(){
   look.THREE.DefaultLoadingManager.onLoad=()=>{dirty=true};
   display(1);
   $('cockpit').hidden=false; $('loading').hidden=true;
-  if(params.has('online'))join();
+  if(params.has('online')||canRejoin(venue.id))join();
   if(params.has('test')){
     window.sprint={look,read:()=>({w,phase,camera,me,weather,turf:turf.stats()}),step(ticks){
       while(ticks-->0 && phase==='run'&&!net) simulate();
