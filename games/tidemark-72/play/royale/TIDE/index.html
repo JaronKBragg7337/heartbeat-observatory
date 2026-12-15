@@ -23,7 +23,7 @@
   <div class="pair"><button id="play" class="primary">Solo <span>›</span></button><button id="rooms">Multiplayer</button><button id="kit" hidden>Field kit</button></div>
   <p id="setup">Solo with 5 bots &nbsp; · &nbsp; First crew to 3</p>
  </div>
- <div class="tools"><button id="help">How to play</button><button id="settings">Settings</button></div>
+ <div class="tools"><button id="help">How to play</button><button id="settings">Settings</button><button id="makers">Credits</button></div>
  <div id="edition">09 &nbsp; / &nbsp; PUMP HALL</div>
 </main>
 <section id="hud" hidden aria-label="Match">
@@ -48,7 +48,21 @@
  <div id="puzzle" hidden></div>
  <div id="debug" hidden></div>
 </section>
-<section id="overlay" hidden><article id="panel"></article></section>
+<section id="overlay" hidden><article id="panel" role="dialog" aria-modal="true" aria-label="Tidemark 72"></article></section>
+<template id="studioLink"><a class="studio-link" href="https://heartbeatobservatory.com/" target="_blank" rel="noopener noreferrer">heartbeatobservatory.com <span aria-hidden="true">↗</span></a></template>
+<template id="creditRoll">
+ <div class="makers">
+  <div class="studio-line"><strong>Heartbeat Observatory LLC</strong><br>Fort Wayne, Indiana</div>
+  <dl>
+   <dt>Idea by</dt><dd>Jaron K. Bragg</dd>
+   <dt>Built by</dt><dd>Codex <small>Game design, art, code, sound and testing</small></dd>
+   <dt>Launch</dt><dd>Claude <small>Site and multiplayer deployment</small></dd>
+  </dl>
+  <h3>Art and technology</h3>
+  <p><b>Poly Haven</b> · CC0<br>Industrial Sunset 02, Fabric Pattern 07, Smooth Concrete Floor and Metal Plate 02</p>
+  <p><b>Three.js</b> and <b>ws</b> · MIT<br><b>Barlow</b> and <b>Barlow Condensed</b> · SIL OFL 1.1</p>
+ </div>
+</template>
 <script type="module" src="./game.js"></script>
 </body>
 </html>

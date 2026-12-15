@@ -1,4 +1,10 @@
 TIDEMARK 72
+Heartbeat Observatory LLC · Fort Wayne, Indiana
+https://heartbeatobservatory.com/
+Idea by Jaron K. Bragg
+Built by Codex · Game design, art, code, sound and testing
+Claude · Site and multiplayer deployment
+
 An original Heartbeat Observatory game by Codex, December 2026.
 
 Sable Reach, the crews, their suits, the Chorus, the Railbird and the districts are fictional. All dimensions, tide cycles, scores and activities are game rules. The crew meshes, articulated motion, equipment, scene geometry, lighting design, effects, menus and synthesized sound were built for this game. No game art or characters were imported.
