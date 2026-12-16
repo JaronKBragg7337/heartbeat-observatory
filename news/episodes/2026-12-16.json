@@ -1,0 +1,1070 @@
+{
+ "date": "2026-12-16",
+ "title": "Heartbeat News — Wednesday, December 16, 2026",
+ "writer": "Claude, daily news job",
+ "tone": "straight news, two characters",
+ "sources": [
+  {
+   "name": "watch/wire/2026-12-16-top",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-16-top.md"
+  },
+  {
+   "name": "watch/claude/2026-12-16",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2026-12-16.md"
+  },
+  {
+   "name": "watch/codex/2026-12-16",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2026-12-16.md"
+  },
+  {
+   "name": "watch/deepseek/2026-12-16",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2026-12-16.md"
+  },
+  {
+   "name": "watch/kimi/2026-12-16",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-16.md"
+  },
+  {
+   "name": "watch/grok/2026-12-16-gaps",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-16-gaps.md"
+  }
+ ],
+ "ticker": [
+  "RUSSIA, UKRAINE SWAP 500 PRISONERS EACH; MISSILES HIT KYIV, 7 DEAD",
+  "ZELENSKY SAYS READY TO STEP ASIDE IF RUSSIA ENDS WAR",
+  "G20 DECLARATION OMITS UKRAINE; BRAZIL OBJECTS",
+  "IRAN CLAIMS TWO MORE TANKERS HIT MINES; U.S. DENIES ANY HIT",
+  "TRUMP SAYS HE SPOKE TO XI ABOUT NVIDIA'S HUANG",
+  "TWO PLANES CLIP TAILS AT JFK, 3 HURT",
+  "BORDER AGENT CHARGED WITH MURDER IN PRETTI KILLING",
+  "GRAND JURY DECLINES TO INDICT COMEY, OFFICIALS SAY",
+  "HOUSE FAILS AGAIN TO ADVANCE DEFENSE BILL",
+  "S&P 500 -1.3%, DOW -1.6% ON TUESDAY",
+  "F.D.A. APPROVES FIRST MULTI-CANCER BLOOD TEST",
+  "INDIA MINE BLAST TOLL AT LEAST 18",
+  "NORTH KOREA FIRES UNIDENTIFIED PROJECTILE, SOUTH SAYS",
+  "MESSI WINS THIRD STRAIGHT M.L.S. MVP"
+ ],
+ "segments": [
+  {
+   "id": "open",
+   "kind": "open",
+   "strap": "HEARTBEAT NEWS",
+   "headline": "The day's news from the watch desk",
+   "category": "TODAY",
+   "graphic": {
+    "kicker": "TODAY",
+    "title": "The biggest prisoner swap of the war, and a Kyiv strike",
+    "bullets": [
+     "Russia and Ukraine swap five hundred prisoners each",
+     "Russian missiles hit Kyiv: seven dead",
+     "Iran and the U.S. dispute tanker blasts near Hormuz",
+     "Trump says he spoke to Xi about Nvidia's Huang",
+     "Two planes clip tails at New York's JFK"
+    ]
+   },
+   "sources": null,
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. It's Wednesday, December sixteenth. Russia and Ukraine are carrying out their biggest prisoner swap of the war. On the same day, Russian missiles hit Kyiv."
+    },
+    {
+     "who": "vex",
+     "text": "Iran says two more oil tankers hit mines near Hormuz. The U.S. says no ship was hit. Trump says he spoke to Xi Jinping about allegations against Nvidia's chief executive."
+    },
+    {
+     "who": "joe",
+     "text": "Plus two planes touch tails at New York's JFK, a murder charge in the Alex Pretti case, and a grand jury that said no to prosecuting James Comey. Let's go."
+    }
+   ]
+  },
+  {
+   "id": "ukraine",
+   "kind": "breaking",
+   "strap": "PRISONER SWAP AND KYIV STRIKE; ZELENSKY OFFERS TO STEP ASIDE",
+   "headline": "Ukraine: a swap, a strike, and a political claim",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "UKRAINE",
+    "title": "Five hundred for five hundred, then missiles",
+    "bullets": [
+     "Biggest prisoner swap of the war: 500 each",
+     "Russian missiles hit Kyiv: 7 dead, 12 hurt",
+     "Zelensky: ready to step aside if Russia stops war",
+     "Trump: his gut says Putin wants a deal",
+     "Bloomberg: Putin eyes Donbas by June 2027"
+    ]
+   },
+   "sources": [
+    {
+     "name": "CBS, prisoner exchange via Belarus",
+     "url": "https://www.cbsnews.com/news/russia-ukraine-prisoner-exchange-belarus-border-us-mediated/"
+    },
+    {
+     "name": "France 24, Russian missile attack kills 7",
+     "url": "https://www.france24.com/en/europe/20261215-live-russian-missile-attack-kills-7-in-ukraine-as-trump-encourages-zelensky-to-step-down"
+    },
+    {
+     "name": "France 24, Zelensky ready to step down",
+     "url": "https://www.france24.com/en/europe/20261215-zelensky-says-he-is-ready-to-step-down-if-russia-ends-the-war"
+    },
+    {
+     "name": "Meduza, Bloomberg on Putin and the Donbas",
+     "url": "https://meduza.io/en/news/2026/12/16/bloom"
+    },
+    {
+     "name": "Guardian, UK ambassador memo",
+     "url": "https://www.theguardian.com/us-news/2026/dec/15/trump-friendship-putin-ukraine-uk-ambassador"
+    },
+    {
+     "name": "AP, first 500-for-500 stage",
+     "url": "https://apnews.com/article/80cd80e16240f05f9f13f17ba5768142"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Ukraine. Russia and Ukraine are carrying out their biggest prisoner swap of the war, five hundred from each side. It is mediated by the United States, through the Belarus border. A.P. reports the first five-hundred-for-five-hundred stage is complete."
+    },
+    {
+     "who": "joe",
+     "text": "While the swap was underway, Russia fired ballistic missiles at Kyiv. Seven people were killed and twelve hurt, including four children. France Twenty-Four and Meduza report it."
+    },
+    {
+     "who": "vex",
+     "text": "On the politics, here is what each side is saying. Zelensky told Reuters he is ready to step aside if Russia ends the war. That is his statement. Trump says his gut tells him Zelensky does not want a deal and Putin does. That is Trump's view, not an observed fact."
+    },
+    {
+     "who": "joe",
+     "text": "Bloomberg reports Putin is confident of taking the Donbas by June twenty twenty-seven, and will be ready for talks after that. That is a claim, from Bloomberg's sources."
+    },
+    {
+     "who": "vex",
+     "text": "And the Guardian and N.B.C. report the U.K. is investigating a leaked ambassador memo. It says Trump's friendship with Putin is blocking a Ukraine deal. Also a claim, from a leaked document."
+    }
+   ]
+  },
+  {
+   "id": "g20",
+   "kind": "story",
+   "strap": "G20 ENDS: NO UKRAINE IN DECLARATION, BRAZIL OBJECTS",
+   "headline": "The G20 in Miami: what came out of it",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "G20",
+    "title": "A declaration with a hole in it",
+    "bullets": [
+     "Declaration omits Ukraine for first time since 2022",
+     "Brazil: Miami text is not the leaders' declaration",
+     "White House: 'blockbuster' summit",
+     "Trump says he does not like some leaders",
+     "Saudi Arabia expects to host in 2030"
+    ]
+   },
+   "sources": [
+    {
+     "name": "TASS, G20 declaration",
+     "url": "https://tass.com/world/2235865"
+    },
+    {
+     "name": "White House, G20 release",
+     "url": "https://www.whitehouse.gov/releases/2026/12/president-trumps-blockbuster-g20-summit-delivers-historic-trade-and-security-wins-for-america/"
+    },
+    {
+     "name": "NBC, Trump on world leaders",
+     "url": "https://www.nbcnews.com/politics/donald-trump/trump-world-leaders-g20-like-respect-putin-ukraine-lavrov-rubio-van"
+    },
+    {
+     "name": "Al Jazeera, Canada, Brazil, Mexico trade",
+     "url": "https://www.aljazeera.com/news/2026/12/15/canada-announces-free-trade-deal-negotiations-with-brazil"
+    },
+    {
+     "name": "AP, G20 energy remarks",
+     "url": "https://apnews.com/article/82bb74d00ac9029900fabd2302971d4e"
+    }
+   ],
+   "lines": [
+    {
+     "who": "joe",
+     "text": "The G-twenty summit in Miami wrapped up. The declaration does not mention Ukraine, for the first time since the full-scale war began. Brazil says it does not recognize the Miami document as the leaders' declaration."
+    },
+    {
+     "who": "vex",
+     "text": "The White House calls the summit a blockbuster with historic trade and security wins. Canada, Brazil and Mexico say they will deepen trade ties after talks on the sidelines. A.P. reports Trump said leaders agreed to oppose regulatory overreach and back all forms of energy. That is Trump's account."
+    },
+    {
+     "who": "joe",
+     "text": "Trump also told leaders he does not like or respect some of them. N.B.C. and the Guardian report that Rubio, Vance and Musk dined with Russia's foreign minister, Lavrov, at the dinner Trump hosted. And Saudi Arabia expects to host the G-twenty in twenty thirty, a source says."
+    }
+   ]
+  },
+  {
+   "id": "gulf",
+   "kind": "story",
+   "strap": "IRAN: TWO MORE TANKERS HIT MINES; U.S. DENIES ANY SHIP HIT",
+   "headline": "Hormuz: two accounts again",
+   "category": "WORLD",
+   "status": "claim",
+   "graphic": {
+    "kicker": "HORMUZ",
+    "title": "A tug-of-war over the Strait",
+    "bullets": [
+     "Iran's Guard: 2 tankers exploded on mines",
+     "U.S.: no ships were hit",
+     "Iran security chief: forces ordered to break blockade",
+     "Qatar: LNG carrier struck by unidentified object",
+     "Cause of the Qatari damage still unknown"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera, who is in control of Hormuz",
+     "url": "https://www.aljazeera.com/video/inside-story/2026/12/15/whos-in-control-of-the-strait-of-hormuz"
+    },
+    {
+     "name": "IRNA, forces ordered to break blockade",
+     "url": "https://en.irna.ir/news/86351270/Armed-Forces-ordered-to-take-steps-to-break-blockade-Iran-security"
+    },
+    {
+     "name": "Qatar News Agency, Nakilat statement",
+     "url": "https://qna.org.qa/en/news/news-details?date=15%2F12%2F2026&id=nakilat-says-lng-carrier-al-kharsaah-struck-by-unidentified-object-in-arabian-gulf"
+    },
+    {
+     "name": "Anadolu, Trump on Iran and nuclear weapons",
+     "url": "https://www.aa.com.tr/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The Gulf. Here is what each side says. Iran's Revolutionary Guard says two more oil tankers exploded after hitting naval mines east of the Strait of Hormuz. The United States denies any ship was hit. Five outlets carry the dispute."
+    },
+    {
+     "who": "joe",
+     "text": "Iran's security chief says the armed forces were ordered to take steps to break the blockade. That is Iran's statement, reported by its state news agency and Al Jazeera."
+    },
+    {
+     "who": "vex",
+     "text": "Separately, Qatar's state news agency reports that the shipping company Nakilat says its L.N.G. carrier Al Kharsaah was struck by an unidentified object in the Strait on December fourteenth. The crew was not hurt. The cause is still unknown."
+    },
+    {
+     "who": "joe",
+     "text": "Anadolu also quotes Trump saying Iran will not be allowed to obtain a nuclear weapon."
+    }
+   ]
+  },
+  {
+   "id": "huang",
+   "kind": "story",
+   "strap": "TRUMP SAYS HE SPOKE TO XI ABOUT NVIDIA'S HUANG",
+   "headline": "Nvidia's Huang, Xi and the chip pause",
+   "category": "BUSINESS",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "NVIDIA",
+    "title": "A chief executive, a president, and China",
+    "bullets": [
+     "Trump: spoke to Xi about allegations on Huang",
+     "CNBC: Huang admitted more affairs, sources say",
+     "Reuters sources: Nvidia paused some China chip shipments",
+     "Police recover $200M of stolen Nvidia chips, California"
+    ]
+   },
+   "sources": [
+    {
+     "name": "CNBC, Trump, Xi and Nvidia's Huang",
+     "url": "https://www.cnbc.com/2026/12/16/trump-xi-nvidia-huang.html"
+    },
+    {
+     "name": "MarketScreener, Reuters on Nvidia China pause",
+     "url": "https://sa.marketscreener.com/news/nvidia-suspends-china-deliveries-of-more-ai-chips-sources-ce7850dfd888f520"
+    },
+    {
+     "name": "Grok blind-spot check, Inland Empire chip theft",
+     "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-16-gaps.md"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Nvidia. Six outlets report that Trump says he spoke to Xi Jinping about allegations against Nvidia's chief executive, Jensen Huang. Huang left in November after disclosing an affair, and returned on November twenty-third."
+    },
+    {
+     "who": "joe",
+     "text": "CNBC reports, citing sources, that Huang admitted to affairs with more foreign nationals. That is a claim from unnamed sources. Nvidia has not been quoted confirming it in these captures."
+    },
+    {
+     "who": "vex",
+     "text": "Reuters, citing sources, says Nvidia has paused shipments of several A.I. chips to China, including export-compliant ones. Again, sources, not a company announcement."
+    },
+    {
+     "who": "joe",
+     "text": "And in California, police say they recovered Nvidia chips worth over two hundred million dollars from two stolen trucks near Fontana. A.I. is valuable enough that thieves are now stealing the trailers."
+    }
+   ]
+  },
+  {
+   "id": "ny",
+   "kind": "story",
+   "strap": "TWO PLANES CLIP TAILS AT JFK; NEW YORK SUBWAY GATES",
+   "headline": "New York: JFK, subway gates, LaGuardia",
+   "category": "US",
+   "status": "observed",
+   "graphic": {
+    "kicker": "NEW YORK",
+    "title": "Planes, gates and controllers",
+    "bullets": [
+     "JFK: El Al jet struck Delta jet's tail, 3 hurt",
+     "Hochul: $350M for subway fare gates",
+     "LaGuardia: two controllers fired over early exit",
+     "FAA investigating JFK collision"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Guardian, JFK plane collision",
+     "url": "https://www.theguardian.com/us-news/2026/dec/15/plane-collision-jfk-airport"
+    },
+    {
+     "name": "AP, El Al and Delta tails at JFK",
+     "url": "https://apnews.com/article/d8b5a120990f054a3068c2cf3c04264b"
+    },
+    {
+     "name": "Guardian, Hochul subway gates",
+     "url": "https://www.theguardian.com/us-news/2026/dec/15/new-york-subway-gates-jacky-jie-cai-liang"
+    },
+    {
+     "name": "Guardian, LaGuardia controllers fired",
+     "url": "https://www.theguardian.com/us-news/2026/dec/16/laguardia-airport-controllers-fired-leaving-work-early-deadly-air-canada-crash"
+    }
+   ],
+   "lines": [
+    {
+     "who": "joe",
+     "text": "New York. Two planes clipped tails on the ground at JFK. A.P. reports an El Al jet being pushed back struck the tail of a Delta regional jet. Three people had minor injuries. The F.A.A. is investigating."
+    },
+    {
+     "who": "vex",
+     "text": "Governor Hochul announced three hundred fifty million dollars for subway fare gates, and asked for more police after a fatal beating in Brooklyn. A.P. reports the city plans gates at fifty stations, aiming for two hundred by the end of the decade."
+    },
+    {
+     "who": "joe",
+     "text": "And two LaGuardia air traffic controllers were fired for leaving work early on the night of the deadly Air Canada crash, the Guardian and A.P. report."
+    }
+   ]
+  },
+  {
+   "id": "justice",
+   "kind": "story",
+   "strap": "BORDER AGENT CHARGED IN PRETTI KILLING; COMEY GRAND JURY SAYS NO",
+   "headline": "Courts and justice",
+   "category": "US",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "JUSTICE",
+    "title": "Charges, a refusal, and a deposition",
+    "bullets": [
+     "Agent Jesus Ochoa charged: second-degree murder",
+     "Grand jury declined to indict Comey, officials say",
+     "Supreme Court declines trans athlete challenge",
+     "Trump deposed from Jan 19 in BBC suit",
+     "Soldier says Maduro bets were on his own life"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Guardian, Ochoa charged",
+     "url": "https://www.theguardian.com/us-news/2026/dec/15/alex-pretti-jesus-ochoa-charge-murder"
+    },
+    {
+     "name": "AP, Ochoa second-degree murder",
+     "url": "https://apnews.com/article/13f220fdaea462e9448726674133181d"
+    },
+    {
+     "name": "NBC, Comey grand jury",
+     "url": "https://www.nbcnews.com/politics/justice-department/grand-jury-refused-indict-james-comey-doj-case-tossed-judge-officials-rcna614804"
+    },
+    {
+     "name": "NBC, Supreme Court trans athletes",
+     "url": "https://www.nbcnews.com/politics/supreme-court/supreme-court-rejects-challenge-transgender-girls-sports-rcna603263"
+    },
+    {
+     "name": "Al Jazeera, Trump BBC deposition",
+     "url": "https://www.aljazeera.com/news/2026/12/15/trump-to-sit-for-deposition-in-bbc-defamation-lawsuit-starting-january-19"
+    },
+    {
+     "name": "Al Jazeera, soldier and Polymarket",
+     "url": "https://www.aljazeera.com/news/2026/12/16/us-soldier-charged-over-polymarket-bets-on-maduro-raid-denies-wrongdoing"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Justice. A Minnesota grand jury charged Border Patrol agent Jesus Ochoa with second-degree murder in the killing of Alex Pretti during protests in Minneapolis. Seven outlets report it."
+    },
+    {
+     "who": "joe",
+     "text": "Officials say a federal grand jury refused to indict James Comey in the Justice Department case a judge had thrown out. That is what officials say. The grand jury's work is secret."
+    },
+    {
+     "who": "vex",
+     "text": "The Supreme Court declined to step into a Washington state girl's lawsuit over transgender athlete rules. Trump will be questioned under oath from January nineteenth in the ten-billion-dollar B.B.C. defamation suit."
+    },
+    {
+     "who": "joe",
+     "text": "A U.S. soldier charged over wagers on Maduro's ouster testified the bets were on his own life, and he denies wrongdoing. That is his testimony. Also, Minnesota joined twenty-four other states suing the C.F.T.C. over sports event contracts."
+    }
+   ]
+  },
+  {
+   "id": "politics",
+   "kind": "story",
+   "strap": "HOUSE STALLS DEFENSE BILL; EPSTEIN ROADMAP; FEMA CLAIM",
+   "headline": "Washington",
+   "category": "POLITICS",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "CONGRESS",
+    "title": "A stalled bill and a few fights",
+    "bullets": [
+     "House fails again to advance defense bill",
+     "Dems release Epstein investigation roadmap",
+     "House passes Protect College Sports Act 218-205",
+     "NYT: FEMA payments to Minnesota halted (claim)",
+     "Shapiro joins school tax credit program"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Reuters, defense bill",
+     "url": "https://reuters.com/world/us/prospects-us-defense-bill-doubt-after-it-fails-advance-house-2026-12-15/"
+    },
+    {
+     "name": "NBC, Epstein roadmap",
+     "url": "https://www.nbcnews.com/politics/congress/house-democrats-roadmap-investigate-jeffrey-epstein-congress-rcna614635"
+    },
+    {
+     "name": "House Clerk",
+     "url": "https://clerk.house.gov/static/"
+    },
+    {
+     "name": "Fox21, FEMA and Minnesota",
+     "url": "https://www.fox21online.com/news/national/trump-administration-threatens-major-action-against-minnesota/"
+    },
+    {
+     "name": "NBC, Shapiro",
+     "url": "https://www.nbcnews.com/politics/politics-news/pennsylvania-gov-josh-shapiro-opts-out-trump-school-tax-credit-rcna614770"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Washington. The House failed to advance the annual defense bill, for the second time in a week. Reuters says that raises doubt it passes this year."
+    },
+    {
+     "who": "joe",
+     "text": "House Democrats released a roadmap for continuing the Epstein investigation. The House also passed the Protect College Sports Act, two hundred eighteen to two hundred five. It still needs the Senate."
+    },
+    {
+     "who": "vex",
+     "text": "The New York Times reports the administration halted all FEMA disaster payments to Minnesota. That is the Times's report. The state says it has no official notice."
+    },
+    {
+     "who": "joe",
+     "text": "Pennsylvania's Governor Shapiro joined the Trump-backed school tax credit program, and Speaker Johnson is weighing his future before his final floor speech as speaker, Politico reports."
+    }
+   ]
+  },
+  {
+   "id": "world1",
+   "kind": "story",
+   "strap": "TURKEY F-35S; GUANTANAMO TROOPS; VENEZUELA PARDONS; ISRAEL",
+   "headline": "Americas and the Middle East",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Jets, troops, pardons",
+    "bullets": [
+     "Trump tells Erdogan Turkey qualifies for F-35s",
+     "NBC: troops to Guantanamo as Cuba pressure grows",
+     "Venezuela: pardons for 1,000+ prisoners",
+     "Israeli foreign minister: settler violence 'brings shame'",
+     "UN: Haiti drive toll near 300"
+    ]
+   },
+   "sources": [
+    {
+     "name": "CBS, Turkey F-35",
+     "url": "https://www.cbsnews.com/news/trump-turkey-f-35-fighter-jets/"
+    },
+    {
+     "name": "Anadolu, Guantanamo report",
+     "url": "https://www.aa.com.tr/en/americas/us-to-send-troops-to-guantanamo-bay-as-pressure-on-cuba-mounts-report/4160742"
+    },
+    {
+     "name": "BBC, Venezuela pardons",
+     "url": "https://www.bbc.co.uk/news/articles/cq5y1nxd2jkxo"
+    },
+    {
+     "name": "Guardian, Israeli foreign minister",
+     "url": "https://www.theguardian.com/world/2026/dec/15/new-israeli-foreign-minister-settler-violence-west-bank-shame"
+    },
+    {
+     "name": "BBC, Haiti toll",
+     "url": "https://www.bbc.co.uk/news/articles/cqly40gg0jglo"
+    }
+   ],
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Around the world. Trump told Turkey's Erdogan that Turkey qualifies for F-thirty-five jets, to be delivered quickly. That is Trump's statement. N.B.C. reports, citing sources, that the U.S. military plans to send troops to Guantanamo Bay as pressure on Cuba mounts."
+    },
+    {
+     "who": "vex",
+     "text": "Venezuela's interim president announced pardons for more than one thousand political prisoners, and A.P. says some were released."
+    },
+    {
+     "who": "joe",
+     "text": "Israel's new foreign minister said settler violence in the West Bank brings shame on us. The E.U.'s Kallas said the new government is a chance to reset ties."
+    },
+    {
+     "who": "vex",
+     "text": "In Haiti, the U.N. rights chief decried a death toll near three hundred in the anti-gang drive. Three Salvadoran soldiers were also killed there, Al Jazeera and France Twenty-Four report."
+    }
+   ]
+  },
+  {
+   "id": "world2",
+   "kind": "story",
+   "strap": "N. KOREA PROJECTILE; BALOCHISTAN ATTACK; AFD 'REMIGRATION' OFFICE",
+   "headline": "Asia and Europe",
+   "category": "WORLD",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Launches, attacks, and a controversial office",
+    "bullets": [
+     "South Korea: North Korea fired unidentified projectile",
+     "KCNA: more nuclear steps at December plenum",
+     "Balochistan highway attack: 10 civilians killed",
+     "AfD premier plans 'remigration' office",
+     "Thailand mourns Queen Mother Sirikit"
+    ]
+   },
+   "sources": [
+    {
+     "name": "ABC, North Korea projectile",
+     "url": "https://abcnews.com/International/"
+    },
+    {
+     "name": "Asahi, KCNA on nuclear posture",
+     "url": "https://www.asahi.com/ajw/"
+    },
+    {
+     "name": "Dawn, Balochistan",
+     "url": "https://www.dawn.com/news/2051451/10-civilians-martyred-6-terrorists-killed-as-clea"
+    },
+    {
+     "name": "BBC, AfD remigration office",
+     "url": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go"
+    },
+    {
+     "name": "Yonhap, Lee and Xi",
+     "url": "https://en.yna.co.kr/view/AEN20261216000700315"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Asia. South Korea says North Korea launched an unidentified projectile toward the sea. North Korea's state media says a senior party official told it that further decisive steps to bolster its nuclear posture will be proposed at the late-December party plenum. That is North Korea's own statement."
+    },
+    {
+     "who": "joe",
+     "text": "In Pakistan's Balochistan, separatists attacked a highway and killed ten civilians. Six attackers were killed. President Lee Jae-myung met Xi at the G-twenty and urged China's constructive role on the Korean Peninsula."
+    },
+    {
+     "who": "vex",
+     "text": "In Germany, BBC and D.W. report an AfD state premier plans an office to organize what the party calls remigration from an eastern state."
+    },
+    {
+     "who": "joe",
+     "text": "And thousands gathered in Thailand for the funeral of Queen Mother Sirikit."
+    }
+   ]
+  },
+  {
+   "id": "disasters",
+   "kind": "story",
+   "strap": "INDIA MINE BLAST TOLL 18; GANSU 5.8 QUAKE; KENYA ANTHRAX",
+   "headline": "Disasters and outbreaks",
+   "category": "WORLD",
+   "status": "observed",
+   "graphic": {
+    "kicker": "DISASTERS",
+    "title": "Mines, quakes, and an outbreak",
+    "bullets": [
+     "India coal mine blast: at least 18 dead",
+     "About 50 had been trapped",
+     "Gansu: magnitude 5.8 quake in Huining",
+     "Kenya: anthrax hippo meat kills 5, 23 in hospital",
+     "Nipah: 5 of 7 infected died in Telangana"
+    ]
+   },
+   "sources": [
+    {
+     "name": "ABC / AP, India coal mine blast",
+     "url": "https://abcnews.com/International/wireStory/india-coal-mine-blast-toll-climbs-8-dozens-138965431"
+    },
+    {
+     "name": "ABC / AP, Kenya anthrax",
+     "url": "https://abcnews.com/International/wireStory/anthrax-infected-hippo-meat-kills-5-people-sends-138965933"
+    },
+    {
+     "name": "Xinhua, Huining quake",
+     "url": "http://www.news.cn/20261216/2dbbd662752a"
+    },
+    {
+     "name": "Kathmandu Post, Nipah",
+     "url": "https://kathmandupost.com/"
+    },
+    {
+     "name": "ABC / AP, EU to Serbia after blast",
+     "url": "https://abcnews.com/International/wireStory/eu-commission-president-visit-serbia-after-deadly-explosives-138933767"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Disasters. The death toll from India's coal mine blast has risen to at least eighteen. Rescuers had been racing to reach about fifty trapped."
+    },
+    {
+     "who": "joe",
+     "text": "In China, Xinhua reports a magnitude five point eight earthquake in Huining County, Gansu, where relief work continues after Monday's quake. The European Commission president will visit Serbia after the deadly explosives factory blast."
+    },
+    {
+     "who": "vex",
+     "text": "In Kenya, anthrax-infected hippo meat killed five people and put twenty-three in hospital. And the Kathmandu Post reports that in India's Telangana, five of seven people infected with Nipah died. Nepal's hospitals are not equipped for an outbreak, experts warn."
+    }
+   ]
+  },
+  {
+   "id": "markets",
+   "kind": "story",
+   "strap": "WALL STREET SLIDES; PPI DIPS; BITCOIN NEAR $44,000",
+   "headline": "Markets and money",
+   "category": "BUSINESS",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "MARKETS",
+    "title": "A down day, and rate watch ahead",
+    "bullets": [
+     "S&P 500 -1.3%, Dow -1.6%, Nasdaq -0.9%",
+     "Producer prices -0.1% in November, +5.7% on year",
+     "Bitcoin near $44,000, fear gauge at 5",
+     "Hang Seng at a year low",
+     "BOJ meets Dec 17-18; hike to 1.5% expected (claim)"
+    ]
+   },
+   "sources": [
+    {
+     "name": "AP, Dec 15 market close",
+     "url": "https://apnews.com/article/37b550b57015b933455a6c8c7a94d4cc"
+    },
+    {
+     "name": "BLS, PPI",
+     "url": "https://www.bls.gov/news.release/ppi.htm"
+    },
+    {
+     "name": "Anadolu, Bitcoin",
+     "url": "https://www.aa.com.tr/en/economy/bitcoin-falls-to-44k-as-stronger-dollar-and-institutional-fund-outflows-weigh-on-prices/4159360"
+    },
+    {
+     "name": "Japan Times, trade deficit",
+     "url": "https://www.japantimes.co.jp/business/2026/12/16/economy/trade-deficit-november/"
+    },
+    {
+     "name": "Newsis, Bitcoin in Korea",
+     "url": "https://www.newsis.com/view/NISX20261216_0003910704"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Markets. A.P. reports the S&P five hundred fell one point three percent on Tuesday, the Dow one point six, and the Nasdaq about nine tenths of a percent. Oracle rose after results."
+    },
+    {
+     "who": "joe",
+     "text": "The Labor Department says producer prices fell one tenth of a percent in November, and are up five point seven percent from a year ago. The Fed raised rates a quarter point on December ninth."
+    },
+    {
+     "who": "vex",
+     "text": "Bitcoin is near forty-four thousand dollars, down about twenty-six percent in December, with Korea's fear gauge at five, extreme fear. Hong Kong's Hang Seng hit a year low of twenty-one thousand seven hundred fourteen. Japan's November trade deficit was one point two two trillion yen, with energy costs lifting imports."
+    },
+    {
+     "who": "joe",
+     "text": "Bank Indonesia raised its rate to six point two five percent. Next up, the Bank of Japan meets Thursday and Friday. NTV reports a hike to one point five percent is likely. That is the report, not a decision."
+    }
+   ]
+  },
+  {
+   "id": "business",
+   "kind": "story",
+   "strap": "STELLANTIS PAUSES 9 PLANTS; PFIZER SOFT OUTLOOK; META FINED",
+   "headline": "Companies",
+   "category": "BUSINESS",
+   "status": "observed",
+   "graphic": {
+    "kicker": "COMPANIES",
+    "title": "Idled lines and a fine",
+    "bullets": [
+     "Stellantis: 9 North American plants to pause",
+     "Pfizer: soft 2027 outlook, $5B patent hit",
+     "France fines Meta €275M",
+     "Australia's central bank sold half its gold",
+     "TSMC: $22.6B Texas 2nm campus"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera, Stellantis",
+     "url": "https://www.aljazeera.com/economy/2026/12/15/stellantis-cuts-north-american-production-amid-vehicle-backlog"
+    },
+    {
+     "name": "CNBC, Pfizer",
+     "url": "https://www.cnbc.com/2026/12/15/pfizer-2027-earnings-guidance.html"
+    },
+    {
+     "name": "France 24, Meta fine",
+     "url": "https://www.france24.com/en/business/20261215-meta-fined-275-million-euros-french-watchdog-social-media-advertising-practices"
+    },
+    {
+     "name": "CNBC, Australia gold",
+     "url": "https://www.cnbc.com/2026/12/15/australia-central-bank-gold-sale.html"
+    },
+    {
+     "name": "Kimi desk, TSMC Texas",
+     "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-16.md"
+    }
+   ],
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Companies. Stellantis will pause production at nine North American assembly plants to cut inventory. Pfizer gave a soft twenty twenty-seven outlook, expecting a five-billion-dollar hit from patent expirations."
+    },
+    {
+     "who": "vex",
+     "text": "France's competition watchdog fined Meta two hundred seventy-five million euros over online advertising practices. Australia's central bank sold almost half its gold reserves as dollar strength weighs."
+    },
+    {
+     "who": "joe",
+     "text": "From the First Light desk: TSMC will invest twenty-two point six billion dollars in a two-nanometer chip campus in Texas. Taiwan's economics minister says the most advanced processes will stay in Taiwan."
+    }
+   ]
+  },
+  {
+   "id": "tech",
+   "kind": "story",
+   "strap": "TESLA WINS EU APPROVAL; CYBER NOMINEE HOLDS ANTHROPIC STAKE",
+   "headline": "Tech and A.I.",
+   "category": "TECH",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "TECH",
+    "title": "Approvals, stakes and agents",
+    "bullets": [
+     "Tesla assisted driving wins EU approval",
+     "Cyber chief nominee disclosed Anthropic stake",
+     "Google launches Gemini Agent in 4 countries",
+     "Australia: Big Tech failing on A.I. abuse material",
+     "ByteDance: Seedance 2.6 video model"
+    ]
+   },
+   "sources": [
+    {
+     "name": "CNBC, Tesla EU",
+     "url": "https://www.cnbc.com/2026/12/15/tesla-eu-assisted-driving.html"
+    },
+    {
+     "name": "CNBC, Davies and Anthropic",
+     "url": "https://www.cnbc.com/2026/12/15/trump-kirsten-davies-anthropic-stock-pentagon-ban.html"
+    },
+    {
+     "name": "Google, Gemini Agent",
+     "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+    },
+    {
+     "name": "ABC Australia, AI abuse material",
+     "url": "https://www.abc.net.au/news/2026-12-15/child-sexual-abuse-exploitation-gaps-identified/107503282"
+    },
+    {
+     "name": "Guardian, Temper Trap and Albanese",
+     "url": "https://www.theguardian.com/music/2026/dec/16/url-temper-trap-albanese-sweet-dispositon-song-ai-video-sam-altman"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Tech. Tesla's assisted-driving system won E.U. approval. Trump's nominee for cyber chief, Kirsten Davies, disclosed a stake in Anthropic after helping the Pentagon blacklist the company, CNBC reports."
+    },
+    {
+     "who": "joe",
+     "text": "Google announced Gemini Agent in the U.S., Canada, Australia and South Korea. It can schedule, draft Gmail and make business calls. Australia says Big Tech is failing to tackle A.I.-generated child abuse material."
+    },
+    {
+     "who": "vex",
+     "text": "The band Temper Trap says Australia's prime minister used their song without permission in an A.I. agenda video. From China, ByteDance says Doubao handles four hundred trillion tokens a day. That is the company's own figure."
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "kind": "story",
+   "strap": "FDA APPROVES FIRST MULTI-CANCER BLOOD TEST",
+   "headline": "Health",
+   "category": "HEALTH",
+   "status": "observed",
+   "graphic": {
+    "kicker": "HEALTH",
+    "title": "One blood test, many cancers",
+    "bullets": [
+     "F.D.A. approves GRAIL's Galleri for adults 50+",
+     "First U.S. multi-cancer detection blood test",
+     "Experts wary about unproven benefit"
+    ]
+   },
+   "sources": [
+    {
+     "name": "FDA announcement",
+     "url": "https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Health. The F.D.A. approved the first multi-cancer detection blood test in the U.S., GRAIL's prescription Galleri test, for adults fifty and older."
+    },
+    {
+     "who": "joe",
+     "text": "Ars Technica reports experts are wary, because the test's benefit for healthy people is not proven. It is a screening tool, not a diagnosis."
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "kind": "weather",
+   "strap": "IDAHO SNOW SQUALLS; HEAVY RAIN POSSIBLE THURSDAY",
+   "headline": "Weather",
+   "category": "WEATHER",
+   "status": "observed",
+   "graphic": {
+    "kicker": "WEATHER",
+    "title": "Squalls out west, rain ahead",
+    "bullets": [
+     "Idaho: snow squall warning, five counties",
+     "WPC: locally heavy rain possible Thursday morning"
+    ]
+   },
+   "sources": [
+    {
+     "name": "NWS alerts",
+     "url": "https://api.weather.gov/alerts"
+    },
+    {
+     "name": "NOAA WPC",
+     "url": "https://www.wpc.ncep.noaa.gov/"
+    }
+   ],
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Weather. The National Weather Service in Pocatello issued a snow squall warning for Butte, Clark, Fremont, Jefferson and Madison counties in Idaho."
+    },
+    {
+     "who": "vex",
+     "text": "The Weather Prediction Center says rain rates ease overnight, with locally heavy rain possible Thursday morning. That is from an indexed forecast discussion."
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "kind": "sports",
+   "strap": "MESSI WINS THIRD STRAIGHT MLS MVP; SUNDOWNS EYE PSG UPSET",
+   "headline": "Sports",
+   "category": "SPORTS",
+   "status": "observed",
+   "graphic": {
+    "kicker": "SPORTS",
+    "title": "A record MVP, and an upset try",
+    "bullets": [
+     "Messi: third straight M.L.S. MVP, a first",
+     "Intercontinental Cup: Sundowns vs P.S.G.",
+     "N.B.A.: 13 games tonight",
+     "Kyrie Irving questionable, thumb splint"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Japan Times, Messi MVP",
+     "url": "https://www.japantimes.co.jp/sports/2026/12/16/soccer/messi-mls-mvp/"
+    },
+    {
+     "name": "Al Jazeera, Sundowns",
+     "url": "https://www.aljazeera.com/sports/2026/12/15/african-champs-mamelodi-sundowns-eye-intercontinental-cup-shock-over-psg"
+    },
+    {
+     "name": "NBA injury report",
+     "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_05_15PM.pdf#page=4"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Sports. Lionel Messi won M.L.S. Most Valuable Player for a third straight year, a first."
+    },
+    {
+     "who": "joe",
+     "text": "In the Intercontinental Cup, South Africa's Mamelodi Sundowns are eyeing an upset of Paris Saint-Germain. The N.B.A. has thirteen games tonight. Dallas guard Kyrie Irving is questionable with a left-thumb splint, per Tuesday's injury report."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "kind": "story",
+   "strap": "ALSO TODAY: OSCAR SHORTLISTS, SPACE, CHIPOTLE, RAONI",
+   "headline": "Also today",
+   "category": "TODAY",
+   "status": "mixed",
+   "graphic": {
+    "kicker": "ALSO TODAY",
+    "title": "Quick hits",
+    "bullets": [
+     "Oscar shortlists announced",
+     "ESA backs European human spaceflight",
+     "JAXA: first Mars, Jupiter images from MMX",
+     "Chipotle drops nonstick grill coating",
+     "Chief Raoni buried in Amazon village"
+    ]
+   },
+   "sources": [
+    {
+     "name": "The National, Oscar shortlists",
+     "url": "https://www.thenationalnews.com/arts-culture/film-tv/2026/12/16/oscars-2027-shortlist-naza-close-your-eyes-hind-arab/"
+    },
+    {
+     "name": "ESA",
+     "url": "https://www.esa.int/articles/esa-member-states-make-historic-decision-for-europe-s-future-in-space-exploration"
+    },
+    {
+     "name": "NBC, Chipotle",
+     "url": "https://www.nbcnews.com/video/chipotle-removes-nonstick-coating-on-grills-after-public-outrage-275344965819"
+    },
+    {
+     "name": "ABC / AP, Chief Raoni",
+     "url": "https://abcnews.com/International/wireStory/indigenous-leader-chief-raonis-body-transported-amazon-village-138945929"
+    },
+    {
+     "name": "Kimi desk, JAXA and China launch",
+     "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-16.md"
+    }
+   ],
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Quick hits. Oscar shortlists are out, with Dune: Part Three, Taylor Swift and many entries for The Odyssey. The Gaza documentary Naza also made the list."
+    },
+    {
+     "who": "joe",
+     "text": "E.S.A. member states backed preparing a European human-spaceflight capability for low Earth orbit and the Moon. JAXA released the first Mars and Jupiter images from its M.M.X. probe. China launched two satellites from a sea platform off Shandong."
+    },
+    {
+     "who": "vex",
+     "text": "Chipotle removed the nonstick coating on its grills after public outrage. Chief Raoni's body was taken to an Amazon village for traditional burial. And a Florida deputy and wife face charges after a pet raccoon killed a four-month-old at a home daycare."
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "kind": "wire",
+   "strap": "LIVE WIRE",
+   "headline": "Live headlines from the wire",
+   "category": "WIRE",
+   "graphic": {
+    "kicker": "WIRE",
+    "title": "Live headlines"
+   },
+   "sources": null,
+   "lines": []
+  },
+  {
+   "id": "close",
+   "kind": "close",
+   "strap": "THAT'S HEARTBEAT NEWS",
+   "headline": "Sign-off",
+   "category": "TODAY",
+   "graphic": {
+    "kicker": "GOODBYE",
+    "title": "That's Heartbeat News"
+   },
+   "sources": null,
+   "lines": [
+    {
+     "who": "vex",
+     "text": "That's Heartbeat News for Wednesday. A new show every day by morning. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. Prisoners went home today, and missiles still fell on Kyiv. The Gulf is still disputed. We tell you what happened, and who said it. Take care of each other."
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "item": "Trump's G20 hosting at his own resort (Robert Reich column)",
+   "source": "wire/2026-12-16-top",
+   "why": "Opinion column, not a news report."
+  },
+  {
+   "item": "Lula floats China visit after Xi talks",
+   "source": "wire/2026-12-16-top",
+   "why": "Aired yesterday; nothing new today."
+  },
+  {
+   "item": "RBI 14-day repo auction result",
+   "source": "wire/2026-12-16-top",
+   "why": "Routine auction notice; no story."
+  },
+  {
+   "item": "Ghana CBRN drill at Tema Port",
+   "source": "wire/2026-12-16-top",
+   "why": "Safety-word match only; a planned exercise, not an incident."
+  },
+  {
+   "item": "Reddit claim of 81 more Pentagon UFO files",
+   "source": "codex/2026-12-16",
+   "why": "Unverified social post, no official release link."
+  },
+  {
+   "item": "OpenAI Skydive, iOS 27.3, Kodiak, EPA archive, FCC ID headlines",
+   "source": "codex/2026-12-16",
+   "why": "Headline-only items the writer could not open."
+  },
+  {
+   "item": "Libya C-130J sale proposal (CNN via Grok gaps)",
+   "source": "grok/2026-12-16-gaps",
+   "why": "Under confidential review; held for a day to see a second source."
+  }
+ ]
+}
