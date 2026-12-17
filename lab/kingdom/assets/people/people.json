@@ -1,0 +1,89 @@
+{
+ "_note": "Where each person stands in the hall (Blender metres: x across, y down the hall from the dais, z up) and the point they face. Read by blender/build_people.py (shadow stand-ins for the bake) and game/people.mjs.",
+ "king": {
+  "pos": [
+   0,
+   1.4,
+   0.7
+  ],
+  "look": [
+   0,
+   20
+  ]
+ },
+ "chancellor": {
+  "pos": [
+   -2.15,
+   4.2,
+   0.54
+  ],
+  "look": [
+   0.3,
+   7.6
+  ]
+ },
+ "marshal": {
+  "pos": [
+   2.2,
+   4.3,
+   0.54
+  ],
+  "look": [
+   -0.3,
+   7.8
+  ]
+ },
+ "clerk": {
+  "pos": [
+   2.9,
+   8.5,
+   0.0
+  ],
+  "look": [
+   0.9,
+   3.0
+  ]
+ },
+ "miller": {
+  "pos": [
+   0.0,
+   27.3,
+   0.0
+  ],
+  "look": [
+   0,
+   0
+  ],
+  "standin": false,
+  "path": [
+   [
+    0.0,
+    27.3
+   ],
+   [
+    0.1,
+    24.5
+   ],
+   [
+    1.4,
+    20.6
+   ],
+   [
+    2.1,
+    17.2
+   ],
+   [
+    1.9,
+    14.4
+   ],
+   [
+    0.7,
+    11.4
+   ],
+   [
+    0.1,
+    9.9
+   ]
+  ]
+ }
+}
