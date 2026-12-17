@@ -73,12 +73,12 @@ function staticMat({ map, tint, lm, rushes = 0, sway = false, haze = null, gain 
 function matFile(pic) { return !pic ? null : pic.startsWith('src:') ? 'tex/' + pic.slice(4) + '.webp' : 'tex/' + pic.slice(4); }
 const HORIZON = new THREE.Color().setRGB(0.92, 0.80, 0.62);
 // far ground that is not baked: sunlit, fading into the evening haze
-function farMat(file, tint) {
-  return new THREE.ShaderMaterial({ uniforms: { map: { value: tex(file) }, tint: { value: new THREE.Color().setRGB(tint[0], tint[1], tint[2]) }, exposure: U.exposure, hz: { value: HORIZON } },
+function farMat(file, tint, gain = 1) {
+  return new THREE.ShaderMaterial({ uniforms: { map: { value: tex(file) }, tint: { value: new THREE.Color().setRGB(tint[0], tint[1], tint[2]) }, exposure: U.exposure, hz: { value: HORIZON }, gain: { value: gain } },
     vertexShader: `varying vec2 vUv; varying vec3 vW; void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
-    fragmentShader: `uniform sampler2D map; uniform vec3 tint; uniform float exposure; uniform vec3 hz; varying vec2 vUv; varying vec3 vW;
+    fragmentShader: `uniform sampler2D map; uniform vec3 tint; uniform float exposure; uniform vec3 hz; uniform float gain; varying vec2 vUv; varying vec3 vW;
       void main(){ vec3 a = texture2D(map, vUv).rgb * tint; a = mix(a, a * vec3(0.8, 0.9, 0.7), 0.5 + 0.5 * sin(vW.x * 0.21) * sin(vW.z * 0.047));
-        float d = distance(vW.xz, cameraPosition.xz); vec3 c = a * vec3(4.1, 3.5, 2.75); c = mix(c, hz * 1.9, smoothstep(30.0, 190.0, d));
+        float d = distance(vW.xz, cameraPosition.xz); vec3 c = a * vec3(4.1, 3.5, 2.75) * gain; c = mix(c, hz * 1.9, smoothstep(30.0, 190.0, d));
         gl_FragColor = vec4(c * exposure, 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -113,7 +113,7 @@ function glowMat(mn, file, tint) {
         #include <colorspace_fragment>
       }` });
   if (mn === 'ember') { const m = new THREE.MeshBasicMaterial({ map: tex('tex/glow.jpg', { repeat: false }), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }); m.color.setRGB(2.6, 0.7, 0.12); return m; }
-  if (file) return farMat(file, tint);
+  if (file) return farMat(file, tint, mn === 'mud' ? 0.4 : 0.8);
   const m = new THREE.MeshBasicMaterial(); m.color.setRGB(1.3, 1.7, 2.6); return m;      // the sky seen through the vault's loop
 }
 // sky, and a far edge of woods and hills so the land goes on
