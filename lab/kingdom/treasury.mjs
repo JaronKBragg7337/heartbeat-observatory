@@ -10,7 +10,8 @@ export function money(p) {
 function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 export async function makeTreasury(ctx) {
-  const { THREE, groups, W, tex, U, merge } = ctx; const V = W.vault, g = new THREE.Group(); groups.vault.add(g);
+  const { THREE, groups, W, tex, U, merge, env } = ctx; const V = W.vault, g = new THREE.Group(); groups.world.add(g);
+  g.position.set(V.xf.pos[0], V.xf.pos[1], V.xf.pos[2]); g.rotation.y = V.xf.rotY; g.updateMatrixWorld(true);       // the vault was built about its own axis, then set at the foot of the stair
   const R = 0.0155, T = 0.0024;       // a little larger than a real penny so it reads on a phone
   // ---- coin ----
   const cg = new THREE.CylinderGeometry(R, R, T, 14, 1); { const uv = cg.attributes.uv, n = cg.attributes.normal;
@@ -49,8 +50,8 @@ export async function makeTreasury(ctx) {
     slots.push([x, layer * 0.24, z, r0() * 6.28, 0.9 + r0() * 0.22, layer, 0.9 + r0() * 0.25]); } }
   // lights for the silver: the torches and the candle (the baked room does not use them)
   const lamps = [];
-  for (const f of W.flames) if (f.w === 'vault') { const l = new THREE.PointLight(0xffc48a, f.s > 1 ? 6 : 2.2, 10, 1.4); l.position.set(f.p[0], f.p[1] + 0.1, f.p[2]); l.userData.base = l.intensity; l.userData.ph = Math.random() * 9; g.add(l); lamps.push(l); }
-  const cool = new THREE.PointLight(0xa9c8ff, 26, 8, 1.3); cool.position.set(V.loop[0], V.loop[1] - 0.35, V.loop[2] + 2.0); g.add(cool);
+  for (const f of W.flames) if (f.w === 'vault') { const l = new THREE.PointLight(0xffc48a, f.s > 1 ? 6 : 2.2, 8, 1.4); l.position.set(f.p[0], f.p[1] + 0.1, f.p[2]); l.userData.base = l.intensity; l.userData.ph = Math.random() * 9; groups.world.add(l); lamps.push(l); }
+  const cool = new THREE.PointLight(0xa9c8ff, 26, 7, 1.3); cool.position.set(V.loop[0], V.loop[1] - 0.35, V.loop[2] + 2.0); g.add(cool);
 
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s3 = new THREE.Vector3(1, 1, 1), p3 = new THREE.Vector3();
   let pence = -1;
@@ -75,7 +76,8 @@ export async function makeTreasury(ctx) {
       e.set(0, 0, 0); q.setFromEuler(e); p3.set(sl[0], 0.012 + i * 0.0004, sl[2]); s3.setScalar(sl[5] ? 0.001 : 1); m4.compose(p3, q, s3); shade.setMatrixAt(i, m4); s3.set(1, 1, 1); }
     sacks.count = ns; shade.count = ns; sacks.instanceMatrix.needsUpdate = true; shade.instanceMatrix.needsUpdate = true;
   }
-  function update(dt, t) { if (!groups.vault.visible) return; for (const l of lamps) { const f = t * 7 + l.userData.ph * 3; l.intensity = l.userData.base * (0.86 + 0.1 * Math.sin(f * 1.3) + 0.06 * Math.sin(f * 2.9 + 1)); } }
-  const chestPos = new THREE.Vector3(ch.p[0], ch.p[1] + ch.h, ch.p[2]);
-  return { set, update, chestPos, shown: () => ({ coins: coins.count, sacks: sacks.count, level }) };
+  function update(dt, t) { for (const l of lamps) { const f = t * 7 + l.userData.ph * 3; l.intensity = l.userData.base * (0.86 + 0.1 * Math.sin(f * 1.3) + 0.06 * Math.sin(f * 2.9 + 1)); } }
+  const chestWorld = g.localToWorld(new THREE.Vector3(ch.p[0], ch.p[1], ch.p[2]));
+  for (const m of [silver, heapMat, sackMat]) m.envMap = env.vault;
+  return { set, update, chestWorld, shown: () => ({ coins: coins.count, sacks: sacks.count, level }) };
 }

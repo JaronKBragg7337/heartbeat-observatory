@@ -1,28 +1,40 @@
-// The people of the first hearing: the king, the Chancellor (Claude), the Marshal (Astra), a clerk with the receipt and the miller.
-// Each is a real human figure (MakeHuman base, our own clothes) with a skeleton and a few poses baked as one animation;
-// here the poses are blended, breathing and small head movements are added, and the miller walks in from the doors.
+// The people: the king (you), the Chancellor (Claude), the Marshal (Astra), a clerk with the receipt, the miller, and a goodwife
+// in the cottage down the lane. Each is a real human figure (MakeHuman base, our own clothes) with a skeleton and a few poses baked
+// as one animation; here the poses are blended, breathing and small head movements are added, and they notice the king.
 
-// Sun through the west windows: 1 where a point in the hall is in a shaft, 0 in shade. Shared by people, dust and shadow.
+// Direct sun: 1 where a point is in sunlight, 0 in shade. In the hall it follows the west windows; outdoors the walls and houses.
 export const SUN_GLSL = `uniform vec3 uSunDir;
 float sunMask(vec3 p){
-  float t = (p.x - XW) / uSunDir.x; vec3 q = p - uSunDir * t;
-  float yb = -q.z; float k = floor(yb / 4.0); if (k < 0.0 || k > 6.0) return 0.0;
-  float a = abs(yb - (k * 4.0 + 2.0)); float h = q.y;
-  float top = WSPRING + sqrt(max(WO * WO - (a + WO * 0.5) * (a + WO * 0.5), 0.0));
-  float m = smoothstep(WO * 0.5, WO * 0.5 - 0.07, a) * smoothstep(WSILL - 0.02, WSILL + 0.07, h) * smoothstep(top, top - 0.07, h);
-  m *= mix(1.0, smoothstep(0.05, 0.10, a), step(h, WSPRING + 0.2));
+  float yb = -p.z; float m = 0.0;
+  if (yb > 29.0) {
+    if (abs(p.x) > 7.0 && yb < 42.6) m = 1.0;
+    else if (yb < 41.0) m = smoothstep(0.0, 0.3, (7.0 - p.x) * 0.625 - (4.2 - p.y));
+    else if (yb < 45.5) m = abs(p.x) < 3.0 ? 0.0 : 1.0;
+    else if (p.x < -3.4 && p.x > -8.4 && yb > 52.0 && yb < 61.0) m = 0.0;
+    else if ((yb > 45.0 && yb < 51.8) || (yb > 61.2 && yb < 68.6)) m = 1.0 - smoothstep(0.0, 0.3, (4.6 - p.y) - (6.1 - p.x) * 0.625) * step(p.x, 6.1);
+    else m = 1.0;
+  } else if (p.x > -5.6 && yb > 0.0) {
+    float t = (p.x - XW) / uSunDir.x; vec3 q = p - uSunDir * t; yb = -q.z;
+    float k = floor(yb / 4.0);
+    float a = abs(yb - (k * 4.0 + 2.0)); float h = q.y;
+    float top = WSPRING + sqrt(max(WO * WO - (a + WO * 0.5) * (a + WO * 0.5), 0.0));
+    m = smoothstep(WO * 0.5, WO * 0.5 - 0.07, a) * smoothstep(WSILL - 0.02, WSILL + 0.07, h) * smoothstep(top, top - 0.07, h);
+    m *= mix(1.0, smoothstep(0.05, 0.10, a), step(h, WSPRING + 0.2));
+    m *= step(0.0, k) * step(k, 6.0);
+  }
   return m; }`.replace(/XW/g, '6.5').replace(/WSPRING/g, '6.6').replace(/WSILL/g, '3.4').replace(/WO/g, '1.8');
 
-const BROWS = { king: 'eyebrow006', chancellor: 'eyebrow003', marshal: 'eyebrow001', clerk: 'eyebrow002', miller: 'eyebrow001' };
+const BROWS = { king: 'eyebrow006', chancellor: 'eyebrow003', marshal: 'eyebrow001', clerk: 'eyebrow002', miller: 'eyebrow001', goodwife: 'eyebrow002' };
 const HAIR_TINT = { king: [0.62, 0.5, 0.42], clerk: [1, 1, 1], miller: [0.75, 0.74, 0.74] };
+const STRIDE = 1.19;
 
 export async function makePeople(ctx) {
-  const { THREE, groups, U, DIR, tex, glb, A, Q } = ctx;
+  const { THREE, groups, U, DIR, tex, glb, A, Q, env } = ctx;
   const place = await (await fetch(A + 'people/people.json')).json();
   const sunCol = { value: new THREE.Color().setRGB(5.2, 3.6, 2.1) };
   const sunUniforms = { uSunDir: { value: DIR }, uSunCol: sunCol };
-  const nor = (f) => { const t = tex(f, { srgb: false }); return t; };
-  function lit(m, { rim = 0.0 } = {}) {
+  const nor = (f) => tex(f, { srgb: false });
+  function lit(m) {
     m.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, sunUniforms);
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWpos;').replace('#include <project_vertex>', '#include <project_vertex>\nvWpos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
@@ -34,63 +46,61 @@ export async function makePeople(ctx) {
     };
     return m;
   }
-  const S = (o) => lit(new THREE.MeshStandardMaterial(o));
-  const cloth = (file, norFile, rough, rep = 1) => S({ map: tex(file), normalMap: norFile ? nor(norFile) : null, roughness: rough, metalness: 0, vertexColors: true, envMapIntensity: 1.0 });
-  const M = {
-    wool: cloth('tex/rough_linen.webp', 'tex/rough_linen_nor.webp', 0.96), linen: cloth('tex/rough_linen.webp', 'tex/rough_linen_nor.webp', 0.9),
-    velvet: cloth('tex/velour_velvet.webp', 'tex/velour_velvet_nor.webp', 0.82), fur: cloth('tex/curly_teddy_natural.webp', 'tex/curly_teddy_natural_nor.webp', 1.0),
-    leather: cloth('tex/brown_leather.webp', 'tex/brown_leather_nor.webp', 0.58),
-    mail: S({ map: tex('tex/mail_diff.jpg'), normalMap: nor('tex/mail_nor.jpg'), roughness: 0.42, metalness: 0.9, vertexColors: true, envMapIntensity: 1.6 }),
-    gold: S({ roughness: 0.3, metalness: 1.0, vertexColors: true, envMapIntensity: 2.2 }), steel: S({ roughness: 0.3, metalness: 1.0, vertexColors: true, envMapIntensity: 1.8 }),
-    parchment: S({ roughness: 0.9, metalness: 0, vertexColors: true, side: THREE.DoubleSide }), wax: S({ roughness: 0.5, metalness: 0, vertexColors: true }),
-    eyes: S({ map: tex('people/eyes.webp', { repeat: false }), roughness: 0.12, metalness: 0, envMapIntensity: 1.4 }),
-  };
-  M.leather.normalScale = new THREE.Vector2(0.6, 0.6); M.wool.normalScale = new THREE.Vector2(0.8, 0.8);
-  const skinMat = {}, hairMat = {};
-  function matFor(name, who) {
-    const n = name.split('.')[0];
-    if (n.startsWith('skin_')) return (skinMat[n] = skinMat[n] || S({ map: tex('people/' + n + '.webp', { repeat: false }), roughness: 0.6, metalness: 0, envMapIntensity: 1.0, vertexColors: true }));
-    if (n === 'brows') return S({ map: tex('people/brows_' + BROWS[who] + '.webp', { repeat: false }), transparent: true, alphaTest: 0.08, depthWrite: false, roughness: 0.8 });
-    if (n.startsWith('hair_')) { const m = S({ map: tex('people/' + n + (who === 'chancellor' ? '_grey' : '') + '.webp', { repeat: false }), alphaTest: 0.32, side: THREE.DoubleSide, roughness: 0.72, metalness: 0, vertexColors: true }); const t = HAIR_TINT[who] || [1, 1, 1]; m.color.setRGB(t[0], t[1], t[2]); return m; }
-    return M[n] || M.wool;
+  // one set of materials per group of people that share a place (so each can carry that place's reflections)
+  function matSet() {
+    const all = [], S = (o) => { const m = lit(new THREE.MeshStandardMaterial(o)); all.push(m); return m; };
+    const cloth = (file, norFile, rough) => S({ map: tex(file), normalMap: norFile ? nor(norFile) : null, roughness: rough, metalness: 0, vertexColors: true, envMapIntensity: 1.0 });
+    const M = {
+      wool: cloth('tex/rough_linen.webp', 'tex/rough_linen_nor.webp', 0.96), linen: cloth('tex/rough_linen.webp', 'tex/rough_linen_nor.webp', 0.9),
+      velvet: cloth('tex/velour_velvet.webp', 'tex/velour_velvet_nor.webp', 0.82), fur: cloth('tex/curly_teddy_natural.webp', 'tex/curly_teddy_natural_nor.webp', 1.0),
+      leather: cloth('tex/brown_leather.webp', 'tex/brown_leather_nor.webp', 0.58),
+      mail: S({ map: tex('tex/mail_diff.jpg'), normalMap: nor('tex/mail_nor.jpg'), roughness: 0.42, metalness: 0.9, vertexColors: true, envMapIntensity: 1.6 }),
+      gold: S({ roughness: 0.3, metalness: 1.0, vertexColors: true, envMapIntensity: 2.2 }), steel: S({ roughness: 0.3, metalness: 1.0, vertexColors: true, envMapIntensity: 1.8 }),
+      parchment: S({ roughness: 0.9, metalness: 0, vertexColors: true, side: THREE.DoubleSide }), wax: S({ roughness: 0.5, metalness: 0, vertexColors: true }),
+      eyes: S({ map: tex('people/eyes.webp', { repeat: false }), roughness: 0.12, metalness: 0, envMapIntensity: 1.4 }),
+    };
+    M.leather.normalScale = new THREE.Vector2(0.6, 0.6); M.wool.normalScale = new THREE.Vector2(0.8, 0.8);
+    const skin = {};
+    const get = (name, who) => {
+      const n = name.split('.')[0];
+      if (n.startsWith('skin_')) return (skin[n] = skin[n] || S({ map: tex('people/' + n + '.webp', { repeat: false }), roughness: 0.6, metalness: 0, envMapIntensity: 1.0, vertexColors: true }));
+      if (n === 'brows') return S({ map: tex('people/brows_' + BROWS[who] + '.webp', { repeat: false }), transparent: true, alphaTest: 0.08, depthWrite: false, roughness: 0.8 });
+      if (n.startsWith('hair_')) { const m = S({ map: tex('people/' + n + (who === 'chancellor' ? '_grey' : '') + '.webp', { repeat: false }), alphaTest: 0.32, side: THREE.DoubleSide, roughness: 0.72, metalness: 0, vertexColors: true }); const t = HAIR_TINT[who] || [1, 1, 1]; m.color.setRGB(t[0], t[1], t[2]); return m; }
+      return M[n] || M.wool;
+    };
+    return { get, M, setEnv: (e) => { for (const m of all) if (m.envMap !== e) { m.envMap = e; m.needsUpdate = true; } } };
   }
+  const sets = { court: matSet(), king: matSet(), cot: matSet() };
 
-  const figs = {}, holder = new THREE.Group(); groups.hall.add(holder);
-  // the hall's main light on the people: the glow of the west windows (the baked rooms do not use it)
+  const figs = {}, holder = new THREE.Group(); groups.world.add(holder);
   const key = new THREE.DirectionalLight(0xffe2bd, 1.5); key.position.set(6, 5.5, -2.5); holder.add(key); holder.add(key.target); key.target.position.set(0, 1.2, -6);
   const fill = new THREE.DirectionalLight(0x9fb4d8, 0.35); fill.position.set(-6, 4, 2); holder.add(fill); holder.add(fill.target); fill.target.position.set(0, 1.2, -6);
-  const v3 = (x, y, z = 0) => new THREE.Vector3(x, z, -y);       // Blender hall metres -> three.js
-  async function load(who) {
+  const v3 = (x, y, z = 0) => new THREE.Vector3(x, z, -y);       // Blender metres -> three.js
+  async function load(who, set) {
     const g = await glb('people/' + who + '.glb'); const root = new THREE.Group(); root.add(g.scene); holder.add(root);
-    const bones = {}, meshes = []; let feet = 0;
+    const bones = {}, meshes = []; let feet = 0, poseNames = null;
     g.scene.traverse((o) => {
       if (o.isBone) bones[o.name] = o;
       if (o.userData && o.userData.feet !== undefined) feet = o.userData.feet;
-      if (o.isSkinnedMesh) { o.material = matFor(o.material.name, who); o.frustumCulled = false; meshes.push(o); if (o.material.transparent) o.renderOrder = 2; }
+      if (o.userData && o.userData.poses) poseNames = o.userData.poses.split(',');
+      if (o.isSkinnedMesh) { o.material = set.get(o.material.name, who); o.frustumCulled = false; meshes.push(o); if (o.material.transparent) o.renderOrder = 2; }
     });
-    // poses: one per frame of the 'poses' clip
-    const clip = g.animations[0], poses = [], names = [];
-    let poseNames = null; g.scene.traverse((o) => { if (o.userData && o.userData.poses) poseNames = o.userData.poses.split(','); });
-    const n = poseNames ? poseNames.length : 1;
+    const clip = g.animations[0], poses = [], n = poseNames ? poseNames.length : 1;
     for (let f = 0; f < n; f++) poses.push({});
     for (const tr of clip.tracks) {
       const dot = tr.name.lastIndexOf('.'), bn = tr.name.slice(0, dot), prop = tr.name.slice(dot + 1), sz = prop === 'quaternion' ? 4 : 3; if (!bones[bn] || prop === 'scale') continue;
       for (let f = 0; f < n; f++) { const k = Math.min(f, tr.times.length - 1); (poses[f][bn] = poses[f][bn] || {})[prop] = Array.from(tr.values.slice(k * sz, k * sz + sz)); }
     }
-    const fig = { who, root, bones, meshes, poses, names: poseNames || ['stand'], feet, w: new Float32Array(n), t0: Math.random() * 50, look: 0, nod: 0 };
-    fig.w[0] = 1; figs[who] = fig; return fig;
+    const fig = { who, root, bones, meshes, poses, names: poseNames || ['stand'], feet, w: new Float32Array(n), t0: Math.random() * 50, look: 0, nod: 0, yaw0: 0, turn: 0, bow: 0, bowT: 9, near: false };
+    fig.i = (name) => fig.names.indexOf(name); fig.w[0] = 1; figs[who] = fig; addShadow(fig); return fig;
   }
-  await Promise.all(Object.keys(BROWS).map(load));
-
-  // ---- placing ----
   function stand(fig, pos, look) {
     fig.root.position.copy(v3(pos[0], pos[1], pos[2] || 0)); fig.root.position.y -= fig.feet;
-    const fx = look[0] - pos[0], fy = look[1] - pos[1]; fig.root.rotation.y = Math.atan2(fx, -fy);
+    fig.yaw0 = Math.atan2(look[0] - pos[0], -(look[1] - pos[1])); fig.root.rotation.y = fig.yaw0;
   }
-  for (const who of ['king', 'chancellor', 'marshal', 'clerk']) stand(figs[who], place[who].pos, place[who].look);
 
   // ---- pose blending ----
-  const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), qw = new THREE.Quaternion(), qd = new THREE.Quaternion(), va = new THREE.Vector3(), AX = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
+  const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), qw = new THREE.Quaternion(), qd = new THREE.Quaternion(), va = new THREE.Vector3(), AX = { y: new THREE.Vector3(0, 1, 0) };
   function applyPose(fig) {
     const w = fig.w; let first = -1, total = 0;
     for (let i = 0; i < w.length; i++) if (w[i] > 1e-4) { total += w[i]; if (first < 0) first = i; }
@@ -105,94 +115,121 @@ export async function makePeople(ctx) {
       b.quaternion.copy(qa); if (fig.poses[first][bn].position) b.position.copy(va);
     }
   }
-  function worldTwist(bone, axis, ang) {        // turn a bone about a world axis, keeping its place in the chain
-    if (Math.abs(ang) < 1e-5) return; bone.getWorldQuaternion(qw); qd.setFromAxisAngle(axis, ang);
+  function worldTwist(bone, axis, ang) {
+    if (!bone || Math.abs(ang) < 1e-5) return; bone.getWorldQuaternion(qw); qd.setFromAxisAngle(axis, ang);
     bone.quaternion.multiply(qb.copy(qw).invert().multiply(qd).multiply(qw));
   }
   const noise = (t, s) => Math.sin(t * 0.31 + s) * 0.5 + Math.sin(t * 0.173 + s * 2.3) * 0.33 + Math.sin(t * 0.071 + s * 5.1) * 0.17;
-  function alive(fig, t, amt = 1) {
+  function alive(fig, t, amt = 1, lean = 0) {
     const b = fig.bones, tt = t + fig.t0; fig.root.updateMatrixWorld(true);
     const right = va.set(1, 0, 0).applyQuaternion(fig.root.quaternion).clone();
-    const br = Math.sin(tt * 1.35) * 0.012 * amt;       // breath
-    worldTwist(b.spine_02, right, -br); worldTwist(b.spine_03, right, -br * 0.8); worldTwist(b.neck_01, right, br * 1.2);
-    if (b.clavicle_l) { worldTwist(b.clavicle_l, AX.y, 0); }
+    const br = Math.sin(tt * 1.35) * 0.012 * amt;
+    worldTwist(b.spine_02, right, -br + lean); worldTwist(b.spine_03, right, -br * 0.8); worldTwist(b.neck_01, right, br * 1.2 - lean * 0.6);
     worldTwist(b.spine_01, AX.y, noise(tt, 1.7) * 0.02 * amt);
     const fwd = right.clone().cross(AX.y).negate();
     worldTwist(b.spine_01, fwd, noise(tt * 0.8, 4.1) * 0.012 * amt);
     worldTwist(b.head, AX.y, fig.look + noise(tt, 0.4) * 0.07 * amt); worldTwist(b.head, right, fig.nod + noise(tt * 1.3, 2.9) * 0.03 * amt);
   }
+  const wrap = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+  function walkWeights(fig, phase, go) {
+    const w = fig.w, keys = [fig.i('walk_a'), fig.i('pass_a'), fig.i('walk_b'), fig.i('pass_b')], f = phase * 4, i0 = Math.floor(f) % 4, k = f - Math.floor(f);
+    w[keys[i0]] += (1 - k) * go; w[keys[(i0 + 1) % 4]] += k * go;
+  }
 
-  // ---- the miller's walk ----
+  // ---- shadows: flattened along the sun onto the floor each stands on (only shows where that floor is sunlit); soft blob for shade ----
+  const blobTex = tex('tex/blob.png', { repeat: false });
+  function addShadow(fig) {
+    const u = { uSunDir: { value: DIR }, uFloor: { value: 0 } };
+    const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: u,
+      stencilWrite: true, stencilFunc: THREE.NotEqualStencilFunc, stencilRef: 1, stencilZPass: THREE.ReplaceStencilOp, stencilFail: THREE.KeepStencilOp, stencilZFail: THREE.KeepStencilOp,
+      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+      vertexShader: `#include <common>
+        #include <skinning_pars_vertex>
+        uniform vec3 uSunDir; uniform float uFloor; varying vec3 vP;
+        void main(){
+          #include <skinbase_vertex>
+          #include <begin_vertex>
+          #include <skinning_vertex>
+          vec4 w = modelMatrix * vec4(transformed, 1.0); float t = max(w.y - uFloor - 0.012, 0.0) / -uSunDir.y; w.xyz += uSunDir * t; vP = w.xyz;
+          gl_Position = projectionMatrix * viewMatrix * w; }`,
+      fragmentShader: `varying vec3 vP; ${SUN_GLSL}
+        void main(){ float m = sunMask(vP + vec3(0.0, 0.02, 0.0)); if (m < 0.02) discard; gl_FragColor = vec4(0.03, 0.02, 0.015, 0.78 * m); }` });
+    fig.shadowU = u; fig.shadows = [];
+    if (fig.who !== 'king' && fig.who !== 'miller') return;       // the others stand still: their shadows are baked into the floor
+    for (const m of fig.meshes) { if (m.material.transparent) continue; const s = new THREE.SkinnedMesh(m.geometry, mat); s.bind(m.skeleton, m.bindMatrix); s.frustumCulled = false; s.renderOrder = 1; m.parent.add(s); fig.shadows.push(s); }
+    fig.blob = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.8).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, opacity: 0.5, color: 0x000000 }));
+    fig.blob.renderOrder = 1; holder.add(fig.blob);
+  }
+
+  await Promise.all(['king', 'chancellor', 'marshal', 'clerk', 'miller'].map((w) => load(w, w === 'king' ? sets.king : sets.court)));
+  sets.court.setEnv(env.hall);
+  for (const who of ['chancellor', 'marshal', 'clerk']) stand(figs[who], place[who].pos, place[who].look);
+  const seat = { x: place.king.pos[0], y: place.king.pos[1], h: place.king.pos[2] };
+
+  // ---- the miller: walks in from the doors and waits by the hearth ----
   const mil = figs.miller, P = place.miller.path.map((p) => new THREE.Vector3(p[0], 0, -p[1]));
-  const curve = new THREE.CatmullRomCurve3(P, false, 'centripetal'); const pathLen = curve.getLength();
-  const idx = (n) => mil.names.indexOf(n);
-  const walk = { s: 0, state: 'wait', t: 0, phase: 0, speed: 0, blend: 0 };
-  const STRIDE = 1.19, SPEED = 0.98;
+  const curve = new THREE.CatmullRomCurve3(P, false, 'centripetal'), pathLen = curve.getLength();
+  const walk = { s: 0, state: 'wait', t: 0, phase: 0, speed: 0 }, SPEED = 0.98;
   function setMiller(s) {
     const u = Math.min(s / pathLen, 1), p = curve.getPointAt(u), tan = curve.getTangentAt(Math.min(u, 0.999));
     mil.root.position.set(p.x, -mil.feet, p.z);
-    let yaw = Math.atan2(tan.x, tan.z); const endYaw = Math.atan2(0 - p.x, -1.4 - p.z); const k = THREE.MathUtils.smoothstep(s, pathLen - 1.6, pathLen);
-    let d = endYaw - yaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; mil.root.rotation.y = yaw + d * k;
+    const yaw = Math.atan2(tan.x, tan.z), endYaw = Math.atan2(0 - p.x, -1.4 - p.z), k = THREE.MathUtils.smoothstep(s, pathLen - 1.6, pathLen);
+    mil.yaw0 = yaw + wrap(endYaw - yaw) * k; if (walk.state !== 'idle') mil.root.rotation.y = mil.yaw0;
   }
-  function millerPose(dt, t) {
+  function millerPose(dt) {
     const w = mil.w; w.fill(0);
-    if (walk.state === 'wait') { walk.t += dt; setMiller(0); w[idx('stand')] = 1; if (walk.t > 1.2) { walk.state = 'walk'; walk.t = 0; } }
+    if (walk.state === 'wait') { walk.t += dt; setMiller(0); w[mil.i('stand')] = 1; if (walk.t > 1.2) { walk.state = 'walk'; walk.t = 0; } }
     else if (walk.state === 'walk') {
-      const left = pathLen - walk.s; const target = SPEED * THREE.MathUtils.clamp(left / 0.9, 0.0, 1) * THREE.MathUtils.clamp(walk.t / 0.6 + 0.15, 0, 1);
+      const left = pathLen - walk.s, target = SPEED * THREE.MathUtils.clamp(left / 0.9, 0.0, 1) * THREE.MathUtils.clamp(walk.t / 0.6 + 0.15, 0, 1);
       walk.speed += (target - walk.speed) * Math.min(1, dt * 6); walk.t += dt; walk.s = Math.min(pathLen, walk.s + walk.speed * dt); walk.phase = (walk.phase + walk.speed * dt / STRIDE) % 1;
-      setMiller(walk.s);
-      const keys = [idx('walk_a'), idx('pass_a'), idx('walk_b'), idx('pass_b')]; const f = walk.phase * 4, i0 = Math.floor(f) % 4, k = f - Math.floor(f);
-      const go = THREE.MathUtils.clamp(walk.speed / (SPEED * 0.55), 0, 1);
-      w[keys[i0]] += (1 - k) * go; w[keys[(i0 + 1) % 4]] += k * go; w[idx('stand')] += 1 - go;
-      if (left < 0.02 && walk.speed < 0.05) { walk.state = 'bow'; walk.t = 0; }
-    } else if (walk.state === 'bow') {
-      walk.t += dt; setMiller(pathLen); const a = THREE.MathUtils.smoothstep(walk.t, 0.5, 1.5) * (1 - THREE.MathUtils.smoothstep(walk.t, 2.6, 3.8));
-      w[idx('bow')] = a; w[idx('stand')] = 1 - a; if (walk.t > 4) { walk.state = 'idle'; walk.t = 0; }
-    } else { setMiller(pathLen); w[idx('stand')] = 1; walk.t += dt; }
+      setMiller(walk.s); const go = THREE.MathUtils.clamp(walk.speed / (SPEED * 0.55), 0, 1);
+      walkWeights(mil, walk.phase, go); w[mil.i('stand')] += 1 - go;
+      if (left < 0.02 && walk.speed < 0.05) { walk.state = 'idle'; walk.t = 0; }
+    } else { w[mil.i('bow')] = mil.bow; w[mil.i('stand')] = 1 - mil.bow; }
   }
   function replay(at) { walk.s = 0; walk.t = 0; walk.phase = 0; walk.speed = 0; walk.state = 'wait';
-    if (at !== undefined) { walk.s = at * pathLen; walk.state = at >= 1 ? 'idle' : 'walk'; walk.t = 1; walk.speed = SPEED; walk.phase = (walk.s / STRIDE) % 1; } }
+    if (at !== undefined) { walk.s = at * pathLen; walk.state = at >= 1 ? 'idle' : 'walk'; walk.t = 1; walk.speed = SPEED; walk.phase = (walk.s / STRIDE) % 1; setMiller(walk.s); mil.root.rotation.y = mil.yaw0; } }
+  if (Q.has('miller')) replay(parseFloat(Q.get('miller')));
 
-  // ---- the miller's shadow on the sunlit floor (flattened along the sun; drawn once per pixel) ----
-  const shadowMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uSunDir: { value: DIR } },
-    stencilWrite: true, stencilFunc: THREE.NotEqualStencilFunc, stencilRef: 1, stencilZPass: THREE.ReplaceStencilOp, stencilFail: THREE.KeepStencilOp, stencilZFail: THREE.KeepStencilOp,
-    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-    vertexShader: `#include <common>
-      #include <skinning_pars_vertex>
-      uniform vec3 uSunDir; varying vec3 vP;
-      void main(){
-        #include <skinbase_vertex>
-        #include <begin_vertex>
-        #include <skinning_vertex>
-        vec4 w = modelMatrix * vec4(transformed, 1.0); float t = (w.y - 0.012) / -uSunDir.y; w.xyz += uSunDir * t; vP = w.xyz;
-        gl_Position = projectionMatrix * viewMatrix * w; }`,
-    fragmentShader: `varying vec3 vP; ${SUN_GLSL}
-      void main(){ float m = sunMask(vP + vec3(0.0, 0.02, 0.0)); if (m < 0.02) discard; gl_FragColor = vec4(0.03, 0.02, 0.015, 0.78 * m); }` });
-  for (const m of mil.meshes) {
-    if (m.material.transparent) continue;
-    const s = new THREE.SkinnedMesh(m.geometry, shadowMat); s.bind(m.skeleton, m.bindMatrix); s.frustumCulled = false; s.renderOrder = 1; m.parent.add(s);
+  // ---- noticing the king: heads follow him; close by, they turn to face him; the miller and the goodwife bow once as he comes up ----
+  function notice(fig, K, dt, opt) {
+    const T = opt.court && K.sit > 0.5 ? mil.root.position : K.pos;       // while the king sits, the court watches the petitioner
+    const dx = T.x - fig.root.position.x, dz = T.z - fig.root.position.z, d = T === K.pos ? Math.hypot(dx, dz) : 99, to = Math.atan2(dx, dz);
+    const wantTurn = d < opt.turn ? wrap(to - fig.yaw0) : 0; fig.turn += (THREE.MathUtils.clamp(wantTurn, -opt.max, opt.max) - fig.turn) * Math.min(1, dt * 2.2);
+    fig.root.rotation.y = fig.yaw0 + fig.turn;
+    const a = (d < opt.see || d === 99) ? wrap(to - fig.root.rotation.y) : (opt.rest || 0); fig.look += (THREE.MathUtils.clamp(a, -0.8, 0.8) * 0.8 - fig.look) * Math.min(1, dt * 2.0);
+    if (opt.bow) { const near = d < opt.bow; if (near && !fig.near) fig.bowT = 0; fig.near = near && d < opt.bow + 1.5 ? true : d < opt.bow + 1.5 && fig.near; fig.bowT += dt;
+      fig.bow = THREE.MathUtils.smoothstep(fig.bowT, 0.3, 1.2) * (1 - THREE.MathUtils.smoothstep(fig.bowT, 2.2, 3.3)); }
+    return d;
   }
-  // soft contact shade under his feet for when he is out of the sun
-  const blob = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.8).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tex('tex/blob.png', { repeat: false }), transparent: true, depthWrite: false, opacity: 0.5, color: 0x000000 }));
-  blob.renderOrder = 1; holder.add(blob);
 
   // ---- per-frame ----
   const head = figs.king.bones.head, eye = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), tiny = new THREE.Vector3(0.001, 0.001, 0.001);
-  let first = true, hideHead = true;
-  figs.chancellor.look = 0.0; figs.marshal.look = 0.0; figs.clerk.nod = 0.0;
-  if (Q.has('miller')) replay(parseFloat(Q.get('miller')));
-  function update(dt, t, camera) {
-    if (!holder.parent.visible && !first) return; first = false;
-    millerPose(dt, t);
-    for (const who in figs) { const f = figs[who]; applyPose(f); alive(f, t, who === 'miller' && walk.state === 'walk' ? 0.4 : 1); }
-    // the court watches the petitioner come up the hall
-    const mp = mil.root.position;
-    for (const who of ['chancellor', 'marshal']) { const f = figs[who]; const dx = mp.x - f.root.position.x, dz = mp.z - f.root.position.z; let a = Math.atan2(dx, dz) - f.root.rotation.y; while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; f.look += (THREE.MathUtils.clamp(a, -0.7, 0.7) * 0.75 - f.look) * Math.min(1, dt * 1.2); }
+  const kf = figs.king; let lastZone = '';
+  const LIGHT = { hall: [1.5, 0.35], stair: [0.5, 0.12], vault: [0.0, 0.0], out: [0.55, 0.9], cot: [0.12, 0.25] };
+  function update(dt, t, K) {
+    // the king: K = { pos (three), yaw, sit 0..1, speed, phase, hideHead, zone, floor }
+    const w = kf.w; w.fill(0); const go = THREE.MathUtils.clamp(K.speed / 0.8, 0, 1) * (1 - K.sit);
+    w[kf.i('sit')] = K.sit; w[kf.i('stand')] = (1 - K.sit) * (1 - go); walkWeights(kf, K.phase, go);
+    kf.root.position.set(K.pos.x, K.pos.y - kf.feet, K.pos.z); kf.root.rotation.y = K.yaw; kf.look = 0;
+    applyPose(kf); alive(kf, t, go > 0.3 ? 0.3 : 1, K.speed > 2 ? 0.13 : 0); head.scale.copy(K.hideHead ? tiny : one);
+    kf.shadowU.uFloor.value = K.floor; for (const s of kf.shadows) s.visible = !K.hideBody; for (const m of kf.meshes) m.visible = !K.hideBody;
+    kf.blob.position.set(K.pos.x, K.floor + 0.02, K.pos.z); kf.blob.visible = K.sit < 0.5;
+    if (K.zone !== lastZone) { lastZone = K.zone; sets.king.setEnv(env[K.zone === 'stair' ? 'vault' : K.zone] || env.hall); }
+    const L = LIGHT[K.zone] || LIGHT.hall, kk = Math.min(1, dt * 2.5); key.intensity += (L[0] - key.intensity) * kk; fill.intensity += (L[1] - fill.intensity) * kk;
+    // the court
+    millerPose(dt);
+    notice(figs.chancellor, K, dt, { turn: 3.2, see: 30, max: 2.4, court: true }); notice(figs.marshal, K, dt, { turn: 3.2, see: 30, max: 2.4, court: true }); notice(figs.clerk, K, dt, { turn: 2.6, see: 9, max: 2.0 });
+    if (walk.state === 'idle') notice(mil, K, dt, { turn: 4.5, see: 30, max: 3.0, bow: 3.0 });
+    else { const dx = K.pos.x - mil.root.position.x, dz = K.pos.z - mil.root.position.z; mil.look += (THREE.MathUtils.clamp(wrap(Math.atan2(dx, dz) - mil.root.rotation.y), -0.6, 0.6) * 0.5 - mil.look) * Math.min(1, dt * 2); }
     figs.clerk.nod = 0.1 * Math.max(0, Math.sin(t * 0.21));
-    head.scale.copy(hideHead ? tiny : one);
-    blob.position.set(mp.x, 0.015, mp.z);
+    for (const who of ['chancellor', 'marshal', 'clerk', 'miller']) { const f = figs[who]; if (who !== 'miller') { f.w.fill(0); f.w[0] = 1; } applyPose(f); alive(f, t, who === 'miller' && walk.state === 'walk' ? 0.4 : 1); }
+    mil.blob.position.set(mil.root.position.x, 0.015, mil.root.position.z);
+    const gw = figs.goodwife;
+    if (gw) { notice(gw, K, dt, { turn: 3.5, see: 7, max: 2.6, bow: 2.6 }); gw.w.fill(0); gw.w[gw.i('bow')] = gw.bow; gw.w[gw.i('stand')] = 1 - gw.bow; applyPose(gw); alive(gw, t, 1); }
   }
-  function setView(room, mode) { hideHead = room === 'hall' && mode === 'seat'; sunCol.value.setRGB(5.2, 3.6, 2.1); }
-  function kingEye() { const f = figs.king; applyPose(f); f.root.updateMatrixWorld(true); head.getWorldPosition(eye); eye.y += 0.105; eye.z -= 0.10; return eye.clone(); }
-  return { update, setView, replay, kingEye, figs, walk };
+  function kingEye() { kf.root.updateMatrixWorld(true); head.getWorldPosition(eye); eye.y += 0.105; return eye; }
+  async function addGoodwife() { const f = await load('goodwife', sets.cot); stand(f, place.goodwife.pos, place.goodwife.look); sets.cot.setEnv(env.cot); sets.cot.M.wool.color.setScalar(2.3); }       // her woad-blue kirtle is dark; lifted so it reads by firelight
+  const circles = () => ['chancellor', 'marshal', 'clerk', 'miller', 'goodwife'].filter((w) => figs[w]).map((w) => [figs[w].root.position.x, -figs[w].root.position.z, 0.34]);
+  return { update, replay, kingEye, figs, walk, seat, addGoodwife, circles, STRIDE };
 }

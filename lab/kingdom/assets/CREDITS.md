@@ -1,4 +1,4 @@
-# Credits: Kingdom (working name), ring 1
+# Credits: Kingdom (working name), ring 1 (walkable: hall, vault, courtyard, gate, lane, one cottage)
 
 A Heartbeat Observatory game. https://heartbeatobservatory.com
 
@@ -32,6 +32,11 @@ Untouched downloads are in `game/assets/src/` (not shipped). What ships is a sma
 | hessian_230 | https://polyhaven.com/a/hessian_230 | coin sacks | `tex/hessian_230.webp`, `_nor.webp` | same |
 | brown_leather | https://polyhaven.com/a/brown_leather | belts, shoes, scabbard, purse | `tex/brown_leather.webp`, `_nor.webp` | same |
 | curly_teddy_natural | https://polyhaven.com/a/curly_teddy_natural | fur collars and cuffs | `tex/curly_teddy_natural.webp`, `_nor.webp` | same |
+| thatch_roof_angled | https://polyhaven.com/a/thatch_roof_angled | thatch on the cottage, house shells, haycocks, byre straw | `tex/thatch_roof_angled.webp` | same |
+| clay_plaster | https://polyhaven.com/a/clay_plaster | daub walls | `tex/clay_plaster.webp` | same |
+| brown_mud_dry | https://polyhaven.com/a/brown_mud_dry | the lane | `tex/brown_mud_dry.webp` | same |
+| dirt_floor | https://polyhaven.com/a/dirt_floor | the cottage's earth floor | `tex/dirt_floor.webp` | same |
+| leafy_grass | https://polyhaven.com/a/leafy_grass | verges and fields (copy already downloaded for Last Light) | `tex/leafy_grass.webp` | same |
 
 Downloaded but not used in ring 1: mixed_stone_tiles, castle_wall_slates.
 
@@ -43,8 +48,8 @@ Downloaded but not used in ring 1: mixed_stone_tiles, castle_wall_slates.
   (each asset file carries the note "explicitly released as CC0 in september 2020", copyright holders Data Collection AB,
   Joel Palmius, Jonas Hauquier). The pack is the copy already unpacked for Last Light (`race-team/game/assets/src/makehuman/pack`, never shipped).
 - Shipped pieces made from it by `blender/build_people.py` and `blender/tools/prep_tex.py`:
-  `people/king.glb`, `chancellor.glb`, `marshal.glb`, `clerk.glb`, `miller.glb` (body, eyes, brows, hair from MakeHuman; **all clothing is ours**,
-  cut from the base mesh's own clothing-helper shells and reshaped), `people/skin_*.webp` (three skins), `people/eyes.webp` (brown_eye),
+  `people/king.glb`, `chancellor.glb`, `marshal.glb`, `clerk.glb`, `miller.glb`, `goodwife.glb` (body, eyes, brows, hair from MakeHuman; **all clothing is ours**,
+  cut from the base mesh's own clothing-helper shells and reshaped), `people/skin_*.webp` (four skins: old, middle-aged and young man, middle-aged woman), `people/eyes.webp` (brown_eye),
   `people/brows_eyebrow001/002/003/006.webp`, `people/hair_short02/03/04.webp`, `people/hair_short04_grey.webp` (short04, greyed by us for the Chancellor).
 - None of the MakeHuman clothes are used (they are modern).
 
@@ -56,8 +61,9 @@ Downloaded but not used in ring 1: mixed_stone_tiles, castle_wall_slates.
 ## Made by us (no outside source)
 
 - Every stone, arch, window, timber, door, table, bench, the king's chair, candle stands, coronas, hearth, chests, counting table and balance:
-  modelled in code (`blender/build_hall.py`, `blender/kgeo.py`).
-- All light: baked in Cycles into `world/*_lm.webp`; the room panoramas `world/env_hall.hdr`, `world/env_vault.hdr`.
+  modelled in code (`blender/build_hall.py`, `blender/kgeo.py`). The stair, courtyard, curtain walls, gatehouse, lane, cottage (frame, thatch, hearth, loft, bed, pots, tools),
+  house shells, fences and haycocks: `blender/build_out.py`. Sky, far woods, smoke: drawn in code (`game/main.mjs`).
+- All light: baked in Cycles into `world/*_lm.webp`; the panoramas `world/env_hall.hdr`, `env_vault.hdr`, `env_out.hdr`, `env_cot.hdr`.
 - All clothing, the crown, sword, cap, receipt, writ and purse (`blender/build_people.py`); the poses and the walk.
 - Drawn in code (`blender/tools/prep_art.py`): `tex/banner_arms.jpg`, `tex/banner_badge.jpg`, `tex/estate.jpg`, `tex/hanging.jpg`, `tex/glass.jpg`,
   `tex/outside.jpg`, `tex/chequer.jpg`, `tex/mail_diff.jpg`, `tex/mail_nor.jpg`, `tex/coin.jpg`, `tex/coin_nor.jpg`, `tex/pile.jpg`, `tex/pile_nor.jpg`, `tex/rushes.webp`,

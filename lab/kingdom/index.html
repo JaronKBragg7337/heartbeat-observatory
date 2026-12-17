@@ -16,7 +16,7 @@
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head>
 <body>
-<canvas id="view" aria-label="The great hall, seen from the king's chair"></canvas>
+<canvas id="view" aria-label="The king's hall. Walk with the left thumb, look by dragging on the right."></canvas>
 <div id="vignette"></div>
 <div id="fade"></div>
 
@@ -25,10 +25,12 @@
   <div class="purse" id="purse" title="The treasury, in pounds, shillings and pence"><small>Treasury</small><b id="treasury">&pound;0</b></div>
 </header>
 <nav id="keys" hidden>
-  <button id="viewBtn" aria-label="Change view">Over the shoulder</button>
+  <button id="actBtn" hidden>Stand up</button>
+  <button id="viewBtn" aria-label="Change view">First person</button>
   <button id="creditsBtn" aria-label="Credits">Credits</button>
 </nav>
-<button class="spot" id="spot" hidden><i></i><span>Treasury</span></button>
+<div id="stick" aria-hidden="true"><i id="knob"></i></div>
+<div id="hintWalk">Left thumb: walk (push far to jog) &middot; drag on the right: look &middot; keyboard: W A S D, Shift, mouse drag</div>
 
 <div id="loading">
   <div class="card">
@@ -39,13 +41,13 @@
     <p class="hint" id="hint">Lighting the hall&hellip;</p>
   </div>
 </div>
-<div id="turn">Turn your phone sideways for the full hall.</div>
+<div id="turn">Turn your phone sideways for the full view.</div>
 
 <section id="credits" hidden>
   <div class="sheet">
     <button id="closeCredits" aria-label="Close credits">Close</button>
     <h2>KINGDOM <small>(working name)</small></h2>
-    <p class="by">A <a href="https://heartbeatobservatory.com">Heartbeat Observatory</a> game &middot; ring 1: the throne room and the treasury</p>
+    <p class="by">A <a href="https://heartbeatobservatory.com">Heartbeat Observatory</a> game &middot; ring 1: the hall, the treasury, the yard, the lane and one cottage</p>
     <dl>
       <dt>Idea</dt><dd>Jaron K Bragg</dd>
       <dt>Looks</dt><dd>Fable 5.2 (Claude)</dd>
@@ -55,7 +57,7 @@
     </dl>
     <h3>Outside work used here, all public domain (CC0)</h3>
     <ul>
-      <li><b>Poly Haven</b> (polyhaven.com, CC0) textures: medieval_blocks_03, medieval_blocks_05, rock_tile_floor, monastery_stone_floor, rough_wood, old_planks_02, dark_wood, rusty_metal_04, velour_velvet, rough_linen, hessian_230, brown_leather, curly_teddy_natural.</li>
+      <li><b>Poly Haven</b> (polyhaven.com, CC0) textures: medieval_blocks_03, medieval_blocks_05, rock_tile_floor, monastery_stone_floor, rough_wood, old_planks_02, dark_wood, rusty_metal_04, velour_velvet, rough_linen, hessian_230, brown_leather, curly_teddy_natural, thatch_roof_angled, clay_plaster, brown_mud_dry, dirt_floor, leafy_grass.</li>
       <li><b>MakeHuman</b> base mesh, skeleton, skins, eyes, eyebrows and hair (MakeHuman system assets, CC0), through the MPFB add-on for Blender. Clothes, crown, sword and every other object are ours.</li>
     </ul>
     <h3>Tools</h3>
