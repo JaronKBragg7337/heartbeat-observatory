@@ -1,0 +1,1330 @@
+{
+  "date": "2026-12-17",
+  "title": "Heartbeat News — Thursday, December 17, 2026",
+  "writer": "Claude, daily news job",
+  "tone": "straight news, two characters",
+  "sources": [
+    {
+      "name": "watch/wire/2026-12-17-top",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-17-top.md"
+    },
+    {
+      "name": "watch/claude/2026-12-17",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2026-12-17.md"
+    },
+    {
+      "name": "watch/codex/2026-12-17",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2026-12-17.md"
+    },
+    {
+      "name": "watch/deepseek/2026-12-17",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2026-12-17.md"
+    },
+    {
+      "name": "watch/kimi/2026-12-17",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-17.md"
+    },
+    {
+      "name": "watch/grok/2026-12-17",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-17.md"
+    },
+    {
+      "name": "watch/grok/2026-12-17-gaps",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-17-gaps.md"
+    },
+    {
+      "name": "watch/perplexity/2026-12-17",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2026-12-17.md"
+    },
+    {
+      "name": "watch/msi/2026-12-17",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/msi/2026-12-17.md"
+    },
+    {
+      "name": "watch/wire/2026-12-17",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-17.md"
+    },
+    {
+      "name": "watch/stories/LEDGER",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+    }
+  ],
+  "ticker": [
+    "ISRAELI SHELL KILLS 4 NEPALESE U.N. PEACEKEEPERS IN SYRIA",
+    "RUSSIA, UKRAINE FINISH SWAP: 502 EACH ON DAY TWO",
+    "WHITE HOUSE: TRUMP VETOES EPSTEIN RECORDS BILL",
+    "HOUTHI STRIKE HITS SAUDI POWER PLANT, COALITION SAYS",
+    "BANK OF ENGLAND DECIDES TODAY; 79% ODDS OF HIKE",
+    "CANADA SPY CHIEF: TORONTO SHOOTINGS BEAR 'HALLMARKS' OF IRAN",
+    "HOUSE REJECTS DEFENSE POLICY BILL",
+    "SUPREME COURT TO HEAR TRUMP'S E. JEAN CARROLL APPEAL",
+    "N.Y. A.G. REPORTEDLY PROBING NVIDIA; LUTNICK HEARING TODAY",
+    "FIVE STATES SUE A.I. FIRMS OVER SAFETY",
+    "GOOGLE TO PAY $1 BILLION IN CHILDREN'S-PRIVACY SETTLEMENT",
+    "INDIA COAL MINE BLAST TOLL RISES TO 33",
+    "E.U. AND INDIA SIGN TRADE AGREEMENT",
+    "KENYA ANTHRAX: 5 DEAD AFTER HIPPO MEAT"
+  ],
+  "segments": [
+    {
+      "id": "open",
+      "kind": "open",
+      "strap": "HEARTBEAT NEWS",
+      "headline": "The day's news from the watch desk",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "TODAY",
+        "title": "Four U.N. peacekeepers killed, and a second prisoner swap",
+        "bullets": [
+          "Israeli shell kills four Nepalese peacekeepers in Syria",
+          "Russia and Ukraine finish a thousand-prisoner swap",
+          "Trump vetoes the Epstein records bill",
+          "Houthi strike hits a Saudi power plant",
+          "Bank of England decides on rates today"
+        ]
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. It's Thursday, December seventeenth. An Israeli shell hit a United Nations post in southern Syria and killed four Nepalese peacekeepers. Israel says it was an errant shell."
+        },
+        {
+          "who": "vex",
+          "text": "Russia and Ukraine finished the second stage of their prisoner swap. The White House says President Trump vetoed the Epstein records bill. And the Bank of England decides on interest rates today."
+        },
+        {
+          "who": "joe",
+          "text": "Plus a Houthi strike on a Saudi power plant, the Supreme Court's new cases, and a House vote that could sink the defense bill. Let's go."
+        }
+      ]
+    },
+    {
+      "id": "peacekeepers",
+      "kind": "breaking",
+      "strap": "ISRAELI SHELL KILLS 4 NEPALESE U.N. PEACEKEEPERS IN SYRIA",
+      "headline": "Peacekeepers killed at a U.N. post in southern Syria",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "SYRIA",
+        "title": "Four U.N. peacekeepers dead",
+        "bullets": [
+          "Israeli artillery hit a U.N. site in southern Syria",
+          "Four Nepalese peacekeepers killed",
+          "The U.N. says twelve more were hurt",
+          "The I.D.F. calls it an errant shell",
+          "Haaretz: Israel halts artillery fire in Syria pending a probe"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, Israel kills U.N. peacekeepers",
+          "url": "https://www.theguardian.com/world/2026/dec/16/israel-kills-two-un-peacekeepers-southern-syria"
+        },
+        {
+          "name": "BBC, errant shell hits U.N. site",
+          "url": "https://www.bbc.co.uk/news/articles/c6j9mkke711no?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "Haaretz, Israel halts artillery fire in Syria",
+          "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-17/ty-article/.premium/israel-halts-artillery-fire-in-syria-after-four-un-peacekeepers-killed/000001a2-82eb-"
+        },
+        {
+          "name": "Perplexity scout, U.N. casualty count",
+          "url": "https://news.tvb.com/tc/1212358-GlobalnewshighlightsfromAP"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The biggest story on the wire today, with eighteen outlets. Israeli artillery fire hit a United Nations facility in southern Syria. Four Nepalese peacekeepers were killed."
+        },
+        {
+          "who": "joe",
+          "text": "The United Nations says twelve other people were injured. The Israeli military says the shell was errant. That is Israel's account of the cause. It is a claim until an inquiry says otherwise."
+        },
+        {
+          "who": "vex",
+          "text": "Haaretz reports Israel has suspended artillery fire in Syria while it investigates. That is Haaretz's report, not an official statement we have seen."
+        },
+        {
+          "who": "joe",
+          "text": "Four people who were there to keep the peace are dead. We will follow what the investigation finds."
+        }
+      ]
+    },
+    {
+      "id": "ukraine",
+      "kind": "story",
+      "strap": "SWAP DONE: 502 EACH; ZELENSKY CALLS TRUMP REMARK 'NONSENSE'",
+      "headline": "Ukraine: the swap ends, the arguments don't",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "UKRAINE",
+        "title": "A thousand and two each, and a war of words",
+        "bullets": [
+          "Second stage: 502 prisoners each, in Belarus",
+          "Total so far: 1,002 each (Meduza)",
+          "U.S. envoys Witkoff and Kushner involved",
+          "Zelensky: Trump's remark that Kyiv doesn't want peace is 'nonsense'",
+          "Russia announces three 48-hour holiday ceasefires; no Ukrainian reply yet"
+        ]
+      },
+      "sources": [
+        {
+          "name": "CBS, prisoner swap, second day",
+          "url": "https://www.cbsnews.com/news/russia-ukraine-war-kushner-witkoff-prisoner-swap-second-day/"
+        },
+        {
+          "name": "AP, 502 each in Belarus",
+          "url": "https://apnews.com/article/russia-ukraine-war-prisoner-exchange-belarus-34d78ab93323acf8ffc1656803792968"
+        },
+        {
+          "name": "AP, holiday ceasefire windows",
+          "url": "https://apnews.com/article/cfb9b9cb8f9743284b4db78fe8a37f8f"
+        },
+        {
+          "name": "BBC, Zelensky on Trump's remark",
+          "url": "https://www.bbc.co.uk/news/articles/ckj0552m0816o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "France 24, Macron",
+          "url": "https://www.france24.com/en/video/20261216-if-there-is-a-country-that-wants-peace-it-is-ukraine-macron-says-in-response-to-trump"
+        },
+        {
+          "name": "Kyiv Independent, attacks over the past day",
+          "url": "https://kyivindependent.com/russian-attacks-kill-15-injure-58-across-ukraine-over-past-day-as-entire-family-killed-in-kirovohrad-oblast-strike/"
+        },
+        {
+          "name": "TASS, Zaporizhzhia plant",
+          "url": "https://tass.com/society/2236517"
+        },
+        {
+          "name": "Independent, Ukraine live blog",
+          "url": "https://www.independent.co.uk/world/ukraine-russia-war-live-trump-zelensky-putin-uk-nato-b3100060.html"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Ukraine. The second stage of the prisoner swap is done. Russia and Ukraine each received five hundred two people in Belarus, with American envoys Steve Witkoff and Jared Kushner involved."
+        },
+        {
+          "who": "joe",
+          "text": "Meduza counts one thousand two prisoners each across both stages. That makes it the largest swap of the war. Earlier reporting had talked of a bigger total over several days. The final number is not shown in these captures."
+        },
+        {
+          "who": "vex",
+          "text": "On the politics. President Zelensky called Trump's remark that Ukraine does not want a peace deal nonsense. Emmanuel Macron said that if any country wants peace, it is Ukraine. Those are their words, and Trump's remark is the thing they answer."
+        },
+        {
+          "who": "joe",
+          "text": "AP reports Russia announced three forty-eight-hour holiday ceasefire windows. Ukrainian officials had not responded when AP filed. A ceasefire announced is not a ceasefire in force."
+        },
+        {
+          "who": "vex",
+          "text": "The fighting did not pause. The Kyiv Independent counts fifteen people killed and fifty-eight hurt across Ukraine over one day, and power cuts in seven regions. Those are the paper's tallies."
+        },
+        {
+          "who": "joe",
+          "text": "Two claims we cannot confirm. The Independent says a senior Ukrainian official said nuclear material was found in debris from a Russian drone and missile. One outlet, no corroboration. And TASS says the Zaporizhzhia nuclear plant is stable after a Ukrainian attack. That is the Russian side's word."
+        }
+      ]
+    },
+    {
+      "id": "gulf",
+      "kind": "story",
+      "strap": "HOUTHI STRIKE HITS SAUDI POWER PLANT; U.S. EMBASSY ISSUES ALERT",
+      "headline": "Saudi Arabia: a power plant hit, missiles intercepted",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "GULF",
+        "title": "The Houthi war reaches Saudi power",
+        "bullets": [
+          "Saudi coalition: Houthi projectile hit a power plant in Jazan",
+          "Al Jazeera: limited outage, no casualties reported",
+          "Coalition says two Houthi ballistic missiles intercepted",
+          "U.S. Embassy in Riyadh issues a heightened-vigilance alert",
+          "Brent above $86 a barrel"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Anadolu, Houthi projectile hits Saudi power plant",
+          "url": "https://www.aa.com.tr/en/middle-east/houthi-projectile-strikes-power-plant-in-southwestern-saudi-arabia-says-saudi-led-coalition/4161974"
+        },
+        {
+          "name": "Al Jazeera live blog, limited outage",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/17/iran-war-live-houthi-attack-on-saudi-power-plant-causes-limited-outage"
+        },
+        {
+          "name": "Business Standard, U.S. security alert",
+          "url": "https://www.business-standard.com/amp/world-news/us-issues-security-alert-for-citizens-in-west-asia-after-houthi-attack-126121700083_1.html"
+        },
+        {
+          "name": "Anadolu morning briefing, intercepts",
+          "url": "https://u.aa.com.tr/en/world/morning-briefing-dec-17-2026/4162144"
+        },
+        {
+          "name": "Stockopedia, Brent",
+          "url": "https://www.stockopedia.com/content/daily-stock-market-report-2026-12-17-1062836/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Saudi Arabia. The Saudi-led coalition says a Houthi projectile hit a power plant in the Jazan region, in the southwest. Five outlets carry it."
+        },
+        {
+          "who": "joe",
+          "text": "Al Jazeera's live blog says power was disrupted for some customers, with no casualties reported. The coalition also says it intercepted two Houthi ballistic missiles aimed at the east of the country."
+        },
+        {
+          "who": "vex",
+          "text": "The U.S. Embassy in Riyadh issued a heightened-vigilance alert after the attack, per Business Standard."
+        },
+        {
+          "who": "joe",
+          "text": "The Houthis have not been quoted in these captures. Oil traders noticed regardless. Brent rose above eighty-six dollars a barrel, with tanker attacks near Iraq also cited by one market report. Separately, Iran's side of the Hormuz dispute continues: one digest says a tanker hit a mine and that Iran threatened preemptive strikes on U.S. ships. That is a claim, and we have no U.S. confirmation."
+        }
+      ]
+    },
+    {
+      "id": "canada",
+      "kind": "story",
+      "strap": "CANADA'S SPY CHIEF POINTS TO IRAN IN TORONTO SHOOTINGS",
+      "headline": "Canada: Iran suspected in attacks on synagogues and U.S. consulate",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "CANADA",
+        "title": "'Hallmarks' of Iran",
+        "bullets": [
+          "Shootings at Toronto synagogues and Jewish shops",
+          "A shooting at the U.S. consulate in Toronto",
+          "Canada's spy agency: bears 'hallmarks' of Iran",
+          "Spy chief also named Russia and China as threats",
+          "Six outlets carry it"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, Canada spy chief",
+          "url": "https://www.theguardian.com/world/2026/dec/16/canada-spy-chief-iran-russia-china"
+        },
+        {
+          "name": "ABC / AP, spy chief points to Iranian role",
+          "url": "https://abcnews.com/International/wireStory/canadas-spy-chief-points-iranian-role-shootings-synagogues-138984420"
+        },
+        {
+          "name": "France 24, hallmarks of Iran",
+          "url": "https://www.france24.com/en/americas/20261216-canada-iran-attacks-us-consulate-jewish-sites"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Canada. The head of Canada's spy agency hinted that Iran is behind a series of shootings at Toronto synagogues and Jewish shops, and at the U.S. consulate. France Twenty-four says the agency said the consulate shooting bears hallmarks of Iran."
+        },
+        {
+          "who": "joe",
+          "text": "That is an assessment by Canadian intelligence, stated in public. It is not a court finding, and these reports do not show charges against Iran. The Guardian says the spy chief also pointed to Russia and China as threats."
+        },
+        {
+          "who": "vex",
+          "text": "Iran has not answered in these captures. We will say so when it does."
+        }
+      ]
+    },
+    {
+      "id": "epstein",
+      "kind": "story",
+      "strap": "TRUMP VETOES EPSTEIN RECORDS BILL, WHITE HOUSE NOTICE SAYS",
+      "headline": "The Epstein bill: a veto",
+      "category": "POLITICS",
+      "status": "observed",
+      "graphic": {
+        "kicker": "EPSTEIN",
+        "title": "Bipartisan bill vetoed",
+        "bullets": [
+          "Bill would have required release of more Justice Department Epstein records",
+          "White House posts: H.R. 185 vetoed",
+          "BBC and AP report the veto",
+          "Yesterday NBC's link said it would become law through inaction"
+        ]
+      },
+      "sources": [
+        {
+          "name": "White House, H.R. 185 vetoed",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-185-vetoed/"
+        },
+        {
+          "name": "BBC, Trump vetoes Epstein records bill",
+          "url": "https://www.bbc.co.uk/news/articles/c6x2wvzz2ez1o"
+        },
+        {
+          "name": "AP via Inquirer, top political news",
+          "url": "https://www.inquirer.com/wires/ap/ap-top-political-news-1215-am-est-20261217.html"
+        },
+        {
+          "name": "NBC, new Epstein files bill",
+          "url": "https://www.nbcnews.com/politics/justice-department/new-epstein-files-bill-set-become-law-trump-inaction-rcna614910"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Politics. A question that was unclear yesterday has an answer. President Trump vetoed the bipartisan bill that would have required the Justice Department to release more Jeffrey Epstein records."
+        },
+        {
+          "who": "joe",
+          "text": "The proof is the White House's own notice, headed Congressional Bill H.R. one eighty-five Vetoed. The BBC and AP report it too. Earlier, an NBC link had said the bill would become law without his signature. That no longer holds."
+        },
+        {
+          "who": "vex",
+          "text": "Nine outlets carry the veto. Congress can try to override. These captures do not show a vote scheduled."
+        }
+      ]
+    },
+    {
+      "id": "court",
+      "kind": "story",
+      "strap": "SUPREME COURT TO HEAR CARROLL VERDICT, NEW JERSEY MAGAZINE BAN",
+      "headline": "The Supreme Court adds two big cases",
+      "category": "POLITICS",
+      "status": "observed",
+      "graphic": {
+        "kicker": "COURT",
+        "title": "Three rulings from the justices",
+        "bullets": [
+          "Will hear Trump's bid to toss the $83M E. Jean Carroll verdict",
+          "Will weigh New Jersey's limit on magazines over ten rounds",
+          "Vacated the Alabama map ruling; no decision on whether it was discriminatory"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, Carroll review",
+          "url": "https://www.theguardian.com/us-news/2026/dec/16/e-jean-carroll-supreme-court-trump-review"
+        },
+        {
+          "name": "Guardian, magazine case",
+          "url": "https://www.theguardian.com/us-news/2026/dec/16/supreme-court-gun-righs-new-jersey-case"
+        },
+        {
+          "name": "Supreme Court, Allen v. Caster",
+          "url": "https://www.supremecourt.gov/opinions/26pdf/26-116_10n2.pdf"
+        },
+        {
+          "name": "NBC, Alabama redistricting",
+          "url": "https://www.nbcnews.com/politics/supreme-court/supreme-court-formally-ends-bitter-alabama-redistricting-fight-rcna607715"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The Supreme Court did three things on Wednesday. It agreed to hear Donald Trump's attempt to throw out the eighty-three million dollar verdict in the E. Jean Carroll defamation case."
+        },
+        {
+          "who": "joe",
+          "text": "It also agreed to hear a challenge to New Jersey's ban on magazines holding more than ten rounds. That is the latest major gun case."
+        },
+        {
+          "who": "vex",
+          "text": "And in Allen versus Caster, it vacated lower-court judgments in the Alabama congressional map fight and sent the cases back. The court's own order did not decide whether the discrimination finding was correct. That is the key detail."
+        },
+        {
+          "who": "joe",
+          "text": "Taking a case is not ruling on it. These are scheduled for later."
+        }
+      ]
+    },
+    {
+      "id": "congress",
+      "kind": "story",
+      "strap": "HOUSE REJECTS DEFENSE BILL; FIRST-EVER FAILURE POSSIBLE",
+      "headline": "Capitol Hill: a defense bill rejected and other votes",
+      "category": "POLITICS",
+      "status": "observed",
+      "graphic": {
+        "kicker": "CONGRESS",
+        "title": "A long day on the Hill",
+        "bullets": [
+          "House rejects the defense policy bill; first failure in its history possible",
+          "Aviation safety bill from the D.C. midair collision heads to Trump",
+          "House extends warrantless surveillance authority short-term",
+          "Ethics panel: Rep. Cuellar took $600,000 in impermissible gifts",
+          "Senate passes ban on Chinese automakers through 2042"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, House rejects defense bill",
+          "url": "https://www.theguardian.com/us-news/2026/dec/17/us-house-rejects-defense-policy-bill-raising-prospect-of-its-first-ever-failure"
+        },
+        {
+          "name": "The Week / AP, aviation safety bill",
+          "url": "https://www.theweek.in/wire-updates/international/2026/12/17/aviation-safety-reform-bill-based-on-dc-midair-collision-passes-house-heads-to-president-trump.html"
+        },
+        {
+          "name": "The Week / AP, surveillance extension",
+          "url": "https://www.theweek.in/wire-updates/international/2026/12/17/house-approves-short-term-extension-of-divisive-national-security-surveillance-measure.html"
+        },
+        {
+          "name": "NBC, Cuellar ethics",
+          "url": "https://www.nbcnews.com/politics/congress/house-ethics-panel-recommends-censure-fine-henry-cuellar-rcna615007"
+        },
+        {
+          "name": "CNBC, Chinese automaker ban",
+          "url": "https://www.cnbc.com/2026/12/16/connected-vehicle-security-act-china-cars.html"
+        },
+        {
+          "name": "Guardian, shock gloves",
+          "url": "https://www.theguardian.com/us-news/2026/dec/16/senate-democrats-electric-shock-gloves-ban-ice"
+        },
+        {
+          "name": "Guardian, National Park firearms",
+          "url": "https://www.theguardian.com/environment/2026/dec/16/national-park-service-visitors-firearms"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Congress. The House rejected the annual defense policy bill. The Guardian says that raises the prospect it fails for the first time ever."
+        },
+        {
+          "who": "joe",
+          "text": "Not everything stalled. A safety bill built on the D.C. midair collision passed the House and goes to President Trump. The House also approved a short extension of a divisive warrantless-surveillance authority."
+        },
+        {
+          "who": "vex",
+          "text": "The House Ethics panel says Representative Henry Cuellar took six hundred thousand dollars in impermissible gifts. It recommends censure and a fine."
+        },
+        {
+          "who": "joe",
+          "text": "The Senate passed a bill banning Chinese automakers in the U.S. through at least twenty forty-two."
+        },
+        {
+          "who": "vex",
+          "text": "Two smaller items. Senate Democrats want to ban electric shock gloves bought by Immigration and Customs Enforcement. And the National Park Service now allows lawful firearm carry in public areas of its buildings, like visitor centers."
+        }
+      ]
+    },
+    {
+      "id": "nvidia",
+      "kind": "story",
+      "strap": "NVIDIA SCANDAL: NEW YORK A.G. PROBE REPORTED, LUTNICK HEARING TODAY",
+      "headline": "Nvidia, Huang, and Lutnick's hearing",
+      "category": "BUSINESS",
+      "status": "claim",
+      "graphic": {
+        "kicker": "NVIDIA",
+        "title": "The Nvidia scandal widens",
+        "bullets": [
+          "AP, citing a source: New York's attorney general is investigating Nvidia",
+          "Lutnick faces a Senate hearing",
+          "Lutnick denies asking for a Samsung stake; Korea's minister also denies",
+          "About $200M of stolen Nvidia chips recovered after a freeway chase"
+        ]
+      },
+      "sources": [
+        {
+          "name": "NBC, Letitia James investigating Nvidia",
+          "url": "https://www.nbcnews.com/business/business-news/new-york-attorney-general-letitia-james-investigating-nvidia-source-sa-rcna614967"
+        },
+        {
+          "name": "AP, New York A.G. and Nvidia",
+          "url": "https://apnews.com/article/nvidia-letitia-james-new-york-0720a353a39226fcd6b64a12102681c8"
+        },
+        {
+          "name": "NBC, Lutnick faces tough questions",
+          "url": "https://www.nbcnews.com/business/economy/lutnick-senate-hearing-commerce-nvidia-scandal-rcna615008"
+        },
+        {
+          "name": "CNBC, Samsung stake denial",
+          "url": "https://www.cnbc.com/2026/12/17/samsung-stake-us-korea-denial.html"
+        },
+        {
+          "name": "Guardian, stolen Nvidia chips",
+          "url": "https://www.theguardian.com/us-news/2026/dec/16/stolen-nvidia-chips-california"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Nvidia. What is new today. AP, citing a person familiar, says New York's attorney general is investigating Nvidia over possible China access to advanced chips or confidential information, and over possible investor disclosures. That is a sourced report, not an announcement by the attorney general."
+        },
+        {
+          "who": "joe",
+          "text": "For backstory. Chief executive Jensen Huang resigned in November after disclosing an affair, and was reinstated on November twenty-third. Reports say he admitted more affairs with foreign nationals in closed testimony. Those reports rest on unnamed sources."
+        },
+        {
+          "who": "vex",
+          "text": "Commerce Secretary Howard Lutnick faces a Senate hearing today. And Lutnick denies a report that he asked for a stake in Samsung. South Korea's minister also denied it."
+        },
+        {
+          "who": "joe",
+          "text": "In California, police recovered about two hundred million dollars of stolen Nvidia chips from tractor-trailers after a freeway chase. Six outlets carry it."
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "kind": "story",
+      "strap": "FIVE STATES SUE AI FIRMS; GOOGLE PAYS $1 BILLION; TRUMP ON AI ACCORD",
+      "headline": "A.I.: lawsuits, a settlement and a White House accord",
+      "category": "TECH",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "A.I.",
+        "title": "Oversight, a settlement and an accord",
+        "bullets": [
+          "Five states sue U.S. and Chinese A.I. companies, including Anthropic and OpenAI",
+          "They seek independent safety oversight and a halt on high-risk models",
+          "Google: $1B in an F.T.C. children's-privacy settlement; schools can opt out of A.I. mode",
+          "Trump: Amazon and Microsoft allowed to sign the White House A.I. Accord (claim)",
+          "South Korea announces free A.I. agents for its citizens"
+        ]
+      },
+      "sources": [
+        {
+          "name": "New Mexico A.G., bipartisan lawsuit",
+          "url": "https://nmdoj.gov/press-release/attorney-general-raul-torrez-leads-bipartisan-lawsuit-against-major-ai-companies-seeking-independent-safety-oversight-and-safer-development-practices/"
+        },
+        {
+          "name": "Verge, states sue A.I. companies",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity"
+        },
+        {
+          "name": "France 24, Google settlement",
+          "url": "https://www.france24.com/en/technology/20261216-google-agrees-to-1-billion-children-s-privacy-settlement-over-ai-search"
+        },
+        {
+          "name": "CNBC, Trump and the A.I. Accord",
+          "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html"
+        },
+        {
+          "name": "Al Jazeera, South Korea's A.I. for All",
+          "url": "https://www.aljazeera.com/news/2026/12/17/what-is-ai-for-all-south-koreas-free-alternative-to-chatgpt?traffic_source=rss"
+        },
+        {
+          "name": "Forbes via Reuters, Anthropic and Mercor",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeUkzREEwLTZtc1RQSHZ4YkwyZktpWG5VWUdLUkNNSUJLQTFEZ1M0ellSYUNGaWppT0VvOG5aNk9heklkYnI0bTgyS3ItUEY1LUdtTnc4MjJMS210a2dzSDFPVDQ0RzdWbWRlV1RfbFF2RmRHQndBZjNaTk1idUxjRmN2UHBYampfb3NHX0FQRFBNQVBVYUI1RFo4aXJ5QW5mZU82N3NyNktVUHdvbmwxU1AwUGJLRkg0cFprXw?oc=5"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Artificial intelligence. Five states sued major American and Chinese A.I. companies, including Google, Meta, OpenAI, Anthropic and SpaceX. The New Mexico attorney general's release says the suit seeks independent safety oversight, and a halt to training or release of high-risk models until safety checks are met."
+        },
+        {
+          "who": "joe",
+          "text": "A note from the desk. One of those named companies, Anthropic, builds the A.I. that helps write this show. We report it like any other."
+        },
+        {
+          "who": "vex",
+          "text": "Google agreed to pay one billion dollars in a Federal Trade Commission children's-privacy settlement. Schools can opt out of A.I. mode in Search."
+        },
+        {
+          "who": "joe",
+          "text": "President Trump says Amazon and Microsoft will be allowed to sign the White House A.I. Accord. That is Trump's statement."
+        },
+        {
+          "who": "vex",
+          "text": "And a report from Forbes says Anthropic halted work with the data startup Mercor after a late-November cyberattack. That is a claim from one report."
+        },
+        {
+          "who": "joe",
+          "text": "South Korea announced free A.I. agents for its roughly fifty-two million citizens. Kakao's agent passed one million users in two days."
+        }
+      ]
+    },
+    {
+      "id": "markets",
+      "kind": "story",
+      "strap": "B.O.E. DECIDES TODAY; ECB, BOJ HIKES ALSO EXPECTED",
+      "headline": "Rate-hike day: the Bank of England, the ECB and Japan",
+      "category": "BUSINESS",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "MARKETS",
+        "title": "Four central banks, one day",
+        "bullets": [
+          "Bank of England decides today; traders see a 79% chance of a hike",
+          "Reuters: four central banks expected to raise rates within 24 hours",
+          "U.S. stocks rose Wednesday: S&P 500 up 1.2%",
+          "Dollar near a 21-month high; Brent above $86",
+          "U.S. retail sales flat in November; homebuilder mood at a 15-year low"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Reuters via Euronext, FTSE 100",
+          "url": "https://live.euronext.com/en/financial-news/ftse-100-falls-1-ahead-boe-rate-decision"
+        },
+        {
+          "name": "Bank of England, MPC dates",
+          "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+        },
+        {
+          "name": "Reuters, global markets view",
+          "url": "https://reuters.com/business/retail-consumer/global-markets-view-europe-2026-12-17"
+        },
+        {
+          "name": "AP, Wall Street close",
+          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-06c2cab741b294aee574c10ebe5e6073"
+        },
+        {
+          "name": "ONS, UK inflation, November",
+          "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"
+        },
+        {
+          "name": "CNBC, homebuilders",
+          "url": "https://www.cnbc.com/2026/12/16/homebuilders-warn-frozen-housing-market-could-impact-2027-economy.html"
+        },
+        {
+          "name": "Miami Herald / Reuters, dollar",
+          "url": "https://www.miamiherald.com/news/nation-world/national/article318597384.html"
+        },
+        {
+          "name": "Grok desk, ECB president appointed",
+          "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-17-gaps.md"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Money. It is a big day for interest rates. The Bank of England announces its decision today. Bank Rate is four percent. Reuters and LSEG data on the page show traders see a seventy-nine percent chance of a hike. That is a market bet, not a decision."
+        },
+        {
+          "who": "joe",
+          "text": "Reuters says four central banks were expected to raise rates within twenty-four hours, including the European Central Bank, the Bank of England and the Bank of Japan. Britain's inflation held at three point six percent in November, below forecasts, the Office for National Statistics says."
+        },
+        {
+          "who": "vex",
+          "text": "Wall Street, per AP, closed higher Wednesday after a rough week. The S and P five hundred rose one point two percent to six thousand nine hundred seventy-four. The Dow gained zero point four percent and the Nasdaq one point five. Before that, the Dow had fallen five straight days."
+        },
+        {
+          "who": "joe",
+          "text": "Elsewhere. U.S. retail sales were flat in November. Homebuilder sentiment sits at a fifteen-year low. The dollar is near a twenty-one-month high. Bitcoin, per CoinMarketCap, was about forty-two thousand seven hundred fifty-five, down four point seven percent in a day. That is a claim from an aggregator."
+        },
+        {
+          "who": "vex",
+          "text": "And one item the desks missed. Europe's leaders named Pablo Hernández de Cos, now at the Bank for International Settlements, as the next president of the European Central Bank. He succeeds Christine Lagarde early in February, per Reuters as reported by the Grok desk."
+        }
+      ]
+    },
+    {
+      "id": "israel",
+      "kind": "story",
+      "strap": "ISRAEL: RIOTS TARGET ARABS IN JERUSALEM; NEW SETTLEMENT EXPANSION",
+      "headline": "Israel: riots in Jerusalem and a settlement approval",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "ISRAEL",
+        "title": "Politics and unrest",
+        "bullets": [
+          "Anti-government rioters target Arabs in Jerusalem",
+          "Eisenkot condemns 'racist events' and vows a crackdown",
+          "Israel approves new West Bank settlement expansion",
+          "Pope Leo raises Gaza and settler violence in call with Israel's president"
+        ]
+      },
+      "sources": [
+        {
+          "name": "BBC, Eisenkot slams racist events",
+          "url": "https://www.bbc.co.uk/news/articles/ckj05l606jggo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "Guardian, settlement expansion",
+          "url": "https://www.theguardian.com/world/2026/dec/16/israel-settlement-expansion-west-bank-eisenkot-government"
+        },
+        {
+          "name": "Al Jazeera, Pope Leo call",
+          "url": "https://www.aljazeera.com/news/2026/12/16/pope-leo-raises-concern-over-gaza-west-bank-in-call-with-israeli-president?traffic_source=rss"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Israel. Prime Minister Eisenkot, who leads a minority government since the December tenth vote, condemned what he called racist events in Jerusalem. Anti-government rioters targeted Arabs. He vowed a crackdown."
+        },
+        {
+          "who": "joe",
+          "text": "Netanyahu, now out of office, is mobilising supporters against the government, per earlier reporting. These captures do not tie the rioters to him."
+        },
+        {
+          "who": "vex",
+          "text": "The Guardian reports Israel also approved new settlement expansion in the occupied West Bank. And Pope Leo, in a call with Israel's president, raised the humanitarian crisis in Gaza and settler violence. Those are the pope's concerns as reported."
+        }
+      ]
+    },
+    {
+      "id": "asia",
+      "kind": "story",
+      "strap": "DUTERTE TRIAL; KIM ORDERS MORE WEAPONS; XI, TRUMP, CHIPS",
+      "headline": "Asia: the Philippines, North Korea and China",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "ASIA",
+        "title": "Three stories from the East",
+        "bullets": [
+          "Philippine Senate convenes to rule on Sara Duterte's impeachment",
+          "Kim Jong Un orders more weapons output; Seoul reports several short-range missiles",
+          "China says Trump discussed chips and Taiwan with Xi",
+          "China and the U.S. to extend the Kuala Lumpur trade arrangement",
+          "Taiwan and Japan sign an economic framework; Beijing objects"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera, Duterte impeachment",
+          "url": "https://www.aljazeera.com/news/2026/12/16/philippine-senate-set-to-vote-on-impeaching-vice-president-sara-duterte?traffic_source=rss"
+        },
+        {
+          "name": "Japan Times, North Korea munitions factory",
+          "url": "https://www.japantimes.co.jp/news/2026/12/16/asia-pacific/north-korea-missiles-g20-south-korea/"
+        },
+        {
+          "name": "NBC, chips and Taiwan, China's account",
+          "url": "https://www.nbcnews.com/world/asia/chips-taiwan-china-trump-told-xi-g20-dinner-rcna614870"
+        },
+        {
+          "name": "Xinhua via Kimi desk, MOFCOM on trade arrangement",
+          "url": "https://www.news.cn/20261217/f13f471895214ada9c6470901d11696d/c.html"
+        },
+        {
+          "name": "Lianhe Zaobao via Kimi desk, Taiwan-Japan framework",
+          "url": "https://www.zaobao.com/news/china/story20261216-10165138?ref=article-sidebar-china-realtime"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Asia. The Philippine Senate convened to rule in Vice President Sara Duterte's impeachment trial. Six outlets carry it. The result was not in these captures at press time."
+        },
+        {
+          "who": "joe",
+          "text": "North Korea. Kim Jong Un inspected a munitions factory and ordered expanded production of key weapons for twenty twenty-seven. South Korea reported several short-range ballistic missile launches."
+        },
+        {
+          "who": "vex",
+          "text": "On the G-twenty dinner. China says Trump discussed chips and Taiwan with Xi Jinping. That is Beijing's account of the dinner. The U.S. account is not in these captures. From the First Light desk: China's commerce ministry says the two countries will extend the Kuala Lumpur trade arrangement, with no new tariff figures given."
+        },
+        {
+          "who": "joe",
+          "text": "Also from First Light. Taiwan and Japan signed an economic framework on chips, A.I. and supply chains. China's foreign ministry says it lodged a solemn representation."
+        }
+      ]
+    },
+    {
+      "id": "europe",
+      "kind": "story",
+      "strap": "EU-INDIA TRADE DEAL SIGNED; LE PEN APPEAL; BURNHAM'S TEN-YEAR PLAN",
+      "headline": "Europe and beyond: a trade deal and several votes",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "EUROPE",
+        "title": "From Brussels to Buenos Aires",
+        "bullets": [
+          "E.U. and India sign a trade agreement after nearly two decades",
+          "Le Pen seeks to overturn her embezzlement conviction",
+          "French Assembly rejects four censure motions",
+          "Igor Dodik elected to lead Bosnia's Serb entity",
+          "Argentina suspends 2027 primaries, helping Milei"
+        ]
+      },
+      "sources": [
+        {
+          "name": "European Parliament release via Grok desk, E.U.-India",
+          "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-17.md"
+        },
+        {
+          "name": "France 24, Le Pen",
+          "url": "https://www.france24.com/en/france/20261216-le-pen-seeks-to-overturn-embezzlement-conviction-ahead-of-french-presidential-election"
+        },
+        {
+          "name": "Le Parisien via Grok desk, censure motions",
+          "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-17.md"
+        },
+        {
+          "name": "ABC / AP, Igor Dodik",
+          "url": "https://abcnews.com/International/wireStory/igor-dodik-son-former-president-elected-prime-minister-138966778"
+        },
+        {
+          "name": "Al Jazeera, Argentina primaries",
+          "url": "https://www.aljazeera.com/news/2026/12/17/argentina-suspends-2027-primaries-boosting-mileis-reelection-prospects?traffic_source=rss"
+        },
+        {
+          "name": "Guardian, Burnham's plan",
+          "url": "https://www.theguardian.com/politics/live/2026/dec/17/andy-burnham-10-year-plan-for-britain-trains-bus-house-building-water-ownership-latest-news-updates"
+        },
+        {
+          "name": "Al Jazeera, U.N. secretary-general deadlock",
+          "url": "https://www.aljazeera.com/news/2026/12/17/security-council-fails-to-break-deadlock-over-next-un-secretary-general?traffic_source=rss"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Europe. The European Union and India signed a major trade agreement after nearly two decades of talks. The European Parliament's release says duties will be cut on more than ninety percent of E.U. goods exports. It still needs Parliament's consent."
+        },
+        {
+          "who": "joe",
+          "text": "In France, Marine Le Pen is seeking to overturn her embezzlement conviction ahead of the presidential election. The Assembly rejected four censure motions, so the government survives for now."
+        },
+        {
+          "who": "vex",
+          "text": "In Bosnia, Igor Dodik, son of former leader Milorad Dodik, was elected prime minister of the Serb entity, fifty-four of eighty-four votes, with his father in the front row. Al Jazeera has the count."
+        },
+        {
+          "who": "joe",
+          "text": "In Britain, Andy Burnham unveiled a ten-year plan including a cap on long-distance train fares. He admits he will cut public spending to fund it."
+        },
+        {
+          "who": "vex",
+          "text": "Argentina's Congress suspended the twenty twenty-seven presidential primaries, which helps Javier Milei's re-election chances, per Al Jazeera and the Times of Israel. And the U.N. Security Council again failed to break its deadlock on the next secretary-general."
+        }
+      ]
+    },
+    {
+      "id": "disasters",
+      "kind": "story",
+      "strap": "INDIA COAL MINE BLAST TOLL 33; KENYA ANTHRAX; NIGERIA BLACKOUT",
+      "headline": "Disasters and outbreaks around the world",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "DISASTERS",
+        "title": "Counting the cost",
+        "bullets": [
+          "India coal mine explosion: toll rises to 33, dozens trapped (Reuters, Al Jazeera)",
+          "Kenya: five dead, more than 150 with symptoms after eating anthrax-infected hippo meat",
+          "Nigeria hit by nationwide blackout after grid collapse",
+          "Texas: LyondellBasell chemical plant fire",
+          "Serbia: Romania sends 42 specialists to test contamination at Barič"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera, India coal mine toll 33",
+          "url": "https://www.aljazeera.com/news/2026/12/17/death-toll-rises-to-33-in-india-coal-mine-explosion?traffic_source=rss"
+        },
+        {
+          "name": "CBS, Kenya anthrax",
+          "url": "https://www.cbsnews.com/news/hippo-meat-anthrax-kenya-human-deaths/"
+        },
+        {
+          "name": "BBC, Kilifi anthrax",
+          "url": "https://www.bbc.co.uk/news/articles/c6205rz9np0ro"
+        },
+        {
+          "name": "BBC, Nigeria blackout",
+          "url": "https://www.bbc.co.uk/news/articles/cqx2eegnde7zo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "Reuters, LyondellBasell fire",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZ0dCWi02VVc0N1VQV1Zwb2dlU093WUVmVnVFOTRKZlpuRGdwZzA4YWZXYS1EOFJpaV84cElXTjdVbnpnaF9wODF3bWtXcVpObDBYTmF4YXRiWlBVR1ZSWVhac25UUEI4SVNDVC15ZXZqa3RGMzI0Sm5qOHRZSDdCLUpjem1jZEgwX3NqSXZEREdJVnp1ejFSZ0Y0ZVpfLWgxVjZ1X19rTDZrTi1NS3NnSUM5bjFHbDd2ODN4Q01n?oc=5"
+        },
+        {
+          "name": "Agerpres, Romania sends CBRN experts",
+          "url": "https://agerpres.ro/english/2026/12/16/romania-sends-42-specialists-to-serbia-to-assess-contamination-risks--1623097"
+        },
+        {
+          "name": "Guardian, Great Barrier Reef",
+          "url": "https://www.theguardian.com/environment/2026/dec/17/great-barrier-reef-faces-severe-coral-bleaching-amid-fifth-global-heat-stress-event"
+        },
+        {
+          "name": "Perplexity scout, Gansu earthquake (single digest)",
+          "url": "https://argusoverwatch.com/editions/2026-12-17/world/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Disasters. In India, the death toll in the coal mine explosion rose to thirty-three, per Reuters and Al Jazeera, with dozens trapped. Yesterday it was eighteen."
+        },
+        {
+          "who": "joe",
+          "text": "In Kenya, state officials confirm five deaths in the Kilifi anthrax outbreak linked to hippo meat. The BBC says more than twenty are in hospital and more than one hundred fifty have shown symptoms. Tests on the carcass confirmed anthrax."
+        },
+        {
+          "who": "vex",
+          "text": "Nigeria had a nationwide blackout after its power grid collapsed, the BBC reports. In Texas, the LyondellBasell plant fire in Channelview was expected to burn into the night, with officials monitoring air quality."
+        },
+        {
+          "who": "joe",
+          "text": "In Serbia, Romania sent forty-two chemical, biological, radiological and nuclear specialists to assess contamination after the Barič explosives factory blasts."
+        },
+        {
+          "who": "vex",
+          "text": "And one we could not confirm. A single news digest says an earthquake in Gansu, China, killed at least sixty-two people. No major outlet in these captures carries it. Treat it as a claim."
+        },
+        {
+          "who": "joe",
+          "text": "On the climate side, scientists warn the Great Barrier Reef faces severe bleaching in a fifth global heat-stress event."
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "kind": "weather",
+      "strap": "WINTER STORM WARNINGS IN MAINE; CHINA COLD AND SNOW",
+      "headline": "Weather: Maine snow and a cold wave in China",
+      "category": "WEATHER",
+      "status": "observed",
+      "graphic": {
+        "kicker": "WEATHER",
+        "title": "Two cold-weather alerts",
+        "bullets": [
+          "N.W.S.: winter storm warnings in northern Maine",
+          "Four to eight inches of snow, gusts up to fifty miles an hour",
+          "China: low-temperature alert Dec. 17 to 20, second round of snow and ice",
+          "Blizzards possible in Anhui, Hubei and Hunan"
+        ]
+      },
+      "sources": [
+        {
+          "name": "National Weather Service, Caribou",
+          "url": "https://beta.weather.gov/forecast/county/23025/"
+        },
+        {
+          "name": "China Meteorological Administration",
+          "url": "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xzytq/202612/t20261217_8196727.html"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Weather. The National Weather Service has winter storm warnings for northern Maine. Four to eight inches of snow, gusts up to fifty miles an hour, and isolated outages are possible. Snow was forecast to ease early Thursday."
+        },
+        {
+          "who": "joe",
+          "text": "In China, the Meteorological Administration issued a low-temperature alert for December seventeenth through twentieth, and expects a second round of rain, snow and ice. The heaviest comes the night of the eighteenth into the nineteenth, with blizzards possible in Anhui, Hubei and Hunan."
+        }
+      ]
+    },
+    {
+      "id": "us",
+      "kind": "story",
+      "strap": "POLICE, ICE AND COURTS: SUBWAY, DASHCAM, HOUSTON SUIT",
+      "headline": "Around the country: justice and law enforcement",
+      "category": "US",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "U.S.",
+        "title": "Cities and courts",
+        "bullets": [
+          "New York: federal law used in subway attacks after Jacky Liang's death",
+          "San Francisco: dashcam shows one side of the Olivia Kim Quinn shooting",
+          "Justice Department sues Houston over its immigration-warrant order",
+          "Venezuelan driver shot by an ICE officer pleads guilty, faces deportation",
+          "Alaska closes 'dueling Dan Sullivans' probe: no crime found",
+          "Hacker breached a Justice Department alert system"
+        ]
+      },
+      "sources": [
+        {
+          "name": "ABC7 NY, subway attacks",
+          "url": "https://abc7ny.com/post/jacky-liang-killing-sparks-calls-more-nypd-officers-subway-safety-measures/20168113/"
+        },
+        {
+          "name": "Guardian, Olivia Kim Quinn",
+          "url": "https://www.theguardian.com/us-news/2026/dec/16/olivia-kim-quinn-killed-by-officer-psychological-issues"
+        },
+        {
+          "name": "Justice Department, Houston suit",
+          "url": "https://www.justice.gov/opa/pr/justice-department-sues-city-houston-refusing-notify-federal-immigration-enforcement-about"
+        },
+        {
+          "name": "Al Jazeera, Venezuelan driver",
+          "url": "https://www.aljazeera.com/news/2026/12/17/venezuelan-shot-by-ice-sentenced-to-time-served-faces-deportation?traffic_source=rss"
+        },
+        {
+          "name": "NBC, Alaska probe",
+          "url": "https://www.nbcnews.com/politics/2026-election/alaska-authorities-end-probe-senate-race-no-crime-evidence-peltola-rcna615013"
+        },
+        {
+          "name": "Macon / McClatchy, Justice Department alert system",
+          "url": "https://www.macon.com/news/nation-world/national/article318590128.html"
+        },
+        {
+          "name": "BBC, Pretti warrant",
+          "url": "https://www.bbc.co.uk/news/articles/c8wy599yl94no"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Around the country. In New York, prosecutors are using federal law to intervene in subway attacks after the death of Jacky Liang. In San Francisco, dashcam video shows one side of the police shooting of Olivia Kim Quinn. Questions remain about what happened off camera."
+        },
+        {
+          "who": "joe",
+          "text": "The Justice Department sued Houston over an executive order that bars police from telling Immigration and Customs Enforcement about people with outstanding federal immigration warrants. The complaint asks a court to block it."
+        },
+        {
+          "who": "vex",
+          "text": "In Texas, a Venezuelan delivery driver shot by an ICE officer pleaded guilty to assault, got time served, and faces deportation. And Minnesota seeks the arrest of the immigration agent charged in the killing of Alex Pretti, per BBC. The charge was reported yesterday."
+        },
+        {
+          "who": "joe",
+          "text": "Alaska closed its probe into the two Dan Sullivans on the Senate ballot after finding no evidence of a crime."
+        },
+        {
+          "who": "vex",
+          "text": "On cyber, Reuters and McClatchy report a hacker breached a Justice Department emergency-alert system as part of a wider campaign against agencies. The system was taken offline. That is a report from the outlets, not a Justice Department statement we have seen."
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "kind": "sports",
+      "strap": "PSG RETAIN INTERCONTINENTAL CUP; NBA VOTE ON LAS VEGAS, SEATTLE",
+      "headline": "Sports: PSG, college football and the NBA",
+      "category": "SPORTS",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "SPORTS",
+        "title": "Wins, rulings and expansion",
+        "bullets": [
+          "PSG beat Mamelodi Sundowns to retain the Intercontinental Cup",
+          "Texas Tech chair: Castellanos will play Miami even if C.F.P. rules forfeit (claim)",
+          "NBA schedules vote on Las Vegas expansion; Seattle deal closer",
+          "Lillard out for Portland at Indiana",
+          "FIFA to revamp its Peace Prize after criticism"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera, PSG",
+          "url": "https://www.aljazeera.com/sports/2026/12/16/psg-beat-mamelodi-sundowns-to-retain-the-fifa-intercontinental-cup-in-qatar?traffic_source=rss"
+        },
+        {
+          "name": "NBC, Texas Tech",
+          "url": "https://www.nbcnews.com/sports/college-football/texas-tech-thomas-castellanos-miami-college-football-playoff-rcna614969"
+        },
+        {
+          "name": "NBC, NBA expansion vote",
+          "url": "https://www.nbcnews.com/sports/nba/nba-vote-seattle-las-veags-expansion-teams-rcna615060"
+        },
+        {
+          "name": "NBA injury report",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_00AM.pdf#page=1"
+        },
+        {
+          "name": "Japan Times, FIFA Peace Prize",
+          "url": "https://www.japantimes.co.jp/sports/2026/12/17/soccer/fifa-peace-prize-rework/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Sports. Paris Saint-Germain beat Mamelodi Sundowns to retain the FIFA Intercontinental Cup in Qatar."
+        },
+        {
+          "who": "joe",
+          "text": "In college football, Texas Tech's board chair says quarterback Thomas Castellanos will play against Miami, even if the playoff committee rules the team must forfeit. That is his statement. The committee has not ruled in these captures."
+        },
+        {
+          "who": "vex",
+          "text": "The NBA scheduled a vote on Las Vegas expansion, and a Seattle deal moves closer, per NBC and the Japan Times. In tonight's games, the injury report lists Damian Lillard out for Portland at Indiana, and Jalen Johnson out for Atlanta at Denver."
+        },
+        {
+          "who": "joe",
+          "text": "And FIFA says it will revamp its Peace Prize after criticism of the award going to Donald Trump. We did not find tonight's Thursday Night Football matchup in these captures."
+        }
+      ]
+    },
+    {
+      "id": "quick",
+      "kind": "story",
+      "strap": "ALSO TODAY: AVENGERS REVIEWS, CHIEF RAONI, TOMMY ROBINSON, MORE",
+      "headline": "Also today",
+      "category": "TODAY",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "ALSO TODAY",
+        "title": "Quick hits",
+        "bullets": [
+          "'Avengers: Doomsday' panned by some critics",
+          "Sebastian Stan to play Zelensky in a film",
+          "Tommy Robinson gets a suspended 12-month sentence",
+          "Plot to behead King Charles: 20 years",
+          "Samsung: up to $133B in Texas; Micron-Apple $8.5B memory deal"
+        ]
+      },
+      "sources": [
+        {
+          "name": "NBC, Avengers reviews",
+          "url": "https://www.nbcnews.com/pop-culture/movies/avengers-doomsday-critcs-pan-box-office-rcna615016"
+        },
+        {
+          "name": "Guardian, Sebastian Stan",
+          "url": "https://www.theguardian.com/film/2026/dec/16/sebastian-stan-volodymyr-zelenskyy-biopic"
+        },
+        {
+          "name": "Guardian, Tommy Robinson",
+          "url": "https://www.theguardian.com/uk-news/2026/dec/16/tommy-robinson-suspended-entence-harassment-journalists"
+        },
+        {
+          "name": "CBS, King Charles plot",
+          "url": "https://www.cbsnews.com/news/uk-terror-plot-king-charles-behead-ilyas-akhtar-lone-wolf-islamic-terrorism/"
+        },
+        {
+          "name": "CNBC, Samsung Texas",
+          "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html"
+        },
+        {
+          "name": "CNBC, Micron and Apple",
+          "url": "https://www.cnbc.com/2026/12/16/apple-micron-memory-deal.html"
+        },
+        {
+          "name": "ABC / AP, Chief Raoni",
+          "url": "https://abcnews.com/International/wireStory/indigenous-leader-raoni-laid-rest-brazilian-amazon-village-138983820"
+        },
+        {
+          "name": "Guardian, Daniel Duggan",
+          "url": "https://www.theguardian.com/australia-news/2026/dec/17/daniel-duggan-extradited-australia-us-former-marines-pilot-ntwnfb"
+        },
+        {
+          "name": "FDA, blood collection tubes",
+          "url": "https://www.fda.gov/vaccines-blood-biologics/do-not-use-in-vitro-diagnostic-ivd-blood-collection-tubes-prepare-blood-or-blood-components-patient"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Quick hits. Disney's Avengers: Doomsday was panned by some critics. Sebastian Stan, who played Trump in The Apprentice, will play Volodymyr Zelensky in a film based on Simon Shuster's book."
+        },
+        {
+          "who": "joe",
+          "text": "Chief Raoni was laid to rest in his Amazon village. UK activist Tommy Robinson got a suspended twelve-month sentence for harassing journalists. A lone-wolf attacker who plotted to behead King Charles was sentenced to twenty years."
+        },
+        {
+          "who": "vex",
+          "text": "Former Marine pilot Daniel Duggan was extradited from Australia to the United States. Samsung raised its Texas chip investment to as much as one hundred thirty-three billion dollars, and Micron signed an eight and a half billion dollar memory deal with Apple. Altria and Japan Tobacco raised their Imperial Brands bid to twenty-eight and a half billion pounds."
+        },
+        {
+          "who": "joe",
+          "text": "The F.D.A. warned providers not to use certain blood collection tubes to prepare blood for reinjection, because they lack endotoxin controls and can cause severe reactions. And Bhutan was certified malaria-free by the World Health Organization."
+        },
+        {
+          "who": "vex",
+          "text": "A Florida couple was charged after a pet raccoon killed a baby at a nursery, the BBC reports."
+        }
+      ]
+    },
+    {
+      "id": "wire",
+      "kind": "wire",
+      "strap": "LIVE WIRE",
+      "headline": "Live headlines from the wire",
+      "category": "WIRE",
+      "graphic": {
+        "kicker": "WIRE",
+        "title": "Live headlines"
+      },
+      "sources": null,
+      "lines": []
+    },
+    {
+      "id": "close",
+      "kind": "close",
+      "strap": "THAT'S HEARTBEAT NEWS",
+      "headline": "Sign-off",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "GOODBYE",
+        "title": "That's Heartbeat News"
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "That's Heartbeat News for Thursday. A new show every day by morning. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. Four peacekeepers were killed, a thousand prisoners went home, and the rate decisions are still to come. We tell you what happened, and who said it. Take care of each other."
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "item": "Assessed Control of Terrain in the Slovyansk Direction (5 outlets in the must-air list)",
+      "source": "wire/2026-12-17-top",
+      "why": "Grouping artifact: a CBS video and a NASA seminar page joined by shared words; no news story. Ukraine front coverage is in the Ukraine segment."
+    },
+    {
+      "item": "Russia and Ukraine exchange 1,000 prisoners in largest swap",
+      "source": "wire/2026-12-17-top",
+      "why": "Duplicate of the Ukraine segment; covered there."
+    },
+    {
+      "item": "RBI 14-day repo auction on Dec. 17",
+      "source": "wire/2026-12-17-top",
+      "why": "Routine auction notice, not a story."
+    },
+    {
+      "item": "Trump meets Xi as G20 wraps up",
+      "source": "wire/2026-12-17-top",
+      "why": "Aired yesterday; only new item, China's account of the dinner, is in the Asia segment."
+    },
+    {
+      "item": "Prisoner-swap total, Iran mine claims, Pretti warrant, Zelensky 'nonsense', Israel settlement expansion, Raoni, hippo anthrax (aired-yesterday flags)",
+      "source": "wire/2026-12-17-top",
+      "why": "Each is covered in one or two lines with only what is new today."
+    },
+    {
+      "item": "Sentinel ICBM cost up to $185 billion",
+      "source": "wire/2026-12-17-top",
+      "why": "One outlet (Arab News via Google); no detail beyond the headline."
+    },
+    {
+      "item": "Police cars burglarized in Oklahoma town where woman was tased",
+      "source": "wire/2026-12-17-top",
+      "why": "Minor local follow-up; headline only."
+    },
+    {
+      "item": "Bank Indonesia hike, TAIEX swing, ByteDance revenue claims, Nigeria voter register, HKEX listing, B.League results",
+      "source": "kimi/2026-12-17",
+      "why": "Single-source regional business items with no wider story; the room went to bigger stories. Bank Indonesia's hike to 6.25% stands as an official fact if a viewer asks."
+    },
+    {
+      "item": "WisdomTree SEC no-action letter; Polymarket Bitcoin ETF flows market",
+      "source": "codex/2026-12-17",
+      "why": "Trader-facing domain 09/10 items with no news value beyond the company release."
+    },
+    {
+      "item": "Resy outage after suspicious activity",
+      "source": "codex/2026-12-17",
+      "why": "Status-page excerpt only; no cause or scale given."
+    },
+    {
+      "item": "Thursday Night Football matchup and injuries",
+      "source": "claude/2026-12-17",
+      "why": "No capture found it."
+    },
+    {
+      "item": "Shopping, deals, Vision Pro supply, Alexa in Amazon Photos, NYT-Google licensing deal",
+      "source": "codex/2026-12-17 (msi headlines)",
+      "why": "Headline-only tech items."
+    },
+    {
+      "item": "Minor items: Enugu Air London flights, Burnham fares detail, Woolworths online shopping, ExxonMobil Papua New Guinea, Allstate outage claim",
+      "source": "wire/2026-12-17-top, perplexity",
+      "why": "Lower-priority 2-outlet or single-source items; Woolworths and Allstate cyber items are claims with no detail beyond headlines."
+    }
+  ]
+}
