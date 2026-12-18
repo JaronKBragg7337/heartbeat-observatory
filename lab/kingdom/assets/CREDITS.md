@@ -83,7 +83,7 @@ Downloaded but not used: mixed_stone_tiles, castle_wall_slates.
 
 - Every room, stair, bed, hearth, table, cask, altar, weapon, tool, the cart, the plough, the barn, hedges, trees and far hills: modelled in code (`blender/build_castle.py`, `blender/kit.py`, `blender/build_farm.py`, `game/main.mjs`).
   Each reusable object is listed in `ASSETS.md` with its own file in `pieces/`.
-- The seven animals (two oxen, two cart horses, two ewes, a sow): our own bodies, a skin drawn over a skeleton of points (`beast()` in `build_farm.py`). No outside model.
+- The seven animals (two oxen, two cart horses, two ewes, a sow): made in house, no outside model, scan or photograph (`blender/build_life.py`): bodies lofted from cross-sections, coats painted per vertex, manes and tails from our own `tex/hair.png`.
 - Drawn in code (`blender/tools/prep_art2.py`): `tex/paint.jpg` (red-lined painted plaster with roses), `tex/tiles.jpg` (two-colour floor tiles), `tex/lime.jpg`, `tex/fallow.jpg`, `tex/crop.jpg`, `tex/stalks.png`, `tex/hide.jpg`.
 - Room list, sizes and routes: Kite's `CASTLE.md`. Farm numbers (39 acres in three fields, seven animals, 1 July growth stages, stores): Kite's `FOOD.md`. Sources for both are cited in those files.
 

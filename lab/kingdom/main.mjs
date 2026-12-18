@@ -70,6 +70,35 @@ function staticMat({ map, tint, lm, rushes = 0, sway = false, haze = null, gain 
       }`,
   });
 }
+// the animals: baked light like everything else, plus a painted coat (vertex colour), see-through hair cards, and life: every vertex knows
+// how much it belongs to the neck and head, the tail and the ribs, and each animal has a pivot at the root of its neck and of its tail
+const LIFE = { neck: [], tail: [] };
+function lifeMat({ map, tint, lm, hair }) {
+  return new THREE.ShaderMaterial({ uniforms: { map: { value: map }, lm: { value: lm }, tint: { value: new THREE.Color().setRGB(tint[0], tint[1], tint[2]) }, exposure: U.exposure, time: U.time, uNeck: { value: LIFE.neck }, uTail: { value: LIFE.tail } },
+    defines: hair ? { HAIR: 1 } : {}, side: THREE.DoubleSide,
+    vertexShader: `attribute vec2 uv1; attribute vec2 uv2; attribute vec2 uv3; attribute vec4 color; varying vec2 vUv; varying vec2 vUv1; varying vec3 vC; uniform float time; uniform vec4 uNeck[7]; uniform vec4 uTail[7];
+      vec3 rotAx(vec3 v, vec3 k, float a){ return v * cos(a) + cross(k, v) * sin(a) + k * dot(k, v) * (1.0 - cos(a)); }
+      void main(){ vUv = uv; vUv1 = uv1; vC = color.rgb * 1.5; vec4 w = modelMatrix * vec4(position, 1.0);
+        int id = int(uv3.x + 0.5); vec4 N = uNeck[id]; vec4 T = uTail[id]; float ph = float(id) * 1.7;
+        vec3 r = vec3(sin(N.w), 0.0, cos(N.w)), f = vec3(cos(N.w), 0.0, -sin(N.w)); float graze = step(0.5, T.w) * step(T.w, 1.5), ox = step(1.5, T.w);
+        float lift = smoothstep(0.80, 0.97, sin(time * 0.11 + ph));
+        float pitch = 0.03 * sin(time * 0.6 + ph) + graze * (0.045 * sin(time * 2.6 + ph) + lift * 0.8) + ox * 0.05 * sin(time * 0.9);
+        float turn = (1.0 - graze) * (1.0 - ox * 0.7) * 0.2 * sin(time * 0.23 + ph * 2.0) * smoothstep(-0.2, 0.6, sin(time * 0.07 + ph));
+        vec3 d = w.xyz - N.xyz; d = rotAx(d, r, pitch * uv2.x); d = rotAx(d, vec3(0.0, 1.0, 0.0), turn * uv2.x); w.xyz = N.xyz + d;
+        vec3 dt = w.xyz - T.xyz; dt = rotAx(dt, f, 0.34 * sin(time * 1.9 + ph) * smoothstep(0.1, 0.9, sin(time * 0.37 + ph * 3.0)) * uv2.y); w.xyz = T.xyz + dt;
+        w.xyz += normalize(mat3(modelMatrix) * normal) * 0.007 * sin(time * 1.5 + ph) * uv3.y;
+        gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform sampler2D map; uniform sampler2D lm; uniform vec3 tint; uniform float exposure; varying vec2 vUv; varying vec2 vUv1; varying vec3 vC;
+      ${LM_DECODE}
+      void main(){ vec4 t = texture2D(map, vUv);
+        #ifdef HAIR
+          if (t.a < 0.4) discard;
+        #endif
+        gl_FragColor = vec4(t.rgb * tint * vC * lmLight(lm, vUv1) * exposure, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }` });
+}
 function matFile(pic) { return !pic ? null : pic.startsWith('src:') ? 'tex/' + pic.slice(4) + '.webp' : 'tex/' + pic.slice(4); }
 const HORIZON = new THREE.Color().setRGB(0.92, 0.80, 0.62);
 // far ground that is not baked: sunlit, fading into the evening haze
@@ -118,7 +147,8 @@ async function loadRoom(name, lmName) {
   g.scene.traverse((o) => {
     if (!o.isMesh) return;
     const mn = o.material.name, def = W.mats[mn] || [null, [1, 1, 1]], file = matFile(def[0]), cloth = name === 'hall_cloth';
-    if (!lm) o.material = glowMat(mn, file, def[1]);
+    if (name === 'farm_life') o.material = lifeMat({ map: file ? tex(file) : white, tint: def[1], lm, hair: mn === 'hair' });
+    else if (!lm) o.material = glowMat(mn, file, def[1]);
     else o.material = staticMat({ map: file ? tex(file) : white, tint: def[1], lm, rushes: mn === 'floor' ? 1 : mn === 'earth' ? 0.55 : 0, sway: cloth, haze: tex('tex/haze.png', { srgb: false }), gain: cloth ? 1.7 : 1 });
     if (cloth || mn === 'wattle' || mn === 'hanging' || mn === 'thatch' && name === 'farm') o.material.side = THREE.DoubleSide;
     o.matrixAutoUpdate = false; o.updateMatrix(); o.frustumCulled = false;
@@ -511,6 +541,7 @@ async function start() {
       for (const f of W.flames) if (f.s > 3) for (let i = 0; i < 2; i++) fl.push({ p: [f.p[0], f.p[1] + 0.5, f.p[2]], s: 0.5, smoke: true });       // wall fireplaces: a little smoke into the hood
       makeGate(); makeFlames(fl); WALK.open.add('vault'); WALK.open.add('out'); WALK.open.add('north'); if (plug) plug.visible = false; ready2 = true; renderer.compile(scene, camera);
       // the farm comes last, while you are still in the castle: same scene, no break
+      for (const a of W.farm.animals) { const yaw = a.yaw * Math.PI / 180; LIFE.neck[a.n] = new THREE.Vector4(a.neck[0], a.neck[2], -a.neck[1], yaw); LIFE.tail[a.n] = new THREE.Vector4(a.tailroot[0], a.tailroot[2], -a.tailroot[1], a.kind === 'ox' ? 2 : a.graze && a.kind !== 'sow' ? 1 : 0); }
       await Promise.all([loadRoom('farm', 'farm'), loadRoom('farm_ground', 'farm_ground'), loadRoom('farm_life', 'farm_life'), loadRoom('farm_far', null)]); await people.addFarm(); makeTrees(W.farm.trees || []);
       WALK.open.add('farm'); ready3 = true; renderer.compile(scene, camera); });
   if (Q.has('at') || Q.has('all')) await rest; else rest.catch((e) => console.error(e));
