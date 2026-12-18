@@ -356,9 +356,30 @@ function makeFarmWork() {
   const pile = W.farm.work.pile, slotPile = (i) => new V(pile[0] - 0.27 + 0.5 * (i % 3) + (i > 2 ? 0.2 : 0), 0.003, -(pile[1] - 0.25 + 0.5 * Math.floor(i / 3)));
   const slotCart = (i) => { const q = cartPt(-0.62 + 0.62 * (i % 3), -0.24 + 0.48 * Math.floor(i / 3)); return new V(q[0], 0.79 - 0.03 * (i % 3), -q[1]); };
   const standPile = [pile[0] - 0.95, pile[1] - 0.05], sc = cartPt(-1.75, 0.0), standCart = [sc[0], sc[1]];
-  const where = [0, 0, 0, 0, 0, 0], M = new THREE.Matrix4(), q4 = new THREE.Quaternion(), one = new V(1, 1, 1), hands = new V();       // 0 = pile, 1 = cart
+  const M = new THREE.Matrix4(), q4 = new THREE.Quaternion(), one = new V(1, 1, 1), hands = new V();
   const put = (i, pos, tilt = 0) => { q4.setFromAxisAngle(new V(1, 0, 0), tilt); M.compose(pos, q4, one); sacks.setMatrixAt(i, M); sacks.instanceMatrix.needsUpdate = true; };
   for (let i = 0; i < 6; i++) put(i, slotPile(i));
+  // Retire only build_farm.py's fixed pile circle. Keep the cart, barn
+  // and all other obstacles, and leave the exported walk data untouched.
+  const oldPile = WALK.blocks.findIndex(b => b.length === 5 && b[0] === 'c' &&
+    b[1] === pile[0] && b[2] === pile[1] && b[3] === 0.8 && b[4] === 0);
+  if (oldPile >= 0) WALK.blocks = WALK.blocks.filter((_, i) => i !== oldPile);
+  // The six instance matrices are also the source for collisions. Project
+  // the sack's profile rings along its tilted local up axis while carried.
+  // The renderer uses (x, height, -y) for the walker's world coordinates.
+  WORK.blocksSack = (x, y, rad, h) => {
+    if (!sacks.visible) return false;
+    const a = sacks.instanceMatrix.array;
+    for (let m = 0; m < sacks.count * 16; m += 16) {
+      const dx = x - a[m + 12], dy = y + a[m + 14], base = a[m + 13];
+      if (Math.abs(dx) > 1 + rad || Math.abs(dy) > 1 + rad || h > base + .62 || h + 1.75 < base) continue;
+      for (const ring of prof) {
+        const u = dx - ring.y * a[m + 4], v = dy + ring.y * a[m + 6];
+        if (u * u + v * v < (rad + ring.x) ** 2) return true;
+      }
+    }
+    return false;
+  };
   const job = { dir: 1, i: 0, st: 'go', t: 0, x: W.farm.people.farmhand.pos[0], y: W.farm.people.farmhand.pos[1], yaw: 0, ph: 0, carry: false };
   WORK.job = job;
   F.drive = (f, dt, t, walkW) => { const src = job.dir > 0 ? standPile : standCart, dst = job.dir > 0 ? standCart : standPile, idx = job.dir > 0 ? job.i : 5 - job.i;
@@ -501,6 +522,7 @@ function blocked(x, y, rad, h) {
     if (b[0] === 'c') { if (b.length > 4 && Math.abs(b[4] - h) > 1.3) continue; if (Math.hypot(x - b[1], y - b[2]) < b[3] + rad) return true; }
     else { if (b.length > 5 && Math.abs(b[5] - h) > 1.3) continue; if (x > b[1] - rad && x < b[2] + rad && y > b[3] - rad && y < b[4] + rad) return true; }
   }
+  if (WORK.blocksSack?.(x, y, rad, h)) return true;
   if (people) for (const c of people.circles()) if (Math.abs(c[3] - h) < 1.3 && Math.hypot(x - c[0], y - c[1]) < c[2] + rad) return true;
   for (const c of WORK.circles) if (Math.abs(h) < 1.3 && Math.hypot(x - c[0], y - c[1]) < c[2] + rad) return true;
   if (gate && gate.k < 0.75 && y > 67.3 && y < 68.7 && Math.abs(x) < 2.3) return true;
