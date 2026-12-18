@@ -1,0 +1,1221 @@
+{
+  "date": "2026-12-18",
+  "title": "Heartbeat News — Friday, December 18, 2026",
+  "writer": "Claude, daily news job",
+  "tone": "straight news, two characters",
+  "sources": [
+    {
+      "name": "watch/wire/2026-12-18-top",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-18-top.md"
+    },
+    {
+      "name": "watch/claude/2026-12-18",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2026-12-18.md"
+    },
+    {
+      "name": "watch/codex/2026-12-18",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2026-12-18.md"
+    },
+    {
+      "name": "watch/deepseek/2026-12-18 (partial: sections 01-05)",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2026-12-18.md"
+    },
+    {
+      "name": "watch/kimi/2026-12-18 (First Light, DeepSeek stand-in)",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-18.md"
+    },
+    {
+      "name": "watch/grok/2026-12-18 (Meridian)",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-18.md"
+    },
+    {
+      "name": "watch/grok/2026-12-18-gaps",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-18-gaps.md"
+    },
+    {
+      "name": "watch/perplexity/2026-12-18",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2026-12-18.md"
+    },
+    {
+      "name": "watch/wire/2026-12-18",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-18.md"
+    },
+    {
+      "name": "watch/stories/LEDGER",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+    }
+  ],
+  "ticker": [
+    "CONGRESS OVERRIDES TRUMP'S EPSTEIN VETO: HOUSE 415-5, SENATE 98-1",
+    "IRAN SAYS TANKERS HIT MINES NEAR HORMUZ; U.S. EARLIER DENIED ANY SHIP HIT",
+    "CARRIER GEORGE H.W. BUSH DEPLOYMENT EXTENDED A THIRD TIME",
+    "WALL STREET SURGES: S&P 500 +3.2%, DOW +1,057",
+    "ECB RAISES RATES TO 2.75%; BANK OF JAPAN TO 1.50%; BANK OF ENGLAND HOLDS 5-4",
+    "MOSCOW-INSTALLED OFFICIAL SAYS UKRAINE HIT CRIMEA BRIDGE",
+    "RUSSIAN ATTACKS KILL 12, INJURE 73 ACROSS UKRAINE",
+    "LUTNICK: ALICE HUANG INDICTMENT 'VERY SOON'",
+    "NEPAL PRESSES ISRAEL OVER 4 PEACEKEEPERS KILLED IN SYRIA",
+    "SARA DUTERTE CONVICTED, BARRED FROM GOVERNMENT",
+    "INDIA COAL MINE BLAST: DEATH TOLL AT LEAST 36, XINHUA SAYS 42",
+    "TIKTOK FINED 1.91 BILLION EUROS OVER ADDICTIVE DESIGN",
+    "MANGIONE SENTENCING IN MANHATTAN FEDERAL COURT",
+    "PERU MUDSLIDE KILLS AT LEAST 13"
+  ],
+  "segments": [
+    {
+      "id": "open",
+      "kind": "open",
+      "strap": "HEARTBEAT NEWS",
+      "headline": "The day's news from the watch desk",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "TODAY",
+        "title": "Congress overrides a Trump veto",
+        "bullets": [
+          "Congress overrides Trump's Epstein records veto",
+          "Iran says more tankers hit mines; oil jumps",
+          "Central banks: Europe up, Japan up, Britain holds",
+          "Ukraine says Russia hit; Russia says Crimea bridge hit",
+          "Mangione sentencing day"
+        ]
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. It's Friday, December eighteenth. Congress did something it almost never does. It overrode a presidential veto, on the Epstein records bill, by huge margins."
+        },
+        {
+          "who": "vex",
+          "text": "Iran says more oil tankers hit mines near the Strait of Hormuz. Three big central banks moved, or didn't, on interest rates. And a Moscow-installed official says Ukraine attacked the bridge to Crimea."
+        },
+        {
+          "who": "joe",
+          "text": "Plus the Luigi Mangione sentencing, a carrier kept at sea through the holidays, and a coal mine disaster in India. Let's go."
+        }
+      ]
+    },
+    {
+      "id": "epstein",
+      "kind": "breaking",
+      "strap": "CONGRESS OVERRIDES TRUMP'S EPSTEIN RECORDS VETO",
+      "headline": "Veto overridden: House 415-5, Senate 98-1",
+      "category": "U.S. POLITICS",
+      "status": "observed",
+      "graphic": {
+        "kicker": "CONGRESS",
+        "title": "Veto overridden, by wide margins",
+        "bullets": [
+          "House: 415 to 5",
+          "Senate: 98 to 1",
+          "Trump vetoed H.R. 185 on Dec. 16",
+          "Axios: Justice Dept. may challenge the law in court (claim)"
+        ]
+      },
+      "sources": [
+        {
+          "name": "House Clerk, roll call",
+          "url": "https://clerk.house.gov/Votes?BillNum=1"
+        },
+        {
+          "name": "Senate roll call votes",
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.htm"
+        },
+        {
+          "name": "Guardian live, Epstein vote",
+          "url": "https://www.theguardian.com/us-news/live/2026/dec/17/donald-trump-vote-epstein-files-congress-reaction-howard-lutnick-ai-latest-news-updates"
+        },
+        {
+          "name": "Axios, DOJ may challenge",
+          "url": "https://www.axios.com/politics-policy/2026/12/18"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The biggest story of the day, and it is new. Congress overrode President Trump's veto of the second Epstein records bill. The House voted four hundred fifteen to five. The Senate voted ninety-eight to one. Those are the official roll calls."
+        },
+        {
+          "who": "joe",
+          "text": "Some background. Trump vetoed the bill, H.R. one eighty-five, on December sixteenth. It had passed the House four hundred nineteen to four and the Senate by voice vote. It lets state attorneys general and survivors sue for unredacted Justice Department records."
+        },
+        {
+          "who": "vex",
+          "text": "A veto override needs two thirds of each chamber. This cleared it by a mile. Axios reports the Justice Department may challenge the new law in court, while survivors ask for more privacy protections. That is Axios's reporting, and not a filed case."
+        },
+        {
+          "who": "joe",
+          "text": "So the bill is now law over the president's objection. What gets released, and when, is the next fight."
+        }
+      ]
+    },
+    {
+      "id": "hormuz",
+      "kind": "story",
+      "strap": "IRAN SAYS TANKERS HIT MINES; OIL UP, 8 TANKERS CLAIM",
+      "headline": "Hormuz: Iran's claims and the oil price",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "IRAN WAR",
+        "title": "Tankers, mines and oil",
+        "bullets": [
+          "Iran's Guard: two tankers hit mines east of Hormuz",
+          "Iran's military: four tankers on fire, strait stays closed (claim)",
+          "Reports of eight tankers hit in 24 hours (claim)",
+          "Brent settled up four percent, near $89.66",
+          "Seven missing after a tanker fire off Djibouti"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Reuters via StreetInsider, Iran says tankers hit mines",
+          "url": "https://www.streetinsider.com/Reuters/Iran%2Bsays%2Btwo%2Btankers%2Bhit%2Bmines%2Bduring%2Boil%2Btransfers%2Bas%2Bpart%2Bof%2Bnew%2BHormuz%2Bmanagement%2Bphase/27487202.html"
+        },
+        {
+          "name": "CNBC, oil and tanker attacks",
+          "url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html"
+        },
+        {
+          "name": "CGTN, Iran says four tankers on fire",
+          "url": "https://news.cgtn.com/news/2026-12-18/Iran-says-4-oil-tankers-catch-fire-near-Strait-of-Hormuz-1SY6iYGmz6g/p.html"
+        },
+        {
+          "name": "BBC, tanker fire off Djibouti",
+          "url": "https://www.bbc.co.uk/news/articles/c5n4eeg3eej3o"
+        },
+        {
+          "name": "Euronews, Qatar LNG units",
+          "url": "https://www.euronews.com/2026/12/16/qatar-appears-to-restart-nearly-all-undamaged-lng-units-as-another-tanker-is-hit-in-hormuz"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The Strait of Hormuz. Iran's Revolutionary Guard says two oil tankers exploded and caught fire after hitting mines east of the strait. Iran's armed forces, via China's CGTN, say four tankers caught fire, that air defenses shot down a U.S. drone, and that the strait stays closed."
+        },
+        {
+          "who": "joe",
+          "text": "Those are Iran's claims. Earlier this week the United States denied that any ship was hit. Separately, outlets report Iran struck at least eight tankers across the region in twenty-four hours, which would be the highest daily count of the war. That is also unconfirmed."
+        },
+        {
+          "who": "vex",
+          "text": "Here is what is not in dispute. Brent crude settled about four percent higher, near eighty-nine dollars sixty-six a barrel, according to one market note. Oil is headed for a weekly gain of about five percent."
+        },
+        {
+          "who": "joe",
+          "text": "And a tanker fire off Djibouti. The BBC reports seven people missing and nineteen rescued from the tanker Lilac. India says the vessel was attacked. The U.K. maritime agency says a projectile hit a tanker. The cause is not established."
+        },
+        {
+          "who": "vex",
+          "text": "In Qatar, satellite data cited by Bloomberg suggests at least eleven of twelve usable gas liquefaction units are running again. Force majeure is still in force."
+        }
+      ]
+    },
+    {
+      "id": "carrier",
+      "kind": "story",
+      "strap": "CARRIER BUSH'S DEPLOYMENT EXTENDED A THIRD TIME",
+      "headline": "A carrier kept at sea through the holidays",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "U.S. NAVY",
+        "title": "USS George H.W. Bush stays on station",
+        "bullets": [
+          "Third extension, per CBS and The Hill",
+          "At sea since March; at least nine months",
+          "Skipper's letter to families: 'extended again'",
+          "Pentagon and CENTCOM decline to comment"
+        ]
+      },
+      "sources": [
+        {
+          "name": "CBS News, deployment extended",
+          "url": "https://www.cbsnews.com/news/uss-george-hw-bushs-aircraft-carrier-deployment-extended-iran-war/"
+        },
+        {
+          "name": "The Hill, carrier extension",
+          "url": "https://thehill.com/policy/defense/6289634-navy-carrier-middle-east-extension/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "A story most of our desks missed. The Navy has extended the deployment of the aircraft carrier USS George H.W. Bush for a third time. The Hill quotes a letter from the ship's commanding officer to families: quote, we have received official notice that our time on station has been extended again."
+        },
+        {
+          "who": "joe",
+          "text": "CBS, citing U.S. officials, says the Bush has been at sea more than eight months, and that it and the Theodore Roosevelt have been enforcing a blockade of Iranian ports. The Hill says the Bush was meant to be out six to seven months, and will now be out at least nine."
+        },
+        {
+          "who": "vex",
+          "text": "The Pentagon has not published the order. Officials declined to discuss troop movements. Thousands of sailors will spend the holidays at sea."
+        }
+      ]
+    },
+    {
+      "id": "ukraine",
+      "kind": "story",
+      "strap": "RUSSIAN STRIKES KILL 12; BRIDGE TO CRIMEA REPORTEDLY HIT",
+      "headline": "Ukraine: strikes, a bridge and the EU",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "UKRAINE",
+        "title": "Strikes, a bridge claim and the EU",
+        "bullets": [
+          "Kyiv Independent: 12 killed, 73 hurt across Ukraine in a day",
+          "152 drones overnight; 105 downed or suppressed",
+          "Zaporizhzhia: AP says 8 killed, 72 hurt",
+          "Moscow-installed official: Ukraine hit the Crimea bridge (claim)",
+          "EU unlocks the last two accession clusters"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Kyiv Independent, Russian attacks kill 12",
+          "url": "https://kyivindependent.com/russian-attacks-kill-12-injure-73-across-ukraine-over-past-day-as-moscow-continues-targeting-energy-sector/"
+        },
+        {
+          "name": "AP, Zaporizhzhia attacks",
+          "url": "https://apnews.com/article/17f3e3d451d25f20d9a5e1d25f844dc5"
+        },
+        {
+          "name": "BBC live, Ukraine attacks bridge to Crimea",
+          "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro"
+        },
+        {
+          "name": "Reuters, Crimea bridge",
+          "url": "https://www.reuters.com/world/europe/ukraine-attacks-crimean-bridge-moscow-installed-official-says-2026-12-18/"
+        },
+        {
+          "name": "Kyiv Independent, EU clusters",
+          "url": "https://kyivindependent.com/eu-envoys-formally-agree-to-unlock-2-remaining-membership-clusters-for-ukraine-moldova/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Ukraine. The Kyiv Independent, from local authorities, says Russian attacks killed twelve people, including a child, and injured at least seventy-three across Ukraine over the past day. The Air Force counted one hundred fifty-two drones overnight. As of eight thirty, one hundred five were downed or suppressed."
+        },
+        {
+          "who": "joe",
+          "text": "AP, citing the regional administration, says eight people were killed and at least seventy-two wounded in the Zaporizhzhia region over twenty-four hours. Seven regions were still without power on Thursday morning."
+        },
+        {
+          "who": "vex",
+          "text": "Now the other side. A Moscow-installed official says Ukraine attacked the bridge to Crimea and traffic was suspended. That is a claim from the Russian-installed side. One report says Neptune missiles were used. Ukraine has not confirmed it in these captures."
+        },
+        {
+          "who": "joe",
+          "text": "In Brussels, EU ambassadors agreed to unlock the last two of six accession clusters for Ukraine and Moldova after Hungary and Slovakia dropped their objections. A conference to formally open them was set for today. That is a step, and not membership."
+        },
+        {
+          "who": "vex",
+          "text": "The European Union also adopted its twenty-second sanctions package on Russia. Russia's mission says it violates third countries' sovereignty. The holiday truces, three planned forty-eight-hour ceasefires, are announced. None is in force yet."
+        }
+      ]
+    },
+    {
+      "id": "syria",
+      "kind": "story",
+      "strap": "NEPAL PRESSES ISRAEL OVER 4 PEACEKEEPERS KILLED",
+      "headline": "Peacekeepers: what is new",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "SYRIA",
+        "title": "Peacekeeper deaths: reaction and a mandate",
+        "bullets": [
+          "U.N. envoys demand Israeli withdrawal from Syria",
+          "Israel: error in 'preventive firing' (claim)",
+          "Nepal presses Israel for accountability",
+          "U.N. Security Council extends its Golan force to June 30, 2027"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera, U.N. envoys demand withdrawal",
+          "url": "https://www.aljazeera.com/news/2026/12/17/un-envoys-demand-israeli-withdrawal-from-syria-after-peacekeepers-killed"
+        },
+        {
+          "name": "Kathmandu Post, Nepal presses Israel",
+          "url": "https://kathmandupost.com/national/2026/12/18/nepal-presses-israel-for-answers-over-peacekeepers-deaths"
+        },
+        {
+          "name": "Anadolu, morning briefing Dec. 18",
+          "url": "https://u.aa.com.tr/en/world/morning-briefing-dec-18-2026/4163354"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "An update on the four Nepalese peacekeepers killed by an Israeli shell. U.N. envoys have demanded an Israeli withdrawal from Syria. Israel says an error in what it called preventive firing, aimed at infiltration routes, caused the strike. That is Israel's account."
+        },
+        {
+          "who": "joe",
+          "text": "Nepal's government is pressing Israel for answers. The Kathmandu Post says the foreign minister is considering a visit to Tel Aviv."
+        },
+        {
+          "who": "vex",
+          "text": "Separately, the U.N. Security Council extended its Golan monitoring force until June thirtieth, twenty twenty-seven, according to an Anadolu briefing. No inquiry result yet."
+        }
+      ]
+    },
+    {
+      "id": "lutnick",
+      "kind": "story",
+      "strap": "LUTNICK: ALICE HUANG INDICTMENT COMING 'VERY SOON'",
+      "headline": "Lutnick on Nvidia, in the Senate",
+      "category": "U.S. POLITICS",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "NVIDIA",
+        "title": "Lutnick's testimony",
+        "bullets": [
+          "Commerce Sec. Lutnick questioned in two hearings",
+          "Says Alice Huang indictment is coming 'very soon'",
+          "Chip sales to a Singapore-based buyer in question",
+          "Nvidia shares rose 11.9 percent Thursday (AP)"
+        ]
+      },
+      "sources": [
+        {
+          "name": "CNBC, Lutnick testimony",
+          "url": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-congress-nvidia.html"
+        },
+        {
+          "name": "Axios, Senate Republicans and Lutnick",
+          "url": "https://www.axios.com/2026/12/18/senate-republicans-lutnick-congress-trump"
+        },
+        {
+          "name": "The Verge, Lutnick hearing",
+          "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Commerce Secretary Howard Lutnick was grilled in the Senate over the Nvidia chip scandal. Axios says the questioning centered on chip sales to a Singapore-based buyer. NBC, CNBC, the Guardian and the BBC report he said an indictment of Alice Huang is coming, quote, very soon."
+        },
+        {
+          "who": "joe",
+          "text": "Some background. Alice Huang is the Megaspeed executive Nvidia chief Jensen Huang disclosed an affair with in November. Jensen Huang resigned, then was reinstated on November twenty-third. No charge against her has been filed in these captures. The indictment is a forecast from the commerce secretary."
+        },
+        {
+          "who": "vex",
+          "text": "Nvidia shares did rise about twelve percent on the day, in a broad tech rally. That is one day, and it is not a verdict."
+        }
+      ]
+    },
+    {
+      "id": "markets",
+      "kind": "story",
+      "strap": "STOCKS SURGE; ECB, BOJ RAISE RATES; BANK OF ENGLAND HOLDS",
+      "headline": "Markets and central banks",
+      "category": "MARKETS",
+      "status": "observed",
+      "graphic": {
+        "kicker": "MARKETS",
+        "title": "Rate day, around the world",
+        "bullets": [
+          "S&P 500 +3.2%, Dow +1,057 to 48,973.79, Nasdaq +4.1% (AP)",
+          "ECB raises deposit rate to 2.75%",
+          "Bank of Japan raises to 1.50%, 7-2 vote",
+          "Bank of England holds at 4%, 5-4 vote",
+          "Micron: record revenue, shares fell",
+          "Jobless claims 181,000"
+        ]
+      },
+      "sources": [
+        {
+          "name": "AP, Dec. 17 market close",
+          "url": "https://apnews.com/article/6594b5c3c6efd1493441d36fc1199bab"
+        },
+        {
+          "name": "ECB, monetary policy decision",
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+        },
+        {
+          "name": "Bank of Japan statement",
+          "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
+        },
+        {
+          "name": "Bank of England, December summary",
+          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
+        },
+        {
+          "name": "Micron, results",
+          "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm"
+        },
+        {
+          "name": "Newsday and AP, jobless claims",
+          "url": "https://www.newsday.com/news/nation/unemployment-benefits-layoffs-employees-economy-n93693"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Markets. AP reports Thursday's close: the S&P five hundred up three point two percent, the Dow up one thousand fifty-seven points to forty-eight thousand nine hundred seventy-three, and the Nasdaq up four point one percent. The ten-year Treasury yield went from four point nine zero to four point nine nine percent."
+        },
+        {
+          "who": "joe",
+          "text": "Three central banks. The European Central Bank raised its three key rates by a quarter point. The deposit rate is now two point seven five percent, effective December twenty-third. It warned inflation may not reach two percent before twenty twenty-nine."
+        },
+        {
+          "who": "vex",
+          "text": "The Bank of Japan voted seven to two to raise its rate to about one point five percent, the highest since nineteen ninety-five, and signaled more hikes. Japan's November core inflation rose two point six percent."
+        },
+        {
+          "who": "joe",
+          "text": "The Bank of England held at four percent, by five votes to four. Four members wanted four point two five. The next decision is February fourth."
+        },
+        {
+          "who": "vex",
+          "text": "Also: Micron reported record quarterly revenue of sixty-three point six billion dollars, with a Q2 outlook of sixty-eight billion, though its shares fell. U.S. weekly jobless claims dropped to one hundred eighty-one thousand, matching a twenty twenty-six low. Hong Kong's Hang Seng fell to a twenty twenty-six closing low. And Block, the Cash App operator, was fined nearly a billion dollars for ignoring money-laundering policies."
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "kind": "story",
+      "strap": "AI: ANTHROPIC'S BIOLOGY FINDINGS; GPT-6.3 PRIVACY ALARM; HACKS",
+      "headline": "A.I., privacy and security",
+      "category": "TECH",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "TECH",
+        "title": "A.I. news and security incidents",
+        "bullets": [
+          "Anthropic: hundreds of potential biological discoveries (BBC)",
+          "Axios: users probe GPT-6.3 Astra's lip-reading (claim)",
+          "Newsweek sues OpenAI over training data",
+          "State Dept. takes some systems offline after 'potential incident'",
+          "Canada's PM urges preparing for A.I.-enabled cyberattacks"
+        ]
+      },
+      "sources": [
+        {
+          "name": "BBC, Anthropic biological discoveries",
+          "url": "https://www.bbc.co.uk/news/articles/cq8e00j065nro"
+        },
+        {
+          "name": "Axios, GPT Astra privacy",
+          "url": "https://www.axios.com/2026/12/17/gpt-astra-lip-reading-shredded-documents-privacy"
+        },
+        {
+          "name": "Al Jazeera, Newsweek sues OpenAI",
+          "url": "https://www.aljazeera.com/economy/2026/12/17/newsweek-sues-openai-alleging-copyright-violations-in-training-its-models"
+        },
+        {
+          "name": "BusinessWorld and Reuters, State Department systems",
+          "url": "https://bworldonline.com/world/2026/12/18/802156/us-state-department-takes-some-systems-offline-following-potential-security-incident-internal-memo-shows/"
+        },
+        {
+          "name": "ABC and AP, Carney cyberattack warning",
+          "url": "https://abcnews.com/International/wireStory/carney-cyberattacks-cut-off-cities-canada-urges-citizens-139017452"
+        },
+        {
+          "name": "Reuters via Euronext, Orlen cyberattack",
+          "url": "https://live.euronext.com/en/financial-news/polands-orlen-halts-gas-trading-after-cyberattack"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Artificial intelligence. The BBC reports Anthropic unveiled hundreds of potential biological discoveries made with A.I. We have the headline, not the details."
+        },
+        {
+          "who": "joe",
+          "text": "Axios reports users are probing OpenAI's GPT six point three Astra model's visual abilities, including lip-reading and rebuilding shredded documents, which raises privacy questions. Those are user reports."
+        },
+        {
+          "who": "vex",
+          "text": "Newsweek has sued OpenAI for copyright violations in training its models."
+        },
+        {
+          "who": "joe",
+          "text": "Security. The U.S. State Department took some systems offline after a potential security incident, according to an internal memo seen by Reuters. Reuters via Euronext says a cyberattack made Poland's Orlen halt gas trading; Orlen says refinery operations continued normally. Canada's prime minister, Mark Carney, urged citizens to prepare for A.I.-enabled cyberattacks that could cut off cities. That is a warning, not an attack."
+        },
+        {
+          "who": "vex",
+          "text": "And Nigeria's national grid collapsed for a second time in two days. The operator says the cause is under investigation."
+        }
+      ]
+    },
+    {
+      "id": "congress",
+      "kind": "story",
+      "strap": "BRUCE OUT AT U.N.; OGLES REFERRED TO DOJ; CHINA CAR BAN",
+      "headline": "Washington: the rest of the day",
+      "category": "U.S. POLITICS",
+      "status": "observed",
+      "graphic": {
+        "kicker": "WASHINGTON",
+        "title": "Also in Washington",
+        "bullets": [
+          "Trump dismisses Tammy Bruce as deputy U.N. ambassador",
+          "House ethics panel refers Rep. Andy Ogles to the Justice Dept.",
+          "Congress passes a 15-year ban on Chinese vehicles",
+          "House passes six-month FISA 702 extension",
+          "Booker begins overnight floor speech"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, Tammy Bruce dismissed",
+          "url": "https://www.theguardian.com/us-news/2026/dec/17/tammy-bruce-fired-deputy-un-ambassador"
+        },
+        {
+          "name": "Al Jazeera, Ogles referral",
+          "url": "https://www.aljazeera.com/news/2026/12/18/panel-refers-andy-ogles-to-us-justice-department-over-inflated-funds"
+        },
+        {
+          "name": "CNBC, Chinese vehicle ban",
+          "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html"
+        },
+        {
+          "name": "Axios, Senate Republicans and Lutnick",
+          "url": "https://www.axios.com/2026/12/18/senate-republicans-lutnick-congress-trump"
+        },
+        {
+          "name": "Yahoo, Booker speech",
+          "url": "https://www.yahoo.com/news/politics/articles/cory-booker-pledges-marathon-speech-040217765.html"
+        },
+        {
+          "name": "Batteries International, lithium battery standards",
+          "url": "https://www.batteriesinternational.com/news/trump-signs-new-li-battery-safety-standards-in-wake-of-fire-deaths/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "More from Washington. President Trump dismissed Tammy Bruce as deputy ambassador to the United Nations, after turmoil, an official says. The House ethics panel referred Representative Andy Ogles to the Justice Department over inflated funds."
+        },
+        {
+          "who": "joe",
+          "text": "Congress passed a ban on Chinese vehicles for at least fifteen years. CNBC calls it a boon for U.S. automakers. The House also passed a six-month extension of the warrantless surveillance authority, Section seven-oh-two."
+        },
+        {
+          "who": "vex",
+          "text": "Senator Cory Booker began an overnight speech to delay votes on Trump nominees before Democrats take control of the chamber. And Trump signed mandatory lithium-ion battery safety standards after deadly e-bike fires in New York."
+        }
+      ]
+    },
+    {
+      "id": "courts",
+      "kind": "story",
+      "strap": "MANGIONE SENTENCING TODAY; GLOSSIP FREE; HOLMES SEEKS RELEASE",
+      "headline": "Courts and justice",
+      "category": "LAW",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "COURTS",
+        "title": "Sentencings and releases",
+        "bullets": [
+          "Luigi Mangione to be sentenced in federal court",
+          "Judge releases 15-year-old in NYC subway beating case",
+          "Newsom to commute 166 death sentences",
+          "Five charged over a security-clearance access scheme",
+          "Glossip gets time served and probation",
+          "Holmes asks to vacate her conviction"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, Mangione sentencing",
+          "url": "https://www.theguardian.com/us-news/2026/dec/18/luigi-mangione-sentencing"
+        },
+        {
+          "name": "Al Jazeera, Mangione, what to expect",
+          "url": "https://www.aljazeera.com/news/2026/12/18/luigi-mangione-to-be-sentenced-for-killing-us-health-chief-what-to-expect"
+        },
+        {
+          "name": "Al Jazeera, New York juvenile justice",
+          "url": "https://www.aljazeera.com/news/2026/12/18/how-do-new-yorks-juvenile-justice-laws"
+        },
+        {
+          "name": "Guardian, Newsom commutations",
+          "url": "https://www.theguardian.com/us-news/2026/dec/17/gavin-newsom-commute-166-death-sentences"
+        },
+        {
+          "name": "NBC, security clearance scheme",
+          "url": "https://www.nbcnews.com/politics/justice-department/5-charged-massive-scheme-sell-access-us-national-security-clearances-rcna615145"
+        },
+        {
+          "name": "Guardian, Elizabeth Holmes",
+          "url": "https://www.theguardian.com/us-news/2026/dec/17/elizabeth-holmes-seeks-to-vacate-conviction"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Courts. Luigi Mangione is due in Manhattan federal court for sentencing in the killing of the UnitedHealthcare chief executive. The sentence had not been reported when our captures closed."
+        },
+        {
+          "who": "joe",
+          "text": "In New York, a judge released the fifteen-year-old girl charged in the subway beating that killed Liang Jiecai. Coverage asks how the state's juvenile justice law works."
+        },
+        {
+          "who": "vex",
+          "text": "California's governor, Gavin Newsom, will commute one hundred sixty-six death sentences while a court ruling is pending. In Oklahoma, Richard Glossip, who once had three last meals scheduled, got time served and probation."
+        },
+        {
+          "who": "joe",
+          "text": "Federal prosecutors charged five people in what NBC calls a massive scheme to sell access to national security clearances. And Elizabeth Holmes asked a court to vacate her conviction. That is her request, not a ruling."
+        }
+      ]
+    },
+    {
+      "id": "israel",
+      "kind": "story",
+      "strap": "ISRAEL ADVANCES 3,000 SETTLER HOMES; EGYPT TO TRAIN GAZA POLICE",
+      "headline": "Israel, the West Bank and Gaza",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "MIDEAST",
+        "title": "Settlements, Gaza police and Saudi skies",
+        "bullets": [
+          "Israel advances plans for about 3,000 settler homes",
+          "Settlers tried to burn a West Bank mosque (BBC)",
+          "Egypt signs to train a Gaza police force with the Board of Peace",
+          "Saudi Arabia intercepts two Houthi missiles",
+          "Germany to buy Israeli rockets in a roughly $5B deal"
+        ]
+      },
+      "sources": [
+        {
+          "name": "BBC, settler homes and mosque",
+          "url": "https://www.bbc.co.uk/news/articles/c5gm3327y983o"
+        },
+        {
+          "name": "Al Jazeera, Egypt and Board of Peace",
+          "url": "https://www.aljazeera.com/news/2026/12/18/egypt-signs-agreement-with-board-of-peace-gaza-body-for-police-training"
+        },
+        {
+          "name": "Al Jazeera, Houthi missiles intercepted",
+          "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia"
+        },
+        {
+          "name": "Times of Israel, Germany rocket deal",
+          "url": "https://www.timesofisrael.com/israel-signs-5-billion-deal-to-supply-germany-with-precision-missiles/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The Middle East. Israel's government advanced plans for about three thousand settler homes. The BBC reports settlers also tried to burn a mosque in the West Bank. Critics condemned the settlement plans."
+        },
+        {
+          "who": "joe",
+          "text": "Egypt signed an agreement with the Board of Peace, the Gaza body backed by Trump, to train a new Gaza police force."
+        },
+        {
+          "who": "vex",
+          "text": "Saudi Arabia says it intercepted two Houthi ballistic missiles. And Germany will buy Israeli precision rockets in a deal reported at about five billion dollars, which the Times of Israel calls Israel's biggest arms sale."
+        }
+      ]
+    },
+    {
+      "id": "caribbean",
+      "kind": "story",
+      "strap": "U.S. BOAT STRIKE KILLS 3; ICC WARRANTS FOR VENEZUELANS",
+      "headline": "Caribbean and Venezuela",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "AMERICAS",
+        "title": "A boat strike and Venezuela's courts",
+        "bullets": [
+          "U.S. Southern Command: strike on alleged drug boat kills 3",
+          "No evidence released, per AP",
+          "ICC unseals warrants for Venezuelan officials",
+          "Maduro seeks dismissal of U.S. charges, citing sovereign immunity"
+        ]
+      },
+      "sources": [
+        {
+          "name": "CBS, U.S. strike on boat",
+          "url": "https://www.cbsnews.com/news/us-strike-alleged-drug-boat-caribbean/"
+        },
+        {
+          "name": "Al Jazeera, boat strike kills three",
+          "url": "https://www.aljazeera.com/news/2026/12/18/us-military-strike-on-boat-in-the-caribbean-kills-three-people"
+        },
+        {
+          "name": "Guardian, ICC warrants",
+          "url": "https://www.theguardian.com/world/2026/dec/17/icc-warrants-venezuela"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "U.S. Southern Command says a strike killed three people on a small boat it accuses of drug smuggling in the Caribbean. AP notes the statement offered no evidence. Southern Command says intelligence tied the boat to trafficking. Those are the military's words."
+        },
+        {
+          "who": "joe",
+          "text": "On Venezuela, the International Criminal Court unsealed arrest warrants for Venezuelan officials in a crimes-against-humanity case. And Nicolás Maduro asked a U.S. court to dismiss the charges against him, citing sovereign immunity."
+        }
+      ]
+    },
+    {
+      "id": "europe",
+      "kind": "story",
+      "strap": "ROMANIA FOILS SABOTAGE; SPAIN RAIDS VOX; BURNHAM PLAN",
+      "headline": "Europe",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "EUROPE",
+        "title": "Sabotage claims, raids and a U.K. plan",
+        "bullets": [
+          "Romania: foiled Russian-linked sabotage plots (claim)",
+          "Officials fear Russia could hit a NATO state within weeks (claim)",
+          "Kremlin-run pollster asks about using nuclear weapons",
+          "Spanish prosecutors search Vox offices",
+          "Burnham's 10-year plan: smartphone guidance, free buses",
+          "TikTok fined 1.91 billion euros"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera, Romania foils sabotage",
+          "url": "https://www.aljazeera.com/news/2026/12/18/romania-says-it-foiled-multiple-russian-linked-sabotage-attempts"
+        },
+        {
+          "name": "Meduza, fears of an attack on NATO",
+          "url": "https://meduza.io/en/feature/2026/12/17/european-officials-fear-russia-could-attack-a-nato-country-within-weeks"
+        },
+        {
+          "name": "France 24, Kremlin pollster and nuclear weapons",
+          "url": "https://www.france24.com/en/tv-shows/press-review/20261217-kremlin-run-pollster-asks-russians-about-using-nuclear-weapons-in-ukraine"
+        },
+        {
+          "name": "Guardian, EU prosecutors raid Vox",
+          "url": "https://www.theguardian.com/world/2026/dec/17/eu-prosecutors-raid-vox-party-hq-inquiry-spain-madrid"
+        },
+        {
+          "name": "Guardian, Burnham plan",
+          "url": "https://www.theguardian.com/politics/2026/dec/17/smartphone-ban-and-free-buses-among-measures-in-burnhams-10-year-plan-to-reclaim-childhood"
+        },
+        {
+          "name": "European Commission, TikTok fine",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2854"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Europe. Romania's defense ministry says it prevented multiple Russian-coordinated sabotage attempts since late November. Targets included an air base, drone and explosives makers, and energy sites. That is Romania's account. Meduza and the Kyiv Post report European officials fear Russia could attack a NATO country within weeks. That is also a claim, from unnamed officials."
+        },
+        {
+          "who": "joe",
+          "text": "France Twenty-Four reports a Kremlin-run pollster asked Russians about using nuclear weapons in Ukraine. A poll question, nothing more is reported."
+        },
+        {
+          "who": "vex",
+          "text": "In Spain, prosecutors searched the offices of the Vox party in a fraud investigation. In Britain, the Guardian says Prime Minister Andy Burnham's ten-year plan includes consulting on guidance that young children should not have smartphones, and free buses for sixteen- and seventeen-year-olds. Other outlets say it would replace the House of Lords with a senate of the nations."
+        },
+        {
+          "who": "joe",
+          "text": "The European Commission fined TikTok one point nine one billion euros under the Digital Services Act over addictive design. It named infinite scroll and autoplay. TikTok has until May to submit an action plan."
+        },
+        {
+          "who": "vex",
+          "text": "And a U.K. court sentenced two Iranian men, nine years and four years, for targeting London journalists."
+        }
+      ]
+    },
+    {
+      "id": "asia",
+      "kind": "story",
+      "strap": "SARA DUTERTE CONVICTED, BARRED; JAPAN DEFENSE PLAN",
+      "headline": "Asia and the Pacific",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "ASIA",
+        "title": "Duterte, Japan's defense plan and a Korean warning",
+        "bullets": [
+          "Philippine Senate convicts V.P. Sara Duterte over unexplained wealth",
+          "She says she accepts the verdict",
+          "Japan's Cabinet approves new security papers, about 66.3 trillion yen",
+          "North Korea calls Japan's submarine study a 'gamble on war' (claim)",
+          "Australian inquiry: no intelligence failure before Bondi"
+        ]
+      },
+      "sources": [
+        {
+          "name": "NPR, Sara Duterte guilty",
+          "url": "https://www.npr.org/2026/12/17/nx-s1-6082614/philippines-sara-duterte-guilty-impeachment-trial"
+        },
+        {
+          "name": "Xinhua, Japan's security documents",
+          "url": "http://www.xinhuanet.com.cn/world/20261218/5c66719cc3bf4da5994ef86ec5fe7d0a/c.html"
+        },
+        {
+          "name": "Yonhap, KCNA on Japan submarines",
+          "url": "https://en.yna.co.kr/view/AEN20261218003000315"
+        },
+        {
+          "name": "France 24, Bondi inquiry",
+          "url": "https://www.france24.com/en/australia/20261218-australia-inquiry-finds-no-intelligence-failure-before-bondi-attack"
+        },
+        {
+          "name": "Taiwan Ministry of National Defense",
+          "url": "https://voh.mnd.gov.tw/TW/Glory/News/ugC_News_Detail.aspx?CID=1&ID=14872"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Asia. The Philippine Senate found Vice President Sara Duterte guilty of unexplained wealth and barred her from government. She says she accepts the verdict ousting her."
+        },
+        {
+          "who": "joe",
+          "text": "Japan's Cabinet approved revised security papers, including a study of nuclear-powered submarines and about sixty-six point three trillion yen in defense spending over five years, according to Xinhua. A North Korean state commentary, relayed by Yonhap, called the submarine push a gamble on war and warned of wider targets. That is North Korea's claim."
+        },
+        {
+          "who": "vex",
+          "text": "In Australia, an inquiry found no intelligence failure before the Bondi attack. Taiwan's defense ministry counted three Chinese military aircraft and six navy ships around the island in the past day."
+        },
+        {
+          "who": "joe",
+          "text": "And South Korea announced a pan-government anti-hacker group and raised maximum hacking penalties to ten years, after one thousand five hundred eight data-leak reports this year."
+        }
+      ]
+    },
+    {
+      "id": "india",
+      "kind": "story",
+      "strap": "INDIA COAL MINE BLAST: AT LEAST 36 DEAD, 42 PER XINHUA",
+      "headline": "India coal mine disaster",
+      "category": "WORLD",
+      "status": "observed",
+      "graphic": {
+        "kicker": "INDIA",
+        "title": "Chinakuri coal mine blast",
+        "bullets": [
+          "Guardian: at least 36 killed, toxic gases hamper rescue",
+          "Xinhua: toll 42, about 10 unaccounted for",
+          "West Bengal's Chinakuri mine"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, India coal mine blast",
+          "url": "https://www.theguardian.com/world/2026/dec/18/india-coal-mine-blast-explosion-dozens-killed-toxic-gases-rescue-mission"
+        },
+        {
+          "name": "Xinhua, Chinakuri toll",
+          "url": "http://english.news.cn/asiapacific/20261218/573daf6acd01470bb30dc137930f9248/c.html"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "A coal mine disaster in India. The Guardian reports a blast killed at least thirty-six people, with rescuers fighting toxic gases. Xinhua, citing an official, says rescuers found six more bodies at the Chinakuri mine in West Bengal, bringing the toll to forty-two, with about ten miners unaccounted for."
+        },
+        {
+          "who": "joe",
+          "text": "The two counts differ because the toll is rising. The newest figure is forty-two. Hopes for survivors are fading."
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "kind": "story",
+      "strap": "EBOLA OUTBREAK IN CONGO REPORTED NEAR A MEGACITY",
+      "headline": "Health: Ebola, flu and Nipah",
+      "category": "HEALTH",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "HEALTH",
+        "title": "Outbreak watch",
+        "bullets": [
+          "Congo Ebola: 46 new confirmed cases, 32 deaths in the latest report",
+          "13,392 confirmed cases, 6,710 deaths in total",
+          "NYT and BusinessDay: outbreak inching toward a major city",
+          "Telangana, India: no new Nipah cases; 7 confirmed, 5 deaths",
+          "Moderna and Merck: bladder-cancer vaccine trial meets threshold"
+        ]
+      },
+      "sources": [
+        {
+          "name": "BusinessDay, Ebola near a megacity",
+          "url": "https://businessday.ng/africa/article/in-congo-ebola-inches-close-to-a-mega-city-sparking-panic-and-desperation/"
+        },
+        {
+          "name": "ET Health, Nipah in Telangana",
+          "url": "https://health.economictimes.indiatimes.com/news/industry/no-new-nipah-cases-in-telangana-govt/136837283?dt=2026-12-18"
+        },
+        {
+          "name": "China CDC, week 50",
+          "url": "https://www.chinacdc.cn/jksj/jksj04_14275/202612/t20261217_1843651.html"
+        },
+        {
+          "name": "Moderna, Merck trial release",
+          "url": "https://news.modernatx.com/merck-and-moderna-announce-phase-2-interpath-005-trial-evaluating-intismeran-autogene-plus-keytruda-pembrolizumab-in-patients-with"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Health. The BusinessDay and New York Times reporting says Congo's Ebola outbreak is inching closer to a major city. A situation report read by our Grok desk, number two fifteen, lists forty-six new confirmed cases and thirty-two deaths, with thirteen thousand three hundred ninety-two confirmed cases and six thousand seven hundred ten deaths in all. The outbreak is not declared over."
+        },
+        {
+          "who": "joe",
+          "text": "In India's Telangana state, no new Nipah cases. Confirmed cases hold at seven, with five deaths. China's disease control agency says flu activity is at a moderate epidemic level, with H one N one dominant."
+        },
+        {
+          "who": "vex",
+          "text": "One bright spot. Merck and Moderna said a Phase two bladder-cancer vaccine trial met its threshold to expand the study. The release gave no efficacy numbers."
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "kind": "weather",
+      "strap": "PERU MUDSLIDE KILLS 13; DAR ES SALAAM FLOODS; INDONESIA QUAKE",
+      "headline": "Disasters and weather",
+      "category": "WEATHER",
+      "status": "observed",
+      "graphic": {
+        "kicker": "DISASTERS",
+        "title": "Mud, floods and a quake",
+        "bullets": [
+          "Peru: at least 13 dead in Huancavelica mudslide",
+          "Tanzania: five dead in Dar es Salaam floods",
+          "Indonesia: magnitude 6.8 quake, no tsunami risk",
+          "Seoul at minus 0.2 C; minus 4 forecast Saturday"
+        ]
+      },
+      "sources": [
+        {
+          "name": "BBC, Peru landslide",
+          "url": "https://www.bbc.co.uk/news/articles/cmz6qq8qlj59o"
+        },
+        {
+          "name": "Al Jazeera, Dar es Salaam flooding",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/18/hundreds-left-homeless-by-deadly-flooding-in-tanzanias-dar-es-salaam"
+        },
+        {
+          "name": "Xinhua, Indonesia quake",
+          "url": "https://english.news.cn/20261218/178dcc87716040e080aa03caee251d03/c.html"
+        },
+        {
+          "name": "Yonhap, Korea cold",
+          "url": "https://www.yna.co.kr/view/MYH20261218005000038"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Disasters and weather. In Peru, a rain-triggered mudslide in Huancavelica killed at least thirteen people. Four are missing and twenty-three homes were destroyed. The BBC ties the rain to a strong El Niño."
+        },
+        {
+          "who": "joe",
+          "text": "In Tanzania, flooding in Dar es Salaam left five dead and hundreds homeless. In Indonesia, a magnitude six point eight earthquake hit the Savu Sea at depth. There is no tsunami risk, per the agency."
+        },
+        {
+          "who": "vex",
+          "text": "In South Korea, Seoul dipped below freezing this morning, with minus four forecast on Saturday."
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "kind": "sports",
+      "strap": "WARRIORS AT RAPTORS; MOROCCO LOSES AFCON APPEAL AT CAS",
+      "headline": "Sports",
+      "category": "SPORTS",
+      "status": "observed",
+      "graphic": {
+        "kicker": "SPORTS",
+        "title": "Hoops, football and a title ruling",
+        "bullets": [
+          "NBA: Butler out; Curry, Green questionable for Warriors at Raptors",
+          "CAS throws out Morocco's AFCON appeal; Senegal keeps title",
+          "Texas Tech QB Castellanos cleared for playoff",
+          "Real Madrid into Copa del Rey last 16",
+          "Beijing Ducks win, 13-1 in the CBA"
+        ]
+      },
+      "sources": [
+        {
+          "name": "NBA injury report, Dec. 18",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_01_15AM.pdf#page=1"
+        },
+        {
+          "name": "Al Jazeera, CAS and Morocco",
+          "url": "https://www.aljazeera.com/sports/2026/12/17/cas-throws-out-moroccos-appeal-over-senegal-afcon-title-decision"
+        },
+        {
+          "name": "Xinhua, CBA",
+          "url": "http://www.china.org.cn/2026-12/18/content_118819087.shtml"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Sports. The N.B.A. injury report lists Jimmy Butler out and Stephen Curry and Draymond Green questionable for the Warriors at the Raptors."
+        },
+        {
+          "who": "joe",
+          "text": "The Court of Arbitration for Sport threw out Morocco's appeal over the Senegal Africa Cup of Nations title decision. Senegal stays the winner."
+        },
+        {
+          "who": "vex",
+          "text": "Texas Tech quarterback Thomas Castellanos was cleared to play in the College Football Playoff. Real Madrid beat Real Ávila three to one to reach the Copa del Rey last sixteen. And in China, the Beijing Ducks improved to thirteen and one."
+        }
+      ]
+    },
+    {
+      "id": "quick",
+      "kind": "story",
+      "strap": "ALSO TODAY: NETFLIX WORLD CUP, AVENGERS REVIEWS, FEMA, MORE",
+      "headline": "Also today",
+      "category": "TODAY",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "ALSO TODAY",
+        "title": "Quick hits",
+        "bullets": [
+          "Netflix gets U.S. rights to 2030 and 2034 men's World Cups",
+          "'Avengers: Doomsday' reviews: a multiverse misfire",
+          "FEMA pauses about $125M for Minnesota",
+          "Texas governor-elect: state would help extradite agent charged in Alex Pretti's killing",
+          "Learjet crash plunged at 50,000 feet a minute",
+          "Nigeria grid fails twice in two days"
+        ]
+      },
+      "sources": [
+        {
+          "name": "CNBC, FIFA and Netflix",
+          "url": "https://www.cnbc.com/2026/12/17/fifa-announces-2030-2034-mens-world-cups-will-air-on-netflix-in-us.html"
+        },
+        {
+          "name": "Bloomberg, FEMA and Minnesota",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-17/trump-s-fema-freezes-125-million-in-disaster-aid-to-minnesota"
+        },
+        {
+          "name": "NBC, Texas and extradition",
+          "url": "https://www.nbcnews.com/news/us-news/texas-incoming-governor-says-state-help-extradite-border-patrol-agent-rcna615270"
+        },
+        {
+          "name": "Associated Press, Nigeria grid",
+          "url": "https://apnews.com/article/622ef37ceca68c456f36c0c2e4c375ec"
+        },
+        {
+          "name": "EconomyNext, Sri Lanka rice prices",
+          "url": "https://economynext.com/sri-lanka-rice-prices-drop-below-control-levels-amid-bumper-harvests-293275/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Also today. FIFA confirmed Netflix will carry the twenty thirty and twenty thirty-four men's World Cups in the United States, all one hundred four matches each."
+        },
+        {
+          "who": "joe",
+          "text": "Reviews of Marvel's Avengers: Doomsday are calling it a multiverse misfire."
+        },
+        {
+          "who": "vex",
+          "text": "Minnesota officials say FEMA paused about one hundred twenty-five million dollars in approved disaster aid across all eighty-seven counties. Texas's incoming governor says the state would help extradite the Border Patrol agent charged in Alex Pretti's killing."
+        },
+        {
+          "who": "joe",
+          "text": "Florida investigators say a Learjet that crashed plunged at fifty thousand feet a minute. In New York, a union says LaGuardia controllers were not fired for leaving early the night of the deadly crash. Arkansas's Supreme Court suspended its chief justice amid a tampered bar exam scandal."
+        },
+        {
+          "who": "vex",
+          "text": "And in Sri Lanka, rice prices fell below control levels after bumper harvests. A little good news with your Friday."
+        }
+      ]
+    },
+    {
+      "id": "wire",
+      "kind": "wire",
+      "strap": "LIVE WIRE",
+      "headline": "Live headlines from the wire",
+      "category": "WIRE",
+      "graphic": {
+        "kicker": "WIRE",
+        "title": "Live headlines"
+      },
+      "sources": null,
+      "lines": []
+    },
+    {
+      "id": "close",
+      "kind": "close",
+      "strap": "THAT'S HEARTBEAT NEWS",
+      "headline": "Sign-off",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "GOODBYE",
+        "title": "That's Heartbeat News"
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "That's Heartbeat News for Friday. A new show every day by morning. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. Congress overrode a veto, three central banks made their calls, and the tanker claims are still unconfirmed. We tell you what happened, and who said it. Take care of each other."
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "item": "Assessed Control of Terrain in Eastern Dnipropetrovsk Oblast (8 outlets in the must-air list)",
+      "source": "wire/2026-12-18-top",
+      "why": "Grouping artifact: a recurring map-update page, not a news story. Ukraine front coverage is in the Ukraine segment."
+    },
+    {
+      "item": "John Prescott given emergency powers to authorise nuclear strikes, files reveal",
+      "source": "wire/2026-12-18-top (Guardian, 1 outlet, safety word)",
+      "why": "Historical archive item with no date or detail in the captures; headline only."
+    },
+    {
+      "item": "Umar Kremlev sanctioned by EU over alleged financing tied to Trump Jr.'s wedding (4 outlets)",
+      "source": "wire/2026-12-18-top; perplexity",
+      "why": "Only a TASS-led headline and one Perplexity line, no primary source or detail in the captures; held out rather than air an unverified claim about a named person."
+    },
+    {
+      "item": "Crypto: Block fine already covered; North Korean fake-firm crypto theft (FBI)",
+      "source": "wire/2026-12-18",
+      "why": "Headline only, no detail."
+    },
+    {
+      "item": "Allstate AI-driven cyberattack outage; Microsoft 365 outage; DOJ hack claim; Starship booster on pad",
+      "source": "perplexity/2026-12-18",
+      "why": "Aggregator-sourced single lines with no outlet link; not aired as facts."
+    },
+    {
+      "item": "Prediction-market items (09/10), Hang Seng detail, Gulf bourses, Uzbekistan GM/Boeing deals, Nollywood box office, Jilin superconductivity claim, Armenia-Turkey roadmap, Bank of Korea relocation",
+      "source": "codex; kimi",
+      "why": "Specialist or regional items with thin sourcing; trader-only or too small for a segment today."
+    },
+    {
+      "item": "Real news from yesterday already aired (Burnham plan detail, Duterte, Vox, Bondi, Holmes) - repeated only where there was something new",
+      "source": "wire/2026-12-18-top",
+      "why": "Flagged 'aired yesterday' in the must-cover list; new angles only."
+    },
+    {
+      "item": "Dodik/Le Pen dates, Barič (Serbia) disaster aid, DHL pilots' strike, Dreame CES pullout, Googlebooks, NYC delivery act",
+      "source": "grok; codex",
+      "why": "Small or headline-only; no room without padding."
+    }
+  ]
+}
