@@ -123,6 +123,32 @@
     <p class="home"><a href="https://heartbeatobservatory.com">heartbeatobservatory.com</a></p>
   </div>
 </section>
+<script>
+if (new URLSearchParams(location.search).get('debug') === '1') {
+  const box = document.createElement('div');
+  box.id = 'king-debug';
+  box.textContent = 'K2 starting';
+  document.body.append(box);
+  const watch = window.kingWatch = {
+    stage: 'modules', notes: [],
+    note(text) {
+      if (!this.notes.includes(text)) this.notes.push(text);
+      if (this.notes.length > 3) this.notes.shift();
+      box.textContent = 'K2 ' + this.stage + ' ' + this.notes.join(' • ');
+    }
+  };
+  // Report only local labels and error types, never page URLs or raw messages.
+  addEventListener('error', e => {
+    if (e.target instanceof HTMLScriptElement) watch.note('script load failed');
+    else if (e.error) watch.note(watch.stage + ' ' + e.error.name + ' line ' + e.lineno);
+  }, true);
+  addEventListener('unhandledrejection', () => watch.note(watch.stage + ' promise failed'));
+  const view = document.getElementById('view');
+  view.addEventListener('webglcontextlost', () => watch.note('graphics context lost'));
+  view.addEventListener('webglcontextrestored', () => watch.note('graphics restored'));
+  import('./diagnostics.mjs').catch(() => watch.note('diagnostics missing'));
+}
+</script>
 <script type="module" src="./main.mjs"></script>
 </body>
 </html>

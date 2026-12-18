@@ -10,7 +10,9 @@ import { SUN_GLSL } from './people.mjs';
 export async function makeAnimals(ctx) {
   const { THREE, groups, W, DIR, tex, glbOnce, env, ROOMS, WORK, people, Q } = ctx;
   const V3 = THREE.Vector3, Qn = THREE.Quaternion, M4 = THREE.Matrix4;
-  const holder = new THREE.Group(); groups.world.add(holder); ROOMS.animals = holder;
+  // Build off-scene. A failed gear or rig load must not leave a half-built
+  // team at the world origin when the next attempt succeeds.
+  const holder = new THREE.Group();
   const api = { rigs: {}, manual: false, pending: 0, lock: true, speed: 1, stats: {}, links: null };
 
   // ---------- light: the same recipe as the people (people.mjs lit()) ----------
@@ -251,6 +253,8 @@ export async function makeAnimals(ctx) {
   ctx.scene.onBeforeRender = (r, sc, cam) => { const v = api.view; if (!v || !cam.isPerspectiveCamera) return; cam.position.set(v.p[0], v.p[1], -v.p[2]); cam.lookAt(v.l[0], v.l[1], -v.l[2]); if (v.fov && cam.fov !== v.fov) { cam.fov = v.fov; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); };
   api.mark = (x, y, h = 0.25) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, h, 6), new THREE.MeshBasicMaterial({ color: 0xfff6d0 })); m.position.set(x, h / 2, -y); holder.add(m); return m; };
   api.reset = () => { for (const r of [horse, ox1, ox2]) for (const L of r.legs) { L.locked = false; L.off.set(0, 0, 0); L.mark = null; L.rawSlide = 0; } H.init = false; TM.init = false; TM.lastMan = null; for (const w of wheels) w.last = null; };
+  groups.world.add(holder);
+  ROOMS.animals = holder;
   if (window.KINGDOM) window.KINGDOM.animals = api;
   return api;
 }

@@ -21,7 +21,10 @@ export function makeKtx(THREE, renderer, Q, A) {
   const K = { on: !off && any, can, list, manifest: null };
   if (K.on) {
     loader = new KTX2Loader(new THREE.LoadingManager()).setTranscoderPath(new URL('./vendor/three/examples/jsm/libs/basis/', import.meta.url).href).detectSupport(renderer);
-    manifest = fetch(A + 'ktx.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((m) => (K.manifest = m));
+    manifest = bounded(fetch(A + 'ktx.json', { cache: 'no-cache' }).then(r => {
+      if (!r.ok) throw new Error('KTX manifest ' + r.status);
+      return r.json();
+    })).catch(() => { window.kingWatch?.note('plain textures'); return {}; }).then(m => (K.manifest = m));
   }
   console.log('[kingdom ktx] ' + (K.on ? 'compressed pictures ON' : 'compressed pictures OFF' + (off ? ' (?ktx=0)' : ' (no compressed format on this device)'))
     + ': astc=' + +can.astc + ' bptc=' + +can.bptc + ' etc2=' + +can.etc2 + ' s3tc=' + +can.s3tc + '; KINGDOM.ktx.report() for bytes');
@@ -73,11 +76,18 @@ export function makeKtx(THREE, renderer, Q, A) {
   // if the browser throws the graphics context away and gives a new one, fetch the compressed pictures again (ours were let go)
   renderer.domElement.addEventListener('webglcontextlost', () => { for (const e of list) if (e.freed) e.t.version = 0; });
   renderer.domElement.addEventListener('webglcontextrestored', () => { for (const e of list) if (e.freed) { e.how = null; fill(e, e.url, new THREE.LoadingManager()); } });
+  // A stalled transcoder must not leave a texture pending forever.
+  async function bounded(work) {
+    let timer;
+    const limit = new Promise((_, fail) => { timer = setTimeout(() => fail(new Error('texture timeout')), 30000); });
+    try { return await Promise.race([work, limit]); }
+    finally { clearTimeout(timer); }
+  }
   async function fill(e, url, manager) {
     const t = e.t, t0 = performance.now(), key = url.slice(A.length).replace(/\.\w+$/, ''), isLm = /_lm$/.test(key);
     const bust = K.bust ? '?b=' + K.bust : '';
     const reset = () => { if (!e.filled) return; t.dispose(); t.isCompressedTexture = false; t.mipmaps = []; t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.generateMipmaps = e.orig.gm; t.minFilter = e.orig.mf; t.onUpdate = null; delete t.userData.ktxBytes; e.freed = false; };       // filled before (K.use, or a new graphics context): start clean
-    const old = () => new Promise((ok) => new THREE.ImageLoader(new THREE.LoadingManager()).load(url + bust, (img) => { reset(); t.image = img; t.needsUpdate = true; e.filled = true; ok(); }, undefined, () => { console.warn('[kingdom ktx] picture missing: ' + url); ok(); }));
+    const old = () => new Promise((ok) => new THREE.ImageLoader(new THREE.LoadingManager()).load(url + bust, (img) => { reset(); t.image = img; t.needsUpdate = true; e.filled = true; ok(); }, undefined, () => { window.kingWatch?.note('missing ' + url.split('/').pop()); console.warn('[kingdom ktx] picture missing: ' + url); ok(); }));
     manager.itemStart(url);
     try {
       manifest_ = await manifest; const v = pick(key, isLm);
@@ -88,7 +98,7 @@ export function makeKtx(THREE, renderer, Q, A) {
           const h = await fetch(url, { method: 'HEAD', cache: 'no-cache' }).catch(() => null), lmod = h && h.ok && Date.parse(h.headers.get('last-modified') || '');
           if (lmod && lmod / 1000 > manifest_[key].m + 2) { console.warn('[kingdom ktx] ' + key + ' was rebuilt after its .ktx2: showing the new picture uncompressed. Run: python blender/tools/ktx_pack.py'); throw new Error('stale'); }
         }
-        const get = (x) => { const f = A + key + (x === 'u' ? '' : '.' + x) + '.ktx2' + bust; return x[0] === 'a' ? rawAstc(f) : loader.loadAsync(f); };
+        const get = (x) => { const f = A + key + (x === 'u' ? '' : '.' + x) + '.ktx2' + bust; return bounded(x[0] === 'a' ? rawAstc(f) : loader.loadAsync(f)); };
         let got = v; const k = await get(v).catch((err) => { if (v === 'u' || !manifest_[key].v.includes('u')) throw err; got = 'u'; return get('u'); });       // the ASTC file failed: the Basis file is the next best
         if (!k.isCompressedTexture) throw new Error('no compressed format');
         reset(); e.filled = true;
@@ -108,7 +118,7 @@ export function makeKtx(THREE, renderer, Q, A) {
   K.use = async (lm, tex, bust) => { D.lm = lm; D.tex = tex; K.bust = bust || ''; await Promise.all(list.map((e) => { e.how = null; return fill(e, e.url, new THREE.LoadingManager()); })); };
   // the one call: a texture now, its picture when it arrives (same contract as TextureLoader.load)
   K.tex = (url, texL) => {
-    if (!K.on) { const e = { url, t: null, how: null, ms: 0 }, t0 = performance.now(); e.t = texL.load(url, () => { e.how = 'old'; e.ms = Math.round(performance.now() - t0); }); list.push(e); return e.t; }
+    if (!K.on) { const e = { url, t: null, how: null, ms: 0 }, t0 = performance.now(); e.t = texL.load(url, () => { e.how = 'old'; e.ms = Math.round(performance.now() - t0); }, undefined, () => { e.how = 'missing'; }); list.push(e); return e.t; }
     const e = { url, t: new THREE.Texture(), how: null, ms: 0 }; list.push(e); fill(e, url, texL.manager); return e.t;
   };
   return K;

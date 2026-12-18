@@ -40,8 +40,59 @@ function tex(file, { srgb = true, repeat = true } = {}) {
   t.flipY = false; t.anisotropy = 4; return (texCache[k] = t);
 }
 const white = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.colorSpace = THREE.SRGBColorSpace; white.needsUpdate = true;
-const glb = (f) => new Promise((ok, no) => gltfL.load(A + f, (g) => ok(g), undefined, no));
-const hdr = (f) => new Promise((ok, no) => hdrL.load(A + f, (t) => ok(t), undefined, no));
+// All models are self-contained GLBs. Retry a dropped request or a corrupt
+// cached response once, including parsing. Share bytes, never live skeletons.
+const debug = window.kingWatch;
+function stage(value) { if (debug) debug.stage = value; }
+function reportAsset(path, why) { debug?.note(path.split('/').pop() + ' ' + why); }
+manager.onError = later.onError = path => reportAsset(path,'failed');
+if (debug) renderer.debug.onShaderError = () => debug.note('shader failed');
+const pauseFor = ms => new Promise(resolve => setTimeout(resolve,ms));
+async function retryAsset(file, read) {
+  for (let attempt = 0; ; attempt++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 25000);
+    try {
+      const options = { signal: ctrl.signal, cache: attempt ? 'reload' : 'default' };
+      const expired = new Promise((_, reject) => ctrl.signal.addEventListener('abort',
+        () => reject(new Error(file + ' timeout')), {once:true}));
+      return await Promise.race([read(options), expired]);
+    } catch (err) {
+      const reason = ctrl.signal.aborted ? 'timeout' : err?.status || 'failed';
+      reportAsset(file, reason + (attempt ? '' : ' retry'));
+      if (attempt) throw err;
+      await pauseFor(500);
+    } finally { clearTimeout(timer); }
+  }
+}
+async function download(file, options, format) {
+  const r = await fetch(A + file, options);
+  if (!r.ok) throw Object.assign(new Error(file + ' HTTP ' + r.status), { status: r.status });
+  return r[format]();
+}
+const readJSON = f => retryAsset(f, options => download(f, options, 'json'));
+const buffers = new Map();
+function readModel(file, share) {
+  const loader = gltfL, loading = loader.manager;
+  loading.itemStart(A + file);
+  return retryAsset(file, async options => {
+    let task = share && buffers.get(file);
+    if (!task) {
+      task = download(file, options, 'arrayBuffer');
+      if (share) buffers.set(file,task);
+    }
+    try {
+      const bytes = await task;
+      return await loader.parseAsync(share ? bytes.slice(0) : bytes, A + file.slice(0, file.lastIndexOf('/')+1));
+    } catch (err) {
+      if (buffers.get(file) === task) buffers.delete(file);
+      throw err;
+    }
+  }).finally(() => loading.itemEnd(A + file));
+}
+const glb = f => readModel(f,false);
+const glbOnce = f => readModel(f,true);
+const hdr = f => retryAsset(f, () => hdrL.loadAsync(A + f));
 
 // ---------- materials for the baked world ----------
 const LM_DECODE = `vec3 lmLight(sampler2D m, vec2 uv){ vec3 s = pow(texture2D(m, uv).rgb, vec3(2.2)); return 1.5 * s / (1.0 - min(s, vec3(0.992))); }`;
@@ -255,10 +306,48 @@ function makeTrees(list) {
 // ---------- work on the farm: things get done by people, in loops you can stand and watch ----------
 // The plough team goes up the furrow, turns on the headland, comes back down the next land and turns again. The ploughman walks behind
 // at the stilts. The farmhand carries six sacks, one at a time, from the pile to the cart; when the cart is full he carries them back.
+// The farmhand can work as soon as the sacks and yard exist. The ploughman
+// joins when the animals, cart and plough are complete. Keep one retry path.
+async function loadTeam(ctx) {
+  const man = people.figs.ploughman;
+  man.waitForGear = true;
+  refreshVisibility();
+  let running = false, timer = 0, attempts = 0;
+  async function connect() {
+    if (running || ready3) return;
+    running = true;
+    clearTimeout(timer);
+    stage('team');
+    try {
+      animals = await makeAnimals({ ...ctx, ROOMS, WORK, people });
+      animals.work(man);
+      man.waitForGear = false;
+      ready3 = true;
+      stage('ready');
+      removeEventListener('online', connect);
+      document.removeEventListener('visibilitychange', resume);
+      refreshVisibility();
+    } catch (err) {
+      stage('gear missing');
+      debug?.note('team failed');
+      console.warn('Kingdom could not start the team', err);
+      // Retry twice in the background. Later reconnects or a foreground
+      // transition can also repair a broken download without losing the walk.
+      if (++attempts <= 2) timer = setTimeout(connect, attempts * 12000);
+    } finally { running = false; }
+  }
+  function resume() { if (!document.hidden) connect(); }
+  addEventListener('online', connect);
+  document.addEventListener('visibilitychange', resume);
+  await connect();
+}
+function refreshVisibility() {
+  visKey = null;
+  setVisible();
+  updateShell?.();
+}
 function makeFarmWork() {
-  const T = W.farm.team, P = people.figs.ploughman, F = people.figs.farmhand, V = THREE.Vector3;
-  // --- the plough team and the cart horse have skeletons now and live in animals.mjs: it drives the team, the plough, the ploughman and his hands
-  animals.work(P);
+  const F = people.figs.farmhand, V = THREE.Vector3;
   // --- the sacks: six real sacks that are either on the pile, in his arms, or on the cart
   const prof = [[0, 0], [0.18, 0.02], [0.23, 0.19], [0.21, 0.38], [0.1, 0.53], [0.07, 0.56], [0.115, 0.62], [0, 0.6]].map((p) => new THREE.Vector2(p[0], p[1]));
   const sm = new THREE.MeshStandardMaterial({ map: tex('tex/hessian_230.webp'), normalMap: tex('tex/hessian_230_nor.webp', { srgb: false }), roughness: 0.95, metalness: 0, envMap: env.out }); sm.color.setRGB(0.9, 0.84, 0.74);
@@ -271,6 +360,7 @@ function makeFarmWork() {
   const put = (i, pos, tilt = 0) => { q4.setFromAxisAngle(new V(1, 0, 0), tilt); M.compose(pos, q4, one); sacks.setMatrixAt(i, M); sacks.instanceMatrix.needsUpdate = true; };
   for (let i = 0; i < 6; i++) put(i, slotPile(i));
   const job = { dir: 1, i: 0, st: 'go', t: 0, x: W.farm.people.farmhand.pos[0], y: W.farm.people.farmhand.pos[1], yaw: 0, ph: 0, carry: false };
+  WORK.job = job;
   F.drive = (f, dt, t, walkW) => { const src = job.dir > 0 ? standPile : standCart, dst = job.dir > 0 ? standCart : standPile, idx = job.dir > 0 ? job.i : 5 - job.i;
     const from = job.dir > 0 ? slotPile(idx) : slotCart(idx), to = job.dir > 0 ? slotCart(idx) : slotPile(idx), face = job.dir > 0 ? (job.carry ? [C[0], C[1]] : pile) : (job.carry ? pile : [C[0], C[1]]);
     const walk = (tg, sp) => { const dx = tg[0] - job.x, dy = tg[1] - job.y, d = Math.hypot(dx, dy); if (d < 0.06) return true; const st = Math.min(d, sp * dt); job.x += dx / d * st; job.y += dy / d * st; job.yaw = lerpAng(job.yaw, Math.atan2(dx, -dy), Math.min(1, dt * 6)); job.ph = (job.ph + st / 1.19) % 1; return false; };
@@ -283,9 +373,19 @@ function makeFarmWork() {
     else { job.t += dt / 3.5; if (job.t >= 1) job.st = 'go'; }       // a breather when the cart is full (or empty)
     f.root.position.set(job.x, 0.003 - f.feet, -job.y); f.root.rotation.y = job.yaw;
     if (go) walkW(f, job.ph, 1, job.carry ? ['carry'] : undefined); else { f.w[f.i('carry')] = 1; } f.lean = bend;
-    if (job.carry && f.hold) put(idx, f.hold(hands), 0.35);       // the sack rides on his two hands (people.mjs)
-    else if (job.carry) { hands.set(job.x + Math.sin(job.yaw) * 0.36, 0.95 - 0.45 * bend * (job.st === 'lift' ? (1 - job.t) * 2 : job.st === 'set' ? job.t * 2 : 0), -job.y + Math.cos(job.yaw) * 0.36); put(idx, hands, 0.35); }
-    else if (job.st === 'lift') put(idx, from); };
+    if (job.carry && !f.hold) { hands.set(job.x + Math.sin(job.yaw) * 0.36, 0.95 - 0.45 * bend * (job.st === 'lift' ? (1 - job.t) * 2 : job.st === 'set' ? job.t * 2 : 0), -job.y + Math.cos(job.yaw) * 0.36); put(idx, hands, 0.35); }
+    else if (job.st === 'lift' && !job.carry) put(idx, from); };
+  // Follow the hands after posing, including the first frame back in view.
+  people.hooks.push(() => {
+    if (!F.root.visible || !job.carry || !F.hold) return;
+    try { put(job.dir > 0 ? job.i : 5 - job.i, F.hold(hands), .35); }
+    catch (err) {
+      // Use the position estimate above if this rig cannot supply hand bones.
+      debug?.note('sack grip failed');
+      console.error(err);
+      F.hold = null;
+    }
+  });
 }
 
 // the field gate at the end of the lane: a five-bar gate on its hinge post. It swings open when the king walks up to it and stays open.
@@ -298,7 +398,7 @@ function makeGate() {
   for (const x of [0.14, g.w / 2 + 0.1, g.w + 0.06]) box(0.05, 1.16, 0.1, x, 0.76); box(Math.hypot(g.w - 0.12, 0.92), 0.08, 0.03, 0.1 + g.w / 2, 0.76, -0.035, Math.atan2(0.92, g.w - 0.12));
   groups.world.add(piv); gate = { piv, k: 0, want: 0, open: g.open * Math.PI / 180, c: [g.hinge[0] + g.w / 2, g.hinge[1]] };
 }
-function tickGate(dt) { if (!gate) return; if (ready3 && Math.hypot(K.x - gate.c[0], K.y - gate.c[1]) < 4.2) gate.want = 1;
+function tickGate(dt) { if (!gate) return; if (WALK.open.has('farm') && Math.hypot(K.x - gate.c[0], K.y - gate.c[1]) < 4.2) gate.want = 1;
   gate.k += (gate.want - gate.k) * Math.min(1, dt * 1.6); const e = gate.k * gate.k * (3 - 2 * gate.k); gate.piv.rotation.y = e * gate.open; }
 
 // ---------- light shafts through the west windows, and the dust in them ----------
@@ -546,15 +646,16 @@ addEventListener('resize', resize); addEventListener('orientationchange', () => 
 // ---------- start ----------
 const clock = new THREE.Clock(); let frames = 0, pm;
 async function start() {
-  W = await (await fetch(A + 'world/world.json')).json();
+  stage('world');
+  W = await readJSON('world/world.json');
   DIR = new THREE.Vector3(W.sun[0], W.sun[1], W.sun[2]).normalize();
   const PART = { hall: 'hall', sdoor: 'out', yard: 'out', gate: 'out', lane: 'out', cdoor: 'out', cot: 'out', stair: 'vault', vault: 'vault' };
   WALK.regions = W.walk.regions.map((r) => Object.assign({}, r, { part: r.part ? (r.part === 'castle' ? 'out' : r.part) : PART[r.n] })); WALK.blocks = W.walk.blocks;
   pm = new THREE.PMREMGenerator(renderer);
   const envLoad = (n) => hdr('world/env_' + n + '.hdr').then((t) => { t.mapping = THREE.EquirectangularReflectionMapping; env[n] = pm.fromEquirectangular(t).texture; t.dispose(); });
   await envLoad('hall'); scene.environment = env.hall;
-  const bufs = {}, glbOnce = (f) => (bufs[f] = bufs[f] || fetch(A + f).then((r) => r.arrayBuffer())).then((b) => new Promise((ok, no) => gltfL.parse(b.slice(0), A + 'people/', ok, no)));       // one download, however many people share the body
-  const ctx = { THREE, scene, groups, W, DIR, U, tex, glb, glbOnce, A, white, renderer, Q, LM_DECODE, merge: mergeGeometries, env };
+  stage('hall');
+  const ctx = { THREE, scene, groups, W, DIR, U, tex, glb, glbOnce, readJSON, retryAsset, A, white, renderer, Q, LM_DECODE, merge: mergeGeometries, env };
   await Promise.all([loadRoom('hall_floor', 'hall_floor'), loadRoom('hall_walls', 'hall_walls'), loadRoom('hall_roof', 'hall_roof'), loadRoom('hall_props', 'hall_props'),
     loadRoom('hall_cloth', 'hall_cloth'), loadRoom('hall_glow', null), makePeople(ctx).then((p) => { people = p; })]);
   makeShafts(); makeDust(); makeSky(); makeHorizon();
@@ -572,6 +673,7 @@ async function start() {
   const hud = Q.get('hud') !== '0'; $('hud').hidden = !hud; $('keys').hidden = !hud; $('quick').hidden = !hud; stickEl.hidden = !hud; if (!hud) $('hintWalk').classList.add('gone');
   // the rest of the world arrives behind the hall: same scene, no break
   texL = new THREE.TextureLoader(later); gltfL = new GLTFLoader(later); hdrL = new RGBELoader(later);
+  stage('rooms');
   const rest = Promise.all([envLoad('vault'), envLoad('out'), envLoad('cot'), loadRoom('stair', 'stair'), loadRoom('vault', 'vault'), loadRoom('vault_glow', null),
     loadRoom('yard', 'yard'), loadRoom('town', 'town'), loadRoom('town_far', null), loadRoom('cottage', 'cottage'), loadRoom('out_glow', null),
     envLoad('solar'), envLoad('kitchen'), envLoad('chapel'), envLoad('guard'), loadRoom('north', 'north'), loadRoom('service', 'service'), loadRoom('east', 'east'), loadRoom('gate', 'gate'), loadRoom('new_glow', null)])
@@ -583,12 +685,21 @@ async function start() {
       for (let i = 0; i < 5; i++) fl.push({ p: [ch[0], ch[1] + 0.7, ch[2]], s: 0.55, smoke: true });
       for (const f of W.flames) if (f.s > 3) for (let i = 0; i < 2; i++) fl.push({ p: [f.p[0], f.p[1] + 0.5, f.p[2]], s: 0.5, smoke: true });       // wall fireplaces: a little smoke into the hood
       updateShell = installShell({ THREE, W, ROOMS, groups, U, tex });
-      makeGate(); makeFlames(fl); WALK.open.add('vault'); WALK.open.add('out'); WALK.open.add('north'); if (plug) plug.visible = false; ready2 = true; renderer.compile(scene, camera);
+      makeGate(); makeFlames(fl); WALK.open.add('vault'); WALK.open.add('out'); WALK.open.add('north'); if (plug) plug.visible = false; ready2 = true; refreshVisibility(); renderer.compile(scene, camera);
+      stage('farm');
       // the farm comes last, while you are still in the castle: same scene, no break
       for (const a of W.farm.animals) { const yaw = a.yaw * Math.PI / 180; LIFE.neck[a.n] = new THREE.Vector4(a.neck[0], a.neck[2], -a.neck[1], yaw); LIFE.tail[a.n] = new THREE.Vector4(a.tailroot[0], a.tailroot[2], -a.tailroot[1], a.kind === 'ox' ? 2 : a.graze && a.kind !== 'sow' ? 1 : 0); }
-      await Promise.all([loadRoom('farm', 'farm'), loadRoom('farm_ground', 'farm_ground'), loadRoom('farm_life', 'farm_life'), loadRoom('farm_far', null)]); await people.addFarm(); animals = await makeAnimals(Object.assign({ ROOMS, WORK, people }, ctx)); makeTrees(W.farm.trees || []); makeFarmWork();
-      WALK.open.add('farm'); ready3 = true; renderer.compile(scene, camera); });
-  if (Q.has('at') || Q.has('all')) await rest; else rest.catch((e) => console.error(e));
+      await Promise.all([loadRoom('farm', 'farm'), loadRoom('farm_ground', 'farm_ground'), loadRoom('farm_life', 'farm_life'), loadRoom('farm_far', null)]); stage('workers');
+      await people.addFarm();
+      makeFarmWork();
+      WALK.open.add('farm');
+      const teamTask = loadTeam(ctx);
+      try { makeTrees(W.farm.trees || []); }
+      catch (e) { debug?.note('trees failed'); console.error(e); }
+      await teamTask;
+      renderer.compile(scene, camera); });
+  if (Q.has('at') || Q.has('all')) await rest;
+  else rest.catch(e => { debug?.note('load stopped ' + debug.stage); console.error(e); });
   renderer.compile(scene, camera);
   $('loading').classList.add('done'); setTimeout(() => { $('loading').style.display = 'none'; }, 800);
   renderer.setAnimationLoop(tick);
@@ -617,5 +728,9 @@ function tick() {
   if (frames === 3) window.__ready = true;
 }
 window.KINGDOM = { WORK, get gate() { return gate; }, setTreasury, renderer, K, cam, input, WALK, ROOMS, get ready3() { return ready3; }, get W() { return W; }, get people() { return people; }, get treasury() { return treasury; }, get frames() { return frames; }, get ready2() { return ready2; }, U, standUp, sitDown };
-start().catch((e) => { console.error(e); $('hint').textContent = 'Could not load the hall: ' + e.message; });
+start().catch((e) => {
+  debug?.note('load stopped ' + debug.stage);
+  console.error(e);
+  $('hint').textContent = 'Could not load the kingdom. Please reload.';
+});
 window.KINGDOM.ktx = KTX;

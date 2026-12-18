@@ -43,7 +43,7 @@ const GROUPS = { legs: /^(Root|pelvis|thigh|calf|foot|ball)/, spine: /^(spine|ne
 
 export async function makePeople(ctx) {
   const { THREE, groups, U, DIR, tex, glb, glbOnce, A, Q, env, scene, merge, renderer } = ctx;
-  const place = await (await fetch(A + 'people/people.json')).json();
+  const place = await ctx.readJSON('people/people.json');
   // ---- light: the sun term lives here and only here (uSunCol, uSunDir); another hand may drive these through the day ----
   const sunCol = { value: new THREE.Color().setRGB(5.2, 3.6, 2.1) };
   const sunUniforms = { uSunDir: { value: DIR }, uSunCol: sunCol };
@@ -68,7 +68,14 @@ export async function makePeople(ctx) {
   function fader(mesh) { mesh.userData.fade = 1; mesh.onBeforeRender = () => { const sh = mesh.material.userData.sh; if (sh && sh.uniforms.uFade.value !== mesh.userData.fade) { sh.uniforms.uFade.value = mesh.userData.fade; mesh.material.uniformsNeedUpdate = true; } }; return mesh; }
 
   // ---- the kit pictures: every cloth, the plain layer for metal and parchment, and the eyes, as layers of one picture stack ----
-  const image = (f) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('picture ' + f)); i.src = A + f; });
+  const image = f => ctx.retryAsset(f, ({signal}) => new Promise((ok, no) => {
+    const i = new Image();
+    const failed = () => no(new Error('picture ' + f));
+    signal.addEventListener('abort', failed, {once:true});
+    i.onload = () => ok(i);
+    i.onerror = failed;
+    i.src = A + f;
+  }));
   const KS = 256, cv = document.createElement('canvas'); cv.width = cv.height = KS; const c2 = cv.getContext('2d', { willReadFrequently: true });
   async function stack(which, srgb) {
     const n = KIT_PICS.length, data = new Uint8Array(KS * KS * 4 * n);
@@ -124,6 +131,35 @@ export async function makePeople(ctx) {
     return { clips, ref, rest, tracks, leg: len.calf_l + len.foot_l };
   })();
   const _q = new THREE.Quaternion(), _r = new THREE.Quaternion();
+  // In the shared walk and jog the knuckle normal points out of the back
+  // of the hand but was aimed as a palm. Roll about the hand's long axis
+  // before the king blends into either gait. Keep his swing and finger curl.
+  function fitKingHands(B, frames, q, jog) {
+    const roll = new THREE.Quaternion(0, 1, 0, 0);
+    // Ease the finger spread at the base knuckles. The raised jogging hand
+    // closes a little further, progressively from the index to the pinky.
+    const relax = { index: [.48, .56], middle: [.12, .64], ring: [-.07, .70], pinky: [-.34, .76], thumb: [.10, .08] };
+    for (const s of ['l', 'r']) {
+      const base = finger => B.index[finger + '_01_' + s];
+      const point = finger => new THREE.Vector3().fromArray(B.restP, base(finger) * 3);
+      const normal = point('index').cross(point('pinky')).normalize();
+      const across = point('pinky').sub(point('index')).normalize().multiplyScalar(s === 'l' ? 1 : -1);
+      const corrections = Object.entries(relax).map(([finger, [turn, curl]]) => {
+        const q = new THREE.Quaternion().setFromAxisAngle(normal, turn);
+        if (jog) q.premultiply(new THREE.Quaternion().setFromAxisAngle(across, curl));
+        return [base(finger), q];
+      });
+      for (let f = 0; f < frames; f++) {
+        const offset = f * B.names.length;
+        const hand = 4 * (offset + B.index['hand_' + s]);
+        _q.fromArray(q, hand).multiply(roll).toArray(q, hand);
+        for (const [b, turn] of corrections) {
+          const k = 4 * (offset + b);
+          _q.fromArray(q, k).premultiply(turn).toArray(q, k);
+        }
+      }
+    }
+  }
   // a clip re-aimed onto one body: each bone turns from its own rest pose by what the reference bone turned from its rest pose
   function clipFor(B, name) {
     if (B.clips[name]) return B.clips[name];
@@ -132,6 +168,7 @@ export async function makePeople(ctx) {
       for (let f = 0; f < m.n; f++) { const o = (f * nb + b) * 4;
         if (!tr || !rr) { q[o] = B.restQ[b * 4]; q[o + 1] = B.restQ[b * 4 + 1]; q[o + 2] = B.restQ[b * 4 + 2]; q[o + 3] = B.restQ[b * 4 + 3]; continue; }
         const k = Math.min(m.start + f, tr.times.length - 1) * 4; _q.fromArray(tr.values, k); _r.copy(rr).invert().multiply(_q); _q.fromArray(B.restQ, b * 4).multiply(_r); _q.toArray(q, o); } }
+    if (B.who === 'king' && (name === 'walk' || name === 'jog')) fitKingHands(B, m.n, q, name === 'jog');
     const tp = MO.tracks['pelvis.p'], rp = MO.rest.pelvis.p;
     for (let f = 0; f < m.n; f++) { const k = Math.min(m.start + f, tp.times.length - 1) * 3; for (let a = 0; a < 3; a++) pel[f * 3 + a] = B.restP[pi * 3 + a] + (tp.values[k + a] - rp.getComponent(a)) * B.s; }
     return (B.clips[name] = { n: m.n, q, pel, loop: m.loop, secs: m.secs, stride: m.stride * B.s });
@@ -178,7 +215,12 @@ export async function makePeople(ctx) {
   let nextId = 0;
   // opt: lod (false = always near), shadow (flattened sun shadow), armsOwn (arms keep the person's own pose while walking or bowing)
   async function load(who, set, key = who, opt = {}) {
-    const B = await body(who), lod = opt.lod !== false; if (lod) await Promise.all([loadLevel(B, 1), loadLevel(B, 2)]);
+    const B = await body(who);
+    let lod = opt.lod !== false;
+    if (lod) {
+      try { await Promise.all([loadLevel(B, 1), loadLevel(B, 2)]); }
+      catch { lod = false; window.kingWatch?.note(who + ' near only'); }
+    }
     const root = new THREE.Group(), bones = {}, slot = new Map(); holder.add(root);
     const rec = (o) => { const c = o.isBone ? new THREE.Bone() : new THREE.Group(); if (o.isBone) bones[o.name] = c; c.name = o.name; c.position.copy(o.position); c.quaternion.copy(o.quaternion); c.scale.copy(o.scale); slot.set(o, c); for (const ch of o.children) c.add(rec(ch)); return c; };
     root.add(rec(B.scene)); const at = slot.get(B.src.parent && B.src.parent.isGroup && !B.src.parent.isScene && B.src.parent.children.every((c) => c.isSkinnedMesh) ? B.src.parent : B.src) || root;
@@ -589,7 +631,26 @@ export async function makePeople(ctx) {
     const gw = figs.goodwife;
     if (gw && gw.root.visible) { notice(gw, K, dt, { turn: 3.5, see: 7, max: 2.6, bow: 2.6 }); gw.w.fill(0); gw.w[gw.i('stand')] = 1; bowing(gw); gw.post = stirPost; pose(gw, dt, t, 1); }
     for (const f of extras) { if (!f.root.visible) continue; const near = Math.abs(K.pos.y - f.level0) < 1.5;
-      if (f.drive) { f.w.fill(0); f.drive(f, dt, t, walkWeights); pose(f, dt, t, 0.4, (f.lean || 0) * 0.55); if (f.blob) { f.blob.visible = f.level >= 0 && f.level < 3; f.blob.position.set(f.root.position.x, 0.02, f.root.position.z); } if (f.shadowU) f.shadowU.uFloor.value = 0; continue; }
+      if (f.drive) {
+        // A bad animal frame must not stop the other worker or the whole scene.
+        if (f.fault && t < f.retryAt) continue;
+        try {
+          f.w.fill(0);
+          f.drive(f, dt, t, walkWeights);
+          pose(f, dt, t, 0.4, (f.lean || 0) * 0.55);
+          if (f.blob) { f.blob.visible = f.level >= 0 && f.level < 3; f.blob.position.set(f.root.position.x, 0.02, f.root.position.z); }
+          if (f.shadowU) f.shadowU.uFloor.value = 0;
+          f.fault = null;
+        } catch (error) {
+          if (!f.fault) {
+            console.error('Worker update failed', f.key, error);
+            window.kingWatch?.note(f.key + ' update failed');
+          }
+          f.fault = 'retry';
+          f.retryAt = t + 1;
+        }
+        continue;
+      }
       if (f.job === 'bow') { if (near) notice(f, K, dt, { turn: 3.0, see: 7, max: 2.4, bow: 2.4 }); f.w.fill(0); f.w[f.i('stand')] = 1; bowing(f); }
       else { if (near) notice(f, K, dt, { turn: f.job === 'work' ? 0 : 2.8, see: 6, max: 2.0, rest: 0 }); f.w.fill(0); f.w[Math.max(0, f.i(f.pose))] = 1; }
       if (f.key === 'cook' && !f.post) f.post = stirPost; pose(f, dt, t, f.job === 'work' ? 0.6 : 1); if (f.blob) f.blob.visible = false; if (f.shadowU) f.shadowU.uFloor.value = f.level0; }
@@ -602,7 +663,7 @@ export async function makePeople(ctx) {
   function stirPost(f, dt, t) { if (f.level > 1) return; if (f.key === 'cook') t += 1.3; stir(f, t); }
   function stir(f, t) { if (f.bow > 0.2) return; protoWorld.call(f.root, true); const right = new THREE.Vector3(1, 0, 0).applyQuaternion(f.root.quaternion), k = 1 - f.bow * 5;
     worldTwist(f.bones.upperarm_r, AX.y, 0.16 * Math.sin(t * 2.1) * k); worldTwist(f.bones.upperarm_r, right, 0.1 * Math.cos(t * 2.1) * k); worldTwist(f.bones.lowerarm_r, right, 0.14 * Math.sin(t * 2.1 + 0.8) * k); worldTwist(f.bones.spine_02, AX.y, 0.03 * Math.sin(t * 2.1) * k); }
-  const circles = () => all.filter((f) => f !== kf && !f.ghost).map((f) => [f.root.position.x, -f.root.position.z, 0.34, f.root.position.y + f.feet]);
+  const circles = () => all.filter((f) => f !== kf && !f.ghost && !f.waitForGear).map((f) => [f.root.position.x, -f.root.position.z, 0.34, f.root.position.y + f.feet]);
   // the household at its work (ring 1.5). They share the bodies of people you have met: a cook at the kitchen hearth, a man-at-arms in the
   // king's colours in the guard room, the chaplain at his lectern. On the farm, two labourers: one at the plough, one at the cart.
   const extras = [];
@@ -616,11 +677,11 @@ export async function makePeople(ctx) {
     const P = ctx.W.farm.people, a = matSet(1), b = matSet(1);
     await Promise.all([extra('labourer', 'ploughman', a, P.ploughman.pos, P.ploughman.look, 'work', 'plough', 'out', { shadow: true }), extra('labourer', 'farmhand', b, P.farmhand.pos, P.farmhand.look, 'work', 'carry', 'out', { shadow: true })]);
     b.M.wool.color.setRGB(0.8, 1.05, 0.8); for (const k of ['ploughman', 'farmhand']) figs[k].land = true;
-    figs.farmhand.palette = figs.farmhand.body.palette.map((c, i) => (i === 1 ? [c[0] * 0.8, c[1] * 1.05, c[2] * 0.8] : c));
+    if (figs.farmhand.body.palette) figs.farmhand.palette = figs.farmhand.body.palette.map((c, i) => (i === 1 ? [c[0] * 0.8, c[1] * 1.05, c[2] * 0.8] : c));
     // where a thing carried in both arms sits: on the two hands (main.mjs puts the sack here)
-    figs.farmhand.hold = (out) => { const f = figs.farmhand; protoWorld.call(f.root, true); f.bones.hand_l.getWorldPosition(va); f.bones.hand_r.getWorldPosition(vb); return out.copy(va).add(vb).multiplyScalar(0.5).add(vb.set(Math.sin(f.root.rotation.y) * 0.1, -0.035, Math.cos(f.root.rotation.y) * 0.1)).add(f.root.position).sub(f.at); };        // (plus what he has moved since he was last posed)
+    figs.farmhand.hold = (out) => { const f = figs.farmhand; protoWorld.call(f.root, true); f.bones.hand_l.getWorldPosition(va); f.bones.hand_r.getWorldPosition(vb); return out.copy(va).add(vb).multiplyScalar(0.5).add(vb.set(Math.sin(f.root.rotation.y) * 0.1, -0.035, Math.cos(f.root.rotation.y) * 0.1)); };
   }
-  function show(indoor, land) { for (const f of all) { if (f === kf || f.ghost) continue; f.root.visible = f.land || f.key === 'goodwife' ? land : indoor; } }
+  function show(indoor, land) { for (const f of all) { if (f === kf || f.ghost) continue; f.root.visible = !f.waitForGear && (f.land || f.key === 'goodwife' ? land : indoor); } }
   const api = { update, replay, kingEye, figs, walk, seat, addGoodwife, addHousehold, addFarm, show, circles, STRIDE, stats, test, LOD, crowd, standins, all, play, load, matSet, stand, walkWeights, sets, hooks, bodies, MO, sunUniforms, bowing, v3, worldTwist, worldTurn, reach, holder, protoWorld, pose, lit, extras };
   if (Q.has('ptest') || Q.has('crowd')) { const m = await import('./people_test.mjs'); await m.setup(api, ctx); }
   return api;
