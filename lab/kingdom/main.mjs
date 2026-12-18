@@ -18,7 +18,7 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x050403);
-const camera = new THREE.PerspectiveCamera(55, 2, 0.08, 600);
+const camera = new THREE.PerspectiveCamera(55, 2, 0.08, 1600);
 const U = { time: { value: 0 }, exposure: { value: 1.0 } };
 
 // ---------- loading (the hall first; the rest of the world streams in behind it while you sit) ----------
@@ -85,9 +85,33 @@ function farMat(file, tint, gain = 1) {
       }` });
 }
 
+// standing crops: the top is a dyed carpet of ears, the sides a see-through wall of stalks; both lean in the wind
+function cropMat(file, tint, side) {
+  return new THREE.ShaderMaterial({ uniforms: { map: { value: tex(file) }, tint: { value: new THREE.Color().setRGB(tint[0], tint[1], tint[2]) }, exposure: U.exposure, hz: { value: HORIZON }, time: U.time, haze: { value: tex('tex/haze.png', { srgb: false }) } },
+    side: side ? THREE.DoubleSide : THREE.FrontSide, defines: side ? { SIDE: 1 } : {},
+    vertexShader: `varying vec2 vUv; varying vec3 vW; uniform float time; void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0);
+      #ifdef SIDE
+        w.x += uv.y * 0.07 * sin(time * 1.3 + w.z * 0.6 + w.x);
+      #endif
+      vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform sampler2D map; uniform sampler2D haze; uniform vec3 tint; uniform float exposure; uniform vec3 hz; uniform float time; varying vec2 vUv; varying vec3 vW;
+      void main(){ vec4 t = texture2D(map, vUv);
+        #ifdef SIDE
+          if (t.a < 0.5) discard; vec3 a = t.rgb * tint * (0.35 + 0.75 * vUv.y);
+        #else
+          float gust = texture2D(haze, vW.xz * 0.02 + vec2(time * 0.02, time * 0.011)).r; vec3 a = t.rgb * tint * (0.82 + 0.5 * gust);
+          a = mix(a, a * vec3(0.86, 0.95, 0.8), 0.5 + 0.5 * sin(vW.z * 0.09));
+        #endif
+        float d = distance(vW.xz, cameraPosition.xz); vec3 c = a * vec3(4.1, 3.5, 2.75) * 0.72; c = mix(c, hz * 1.9, smoothstep(40.0, 230.0, d));
+        gl_FragColor = vec4(c * exposure, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }` });
+}
+
 // ---------- the world ----------
-let W, DIR, people = null, treasury = null, ready2 = false, doorGlow = null;
-const env = {}, groups = { world: new THREE.Group() }; scene.add(groups.world);
+let W, DIR, people = null, treasury = null, ready2 = false, ready3 = false, doorGlow = null, plug = null, hallDark = null;
+const env = {}, groups = { world: new THREE.Group() }, ROOMS = {}; scene.add(groups.world);
 async function loadRoom(name, lmName) {
   const g = await glb('world/' + name + '.glb'); const lm = lmName ? tex('world/' + lmName + '_lm.webp', { srgb: false, repeat: false }) : null;
   if (lm) { lm.anisotropy = 1; lm.generateMipmaps = false; lm.minFilter = THREE.LinearFilter; }       // no mips: islands must not bleed into each other
@@ -96,10 +120,10 @@ async function loadRoom(name, lmName) {
     const mn = o.material.name, def = W.mats[mn] || [null, [1, 1, 1]], file = matFile(def[0]), cloth = name === 'hall_cloth';
     if (!lm) o.material = glowMat(mn, file, def[1]);
     else o.material = staticMat({ map: file ? tex(file) : white, tint: def[1], lm, rushes: mn === 'floor' ? 1 : mn === 'earth' ? 0.55 : 0, sway: cloth, haze: tex('tex/haze.png', { srgb: false }), gain: cloth ? 1.7 : 1 });
-    if (cloth || mn === 'wattle') o.material.side = THREE.DoubleSide;
+    if (cloth || mn === 'wattle' || mn === 'hanging' || mn === 'thatch' && name === 'farm') o.material.side = THREE.DoubleSide;
     o.matrixAutoUpdate = false; o.updateMatrix(); o.frustumCulled = false;
   });
-  groups.world.add(g.scene); return g.scene;
+  groups.world.add(g.scene); ROOMS[name] = g.scene; return g.scene;
 }
 function glowMat(mn, file, tint) {
   if (mn === 'glass') return new THREE.ShaderMaterial({ uniforms: { map: { value: tex(file) }, exposure: U.exposure }, side: THREE.DoubleSide,
@@ -113,7 +137,11 @@ function glowMat(mn, file, tint) {
         #include <colorspace_fragment>
       }` });
   if (mn === 'ember') { const m = new THREE.MeshBasicMaterial({ map: tex('tex/glow.jpg', { repeat: false }), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }); m.color.setRGB(2.6, 0.7, 0.12); return m; }
-  if (file) return farMat(file, tint, mn === 'mud' ? 0.4 : 0.8);
+  if (mn.endsWith('_side') || mn === 'reed') return cropMat(file, tint, true);
+  if (mn === 'brook') { const m = new THREE.MeshBasicMaterial(); m.color.setRGB(0.62, 0.72, 0.86); return m; }
+  if (mn === 'hedge') return landMat(tex(file), tint);
+  if (W.mats[mn] && W.mats[mn][0] === 'tex:crop.jpg') return cropMat(file, tint, false);
+  if (file) return farMat(file, tint, mn === 'mud' ? 0.4 : mn === 'soil' ? 0.55 : mn === 'fallow' ? 0.62 : 0.8);
   const m = new THREE.MeshBasicMaterial(); m.color.setRGB(1.3, 1.7, 2.6); return m;      // the sky seen through the vault's loop
 }
 // sky, and a far edge of woods and hills so the land goes on
@@ -131,19 +159,71 @@ function makeSky() {
         #include <colorspace_fragment>
       }` });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 24, 12), m); sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
-  // the far edge: drawn once on a canvas, wrapped round the world
-  const cv = document.createElement('canvas'); cv.width = 2048; cv.height = 128; const x = cv.getContext('2d'); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (const [base, amp, col, n] of [[70, 26, '#93a48f', 60], [88, 16, '#72866a', 120], [102, 9, '#566a48', 260]]) {
-    x.fillStyle = col; x.beginPath(); x.moveTo(0, 128); const ph = rnd() * 9;
-    for (let i = 0; i <= 2048; i += 4) x.lineTo(i, base - amp * (0.5 + 0.5 * Math.sin(i / 2048 * Math.PI * 2 * 3 + ph)) * (0.6 + 0.4 * Math.sin(i / 2048 * Math.PI * 2 * 7 + ph * 2)));
-    x.lineTo(2048, 128); x.fill();
-    for (let i = 0; i < n; i++) { const tx = rnd() * 2048, r = 3 + rnd() * (base > 100 ? 7 : 4), ty = base - amp * 0.3 + rnd() * 6; x.beginPath(); x.arc(tx, ty, r, 0, 7); x.arc(tx + r * 0.8, ty + 1, r * 0.8, 0, 7); x.fill(); }
-  }
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping;
-  const ring = new THREE.Mesh(new THREE.CylinderGeometry(215, 215, 30, 48, 1, true), new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.BackSide, depthWrite: false }));
-  ring.material.color.setRGB(1.0, 0.92, 0.78); ring.position.set(0, 14.6, -50); ring.renderOrder = -9; ring.frustumCulled = false; scene.add(ring);
-  return ring;
+  return sky;
 }
+// land that is lit by the low sun and fades into the evening haze with distance: hedges, trees, the far hills
+function landMat(map, tint, vc = false) {
+  return new THREE.ShaderMaterial({ uniforms: { map: { value: map || white }, tint: { value: new THREE.Color().setRGB(tint[0], tint[1], tint[2]) }, exposure: U.exposure, hz: { value: HORIZON }, uSun: { value: DIR.clone().negate() } }, vertexColors: vc,
+    vertexShader: `varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying vec3 vC;
+      void main(){ vUv = uv; vec4 p = vec4(position, 1.0);
+        #ifdef USE_INSTANCING
+          p = instanceMatrix * p; vN = normalize(mat3(instanceMatrix) * normal);
+        #else
+          vN = normal;
+        #endif
+        #ifdef USE_COLOR
+          vC = color;
+        #else
+          vC = vec3(1.0);
+        #endif
+        vec4 w = modelMatrix * p; vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform sampler2D map; uniform vec3 tint; uniform float exposure; uniform vec3 hz; uniform vec3 uSun; varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying vec3 vC;
+      void main(){ vec3 a = texture2D(map, vUv).rgb * tint * vC; float nl = clamp(dot(normalize(vN), uSun) * 0.6 + 0.4, 0.0, 1.0);
+        vec3 c = a * (vec3(4.6, 3.6, 2.5) * nl + vec3(0.5, 0.65, 0.95)); float d = distance(vW.xz, cameraPosition.xz);
+        c = mix(c, hz * 1.75, clamp(smoothstep(60.0, 1100.0, d) * 1.05, 0.0, 0.93));
+        gl_FragColor = vec4(c * exposure, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }` });
+}
+// the horizon is land: three ranges of low rounded hills with woods on them, each further and paler, and trees standing along the hedges
+function makeHorizon() {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const pos = [], col = [], idx = [], nor = [];
+  for (const [R, base, amp, depth] of [[520, 10, 22, 170], [800, 22, 40, 240], [1250, 40, 80, 360]]) {
+    const N = 220, ph = [rnd() * 9, rnd() * 9, rnd() * 9], rows = 5, b0 = pos.length / 3;
+    const H = (a) => base + amp * (0.5 + 0.5 * Math.sin(a * 3 + ph[0])) * (0.55 + 0.45 * Math.sin(a * 7 + ph[1])) + amp * 0.18 * Math.sin(a * 19 + ph[2]);
+    for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2, h = H(a), wood = 0.5 + 0.5 * Math.sin(a * 11 + ph[1] * 3) * Math.sin(a * 5 + ph[0]);
+      for (let k = 0; k < rows; k++) { const t = k / (rows - 1), r = R - depth * (1 - t), y = h * Math.sin(t * Math.PI / 2) - 1.0;
+        pos.push(Math.sin(a) * r, y, -110 + Math.cos(a) * r); const slope = Math.cos(t * Math.PI / 2) * h / depth * 1.6; const nl = Math.hypot(1, slope); nor.push(-Math.sin(a) * slope / nl, 1 / nl, -Math.cos(a) * slope / nl);
+        const g = 0.75 + 0.25 * Math.sin(a * 40 + k * 2.1), w = wood * t; col.push((0.30 - 0.12 * w) * g, (0.40 - 0.10 * w) * g, (0.16 - 0.04 * w) * g); } }
+    for (let i = 0; i < N; i++) for (let k = 0; k < rows - 1; k++) { const a = b0 + i * rows + k, b = a + rows; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); g.setIndex(idx);
+  const m = landMat(null, [1, 1, 1], true); m.side = THREE.DoubleSide; const hills = new THREE.Mesh(g, m); hills.frustumCulled = false; scene.add(hills);
+}
+function makeTrees(list) {
+  const parts = [], lump = (x, y, z, r) => { const s = new THREE.IcosahedronGeometry(r, 1); s.translate(x, y, z); parts.push(s); };
+  lump(0, 0.66, 0, 0.3); lump(0.2, 0.56, 0.1, 0.24); lump(-0.2, 0.58, -0.08, 0.25); lump(0.05, 0.86, -0.05, 0.2); lump(-0.05, 0.5, 0.2, 0.22);
+  const crown = mergeGeometries(parts.map((p) => p.toNonIndexed())); const c = new Float32Array(crown.attributes.position.count * 3).fill(1); crown.setAttribute('color', new THREE.BufferAttribute(c, 3));
+  const trunk = new THREE.CylinderGeometry(0.035, 0.05, 0.5, 6).toNonIndexed(); trunk.translate(0, 0.25, 0); const tc = new Float32Array(trunk.attributes.position.count * 3); for (let i = 0; i < tc.length; i += 3) { tc[i] = 1.3; tc[i + 1] = 0.8; tc[i + 2] = 0.5; } trunk.setAttribute('color', new THREE.BufferAttribute(tc, 3));
+  const geo = mergeGeometries([crown, trunk]); const m = landMat(tex('tex/leafy_grass.webp'), [0.17, 0.25, 0.11], true);
+  const mesh = new THREE.InstancedMesh(geo, m, list.length), M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  list.forEach((t, i) => { e.set(0, (i * 2.399) % 6.283, 0); q.setFromEuler(e); M.compose(new THREE.Vector3(t[0], 0, -t[1]), q, new THREE.Vector3(t[2] * (0.85 + (i % 5) * 0.07), t[2], t[2] * (0.85 + (i % 3) * 0.1))); mesh.setMatrixAt(i, M); });
+  mesh.frustumCulled = false; groups.world.add(mesh); ROOMS.trees = mesh;
+}
+// the field gate at the end of the lane: a five-bar gate on its hinge post. It swings open when the king walks up to it and stays open.
+let gate = null;
+function makeGate() {
+  const g = W.out.gate; if (!g) return; const piv = new THREE.Group(); piv.position.set(g.hinge[0], 0, -g.hinge[1]);
+  const wood = new THREE.MeshStandardMaterial({ map: tex('tex/old_planks_02.webp'), roughness: 0.92, metalness: 0, envMap: env.out, envMapIntensity: 1.0 }); wood.color.setRGB(0.8, 0.72, 0.6);
+  const box = (w, h, d, x, y, z = 0, rz = 0) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wood); b.position.set(x, y, z); b.rotation.z = rz; piv.add(b); };
+  for (const y of [0.28, 0.52, 0.76, 1.0, 1.24]) box(g.w, 0.085, 0.035, 0.1 + g.w / 2, y);
+  for (const x of [0.14, g.w / 2 + 0.1, g.w + 0.06]) box(0.05, 1.16, 0.1, x, 0.76); box(Math.hypot(g.w - 0.12, 0.92), 0.08, 0.03, 0.1 + g.w / 2, 0.76, -0.035, Math.atan2(0.92, g.w - 0.12));
+  groups.world.add(piv); gate = { piv, k: 0, want: 0, open: g.open * Math.PI / 180, c: [g.hinge[0] + g.w / 2, g.hinge[1]] };
+}
+function tickGate(dt) { if (!gate) return; if (ready3 && Math.hypot(K.x - gate.c[0], K.y - gate.c[1]) < 4.2) gate.want = 1;
+  gate.k += (gate.want - gate.k) * Math.min(1, dt * 1.6); const e = gate.k * gate.k * (3 - 2 * gate.k); gate.piv.rotation.y = e * gate.open; }
 
 // ---------- light shafts through the west windows, and the dust in them ----------
 function makeShafts() {
@@ -234,17 +314,26 @@ function makeFlames(list) {
 
 // ---------- where the king can walk (Blender metres: x across, y down the hall and on out to the lane) ----------
 const WALK = { regions: [], blocks: [], open: new Set(['hall']) };
-function inRegion(x, y, grow = 0) { for (const r of WALK.regions) if (WALK.open.has(r.part) && x >= r.r[0] - grow && x <= r.r[1] + grow && y >= r.r[2] - grow && y <= r.r[3] + grow) return r.n; return null; }
-function blocked(x, y, rad) {
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+function regH(r, x, y) { if (r.z === undefined) return floorH(x, y); if (typeof r.z === 'number') return r.z; const a = r.z[0] === 'x' ? x : y; return r.z[2] + (r.z[4] - r.z[2]) * clamp01((a - r.z[1]) / (r.z[3] - r.z[1])); }
+// the region under a point that is at (about) height h: rooms can lie over one another, so height picks the storey
+function regionAt(x, y, h, grow = 0, tol = 0.5) { let best = null, bd = tol;
+  for (const r of WALK.regions) { if (!WALK.open.has(r.part) || x < r.r[0] - grow || x > r.r[1] + grow || y < r.r[2] - grow || y > r.r[3] + grow) continue; const d = Math.abs(regH(r, x, y) - h); if (best === null ? d <= bd : d < bd - 1e-6) { bd = d; best = r; } }
+  return best; }
+function blocked(x, y, rad, h) {
   for (const b of WALK.blocks) {
-    if (b[0] === 'c') { if (Math.hypot(x - b[1], y - b[2]) < b[3] + rad) return true; }
-    else if (x > b[1] - rad && x < b[2] + rad && y > b[3] - rad && y < b[4] + rad) return true;
+    if (b[0] === 'c') { if (b.length > 4 && Math.abs(b[4] - h) > 1.3) continue; if (Math.hypot(x - b[1], y - b[2]) < b[3] + rad) return true; }
+    else { if (b.length > 5 && Math.abs(b[5] - h) > 1.3) continue; if (x > b[1] - rad && x < b[2] + rad && y > b[3] - rad && y < b[4] + rad) return true; }
   }
-  if (people) for (const c of people.circles()) if (Math.hypot(x - c[0], y - c[1]) < c[2] + rad) return true;
-  if (treasury && treasury.shown().sacks > 0) { const b = W.vault.sacks; if (x > b[1] - rad && x < b[2] + rad && y > b[3] - rad && y < b[4] + rad) return true; }
+  if (people) for (const c of people.circles()) if (Math.abs(c[3] - h) < 1.3 && Math.hypot(x - c[0], y - c[1]) < c[2] + rad) return true;
+  if (gate && gate.k < 0.75 && y > 67.3 && y < 68.7 && Math.abs(x) < 2.3) return true;
+  if (treasury && treasury.shown().sacks > 0 && h < -2) { const b = W.vault.sacks; if (x > b[1] - rad && x < b[2] + rad && y > b[3] - rad && y < b[4] + rad) return true; }
   return false;
 }
-const canStand = (x, y) => inRegion(x, y) !== null && !blocked(x, y, 0.27);
+const canStand = (x, y) => { const r = regionAt(x, y, K.h); return r !== null && !blocked(x, y, 0.27, regH(r, x, y)); };
+// is there air for the camera at this point? (inside some open room, between its floor and its ceiling)
+function airAt(x, y, py) { for (const r of WALK.regions) { if (!WALK.open.has(r.part) || x < r.r[0] - 0.17 || x > r.r[1] + 0.17 || y < r.r[2] - 0.17 || y > r.r[3] + 0.17) continue;
+    const fl = regH(r, x, y), top = r.z === undefined ? ceilH(x, y) : fl + r.c; if (py > fl + 0.25 && py < top - 0.12) return true; } return false; }
 function floorH(x, y) {
   const st = W.out.stair, D = W.out.dims;
   if (x < -5.45 && y > 12.4 && y < 18) {
@@ -266,6 +355,7 @@ function ceilH(x, y) {
   return 60;
 }
 const ZONE = { hall: 'hall', sdoor: 'hall', stair: 'stair', vault: 'vault', yard: 'out', gate: 'out', lane: 'out', cdoor: 'out', cot: 'cot' };
+const TIGHT = new Set(['cot', 'stair', 'solar', 'kitchen', 'guest', 'guard', 'marshal', 'cell', 'barn', 'chapel']);
 
 // ---------- the king ----------
 const K = { x: 0, y: 1.4, h: 0.7, yaw: Math.PI, mode: 'sit', sit: 1, speed: 0, phase: 0, t: 0, pos: new THREE.Vector3(), zone: 'hall', floor: 0.7, hideHead: false, hideBody: false, from: null };
@@ -298,17 +388,18 @@ function moveKing(dt) {
     }
     K.phase = (K.phase + K.speed * dt / (people.STRIDE * (K.speed > 2 ? 1.75 : 1))) % 1; K.sit = 0;
   }
-  const fh = K.mode === 'free' ? floorH(K.x, K.y) : seat.h; K.h += (fh - K.h) * Math.min(1, dt * 14); K.floor = fh;
-  K.pos.set(K.x, K.h, -K.y); K.region = inRegion(K.x, K.y, 0.3) || K.region; K.zone = ZONE[K.region] || K.zone;
+  const rg = regionAt(K.x, K.y, K.h, 0.3, 0.9) || K.reg; K.reg = rg;
+  const fh = K.mode === 'free' && rg ? regH(rg, K.x, K.y) : seat.h; K.h += (fh - K.h) * Math.min(1, dt * 14); K.floor = fh;
+  K.pos.set(K.x, K.h, -K.y); if (rg) { K.region = rg.n; K.zone = rg.zone ? (rg.zone === 'yard' ? 'out' : rg.zone) : (ZONE[rg.n] || K.zone); }
 }
 const tgt = new THREE.Vector3(), back = new THREE.Vector3(), probe = new THREE.Vector3();
 function placeCamera(dt) {
   const fwd = back.set(-Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), -Math.cos(cam.yaw) * Math.cos(cam.pitch));
   if (cam.first) { const e = people.kingEye(); camera.position.copy(e).addScaledVector(fwd, 0.1); K.hideHead = true; K.hideBody = false; }
   else {
-    tgt.set(K.x + Math.cos(cam.yaw) * 0.46 * K.sit, K.h + 1.52 + 0.12 * K.sit, -K.y - Math.sin(cam.yaw) * 0.46 * K.sit); const want = K.zone === 'cot' || K.zone === 'stair' ? 2.0 : 3.1; let ok = 0;
+    tgt.set(K.x + Math.cos(cam.yaw) * 0.46 * K.sit, K.h + 1.52 + 0.12 * K.sit, -K.y - Math.sin(cam.yaw) * 0.46 * K.sit); const want = TIGHT.has(K.zone) ? 2.0 : 3.1; let ok = 0;
     for (let t = 0.15; t <= want + 1e-3; t += 0.15) { probe.copy(tgt).addScaledVector(fwd, -t); const x = probe.x, y = -probe.z;
-      if (inRegion(x, y, 0.17) === null || probe.y > ceilH(x, y) - 0.12 || probe.y < floorH(x, y) + 0.25) break; ok = t; }
+      if (!airAt(x, y, probe.y)) break; ok = t; }
     cam.dist += (ok - cam.dist) * Math.min(1, dt * (ok < cam.dist ? 30 : 3.5));
     camera.position.copy(tgt).addScaledVector(fwd, -cam.dist); K.hideHead = false; K.hideBody = cam.dist < 0.5;
   }
@@ -328,20 +419,51 @@ canvas.addEventListener('pointerdown', (e) => {
 canvas.addEventListener('pointermove', (e) => {
   if (e.pointerId === stick.id) { const R = 52; let dx = e.clientX - stick.ox, dy = e.clientY - stick.oy; const l = Math.hypot(dx, dy); if (l > R) { dx *= R / l; dy *= R / l; }
     input.sx = dx / R; input.sy = -dy / R; knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`; }
-  else if (e.pointerId === look.id) { const dx = e.clientX - look.x, dy = e.clientY - look.y; look.x = e.clientX; look.y = e.clientY; const k = 0.0052 * (camera.fov / 55);
-    cam.yaw -= dx * k; cam.pitch = THREE.MathUtils.clamp(cam.pitch - dy * k, -1.05, 0.95); }
+  else if (e.pointerId === look.id) { const dx = e.clientX - look.x, dy = e.clientY - look.y; look.x = e.clientX; look.y = e.clientY; const k = 0.0052 * (camera.fov / 55) * SET.sens;
+    cam.yaw -= dx * k; cam.pitch = THREE.MathUtils.clamp(cam.pitch - dy * k * (SET.invert ? -1 : 1), -1.05, 0.95); }
 });
 const up = (e) => { if (e.pointerId === stick.id) { stick.id = null; input.sx = input.sy = 0; stickHome(); } if (e.pointerId === look.id) look.id = null; };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); input.keys.add(k); $('hintWalk').classList.add('gone');
-  if (k === 'c') $('viewBtn').click(); if (k === 'e') $('actBtn').click(); if (k === 't') stepTreasury(); });
+  if (k === 'c') toggleView(); if (k === 'e') $('actBtn').click(); if (k === 't') stepTreasury(); if (k === 'm') openPanel($('map').hidden ? 'map' : null); if (k === 'escape') openPanel($('menu').hidden ? 'menu' : null); });
 addEventListener('keyup', (e) => input.keys.delete(e.key.toLowerCase())); addEventListener('blur', () => input.keys.clear());
-$('viewBtn').addEventListener('click', () => { cam.first = !cam.first; $('viewBtn').textContent = cam.first ? 'Third person' : 'First person'; });
+// ---------- menu, settings, map, what the king carries ----------
+const SET = Object.assign({ sens: 1, invert: false, first: false, quality: 'high', volume: 0.8 }, (() => { try { return JSON.parse(localStorage.getItem('kingdom.settings') || '{}'); } catch (_) { return {}; } })());
+const saveSet = () => { try { localStorage.setItem('kingdom.settings', JSON.stringify(SET)); } catch (_) {} };
+function applySet() { cam.first = !!SET.first; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, SET.quality === 'high' ? 2 : 1.25)); resize();
+  $('setSens').value = SET.sens; $('setInvert').checked = SET.invert; $('setView').textContent = SET.first ? 'First person' : 'Third person'; $('setQuality').textContent = SET.quality === 'high' ? 'High' : 'Lighter'; $('setVol').value = SET.volume; }
+const PANELS = ['menu', 'settings', 'credits', 'map', 'bag'];
+function openPanel(id) { for (const p of PANELS) $(p).hidden = p !== id; input.sx = input.sy = 0; if (id === 'map') drawMap(); if (id === 'bag') $('bagPurse').innerHTML = money(KINGDOM.pence || 0); }
+function toggleView() { SET.first = !SET.first; saveSet(); applySet(); }
+$('menuBtn').addEventListener('click', () => openPanel('menu')); $('mapBtn').addEventListener('click', () => openPanel('map')); $('bagBtn').addEventListener('click', () => openPanel('bag'));
+for (const b of document.querySelectorAll('[data-open]')) b.addEventListener('click', () => openPanel(b.dataset.open));
+for (const b of document.querySelectorAll('[data-close]')) b.addEventListener('click', () => openPanel(b.dataset.close || null));
+for (const p of PANELS) $(p).addEventListener('click', (e) => { if (e.target === $(p)) openPanel(null); });
+$('setSens').addEventListener('input', (e) => { SET.sens = parseFloat(e.target.value); saveSet(); }); $('setInvert').addEventListener('change', (e) => { SET.invert = e.target.checked; saveSet(); });
+$('setVol').addEventListener('input', (e) => { SET.volume = parseFloat(e.target.value); saveSet(); });
+$('setView').addEventListener('click', toggleView); $('setQuality').addEventListener('click', () => { SET.quality = SET.quality === 'high' ? 'low' : 'high'; saveSet(); applySet(); });
+// the map: drawn from the same rectangles the king walks on, so it is always the world as built; a dot where he stands
+const MAPNAME = { hall: 'Great hall', yard: 'Courtyard', lane: 'Lane', cot: 'Cottage', vault: 'Treasury (below)', chanc: "Chancellor's room", great: 'Great chamber (above)', kings: "King's bedchamber (above)", kitchen: 'Kitchen', pantry: 'Pantry', buttery: 'Buttery', larder: 'Larder',
+  chapel: 'Chapel', guest: 'Guest chamber', guard: 'Guard room', marshal: "Marshal's chamber (above)", cell: 'Cell (below)', barn: 'Barn', fyard: 'Farmyard', track: 'Track to the farm', fallow: 'Fallow field' };
+function drawMap() {
+  const cv = $('mapCanvas'), box = cv.parentElement.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2); const wide = innerWidth > innerHeight;
+  const Wc = Math.max(240, Math.floor(box.width - 36)), Hc = Math.max(160, Math.floor(innerHeight * 0.92 - (wide ? 150 : 230))); cv.width = Wc * dpr; cv.height = Hc * dpr; cv.style.width = Wc + 'px'; cv.style.height = Hc + 'px';
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#e6d9ba'; g.fillRect(0, 0, Wc, Hc);
+  // world: y runs from the chambers (north) to the farm (south); on a wide screen north is to the left so the long way fits
+  const x0 = -45, x1 = 80, y0 = -11, y1 = 150, sc = wide ? Math.min(Wc / (y1 - y0), Hc / (x1 - x0)) : Math.min(Wc / (x1 - x0), Hc / (y1 - y0));
+  const P = (x, y) => wide ? [(y - y0) * sc + (Wc - (y1 - y0) * sc) / 2, (x1 - x) * sc + (Hc - (x1 - x0) * sc) / 2] : [(x1 - x) * sc + (Wc - (x1 - x0) * sc) / 2, (y - y0) * sc + (Hc - (y1 - y0) * sc) / 2];
+  const rect = (r, fill, line) => { const a = P(r[0], r[2]), b = P(r[1], r[3]); const rx = Math.min(a[0], b[0]), ry = Math.min(a[1], b[1]), rw = Math.abs(a[0] - b[0]), rh = Math.abs(a[1] - b[1]); g.fillStyle = fill; g.fillRect(rx, ry, rw, rh); if (line) { g.strokeStyle = line; g.lineWidth = 1; g.strokeRect(rx, ry, rw, rh); } };
+  if (W.farm) for (const st of W.farm.strips) rect([st.x[0], st.x[1], st.y[0], Math.min(st.y[1], y1)], st.crop === 'wheat' ? '#d9bd62' : st.crop === 'rye' ? '#c9bf86' : st.crop === 'fallow' ? '#b7a57c' : '#9db56a');
+  const order = WALK.regions.slice().sort((a, b) => (typeof a.z === 'number' ? a.z : 0) - (typeof b.z === 'number' ? b.z : 0));
+  for (const r of order) { if (r.n === 'roam') { rect(r.r, 'rgba(120,150,90,0)', '#4f6b3a'); continue; } const h = typeof r.z === 'number' ? r.z : 0, loaded = WALK.open.has(r.part); rect(r.r, !loaded ? '#cfc4a8' : h > 2 ? '#c98f5a' : h < -2 ? '#8d8f9c' : r.zone === 'farm' || r.n === 'lane' || r.n === 'track' ? '#cdb98e' : '#f4ecd8', '#6b5a41'); }
+  g.font = 'bold 9px Georgia, serif'; g.textAlign = 'center'; let num = 0; const names = [];
+  for (const r of WALK.regions) if (MAPNAME[r.n]) { num++; names.push(num + ' ' + MAPNAME[r.n]); const c = P((r.r[0] + r.r[1]) / 2, (r.r[2] + r.r[3]) / 2); g.fillStyle = '#3a2c1c'; g.beginPath(); g.arc(c[0], c[1], 6.5, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillText(String(num), c[0], c[1] + 3); }
+  $('mapNames').textContent = names.join(' \u00b7 ');
+  const k = P(K.x, K.y); g.fillStyle = '#b3261e'; g.beginPath(); g.arc(k[0], k[1], 5, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke();
+  $('mapHere').textContent = 'You are here: ' + (MAPNAME[K.region] || MAPNAME[K.zone] || ({ solar: 'the chamber block', out: 'outside', farm: 'the farm', hall: 'the great hall', guard: 'the gate tower', cell: 'under the gate tower', kitchen: 'the kitchen range' })[K.zone] || 'the castle').replace(/ \(.*\)/, '');
+}
 let act = '';
 $('actBtn').addEventListener('click', () => { if (act === 'sit') sitDown(); else if (act === 'stand') standUp(); else if (act === 'coin') stepTreasury(); });
-$('creditsBtn').addEventListener('click', () => { $('credits').hidden = false; });
-$('closeCredits').addEventListener('click', () => { $('credits').hidden = true; });
-$('credits').addEventListener('click', (e) => { if (e.target === $('credits')) $('credits').hidden = true; });
 let demo = 0; const DEMO = [20800, 86400, 40, 2640, 9000];
 function stepTreasury() { demo = (demo + 1) % DEMO.length; setTreasury(DEMO[demo]); }
 function setTreasury(p) { p = Math.max(0, Math.round(p)); $('treasury').innerHTML = money(p); if (treasury) treasury.set(p); KINGDOM.pence = p; }
@@ -354,43 +476,62 @@ async function start() {
   W = await (await fetch(A + 'world/world.json')).json();
   DIR = new THREE.Vector3(W.sun[0], W.sun[1], W.sun[2]).normalize();
   const PART = { hall: 'hall', sdoor: 'out', yard: 'out', gate: 'out', lane: 'out', cdoor: 'out', cot: 'out', stair: 'vault', vault: 'vault' };
-  WALK.regions = W.walk.regions.map((r) => ({ n: r.n, r: r.r, part: PART[r.n] })); WALK.blocks = W.walk.blocks;
+  WALK.regions = W.walk.regions.map((r) => Object.assign({}, r, { part: r.part ? (r.part === 'castle' ? 'out' : r.part) : PART[r.n] })); WALK.blocks = W.walk.blocks;
   pm = new THREE.PMREMGenerator(renderer);
   const envLoad = (n) => hdr('world/env_' + n + '.hdr').then((t) => { t.mapping = THREE.EquirectangularReflectionMapping; env[n] = pm.fromEquirectangular(t).texture; t.dispose(); });
   await envLoad('hall'); scene.environment = env.hall;
-  const ctx = { THREE, scene, groups, W, DIR, U, tex, glb, A, white, renderer, Q, LM_DECODE, merge: mergeGeometries, env };
+  const bufs = {}, glbOnce = (f) => (bufs[f] = bufs[f] || fetch(A + f).then((r) => r.arrayBuffer())).then((b) => new Promise((ok, no) => gltfL.parse(b.slice(0), A + 'people/', ok, no)));       // one download, however many people share the body
+  const ctx = { THREE, scene, groups, W, DIR, U, tex, glb, glbOnce, A, white, renderer, Q, LM_DECODE, merge: mergeGeometries, env };
   await Promise.all([loadRoom('hall_floor', 'hall_floor'), loadRoom('hall_walls', 'hall_walls'), loadRoom('hall_roof', 'hall_roof'), loadRoom('hall_props', 'hall_props'),
     loadRoom('hall_cloth', 'hall_cloth'), loadRoom('hall_glow', null), makePeople(ctx).then((p) => { people = p; })]);
-  makeShafts(); makeDust(); makeSky();
+  makeShafts(); makeDust(); makeSky(); makeHorizon();
   // from deep in the hall the open doors are a blaze of daylight (the eye is set for the dim room); it clears as you walk up to them
   doorGlow = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 5.1), new THREE.MeshBasicMaterial({ blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, toneMapped: false }));
   doorGlow.position.set(0, 2.5, -(W.dims.len + W.dims.depth - 0.04)); doorGlow.renderOrder = 4; groups.world.add(doorGlow);
+  // until the chamber block has arrived the small door by the high table shows only dark; and from far outside, the hall doorway is dark
+  plug = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.7), new THREE.MeshBasicMaterial({ color: 0x030202 })); plug.position.set(-4.3, 0.54 + 1.3, 0.9); plug.rotation.y = Math.PI; groups.world.add(plug);
+  hallDark = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 5.2), new THREE.MeshBasicMaterial({ color: 0x060504 })); hallDark.position.set(0, 2.6, -(W.dims.len - 0.3)); hallDark.visible = false; groups.world.add(hallDark);
   setTreasury(Q.has('treasury') ? parseInt(Q.get('treasury'), 10) : 20800);
   resize();
   if (Q.has('look')) { const a = Q.get('look').split(',').map(Number); cam.yaw = a[0]; cam.pitch = a[1] || 0; }
-  if (Q.has('at')) { const a = Q.get('at').split(',').map(Number); K.x = a[0]; K.y = a[1]; K.mode = 'free'; K.sit = 0; K.h = 0; if (a.length > 2) K.yaw = a[2]; if (a.length > 3) cam.yaw = a[3]; else cam.yaw = K.yaw + Math.PI; if (a.length > 4) cam.pitch = a[4]; }
-  if (Q.get('view') === 'first') { cam.first = true; $('viewBtn').textContent = 'Third person'; }
-  const hud = Q.get('hud') !== '0'; $('hud').hidden = !hud; $('keys').hidden = !hud; stickEl.hidden = !hud; if (!hud) $('hintWalk').classList.add('gone');
+  if (Q.has('at')) { const a = Q.get('at').split(',').map(Number); K.x = a[0]; K.y = a[1]; K.mode = 'free'; K.sit = 0; K.h = Q.has('h') ? parseFloat(Q.get('h')) : 0; if (a.length > 2) K.yaw = a[2]; if (a.length > 3) cam.yaw = a[3]; else cam.yaw = K.yaw + Math.PI; if (a.length > 4) cam.pitch = a[4]; }
+  if (Q.get('view') === 'first') SET.first = true; if (Q.get('view') === 'third') SET.first = false; applySet();
+  const hud = Q.get('hud') !== '0'; $('hud').hidden = !hud; $('keys').hidden = !hud; $('quick').hidden = !hud; stickEl.hidden = !hud; if (!hud) $('hintWalk').classList.add('gone');
   // the rest of the world arrives behind the hall: same scene, no break
   texL = new THREE.TextureLoader(later); gltfL = new GLTFLoader(later); hdrL = new RGBELoader(later);
   const rest = Promise.all([envLoad('vault'), envLoad('out'), envLoad('cot'), loadRoom('stair', 'stair'), loadRoom('vault', 'vault'), loadRoom('vault_glow', null),
-    loadRoom('yard', 'yard'), loadRoom('town', 'town'), loadRoom('town_far', null), loadRoom('cottage', 'cottage'), loadRoom('out_glow', null)])
-    .then(async () => { treasury = await makeTreasury(ctx); treasury.set(KINGDOM.pence); await people.addGoodwife();
+    loadRoom('yard', 'yard'), loadRoom('town', 'town'), loadRoom('town_far', null), loadRoom('cottage', 'cottage'), loadRoom('out_glow', null),
+    envLoad('solar'), envLoad('kitchen'), envLoad('chapel'), envLoad('guard'), loadRoom('north', 'north'), loadRoom('service', 'service'), loadRoom('east', 'east'), loadRoom('gate', 'gate'), loadRoom('new_glow', null)])
+    .then(async () => { treasury = await makeTreasury(ctx); treasury.set(KINGDOM.pence); await people.addGoodwife(); await people.addHousehold();
       const fl = W.flames.slice(), h = W.hall.hearth, ch = W.out.hearth, sm = W.out.smoke;
       for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; fl.push({ p: [h[0] + Math.cos(a) * 0.2 * (i % 3) * 0.6, h[1] - 0.05 + (i % 2) * 0.1, h[2] + Math.sin(a) * 0.2 * (i % 3) * 0.6], s: 4.5 + (i % 3) * 1.6 }); }
       for (let i = 0; i < 4; i++) fl.push({ p: [ch[0] + (i % 2) * 0.12 - 0.06, ch[1] - 0.08, ch[2] + (i > 1 ? 0.1 : -0.08)], s: 2.2 + i * 0.5 });
       for (let i = 0; i < 9; i++) fl.push({ p: [sm[0], sm[1], sm[2]], s: 1.6, smoke: true });
       for (let i = 0; i < 5; i++) fl.push({ p: [ch[0], ch[1] + 0.7, ch[2]], s: 0.55, smoke: true });
-      makeFlames(fl); WALK.open.add('vault'); WALK.open.add('out'); ready2 = true; renderer.compile(scene, camera); });
+      for (const f of W.flames) if (f.s > 3) for (let i = 0; i < 2; i++) fl.push({ p: [f.p[0], f.p[1] + 0.5, f.p[2]], s: 0.5, smoke: true });       // wall fireplaces: a little smoke into the hood
+      makeGate(); makeFlames(fl); WALK.open.add('vault'); WALK.open.add('out'); WALK.open.add('north'); if (plug) plug.visible = false; ready2 = true; renderer.compile(scene, camera);
+      // the farm comes last, while you are still in the castle: same scene, no break
+      await Promise.all([loadRoom('farm', 'farm'), loadRoom('farm_ground', 'farm_ground'), loadRoom('farm_life', 'farm_life'), loadRoom('farm_far', null)]); await people.addFarm(); makeTrees(W.farm.trees || []);
+      WALK.open.add('farm'); ready3 = true; renderer.compile(scene, camera); });
   if (Q.has('at') || Q.has('all')) await rest; else rest.catch((e) => console.error(e));
   renderer.compile(scene, camera);
   $('loading').classList.add('done'); setTimeout(() => { $('loading').style.display = 'none'; }, 800);
   renderer.setAnimationLoop(tick);
 }
-const EXPO = { hall: 1.0, stair: 1.05, vault: 1.15, yard: 1.0, gate: 0.9, out: 0.58, cot: 1.3 };
+const EXPO = { hall: 1.0, stair: 1.05, vault: 1.15, yard: 1.0, gate: 0.9, out: 0.58, cot: 1.3, solar: 1.3, kitchen: 1.7, chapel: 1.8, guest: 1.5, guard: 1.3, marshal: 1.4, cell: 1.8, farm: 0.58, barn: 4.0,
+  kdoor: 1.0, chdoor: 1.0, gudoor: 1.0, gdoor: 1.0 };
+// what is drawn from where: indoors the farm is put away, out on the land the castle's insides are
+const INDOOR = ['hall_floor', 'hall_walls', 'hall_roof', 'hall_props', 'hall_cloth', 'hall_glow', 'stair', 'vault', 'vault_glow', 'north', 'service', 'east', 'gate', 'new_glow'], LAND = ['farm', 'farm_ground', 'farm_life', 'farm_far', 'cottage'];
+let visKey = '';
+function setVisible() {
+  const z = K.zone, deep = ['solar', 'vault', 'stair', 'kitchen', 'chapel', 'guest', 'guard', 'marshal', 'cell'].includes(z) || (z === 'hall' && K.y < 18), far = (z === 'farm' || z === 'barn' || z === 'cot') || (z === 'out' && K.y > 60);
+  const key = (deep ? 'd' : '') + (far ? 'f' : ''); if (key === visKey) return; visKey = key;
+  for (const n of INDOOR) if (ROOMS[n]) ROOMS[n].visible = !far; for (const n of LAND) if (ROOMS[n]) ROOMS[n].visible = !deep;
+  if (hallDark) hallDark.visible = far; if (people) people.show(!far, !deep); if (treasury && treasury.group) treasury.group.visible = !far;
+}
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.05); U.time.value += dt; frames++;
-  moveKing(dt); placeCamera(dt);
+  moveKing(dt); placeCamera(dt); setVisible(); tickGate(dt);
   people.update(dt, U.time.value, K);
   if (treasury) treasury.update(dt, U.time.value);
   U.exposure.value += ((EXPO[K.region] || EXPO[K.zone] || 1) - U.exposure.value) * Math.min(1, dt * 1.6);
@@ -400,5 +541,5 @@ function tick() {
   renderer.render(scene, camera);
   if (frames === 3) window.__ready = true;
 }
-window.KINGDOM = { setTreasury, renderer, K, cam, input, WALK, get people() { return people; }, get treasury() { return treasury; }, get frames() { return frames; }, get ready2() { return ready2; }, U, standUp, sitDown };
+window.KINGDOM = { get gate() { return gate; }, setTreasury, renderer, K, cam, input, WALK, ROOMS, get ready3() { return ready3; }, get W() { return W; }, get people() { return people; }, get treasury() { return treasury; }, get frames() { return frames; }, get ready2() { return ready2; }, U, standUp, sitDown };
 start().catch((e) => { console.error(e); $('hint').textContent = 'Could not load the hall: ' + e.message; });

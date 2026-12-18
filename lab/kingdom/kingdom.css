@@ -4,16 +4,16 @@ html, body { margin: 0; height: 100%; background: #0c0a08; color: #efe4cc; overf
 #vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(6,4,2,.34) 86%, rgba(4,3,2,.6) 100%); }
 #fade { position: fixed; inset: 0; background: #060504; opacity: 0; pointer-events: none; transition: opacity .38s ease; }
 #fade.on { opacity: 1; }
-#hud { position: fixed; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
+#hud { position: fixed; left: 0; right: 0; top: 0; display: flex; gap: 10px; align-items: flex-start; pointer-events: none;
   padding: calc(8px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left)); text-shadow: 0 1px 6px rgba(0,0,0,.85); }
-#hud[hidden], #keys[hidden], #actBtn[hidden], #credits[hidden] { display: none; }
+#hud[hidden], #keys[hidden], #quick[hidden], #actBtn[hidden], .panel[hidden] { display: none; }
 .title b { display: block; font-size: 17px; letter-spacing: .34em; font-weight: 600; color: #f1dfb0; }
 .title small { font-size: 10.5px; letter-spacing: .04em; opacity: .8; }
 .purse { text-align: right; }
 .purse small { display: block; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
 .purse b { font-size: 19px; font-weight: 600; color: #e9e6dc; font-variant-numeric: tabular-nums; }
 #keys { position: fixed; right: calc(12px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; gap: 8px; }
-#keys button, #closeCredits { font: inherit; font-size: 12px; letter-spacing: .06em; color: #efe4cc; background: rgba(20,15,10,.55); border: 1px solid rgba(233,210,160,.38);
+#keys button, #quick button, .panel .x { font: inherit; font-size: 12px; letter-spacing: .06em; color: #efe4cc; background: rgba(20,15,10,.55); border: 1px solid rgba(233,210,160,.38);
   border-radius: 999px; padding: 8px 14px; min-height: 36px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 #keys button:active { background: rgba(60,44,24,.7); }
 #actBtn { border-color: rgba(255,226,160,.8); background: rgba(70,50,22,.7); }
@@ -36,7 +36,7 @@ html, body { margin: 0; height: 100%; background: #0c0a08; color: #efe4cc; overf
 .hint { text-align: center; font-size: 12px; opacity: .65; margin: 10px 0 0; }
 #turn { display: none; position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); font-size: 12px; background: rgba(20,15,10,.7); border-radius: 999px; padding: 7px 14px; pointer-events: none; }
 @media (orientation: portrait) { #turn { display: block; } }
-#credits { position: fixed; inset: 0; background: rgba(8,6,4,.86); display: grid; place-items: center; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-user-select: text; user-select: text; }
+#credits { -webkit-user-select: text; user-select: text; }
 .sheet { position: relative; box-sizing: border-box; width: min(680px, 94vw); max-height: 92vh; overflow: auto; -webkit-overflow-scrolling: touch; background: #f3ead6; color: #2a2118; border-radius: 6px;
   padding: 18px 22px 16px; font-size: 13.5px; line-height: 1.45; }
 .sheet h2 { margin: 0; letter-spacing: .3em; font-weight: 600; font-size: 20px; } .sheet h2 small { letter-spacing: .04em; font-weight: 400; font-size: 12px; }
@@ -45,4 +45,22 @@ html, body { margin: 0; height: 100%; background: #0c0a08; color: #efe4cc; overf
 .sheet dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 0; } .sheet dt { font-weight: 600; } .sheet dd { margin: 0; }
 .sheet ul { margin: 0; padding-left: 18px; } .sheet a { color: #7a2a1c; }
 .sheet .home { text-align: center; font-size: 15px; margin: 12px 0 2px; }
-#closeCredits { position: absolute; right: 12px; top: 12px; color: #2a2118; border-color: rgba(60,40,20,.5); background: rgba(255,255,255,.4); }
+.panel .x { position: absolute; right: 12px; top: 12px; color: #2a2118; border-color: rgba(60,40,20,.5); background: rgba(255,255,255,.4); }
+.panel { position: fixed; inset: 0; z-index: 5; background: rgba(8,6,4,.86); display: grid; place-items: center; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.sheet.small { width: min(420px, 92vw); } .sheet.wide { width: min(900px, 96vw); }
+.list { display: grid; gap: 8px; margin-top: 10px; } .list button, .list .btn, .rows button { font: inherit; font-size: 15px; color: #2a2118; background: rgba(255,255,255,.5); border: 1px solid rgba(60,40,20,.45); border-radius: 8px; padding: 10px 14px; min-height: 44px; text-align: center; text-decoration: none; box-sizing: border-box; }
+.rows { display: grid; gap: 12px; margin-top: 8px; } .rows label { display: grid; gap: 4px; font-weight: 600; } .rows label.tick { display: flex; gap: 10px; align-items: center; } .rows small { font-weight: 400; opacity: .75; } .rows input[type=range] { width: 100%; height: 30px; } .rows input[type=checkbox] { width: 22px; height: 22px; }
+#mapCanvas { display: block; margin: 4px auto; border: 1px solid rgba(60,40,20,.5); border-radius: 4px; max-width: 100%; } .key { font-size: 11.5px; margin: 6px 0 0; } .key i { display: inline-block; width: 12px; height: 12px; border: 1px solid #6b5a41; vertical-align: -2px; margin: 0 4px 0 10px; }
+.carry { margin: 6px 0; } .purseline { margin-top: 10px; border-top: 1px solid rgba(60,40,20,.3); padding-top: 8px; }
+#menuBtn { pointer-events: auto; flex: none; width: 40px; height: 36px; border-radius: 9px; border: 1px solid rgba(233,210,160,.45); background: rgba(20,15,10,.55); display: grid; align-content: center; gap: 5px; padding: 0 10px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+#menuBtn i { display: block; height: 2px; background: #efe4cc; border-radius: 2px; }
+#hud .title { flex: 1; min-width: 0; } #hud .title small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#quick { position: fixed; right: calc(12px + env(safe-area-inset-right)); top: calc(62px + env(safe-area-inset-top)); display: grid; gap: 8px; }
+#quick button { padding: 6px 12px; min-height: 34px; min-width: 52px; }
+#loading .makers { margin: -10px auto 16px; max-width: 520px; padding: 0 16px; text-align: center; font-size: 11px; line-height: 1.5; opacity: .75; }
+@media (orientation: portrait) {
+  #hintWalk { bottom: auto; top: calc(108px + env(safe-area-inset-top)); max-width: 84vw; white-space: normal; text-align: center; border-radius: 12px; }
+  #keys { bottom: calc(28px + env(safe-area-inset-bottom)); } #keys button { max-width: 46vw; }
+  #turn { bottom: auto; top: calc(62px + env(safe-area-inset-top)); left: calc(14px + env(safe-area-inset-left)); transform: none; }
+  #stick { left: calc(64px + env(safe-area-inset-left)); }
+}

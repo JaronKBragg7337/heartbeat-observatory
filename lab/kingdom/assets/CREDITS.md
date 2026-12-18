@@ -1,4 +1,4 @@
-# Credits: Kingdom (working name), ring 1 (walkable: hall, vault, courtyard, gate, lane, one cottage)
+# Credits: Kingdom (working name), ring 1.5 (walkable: hall, vault, chamber block, kitchen range, chapel, guest chamber, gate tower and cell, courtyard, lane, one cottage, the first farm)
 
 A Heartbeat Observatory game. https://heartbeatobservatory.com
 
@@ -38,7 +38,11 @@ Untouched downloads are in `game/assets/src/` (not shipped). What ships is a sma
 | dirt_floor | https://polyhaven.com/a/dirt_floor | the cottage's earth floor | `tex/dirt_floor.webp` | same |
 | leafy_grass | https://polyhaven.com/a/leafy_grass | verges and fields (copy already downloaded for Last Light) | `tex/leafy_grass.webp` | same |
 
-Downloaded but not used in ring 1: mixed_stone_tiles, castle_wall_slates.
+Ring 1.5 uses the same Poly Haven set and nothing new from outside: clay_plaster (barn daub), old_planks_02 (chamber floors, doors, casks, carts), rock_tile_floor and monastery_stone_floor
+(kitchen, guard room, cell lobby), medieval_blocks_03/05 (kitchen and tower walls, cell), velour_velvet and rough_linen (beds, hangings, altar linen), curly_teddy_natural (fur coverlet edge, the ewes' fleece),
+hessian_230 (sacks), brown_mud_dry (track, ploughed soil), dirt_floor (farmyard), leafy_grass (meadow, hedges, tree crowns), thatch_roof_angled (barn, sty, sheaves, haycocks, straw).
+
+Downloaded but not used: mixed_stone_tiles, castle_wall_slates.
 
 ### People: MakeHuman (CC0)
 
@@ -52,6 +56,11 @@ Downloaded but not used in ring 1: mixed_stone_tiles, castle_wall_slates.
   cut from the base mesh's own clothing-helper shells and reshaped), `people/skin_*.webp` (four skins: old, middle-aged and young man, middle-aged woman), `people/eyes.webp` (brown_eye),
   `people/brows_eyebrow001/002/003/006.webp`, `people/hair_short02/03/04.webp`, `people/hair_short04_grey.webp` (short04, greyed by us for the Chancellor).
 - None of the MakeHuman clothes are used (they are modern).
+
+### Ring 1.5 people
+
+- `people/labourer.glb` (new): MakeHuman base, skeleton, young male skin, eyebrow001 (CC0) through MPFB; coif, cote, hose, shoes and belt are ours. He is used twice on the farm (ploughman, farmhand).
+- The cook, the man-at-arms in the guard room and the chaplain are second copies of the goodwife, the Marshal and the clerk (same files, different cloth colours). No new download.
 
 ## Tools
 
@@ -70,7 +79,17 @@ Downloaded but not used in ring 1: mixed_stone_tiles, castle_wall_slates.
   `tex/flame.jpg`, `tex/glow.jpg`, `tex/haze.png`, `tex/blob.png`.
 - Light shafts, dust, flames, the swaying banners, the coin heap, stacks and sacks: drawn in code (`game/main.mjs`, `game/treasury.mjs`).
 
+## Made by us in ring 1.5 (no outside source)
+
+- Every room, stair, bed, hearth, table, cask, altar, weapon, tool, the cart, the plough, the barn, hedges, trees and far hills: modelled in code (`blender/build_castle.py`, `blender/kit.py`, `blender/build_farm.py`, `game/main.mjs`).
+  Each reusable object is listed in `ASSETS.md` with its own file in `pieces/`.
+- The seven animals (two oxen, two cart horses, two ewes, a sow): our own bodies, a skin drawn over a skeleton of points (`beast()` in `build_farm.py`). No outside model.
+- Drawn in code (`blender/tools/prep_art2.py`): `tex/paint.jpg` (red-lined painted plaster with roses), `tex/tiles.jpg` (two-colour floor tiles), `tex/lime.jpg`, `tex/fallow.jpg`, `tex/crop.jpg`, `tex/stalks.png`, `tex/hide.jpg`.
+- Room list, sizes and routes: Kite's `CASTLE.md`. Farm numbers (39 acres in three fields, seven animals, 1 July growth stages, stores): Kite's `FOOD.md`. Sources for both are cited in those files.
+
 ## Invented, and what was not checked
+
+- The painted-plaster pattern and the floor-tile patterns are in the manner of c.1250-1300 English work but copy no surviving room or tile.
 
 - **The arms** (party per pale crimson and blue, a silver fess drawn as one heartbeat, a gold eight-pointed star) and the badge banner are
   invented for this game. They were not checked against registers of real arms (no search was done); check before publishing widely.

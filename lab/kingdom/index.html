@@ -21,13 +21,16 @@
 <div id="fade"></div>
 
 <header id="hud" hidden>
+  <button id="menuBtn" aria-label="Menu"><i></i><i></i><i></i></button>
   <div class="title"><b>KINGDOM</b><small>working name &middot; A Heartbeat Observatory game</small></div>
   <div class="purse" id="purse" title="The treasury, in pounds, shillings and pence"><small>Treasury</small><b id="treasury">&pound;0</b></div>
 </header>
+<nav id="quick" hidden>
+  <button id="mapBtn" aria-label="Map">Map</button>
+  <button id="bagBtn" aria-label="What the king carries">Bag</button>
+</nav>
 <nav id="keys" hidden>
   <button id="actBtn" hidden>Stand up</button>
-  <button id="viewBtn" aria-label="Change view">First person</button>
-  <button id="creditsBtn" aria-label="Credits">Credits</button>
 </nav>
 <div id="stick" aria-hidden="true"><i id="knob"></i></div>
 <div id="hintWalk">Left thumb: walk (push far to jog) &middot; drag on the right: look &middot; keyboard: W A S D, Shift, mouse drag</div>
@@ -37,17 +40,67 @@
     <h1>KINGDOM</h1>
     <p class="wn">working name</p>
     <p class="by">A Heartbeat Observatory game</p>
+    <p class="makers">Idea: Jaron K Bragg &middot; Looks: Fable 5.2 (Claude) &middot; Living world: Kite (Codex desk, Astra 6.3) &middot; Orchestrator: Claude Opus 5.5 (Claude Code)</p>
     <div class="bar"><i id="bar"></i></div>
     <p class="hint" id="hint">Lighting the hall&hellip;</p>
   </div>
 </div>
 <div id="turn">Turn your phone sideways for the full view.</div>
 
-<section id="credits" hidden>
-  <div class="sheet">
-    <button id="closeCredits" aria-label="Close credits">Close</button>
+<section id="menu" class="panel" hidden>
+  <div class="sheet small">
     <h2>KINGDOM <small>(working name)</small></h2>
-    <p class="by">A <a href="https://heartbeatobservatory.com">Heartbeat Observatory</a> game &middot; ring 1: the hall, the treasury, the yard, the lane and one cottage</p>
+    <p class="by">A <a href="https://heartbeatobservatory.com">Heartbeat Observatory</a> game</p>
+    <div class="list">
+      <button data-close>Resume</button>
+      <button data-open="settings">Settings</button>
+      <button data-open="credits">Credits</button>
+      <a class="btn" href="https://heartbeatobservatory.com">heartbeatobservatory.com</a>
+    </div>
+  </div>
+</section>
+<section id="settings" class="panel" hidden>
+  <div class="sheet small">
+    <button class="x" data-close="menu" aria-label="Back to the menu">Back</button>
+    <h2>Settings</h2>
+    <div class="rows">
+      <label>Sound volume <input id="setVol" type="range" min="0" max="1" step="0.05" value="0.8"><small>Nothing makes a sound yet; this is kept for when it does.</small></label>
+      <label>Look speed <input id="setSens" type="range" min="0.4" max="2" step="0.1" value="1"></label>
+      <label class="tick"><input id="setInvert" type="checkbox"> Invert up and down when looking</label>
+      <label>Camera <button id="setView">Third person</button></label>
+      <label>Picture quality <button id="setQuality">High</button><small>Lighter draws fewer dots: use it if the picture stutters.</small></label>
+    </div>
+  </div>
+</section>
+<section id="map" class="panel" hidden>
+  <div class="sheet wide">
+    <button class="x" data-close aria-label="Close the map">Close</button>
+    <h2>Map</h2>
+    <p class="by" id="mapHere">You are here</p>
+    <p class="key">The fields run on past the edge of this sheet to the hedges and the brook.</p>
+    <canvas id="mapCanvas"></canvas>
+    <p class="key" id="mapNames"></p>
+    <p class="key"><i style="background:#f4ecd8"></i>ground floor <i style="background:#c98f5a"></i>upstairs <i style="background:#8d8f9c"></i>below ground <i style="background:#d9bd62"></i>wheat <i style="background:#c9bf86"></i>rye <i style="background:#b7a57c"></i>fallow</p>
+  </div>
+</section>
+<section id="bag" class="panel" hidden>
+  <div class="sheet small">
+    <button class="x" data-close aria-label="Close">Close</button>
+    <h2>What the king carries</h2>
+    <ul class="carry">
+      <li>The crown</li>
+      <li>A crimson robe and a blue mantle with a fur collar</li>
+      <li>A belt</li>
+    </ul>
+    <p>Nothing else yet. Things he picks up, is handed or is given will be listed here.</p>
+    <p class="purseline">The treasury (in the vault under the hall, not on him): <b id="bagPurse">&pound;0</b></p>
+  </div>
+</section>
+<section id="credits" class="panel" hidden>
+  <div class="sheet">
+    <button id="closeCredits" class="x" data-close="menu" aria-label="Back to the menu">Back</button>
+    <h2>KINGDOM <small>(working name)</small></h2>
+    <p class="by">A <a href="https://heartbeatobservatory.com">Heartbeat Observatory</a> game &middot; ring 1.5: the hall and treasury, the chambers, kitchen, chapel and gate tower, the lane, a cottage and the first farm</p>
     <dl>
       <dt>Idea</dt><dd>Jaron K Bragg</dd>
       <dt>Looks</dt><dd>Fable 5.2 (Claude)</dd>
@@ -65,7 +118,7 @@
       <li><b>three.js</b> 0.170.0 (MIT licence), served from this site.</li>
       <li><b>Blender</b> 5.1 with Cycles (GPL; used to build and light, not shipped).</li>
     </ul>
-    <p>Every stone, timber, banner, coin and garment was modelled or drawn by us. The arms (the star and the heartbeat) are invented; no real coat of arms is shown. The first hearing, the miller's two-horse cart at 10d a day, is Kite's, from the 1297 charter rate. Full list with links: <a href="./assets/CREDITS.md">assets/CREDITS.md</a>.</p>
+    <p>Every stone, timber, banner, coin, garment, bed, cart, plough and animal was modelled or drawn by us. The rooms follow Kite's research on castles of about 1300 (CASTLE.md); the farm follows Kite's FOOD.md: 39 acres in three fields, one strip drawn for each acre, seven animals. The arms (the star and the heartbeat) are invented; no real coat of arms is shown. The first hearing, the miller's two-horse cart at 10d a day, is Kite's, from the 1297 charter rate. Full list with links: <a href="./assets/CREDITS.md">assets/CREDITS.md</a>.</p>
     <p class="home"><a href="https://heartbeatobservatory.com">heartbeatobservatory.com</a></p>
   </div>
 </section>

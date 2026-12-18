@@ -24,31 +24,31 @@ float sunMask(vec3 p){
   }
   return m; }`.replace(/XW/g, '6.5').replace(/WSPRING/g, '6.6').replace(/WSILL/g, '3.4').replace(/WO/g, '1.8');
 
-const BROWS = { king: 'eyebrow006', chancellor: 'eyebrow003', marshal: 'eyebrow001', clerk: 'eyebrow002', miller: 'eyebrow001', goodwife: 'eyebrow002' };
+const BROWS = { king: 'eyebrow006', chancellor: 'eyebrow003', marshal: 'eyebrow001', clerk: 'eyebrow002', miller: 'eyebrow001', goodwife: 'eyebrow002', labourer: 'eyebrow001' };
 const HAIR_TINT = { king: [0.62, 0.5, 0.42], clerk: [1, 1, 1], miller: [0.75, 0.74, 0.74] };
 const STRIDE = 1.19;
 
 export async function makePeople(ctx) {
-  const { THREE, groups, U, DIR, tex, glb, A, Q, env } = ctx;
+  const { THREE, groups, U, DIR, tex, glbOnce, A, Q, env } = ctx;
   const place = await (await fetch(A + 'people/people.json')).json();
   const sunCol = { value: new THREE.Color().setRGB(5.2, 3.6, 2.1) };
   const sunUniforms = { uSunDir: { value: DIR }, uSunCol: sunCol };
   const nor = (f) => tex(f, { srgb: false });
-  function lit(m) {
+  function lit(m, sunOn) {
     m.onBeforeCompile = (sh) => {
-      Object.assign(sh.uniforms, sunUniforms);
+      Object.assign(sh.uniforms, sunUniforms, { uSunOn: sunOn });
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWpos;').replace('#include <project_vertex>', '#include <project_vertex>\nvWpos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWpos; uniform vec3 uSunCol;\n' + SUN_GLSL)
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWpos; uniform vec3 uSunCol; uniform float uSunOn;\n' + SUN_GLSL)
         .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
-          { float sm = sunMask(vWpos); vec3 Lv = normalize((viewMatrix * vec4(-uSunDir, 0.0)).xyz);
+          { float sm = sunMask(vWpos) * uSunOn; vec3 Lv = normalize((viewMatrix * vec4(-uSunDir, 0.0)).xyz);
             float nl = dot(normal, Lv); float wrap = clamp((nl + 0.25) / 1.25, 0.0, 1.0);
             reflectedLight.directDiffuse += sm * uSunCol * wrap * material.diffuseColor * RECIPROCAL_PI; }`);
     };
     return m;
   }
   // one set of materials per group of people that share a place (so each can carry that place's reflections)
-  function matSet() {
-    const all = [], S = (o) => { const m = lit(new THREE.MeshStandardMaterial(o)); all.push(m); return m; };
+  function matSet(sun = 1) {
+    const sunOn = { value: sun }; const all = [], S = (o) => { const m = lit(new THREE.MeshStandardMaterial(o), sunOn); all.push(m); return m; };
     const cloth = (file, norFile, rough) => S({ map: tex(file), normalMap: norFile ? nor(norFile) : null, roughness: rough, metalness: 0, vertexColors: true, envMapIntensity: 1.0 });
     const M = {
       wool: cloth('tex/rough_linen.webp', 'tex/rough_linen_nor.webp', 0.96), linen: cloth('tex/rough_linen.webp', 'tex/rough_linen_nor.webp', 0.9),
@@ -68,7 +68,7 @@ export async function makePeople(ctx) {
       if (n.startsWith('hair_')) { const m = S({ map: tex('people/' + n + (who === 'chancellor' ? '_grey' : '') + '.webp', { repeat: false }), alphaTest: 0.32, side: THREE.DoubleSide, roughness: 0.72, metalness: 0, vertexColors: true }); const t = HAIR_TINT[who] || [1, 1, 1]; m.color.setRGB(t[0], t[1], t[2]); return m; }
       return M[n] || M.wool;
     };
-    return { get, M, setEnv: (e) => { for (const m of all) if (m.envMap !== e) { m.envMap = e; m.needsUpdate = true; } } };
+    return { get, M, sunOn, setEnv: (e) => { for (const m of all) if (m.envMap !== e) { m.envMap = e; m.needsUpdate = true; } } };
   }
   const sets = { court: matSet(), king: matSet(), cot: matSet() };
 
@@ -76,8 +76,8 @@ export async function makePeople(ctx) {
   const key = new THREE.DirectionalLight(0xffe2bd, 1.5); key.position.set(6, 5.5, -2.5); holder.add(key); holder.add(key.target); key.target.position.set(0, 1.2, -6);
   const fill = new THREE.DirectionalLight(0x9fb4d8, 0.35); fill.position.set(-6, 4, 2); holder.add(fill); holder.add(fill.target); fill.target.position.set(0, 1.2, -6);
   const v3 = (x, y, z = 0) => new THREE.Vector3(x, z, -y);       // Blender metres -> three.js
-  async function load(who, set) {
-    const g = await glb('people/' + who + '.glb'); const root = new THREE.Group(); root.add(g.scene); holder.add(root);
+  async function load(who, set, key = who) {
+    const g = await glbOnce('people/' + who + '.glb'); const root = new THREE.Group(); root.add(g.scene); holder.add(root);
     const bones = {}, meshes = []; let feet = 0, poseNames = null;
     g.scene.traverse((o) => {
       if (o.isBone) bones[o.name] = o;
@@ -92,7 +92,7 @@ export async function makePeople(ctx) {
       for (let f = 0; f < n; f++) { const k = Math.min(f, tr.times.length - 1); (poses[f][bn] = poses[f][bn] || {})[prop] = Array.from(tr.values.slice(k * sz, k * sz + sz)); }
     }
     const fig = { who, root, bones, meshes, poses, names: poseNames || ['stand'], feet, w: new Float32Array(n), t0: Math.random() * 50, look: 0, nod: 0, yaw0: 0, turn: 0, bow: 0, bowT: 9, near: false };
-    fig.i = (name) => fig.names.indexOf(name); fig.w[0] = 1; figs[who] = fig; addShadow(fig); return fig;
+    fig.i = (name) => fig.names.indexOf(name); fig.w[0] = 1; fig.key = key; figs[key] = fig; addShadow(fig); return fig;
   }
   function stand(fig, pos, look) {
     fig.root.position.copy(v3(pos[0], pos[1], pos[2] || 0)); fig.root.position.y -= fig.feet;
@@ -139,7 +139,7 @@ export async function makePeople(ctx) {
   // ---- shadows: flattened along the sun onto the floor each stands on (only shows where that floor is sunlit); soft blob for shade ----
   const blobTex = tex('tex/blob.png', { repeat: false });
   function addShadow(fig) {
-    const u = { uSunDir: { value: DIR }, uFloor: { value: 0 } };
+    const u = { uSunDir: { value: DIR }, uFloor: { value: 0 }, uSunOn: fig.key === 'king' ? sets.king.sunOn : { value: 1 } };
     const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: u,
       stencilWrite: true, stencilFunc: THREE.NotEqualStencilFunc, stencilRef: 1, stencilZPass: THREE.ReplaceStencilOp, stencilFail: THREE.KeepStencilOp, stencilZFail: THREE.KeepStencilOp,
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
@@ -152,10 +152,10 @@ export async function makePeople(ctx) {
           #include <skinning_vertex>
           vec4 w = modelMatrix * vec4(transformed, 1.0); float t = max(w.y - uFloor - 0.012, 0.0) / -uSunDir.y; w.xyz += uSunDir * t; vP = w.xyz;
           gl_Position = projectionMatrix * viewMatrix * w; }`,
-      fragmentShader: `varying vec3 vP; ${SUN_GLSL}
-        void main(){ float m = sunMask(vP + vec3(0.0, 0.02, 0.0)); if (m < 0.02) discard; gl_FragColor = vec4(0.03, 0.02, 0.015, 0.78 * m); }` });
+      fragmentShader: `varying vec3 vP; uniform float uSunOn; ${SUN_GLSL}
+        void main(){ float m = sunMask(vP + vec3(0.0, 0.02, 0.0)) * uSunOn; if (m < 0.02) discard; gl_FragColor = vec4(0.03, 0.02, 0.015, 0.78 * m); }` });
     fig.shadowU = u; fig.shadows = [];
-    if (fig.who !== 'king' && fig.who !== 'miller') return;       // the others stand still: their shadows are baked into the floor
+    if (fig.key !== 'king' && fig.key !== 'miller' && fig.who !== 'labourer') return;       // the others stand still: their shadows are baked into the floor
     for (const m of fig.meshes) { if (m.material.transparent) continue; const s = new THREE.SkinnedMesh(m.geometry, mat); s.bind(m.skeleton, m.bindMatrix); s.frustumCulled = false; s.renderOrder = 1; m.parent.add(s); fig.shadows.push(s); }
     fig.blob = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.8).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, opacity: 0.5, color: 0x000000 }));
     fig.blob.renderOrder = 1; holder.add(fig.blob);
@@ -206,7 +206,8 @@ export async function makePeople(ctx) {
   // ---- per-frame ----
   const head = figs.king.bones.head, eye = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), tiny = new THREE.Vector3(0.001, 0.001, 0.001);
   const kf = figs.king; let lastZone = '';
-  const LIGHT = { hall: [1.5, 0.35], stair: [0.5, 0.12], vault: [0.0, 0.0], out: [0.55, 0.9], cot: [0.12, 0.25] };
+  const LIGHT = { hall: [1.5, 0.35], stair: [0.5, 0.12], vault: [0.0, 0.0], out: [0.55, 0.9], cot: [0.12, 0.25], solar: [0.25, 0.3], kitchen: [0.3, 0.3], chapel: [0.1, 0.45], guest: [0.15, 0.3], guard: [0.2, 0.25], marshal: [0.2, 0.3], cell: [0.0, 0.1], farm: [0.55, 0.9], barn: [0.15, 0.4] };
+  const ENVOF = { stair: 'vault', cell: 'vault', guest: 'solar', marshal: 'guard', farm: 'out', barn: 'cot' }, SUNLIT = new Set(['hall', 'out', 'farm']);
   function update(dt, t, K) {
     // the king: K = { pos (three), yaw, sit 0..1, speed, phase, hideHead, zone, floor }
     const w = kf.w; w.fill(0); const go = THREE.MathUtils.clamp(K.speed / 0.8, 0, 1) * (1 - K.sit);
@@ -215,7 +216,8 @@ export async function makePeople(ctx) {
     applyPose(kf); alive(kf, t, go > 0.3 ? 0.3 : 1, K.speed > 2 ? 0.13 : 0); head.scale.copy(K.hideHead ? tiny : one);
     kf.shadowU.uFloor.value = K.floor; for (const s of kf.shadows) s.visible = !K.hideBody; for (const m of kf.meshes) m.visible = !K.hideBody;
     kf.blob.position.set(K.pos.x, K.floor + 0.02, K.pos.z); kf.blob.visible = K.sit < 0.5;
-    if (K.zone !== lastZone) { lastZone = K.zone; sets.king.setEnv(env[K.zone === 'stair' ? 'vault' : K.zone] || env.hall); }
+    if (K.zone !== lastZone) { lastZone = K.zone; sets.king.setEnv(env[ENVOF[K.zone] || K.zone] || env.hall); }
+    sets.king.sunOn.value += ((SUNLIT.has(K.zone) ? 1 : 0) - sets.king.sunOn.value) * Math.min(1, dt * 4);
     const L = LIGHT[K.zone] || LIGHT.hall, kk = Math.min(1, dt * 2.5); key.intensity += (L[0] - key.intensity) * kk; fill.intensity += (L[1] - fill.intensity) * kk;
     // the court
     millerPose(dt);
@@ -227,9 +229,28 @@ export async function makePeople(ctx) {
     mil.blob.position.set(mil.root.position.x, 0.015, mil.root.position.z);
     const gw = figs.goodwife;
     if (gw) { notice(gw, K, dt, { turn: 3.5, see: 7, max: 2.6, bow: 2.6 }); gw.w.fill(0); gw.w[gw.i('bow')] = gw.bow; gw.w[gw.i('stand')] = 1 - gw.bow; applyPose(gw); alive(gw, t, 1); }
+    for (const f of extras) { if (!f.root.visible) continue; const near = Math.abs(K.pos.y - f.level) < 1.5;
+      if (f.job === 'bow') { if (near) notice(f, K, dt, { turn: 3.0, see: 7, max: 2.4, bow: 2.4 }); f.w.fill(0); f.w[f.i('bow')] = f.bow; f.w[f.i('stand')] = 1 - f.bow; }
+      else { if (near) notice(f, K, dt, { turn: f.job === 'work' ? 0 : 2.8, see: 6, max: 2.0, rest: 0 }); f.w.fill(0); f.w[Math.max(0, f.i(f.pose))] = 1; }
+      applyPose(f); alive(f, t, f.job === 'work' ? 0.6 : 1); if (f.blob) f.blob.visible = false; if (f.shadowU) f.shadowU.uFloor.value = f.level; }
   }
   function kingEye() { kf.root.updateMatrixWorld(true); head.getWorldPosition(eye); eye.y += 0.105; return eye; }
   async function addGoodwife() { const f = await load('goodwife', sets.cot); stand(f, place.goodwife.pos, place.goodwife.look); sets.cot.setEnv(env.cot); sets.cot.M.wool.color.setScalar(2.3); }       // her woad-blue kirtle is dark; lifted so it reads by firelight
-  const circles = () => ['chancellor', 'marshal', 'clerk', 'miller', 'goodwife'].filter((w) => figs[w]).map((w) => [figs[w].root.position.x, -figs[w].root.position.z, 0.34]);
-  return { update, replay, kingEye, figs, walk, seat, addGoodwife, circles, STRIDE };
+  const circles = () => Object.keys(figs).filter((w) => w !== 'king').map((w) => [figs[w].root.position.x, -figs[w].root.position.z, 0.34, figs[w].root.position.y + figs[w].feet]);
+  // the household at its work (ring 1.5). They share the bodies of people you have met: a cook at the kitchen hearth, a man-at-arms in the
+  // king's colours in the guard room, the chaplain at his lectern. On the farm, two labourers: one at the plough, one at the cart.
+  const extras = [];
+  async function extra(who, key, set, pos, look, job, pose, envName) { const f = await load(who, set, key); stand(f, pos, look); f.job = job; f.pose = pose; f.level = pos[2] || 0; set.setEnv(env[envName] || env.hall); extras.push(f); return f; }
+  async function addHousehold() {
+    const a = matSet(0), b = matSet(0), c = matSet(0);
+    await Promise.all([extra('goodwife', 'cook', a, [11.9, 31.3, 0], [11.9, 29.8], 'bow', 'stand', 'kitchen'), extra('marshal', 'guard', b, [-5.9, 43.55, 0], [-4.45, 41.5], 'stand', 'stand', 'guard'), extra('clerk', 'chaplain', c, [-13.72, 31.0, 0], [-17, 31.0], 'stand', 'stand', 'chapel')]);
+    a.M.wool.color.setRGB(1.9, 1.5, 1.2); b.M.wool.color.setScalar(1.15); c.M.wool.color.setRGB(0.95, 0.95, 1.05);
+  }
+  async function addFarm() {
+    const P = ctx.W.farm.people, a = matSet(1), b = matSet(1);
+    await Promise.all([extra('labourer', 'ploughman', a, P.ploughman.pos, P.ploughman.look, 'work', 'plough', 'out'), extra('labourer', 'farmhand', b, P.farmhand.pos, P.farmhand.look, 'work', 'carry', 'out')]);
+    b.M.wool.color.setRGB(0.8, 1.05, 0.8); for (const k of ['ploughman', 'farmhand']) figs[k].land = true;
+  }
+  function show(indoor, land) { for (const k in figs) { const f = figs[k]; if (k === 'king') continue; f.root.visible = f.land || k === 'goodwife' ? land : indoor; } }
+  return { update, replay, kingEye, figs, walk, seat, addGoodwife, addHousehold, addFarm, show, circles, STRIDE };
 }
