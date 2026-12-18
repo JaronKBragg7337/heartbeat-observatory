@@ -518,7 +518,7 @@ async function start() {
   $('loading').classList.add('done'); setTimeout(() => { $('loading').style.display = 'none'; }, 800);
   renderer.setAnimationLoop(tick);
 }
-const EXPO = { hall: 1.0, stair: 1.05, vault: 1.15, yard: 1.0, gate: 0.9, out: 0.58, cot: 1.3, solar: 1.3, kitchen: 1.7, chapel: 1.8, guest: 1.5, guard: 1.3, marshal: 1.4, cell: 1.8, farm: 0.58, barn: 4.0,
+const EXPO = { hall: 1.0, stair: 1.05, vault: 1.15, yard: 1.0, gate: 0.9, out: 0.58, cot: 1.3, solar: 1.3, kitchen: 1.7, chapel: 1.8, guest: 1.5, guard: 1.3, marshal: 1.4, cell: 1.8, farm: 0.58, barn: 3.0,
   kdoor: 1.0, chdoor: 1.0, gudoor: 1.0, gdoor: 1.0 };
 // what is drawn from where: indoors the farm is put away, out on the land the castle's insides are
 const INDOOR = ['hall_floor', 'hall_walls', 'hall_roof', 'hall_props', 'hall_cloth', 'hall_glow', 'stair', 'vault', 'vault_glow', 'north', 'service', 'east', 'gate', 'new_glow'], LAND = ['farm', 'farm_ground', 'farm_life', 'farm_far', 'cottage'];
