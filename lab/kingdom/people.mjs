@@ -202,6 +202,22 @@ export async function makePeople(ctx) {
     const y0 = fig.bones.foot_l.getWorldPosition(va).y, h0 = fig.bones.thigh_l.getWorldPosition(va).y; B.hip = h0 - B.feet;
     for (let b = 0; b < nb; b++) fig.list[b].quaternion.fromArray(c.q, b * 4); fig.bones.pelvis.position.fromArray(c.pel, 0); protoWorld.call(fig.root, true);
     B.lift = y0 - (fig.bones.foot_l.getWorldPosition(va).y + fig.bones.foot_r.getWorldPosition(vb).y) / 2;
+    // Sample the middle of each support interval on THIS skeleton. Leg scale
+    // alone misses sideways drift from the different rest angles of the hips.
+    B.plants = {};
+    for (const name of ['walk', 'carry', 'jog']) {
+      const clip = clipFor(B, name), feet = [];
+      for (const side of ['l', 'r']) {
+        const key = Math.round(clip.n * ((name === 'jog' ? 1 / 6 : 1 / 3) + (side === 'r' ? .5 : 0)));
+        for (let b = 0; b < nb; b++) fig.list[b].quaternion.fromArray(clip.q, (key * nb + b) * 4);
+        fig.bones.pelvis.position.fromArray(clip.pel, key * 3);
+        feet.push(fig.bones['ball_' + side].getWorldPosition(new THREE.Vector3()));
+      }
+      B.plants[name] = feet;
+    }
+    for (let b = 0; b < nb; b++) fig.list[b].quaternion.fromArray(c.q, b * 4);
+    fig.bones.pelvis.position.fromArray(c.pel, 0);
+    protoWorld.call(fig.root, true);
   }
   function stand(fig, pos, look) {
     fig.root.position.copy(v3(pos[0], pos[1], pos[2] || 0)); fig.root.position.y -= fig.feet;
@@ -268,8 +284,97 @@ export async function makePeople(ctx) {
     }
   }
   const noise = (t, s) => Math.sin(t * 0.31 + s) * 0.5 + Math.sin(t * 0.173 + s * 2.3) * 0.33 + Math.sin(t * 0.071 + s * 5.1) * 0.17;
+  // Turn the thigh and shin about the knee's existing bend plane. Keep the
+  // ankle's world orientation so the motion library still controls toe roll.
+  const soleQ = new THREE.Quaternion();
+  function fitLeg(thigh, knee, ankle, offset) {
+    ankle.getWorldQuaternion(soleQ);
+    const h = v1.setFromMatrixPosition(thigh.matrixWorld);
+    const k = v2.setFromMatrixPosition(knee.matrixWorld).sub(h);
+    const a = v4.setFromMatrixPosition(ankle.matrixWorld).sub(h);
+    const l1 = k.length(), l2 = k.distanceTo(a);
+    const oldAxis = v6.copy(a).normalize();
+    const goal = a.add(offset);
+    // Ease into extension instead of snapping the knee straight at max reach.
+    const slack = l1 + l2 - goal.length();
+    const reach = l1 + l2 - .0003 - .5 * (slack + Math.hypot(slack, Math.min(.010, offset.length() * .24)));
+    goal.y = Math.max(goal.y, -Math.sqrt(Math.max(0, reach * reach - goal.x * goal.x - goal.z * goal.z)));
+    const d = goal.length(), axis = va.copy(goal).normalize();
+    const along = (l1*l1 - l2*l2 + d*d) / (2*d);
+    const bend = Math.sqrt(Math.max(0, l1*l1 - along*along));
+    const pivot = vb.copy(k).addScaledVector(oldAxis, -k.dot(oldAxis)).normalize()
+      .applyQuaternion(qi.setFromUnitVectors(oldAxis, axis))
+      .multiplyScalar(bend).addScaledVector(axis, along);
+    worldTurn(thigh, qi.setFromUnitVectors(k.normalize(), pivot.normalize()));
+    k.setFromMatrixPosition(knee.matrixWorld);
+    axis.setFromMatrixPosition(ankle.matrixWorld).sub(k).normalize();
+    worldTurn(knee, qi.setFromUnitVectors(axis, goal.add(h).sub(k).normalize()));
+    ankle.quaternion.copy(knee.getWorldQuaternion(qw).invert().multiply(soleQ));
+    ankle.updateWorldMatrix(false, true);
+  }
+  // Capture a fitted footprint once, in world space. A bending path, a turn
+  // of the torso or a change of speed cannot rotate it about the walker.
+  function plantFoot(fig, i, thigh, ball) {
+    const { slow, jog, stride } = fig.contact;
+    const phase = fig.cyc - .5 * i - (1 / 3 - jog / 6);
+    const delta = phase - Math.round(phase), plants = fig.body.plants;
+    const target = v1.copy(plants.walk[i]).multiplyScalar(1 - slow - jog)
+      .addScaledVector(plants.carry[i], slow).addScaledVector(plants.jog[i], jog);
+    target.z -= delta * stride;
+    target.y += fig.body.lift;
+    target.applyMatrix4(fig.root.matrixWorld);
+    const actual = v2.setFromMatrixPosition(ball.matrixWorld);
+    const height = actual.y - target.y;
+    const locks = fig.footprints || (fig.footprints = [null, null]);
+    const foot = locks[i] || (locks[i] = { point: new THREE.Vector3(), down: false, release: 0 });
+    const ground = target.y - .003;
+    const offset = v5.set(0, 0, 0);
+    if (!foot.down && !foot.release && height < .035 && fig.goS > .015) {
+      const settle = sst(fig.goS, .85, 1) * (1 - sst(height, .013, .035));
+      offset.copy(target).sub(actual).clampLength(0, .04).multiplyScalar(settle);
+      if (height < .013) {
+        foot.point.copy(actual).add(offset);
+        foot.down = true;
+      }
+    }
+    if (foot.down || foot.release) {
+      offset.copy(foot.point);
+      if (foot.down || foot.lift) offset.sub(actual);
+      const gap = Math.hypot(offset.x, offset.z);
+      if (gap > 1) { locks[i] = null; return; } // teleport
+      if (foot.down && (height > .013 || gap > .13)) {
+        foot.down = false;
+        foot.lift = height <= .013;
+        foot.release = foot.lift ? .26 : .11;
+        if (!foot.lift) foot.point.copy(offset);
+        foot.duration = foot.release;
+      }
+      if (foot.release) {
+        const u = 1 - foot.release / foot.duration;
+        if (foot.lift) {
+          if (u > .78 && height < .013 && !foot.landed) {
+            foot.point.copy(actual);
+            offset.set(0, 0, 0);
+            foot.landed = true;
+          }
+          if (!foot.landed) offset.multiplyScalar(1 - sst(u, .19, .78));
+          offset.y = Math.max(0, ground + .044 * Math.sin(Math.PI * u) ** 2 - actual.y);
+        } else {
+          offset.multiplyScalar(1 - sst(u, 0, 1));
+          offset.y = 0;
+        }
+        foot.release = Math.max(0, foot.release - fig.contact.dt);
+        if (!foot.release && foot.landed) { foot.down = true; foot.landed = false; }
+      } else offset.y = Math.max(0, ground - actual.y);
+    } else offset.y = 0;
+    if (offset.lengthSq() > 1e-12) fitLeg(thigh, ball.parent.parent, ball.parent, offset);
+  }
   function alive(fig, t, amt = 1, lean = 0) {
     const b = fig.bones, tt = t + fig.t0; protoWorld.call(fig.root, true);
+    if (fig.contact && (fig.level === 0 || fig.prev === 0)) {
+      plantFoot(fig, 0, b.thigh_l, b.ball_l);
+      plantFoot(fig, 1, b.thigh_r, b.ball_r);
+    } else fig.footprints = null;
     const right = va.set(1, 0, 0).applyQuaternion(fig.root.quaternion).clone();
     if (fig.level > 0 && fig.prev < 1) { if (lean) worldTwist(b.spine_02, right, lean); worldTwist(b.head, AX.y, fig.look); return; }        // middle and far: only what shows
     const br = Math.sin(tt * 1.35) * 0.012 * amt;
@@ -285,6 +390,7 @@ export async function makePeople(ctx) {
   // whatever speed the caller uses). names: ['pw_a', ...] = legs walk while the body keeps the own 'plough' pose; ['carry'] = the loaded walk.
   function walkWeights(fig, phase, go, names) { fig.gait = { live: true, go, own: names && names[0] === 'pw_a' ? 'plough' : null, carry: !!(names && names[0] === 'carry') }; if (fig.gait.own) fig.w[fig.i(fig.gait.own)] += go; }
   function locomote(fig, dt) {
+    fig.contact = null;
     const p = fig.root.position, yaw = fig.root.rotation.y; let dist = 0, dyaw = 0;
     if (!Number.isNaN(fig.lastX)) { const dx = p.x - fig.lastX, dz = p.z - fig.lastZ; dist = Math.hypot(dx, dz); if (dist > 1.5) dist = 0; else if (dx * Math.sin(yaw) + dz * Math.cos(yaw) < 0) dist = -dist; dyaw = wrap(yaw - fig.lastYaw); }
     fig.lastX = p.x; fig.lastZ = p.z; fig.lastYaw = yaw; if (dt <= 0) return;
@@ -296,6 +402,7 @@ export async function makePeople(ctx) {
     const stride = g && g.carry ? MO.clips.carry.stride * s : (MO.clips.walk.stride * wk + MO.clips.carry.stride * slow + MO.clips.jog.stride * jog) * s;
     fig.cyc = (fig.cyc + dist / stride + Math.abs(dyaw) / 1.7 * fig.turnW + 4) % 1;
     if (go > 1e-3) {
+      fig.contact = { dt, stride, slow: g.carry ? 1 : slow, jog: g.carry ? 0 : jog };
       if (g.carry) play(fig, 'carry', fig.cyc, go, 'all');
       else { const up = g.own ? null : fig.armsOwn ? 'spine' : 'spine+armL+armR';
         if (up) { play(fig, 'walk', fig.cyc, go * (1 - jog), up); play(fig, 'jog', fig.cyc, go * jog, up); }

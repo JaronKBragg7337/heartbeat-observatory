@@ -77,10 +77,9 @@
     <button class="x" data-close aria-label="Close the map">Close</button>
     <h2>Map</h2>
     <p class="by" id="mapHere">You are here</p>
-    <p class="key">The fields run on past the edge of this sheet to the hedges and the brook.</p>
-    <canvas id="mapCanvas"></canvas>
-    <p class="key" id="mapNames"></p>
-    <p class="key"><i style="background:#f4ecd8"></i>ground floor <i style="background:#c98f5a"></i>upstairs <i style="background:#8d8f9c"></i>below ground <i style="background:#d9bd62"></i>wheat <i style="background:#c9bf86"></i>rye <i style="background:#b7a57c"></i>fallow</p>
+    <canvas id="mapCanvas" aria-label="Map of the castle, town and fields" aria-describedby="mapHere mapNames"></canvas>
+    <div id="mapNames" role="list" aria-label="Places"></div>
+    <div class="key"><span><i style="background:#f4ecd8"></i>Ground</span><span><i style="background:#c98f5a"></i>Upstairs</span><span><i style="background:#8d8f9c"></i>Below</span><span><i style="background:#d9bd62"></i>Wheat</span><span><i style="background:#c9bf86"></i>Rye</span><span><i style="background:#b7a57c"></i>Fallow</span></div>
   </div>
 </section>
 <section id="bag" class="panel" hidden>

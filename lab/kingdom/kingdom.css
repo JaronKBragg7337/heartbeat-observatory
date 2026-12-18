@@ -17,9 +17,9 @@ html, body { margin: 0; height: 100%; background: #0c0a08; color: #efe4cc; overf
   border-radius: 999px; padding: 8px 14px; min-height: 36px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 #keys button:active { background: rgba(60,44,24,.7); }
 #actBtn { border-color: rgba(255,226,160,.8); background: rgba(70,50,22,.7); }
-#stick { position: fixed; left: calc(74px + env(safe-area-inset-left)); bottom: calc(46px + env(safe-area-inset-bottom)); width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; pointer-events: none;
-  border: 1.5px solid rgba(240,222,180,.34); background: radial-gradient(circle, rgba(20,15,10,.10) 40%, rgba(20,15,10,.32) 100%); transform: translateY(52px) translateX(52px); opacity: .7; }
-#stick.on { bottom: auto; transform: none; opacity: 1; }
+#stick { position: fixed; left: calc(22px + env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom)); width: 104px; height: 104px; box-sizing: border-box; border-radius: 50%; pointer-events: none;
+  border: 1.5px solid rgba(240,222,180,.34); background: radial-gradient(circle, rgba(20,15,10,.10) 40%, rgba(20,15,10,.32) 100%); opacity: .7; }
+#stick.on { bottom: auto; transform: translate(-50%, -50%); opacity: 1; }
 #stick[hidden] { display: none; }
 #knob { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; border-radius: 50%; transform: translate(-50%, -50%); background: rgba(240,222,180,.42); border: 1px solid rgba(255,240,200,.7); }
 #hintWalk { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); font-size: 11.5px; letter-spacing: .03em; color: #efe4cc; background: rgba(20,15,10,.6); border-radius: 999px;
@@ -50,7 +50,39 @@ html, body { margin: 0; height: 100%; background: #0c0a08; color: #efe4cc; overf
 .sheet.small { width: min(420px, 92vw); } .sheet.wide { width: min(900px, 96vw); }
 .list { display: grid; gap: 8px; margin-top: 10px; } .list button, .list .btn, .rows button { font: inherit; font-size: 15px; color: #2a2118; background: rgba(255,255,255,.5); border: 1px solid rgba(60,40,20,.45); border-radius: 8px; padding: 10px 14px; min-height: 44px; text-align: center; text-decoration: none; box-sizing: border-box; }
 .rows { display: grid; gap: 12px; margin-top: 8px; } .rows label { display: grid; gap: 4px; font-weight: 600; } .rows label.tick { display: flex; gap: 10px; align-items: center; } .rows small { font-weight: 400; opacity: .75; } .rows input[type=range] { width: 100%; height: 30px; } .rows input[type=checkbox] { width: 22px; height: 22px; }
-#mapCanvas { display: block; margin: 4px auto; border: 1px solid rgba(60,40,20,.5); border-radius: 4px; max-width: 100%; } .key { font-size: 11.5px; margin: 6px 0 0; } .key i { display: inline-block; width: 12px; height: 12px; border: 1px solid #6b5a41; vertical-align: -2px; margin: 0 4px 0 10px; }
+#map { padding: calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+  grid-template: minmax(0,1fr) / minmax(0,1fr); }
+#map .sheet { width: min(100%, 1020px); height: min(100%, 900px); max-height: none; overflow: hidden; padding: 10px 12px;
+  display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto minmax(0,1fr) auto auto; }
+#map .x { top: 10px; min-height: 44px; }
+#map h2, #mapHere { padding-right: 78px; line-height: 1.2; }
+#mapHere { margin: 3px 0 9px; color: #783128; font-weight: 600; }
+#mapCanvas { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; border-radius: 4px; outline: 1px solid #af9770; }
+#mapNames { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-flow: column; grid-template-rows: repeat(var(--rows),auto);
+  align-content: center; column-gap: 6px; margin: 8px 0 0; font-size: 13px; line-height: 1.2; overflow: auto; }
+#mapNames span { display: flex; align-items: baseline; padding: 2px 0; }
+#mapNames b { color: #72502d; font: 600 12px system-ui,sans-serif; flex: 0 0 22px; }
+#mapNames [aria-current] { font-weight: bold; color: #882a1e; }
+#map .key { display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 2px 5px; font-size: 12px; margin-top: 7px; border-top: 1px solid #c7b28f; padding-top: 5px; }
+#map .key i { display: inline-block; width: 8px; height: 8px; border: 1px solid #6b5a41; vertical-align: 0; margin-right: 3px; }
+@media (orientation: landscape) {
+  #map .sheet { grid-template-columns: minmax(0,1fr) clamp(275px,38vw,380px); grid-template-rows: auto auto minmax(0,1fr) auto; column-gap: 12px; }
+  #map h2, #mapHere { grid-column: 1 / -1; }
+  #mapCanvas { grid-row: 3 / 5; }
+  #mapNames { grid-column: 2; margin: 0; min-height: 0; align-content: safe center; }
+  #map .key { grid-column: 2; }
+}
+@media (max-height: 430px) {
+  #mapNames span { padding: 1px 0; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  #map .sheet { grid-template-rows: 50px minmax(0,1fr) auto; }
+  #map h2, #mapHere { grid-row: 1; margin: 0 0 6px; align-self: center; }
+  #mapHere { padding-left: 82px; }
+  #mapCanvas { grid-row: 2 / 4; }
+  #mapNames { grid-row: 2; line-height: 1.1; }
+  #mapNames b { line-height: 1.15; }
+}
 .carry { margin: 6px 0; } .purseline { margin-top: 10px; border-top: 1px solid rgba(60,40,20,.3); padding-top: 8px; }
 #menuBtn { pointer-events: auto; flex: none; width: 40px; height: 36px; border-radius: 9px; border: 1px solid rgba(233,210,160,.45); background: rgba(20,15,10,.55); display: grid; align-content: center; gap: 5px; padding: 0 10px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 #menuBtn i { display: block; height: 2px; background: #efe4cc; border-radius: 2px; }
@@ -62,5 +94,5 @@ html, body { margin: 0; height: 100%; background: #0c0a08; color: #efe4cc; overf
   #hintWalk { bottom: auto; top: calc(108px + env(safe-area-inset-top)); max-width: 84vw; white-space: normal; text-align: center; border-radius: 12px; }
   #keys { bottom: calc(28px + env(safe-area-inset-bottom)); } #keys button { max-width: 46vw; }
   #turn { bottom: auto; top: calc(62px + env(safe-area-inset-top)); left: calc(14px + env(safe-area-inset-left)); transform: none; }
-  #stick { left: calc(64px + env(safe-area-inset-left)); }
+  #stick { left: calc(14px + env(safe-area-inset-left)); }
 }

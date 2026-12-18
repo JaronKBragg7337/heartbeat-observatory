@@ -9,6 +9,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { SUN_GLSL, makePeople } from './people.mjs';
 import { makeAnimals } from './animals.mjs';
 import { makeTreasury, money } from './treasury.mjs';
+import { drawKingdomMap } from './map.mjs';
+import { installShell } from './shell.mjs';
+import { cameraSpace } from './camera-space.mjs';
 import { makeKtx } from './ktx.mjs';
 
 const Q = new URLSearchParams(location.search);
@@ -20,6 +23,8 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x050403);
+let updateShell;
+const obstacles = cameraSpace(THREE);
 const camera = new THREE.PerspectiveCamera(55, 2, 0.08, 1600);
 const U = { time: { value: 0 }, exposure: { value: 1.0 } };
 
@@ -156,7 +161,9 @@ async function loadRoom(name, lmName) {
     if (cloth || mn === 'wattle' || mn === 'hanging' || mn === 'thatch' && name === 'farm') o.material.side = THREE.DoubleSide;
     o.matrixAutoUpdate = false; o.updateMatrix(); o.frustumCulled = false;
   });
-  groups.world.add(g.scene); ROOMS[name] = g.scene; return g.scene;
+  groups.world.add(g.scene); ROOMS[name] = g.scene;
+  if (!name.endsWith('_glow') && !['farm_life','farm_team','farm_ground','hall_cloth'].includes(name)) obstacles.add(g.scene);
+  return g.scene;
 }
 function glowMat(mn, file, tint) {
   if (mn === 'glass') return new THREE.ShaderMaterial({ uniforms: { map: { value: tex(file) }, exposure: U.exposure }, side: THREE.DoubleSide,
@@ -462,15 +469,27 @@ function moveKing(dt) {
   const fh = K.mode === 'free' && rg ? regH(rg, K.x, K.y) : seat.h; K.h += (fh - K.h) * Math.min(1, dt * 14); K.floor = fh;
   K.pos.set(K.x, K.h, -K.y); if (rg) { K.region = rg.n; K.zone = rg.zone ? (rg.zone === 'yard' ? 'out' : rg.zone) : (ZONE[rg.n] || K.zone); }
 }
-const tgt = new THREE.Vector3(), back = new THREE.Vector3(), probe = new THREE.Vector3();
+const tgt = new THREE.Vector3(), back = new THREE.Vector3(), probe = new THREE.Vector3(), boom = new THREE.Vector3();
 function placeCamera(dt) {
   const fwd = back.set(-Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), -Math.cos(cam.yaw) * Math.cos(cam.pitch));
-  if (cam.first) { const e = people.kingEye(); camera.position.copy(e).addScaledVector(fwd, 0.1); K.hideHead = true; K.hideBody = false; }
+  const halfH = camera.near * Math.tan(camera.fov * Math.PI / 360);
+  const radius = Math.hypot(camera.near, halfH, halfH * camera.aspect) + 0.018;
+  if (cam.first) {
+    const e = people.kingEye();
+    tgt.set(K.x,K.h+1.6,-K.y);
+    boom.copy(e).addScaledVector(fwd,0.1).sub(tgt);
+    const d=boom.length();
+    camera.position.copy(tgt).addScaledVector(boom.normalize(),obstacles.distance(tgt,boom,d,radius));
+    K.hideHead = true; K.hideBody = false;
+  }
   else {
     tgt.set(K.x + Math.cos(cam.yaw) * 0.46 * K.sit, K.h + 1.52 + 0.12 * K.sit, -K.y - Math.sin(cam.yaw) * 0.46 * K.sit); const want = TIGHT.has(K.zone) ? 2.0 : 3.1; let ok = 0;
     for (let t = 0.15; t <= want + 1e-3; t += 0.15) { probe.copy(tgt).addScaledVector(fwd, -t); const x = probe.x, y = -probe.z;
       if (!airAt(x, y, probe.y)) break; ok = t; }
-    cam.dist += (ok - cam.dist) * Math.min(1, dt * (ok < cam.dist ? 30 : 3.5));
+    // A sudden turn must pull in immediately, even at high frame rates.
+    // Ease only on the way back out. The seated reference keeps its original framing.
+    if (K.sit < 1) ok = obstacles.distance(tgt,boom.copy(fwd).negate(),ok,radius);
+    cam.dist = Math.min(ok,cam.dist + (ok - cam.dist) * Math.min(1,dt * 3.5));
     camera.position.copy(tgt).addScaledVector(fwd, -cam.dist); K.hideHead = false; K.hideBody = cam.dist < 0.5;
   }
   camera.rotation.set(cam.pitch, cam.yaw, 0, 'YXZ');
@@ -515,23 +534,7 @@ $('setView').addEventListener('click', toggleView); $('setQuality').addEventList
 // the map: drawn from the same rectangles the king walks on, so it is always the world as built; a dot where he stands
 const MAPNAME = { hall: 'Great hall', yard: 'Courtyard', lane: 'Lane', cot: 'Cottage', vault: 'Treasury (below)', chanc: "Chancellor's room", great: 'Great chamber (above)', kings: "King's bedchamber (above)", kitchen: 'Kitchen', pantry: 'Pantry', buttery: 'Buttery', larder: 'Larder',
   chapel: 'Chapel', guest: 'Guest chamber', guard: 'Guard room', marshal: "Marshal's chamber (above)", cell: 'Cell (below)', barn: 'Barn', fyard: 'Farmyard', track: 'Track to the farm', fallow: 'Fallow field' };
-function drawMap() {
-  const cv = $('mapCanvas'), box = cv.parentElement.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2); const wide = innerWidth > innerHeight;
-  const Wc = Math.max(240, Math.floor(box.width - 36)), Hc = Math.max(160, Math.floor(innerHeight * 0.92 - (wide ? 150 : 230))); cv.width = Wc * dpr; cv.height = Hc * dpr; cv.style.width = Wc + 'px'; cv.style.height = Hc + 'px';
-  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#e6d9ba'; g.fillRect(0, 0, Wc, Hc);
-  // world: y runs from the chambers (north) to the farm (south); on a wide screen north is to the left so the long way fits
-  const x0 = -45, x1 = 80, y0 = -11, y1 = 150, sc = wide ? Math.min(Wc / (y1 - y0), Hc / (x1 - x0)) : Math.min(Wc / (x1 - x0), Hc / (y1 - y0));
-  const P = (x, y) => wide ? [(y - y0) * sc + (Wc - (y1 - y0) * sc) / 2, (x1 - x) * sc + (Hc - (x1 - x0) * sc) / 2] : [(x1 - x) * sc + (Wc - (x1 - x0) * sc) / 2, (y - y0) * sc + (Hc - (y1 - y0) * sc) / 2];
-  const rect = (r, fill, line) => { const a = P(r[0], r[2]), b = P(r[1], r[3]); const rx = Math.min(a[0], b[0]), ry = Math.min(a[1], b[1]), rw = Math.abs(a[0] - b[0]), rh = Math.abs(a[1] - b[1]); g.fillStyle = fill; g.fillRect(rx, ry, rw, rh); if (line) { g.strokeStyle = line; g.lineWidth = 1; g.strokeRect(rx, ry, rw, rh); } };
-  if (W.farm) for (const st of W.farm.strips) rect([st.x[0], st.x[1], st.y[0], Math.min(st.y[1], y1)], st.crop === 'wheat' ? '#d9bd62' : st.crop === 'rye' ? '#c9bf86' : st.crop === 'fallow' ? '#b7a57c' : '#9db56a');
-  const order = WALK.regions.slice().sort((a, b) => (typeof a.z === 'number' ? a.z : 0) - (typeof b.z === 'number' ? b.z : 0));
-  for (const r of order) { if (r.n === 'roam') { rect(r.r, 'rgba(120,150,90,0)', '#4f6b3a'); continue; } const h = typeof r.z === 'number' ? r.z : 0, loaded = WALK.open.has(r.part); rect(r.r, !loaded ? '#cfc4a8' : h > 2 ? '#c98f5a' : h < -2 ? '#8d8f9c' : r.zone === 'farm' || r.n === 'lane' || r.n === 'track' ? '#cdb98e' : '#f4ecd8', '#6b5a41'); }
-  g.font = 'bold 9px Georgia, serif'; g.textAlign = 'center'; let num = 0; const names = [];
-  for (const r of WALK.regions) if (MAPNAME[r.n]) { num++; names.push(num + ' ' + MAPNAME[r.n]); const c = P((r.r[0] + r.r[1]) / 2, (r.r[2] + r.r[3]) / 2); g.fillStyle = '#3a2c1c'; g.beginPath(); g.arc(c[0], c[1], 6.5, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillText(String(num), c[0], c[1] + 3); }
-  $('mapNames').textContent = names.join(' \u00b7 ');
-  const k = P(K.x, K.y); g.fillStyle = '#b3261e'; g.beginPath(); g.arc(k[0], k[1], 5, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke();
-  $('mapHere').textContent = 'You are here: ' + (MAPNAME[K.region] || MAPNAME[K.zone] || ({ solar: 'the chamber block', out: 'outside', farm: 'the farm', hall: 'the great hall', guard: 'the gate tower', cell: 'under the gate tower', kitchen: 'the kitchen range' })[K.zone] || 'the castle').replace(/ \(.*\)/, '');
-}
+function drawMap() { drawKingdomMap({ K, WALK, W, MAPNAME }); }
 let act = '';
 $('actBtn').addEventListener('click', () => { if (act === 'sit') sitDown(); else if (act === 'stand') standUp(); else if (act === 'coin') stepTreasury(); });
 let demo = 0; const DEMO = [20800, 86400, 40, 2640, 9000];
@@ -579,6 +582,7 @@ async function start() {
       for (let i = 0; i < 9; i++) fl.push({ p: [sm[0], sm[1], sm[2]], s: 1.6, smoke: true });
       for (let i = 0; i < 5; i++) fl.push({ p: [ch[0], ch[1] + 0.7, ch[2]], s: 0.55, smoke: true });
       for (const f of W.flames) if (f.s > 3) for (let i = 0; i < 2; i++) fl.push({ p: [f.p[0], f.p[1] + 0.5, f.p[2]], s: 0.5, smoke: true });       // wall fireplaces: a little smoke into the hood
+      updateShell = installShell({ THREE, W, ROOMS, groups, U, tex });
       makeGate(); makeFlames(fl); WALK.open.add('vault'); WALK.open.add('out'); WALK.open.add('north'); if (plug) plug.visible = false; ready2 = true; renderer.compile(scene, camera);
       // the farm comes last, while you are still in the castle: same scene, no break
       for (const a of W.farm.animals) { const yaw = a.yaw * Math.PI / 180; LIFE.neck[a.n] = new THREE.Vector4(a.neck[0], a.neck[2], -a.neck[1], yaw); LIFE.tail[a.n] = new THREE.Vector4(a.tailroot[0], a.tailroot[2], -a.tailroot[1], a.kind === 'ox' ? 2 : a.graze && a.kind !== 'sow' ? 1 : 0); }
@@ -602,7 +606,7 @@ function setVisible() {
 }
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.05); U.time.value += dt; frames++;
-  moveKing(dt); placeCamera(dt); setVisible(); tickGate(dt);
+  moveKing(dt); setVisible(); updateShell?.(); placeCamera(dt); tickGate(dt);
   people.update(dt, U.time.value, K);
   if (treasury) treasury.update(dt, U.time.value);
   U.exposure.value += ((EXPO[K.region] || EXPO[K.zone] || 1) - U.exposure.value) * Math.min(1, dt * 1.6);
