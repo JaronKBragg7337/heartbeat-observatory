@@ -131,8 +131,8 @@ export async function makePeople(ctx) {
     worldTwist(b.head, AX.y, fig.look + noise(tt, 0.4) * 0.07 * amt); worldTwist(b.head, right, fig.nod + noise(tt * 1.3, 2.9) * 0.03 * amt);
   }
   const wrap = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
-  function walkWeights(fig, phase, go) {
-    const w = fig.w, keys = [fig.i('walk_a'), fig.i('pass_a'), fig.i('walk_b'), fig.i('pass_b')], f = phase * 4, i0 = Math.floor(f) % 4, k = f - Math.floor(f);
+  function walkWeights(fig, phase, go, names = ['walk_a', 'pass_a', 'walk_b', 'pass_b']) {
+    const w = fig.w, keys = names.map((n) => fig.i(n)), f = phase * 4, i0 = Math.floor(f) % 4, k = f - Math.floor(f);
     w[keys[i0]] += (1 - k) * go; w[keys[(i0 + 1) % 4]] += k * go;
   }
 
@@ -228,14 +228,18 @@ export async function makePeople(ctx) {
     for (const who of ['chancellor', 'marshal', 'clerk', 'miller']) { const f = figs[who]; if (who !== 'miller') { f.w.fill(0); f.w[0] = 1; } applyPose(f); alive(f, t, who === 'miller' && walk.state === 'walk' ? 0.4 : 1); }
     mil.blob.position.set(mil.root.position.x, 0.015, mil.root.position.z);
     const gw = figs.goodwife;
-    if (gw) { notice(gw, K, dt, { turn: 3.5, see: 7, max: 2.6, bow: 2.6 }); gw.w.fill(0); gw.w[gw.i('bow')] = gw.bow; gw.w[gw.i('stand')] = 1 - gw.bow; applyPose(gw); alive(gw, t, 1); }
+    if (gw) { notice(gw, K, dt, { turn: 3.5, see: 7, max: 2.6, bow: 2.6 }); gw.w.fill(0); gw.w[gw.i('bow')] = gw.bow; gw.w[gw.i('stand')] = 1 - gw.bow; applyPose(gw); stir(gw, t); alive(gw, t, 1); }
     for (const f of extras) { if (!f.root.visible) continue; const near = Math.abs(K.pos.y - f.level) < 1.5;
+      if (f.drive) { f.w.fill(0); f.drive(f, dt, t, walkWeights); applyPose(f); alive(f, t, 0.4, (f.lean || 0) * 0.55); if (f.blob) { f.blob.visible = true; f.blob.position.set(f.root.position.x, 0.02, f.root.position.z); } if (f.shadowU) f.shadowU.uFloor.value = 0; continue; }
       if (f.job === 'bow') { if (near) notice(f, K, dt, { turn: 3.0, see: 7, max: 2.4, bow: 2.4 }); f.w.fill(0); f.w[f.i('bow')] = f.bow; f.w[f.i('stand')] = 1 - f.bow; }
       else { if (near) notice(f, K, dt, { turn: f.job === 'work' ? 0 : 2.8, see: 6, max: 2.0, rest: 0 }); f.w.fill(0); f.w[Math.max(0, f.i(f.pose))] = 1; }
-      applyPose(f); alive(f, t, f.job === 'work' ? 0.6 : 1); if (f.blob) f.blob.visible = false; if (f.shadowU) f.shadowU.uFloor.value = f.level; }
+      applyPose(f); if (f.key === 'cook') stir(f, t + 1.3); alive(f, t, f.job === 'work' ? 0.6 : 1); if (f.blob) f.blob.visible = false; if (f.shadowU) f.shadowU.uFloor.value = f.level; }
   }
   function kingEye() { kf.root.updateMatrixWorld(true); head.getWorldPosition(eye); eye.y += 0.105; return eye; }
   async function addGoodwife() { const f = await load('goodwife', sets.cot); stand(f, place.goodwife.pos, place.goodwife.look); sets.cot.setEnv(env.cot); sets.cot.M.wool.color.setScalar(2.3); }       // her woad-blue kirtle is dark; lifted so it reads by firelight
+  // stirring the pot: the ladle hand goes round, the body gives a little with it
+  function stir(f, t) { if (f.bow > 0.2) return; f.root.updateMatrixWorld(true); const right = new THREE.Vector3(1, 0, 0).applyQuaternion(f.root.quaternion), k = 1 - f.bow * 5;
+    worldTwist(f.bones.upperarm_r, AX.y, 0.16 * Math.sin(t * 2.1) * k); worldTwist(f.bones.upperarm_r, right, 0.1 * Math.cos(t * 2.1) * k); worldTwist(f.bones.lowerarm_r, right, 0.14 * Math.sin(t * 2.1 + 0.8) * k); worldTwist(f.bones.spine_02, AX.y, 0.03 * Math.sin(t * 2.1) * k); }
   const circles = () => Object.keys(figs).filter((w) => w !== 'king').map((w) => [figs[w].root.position.x, -figs[w].root.position.z, 0.34, figs[w].root.position.y + figs[w].feet]);
   // the household at its work (ring 1.5). They share the bodies of people you have met: a cook at the kitchen hearth, a man-at-arms in the
   // king's colours in the guard room, the chaplain at his lectern. On the farm, two labourers: one at the plough, one at the cart.

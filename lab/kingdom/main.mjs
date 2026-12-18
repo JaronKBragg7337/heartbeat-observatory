@@ -72,11 +72,11 @@ function staticMat({ map, tint, lm, rushes = 0, sway = false, haze = null, gain 
 }
 // the animals: baked light like everything else, plus a painted coat (vertex colour), see-through hair cards, and life: every vertex knows
 // how much it belongs to the neck and head, the tail and the ribs, and each animal has a pivot at the root of its neck and of its tail
-const LIFE = { neck: [], tail: [] };
-function lifeMat({ map, tint, lm, hair }) {
-  return new THREE.ShaderMaterial({ uniforms: { map: { value: map }, lm: { value: lm }, tint: { value: new THREE.Color().setRGB(tint[0], tint[1], tint[2]) }, exposure: U.exposure, time: U.time, uNeck: { value: LIFE.neck }, uTail: { value: LIFE.tail } },
+const LIFE = { neck: [], tail: [] }, IDENT = new THREE.Matrix4(), WORK = { xf: new THREE.Matrix4(), circles: [] };
+function lifeMat({ map, tint, lm, hair, xf }) {
+  return new THREE.ShaderMaterial({ uniforms: { uXf: { value: xf }, map: { value: map }, lm: { value: lm }, tint: { value: new THREE.Color().setRGB(tint[0], tint[1], tint[2]) }, exposure: U.exposure, time: U.time, uNeck: { value: LIFE.neck }, uTail: { value: LIFE.tail } },
     defines: hair ? { HAIR: 1 } : {}, side: THREE.DoubleSide,
-    vertexShader: `attribute vec2 uv1; attribute vec2 uv2; attribute vec2 uv3; attribute vec4 color; varying vec2 vUv; varying vec2 vUv1; varying vec3 vC; uniform float time; uniform vec4 uNeck[7]; uniform vec4 uTail[7];
+    vertexShader: `attribute vec2 uv1; attribute vec2 uv2; attribute vec2 uv3; attribute vec4 color; varying vec2 vUv; varying vec2 vUv1; varying vec3 vC; uniform float time; uniform vec4 uNeck[7]; uniform vec4 uTail[7]; uniform mat4 uXf;
       vec3 rotAx(vec3 v, vec3 k, float a){ return v * cos(a) + cross(k, v) * sin(a) + k * dot(k, v) * (1.0 - cos(a)); }
       void main(){ vUv = uv; vUv1 = uv1; vC = color.rgb * 1.5; vec4 w = modelMatrix * vec4(position, 1.0);
         int id = int(uv3.x + 0.5); vec4 N = uNeck[id]; vec4 T = uTail[id]; float ph = float(id) * 1.7;
@@ -87,6 +87,7 @@ function lifeMat({ map, tint, lm, hair }) {
         vec3 d = w.xyz - N.xyz; d = rotAx(d, r, pitch * uv2.x); d = rotAx(d, vec3(0.0, 1.0, 0.0), turn * uv2.x); w.xyz = N.xyz + d;
         vec3 dt = w.xyz - T.xyz; dt = rotAx(dt, f, 0.34 * sin(time * 1.9 + ph) * smoothstep(0.1, 0.9, sin(time * 0.37 + ph * 3.0)) * uv2.y); w.xyz = T.xyz + dt;
         w.xyz += normalize(mat3(modelMatrix) * normal) * 0.007 * sin(time * 1.5 + ph) * uv3.y;
+        w = uXf * vec4(w.xyz, 1.0);       // the plough team travels: one rigid move for oxen, yoke and plough together
         gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: `uniform sampler2D map; uniform sampler2D lm; uniform vec3 tint; uniform float exposure; varying vec2 vUv; varying vec2 vUv1; varying vec3 vC;
       ${LM_DECODE}
@@ -147,7 +148,7 @@ async function loadRoom(name, lmName) {
   g.scene.traverse((o) => {
     if (!o.isMesh) return;
     const mn = o.material.name, def = W.mats[mn] || [null, [1, 1, 1]], file = matFile(def[0]), cloth = name === 'hall_cloth';
-    if (name === 'farm_life') o.material = lifeMat({ map: file ? tex(file) : white, tint: def[1], lm, hair: mn === 'hair' });
+    if (name === 'farm_life' || name === 'farm_team') o.material = lifeMat({ map: file ? tex(file) : white, tint: def[1], lm, hair: mn === 'hair', xf: name === 'farm_team' ? WORK.xf : IDENT });
     else if (!lm) o.material = glowMat(mn, file, def[1]);
     else o.material = staticMat({ map: file ? tex(file) : white, tint: def[1], lm, rushes: mn === 'floor' ? 1 : mn === 'earth' ? 0.55 : 0, sway: cloth, haze: tex('tex/haze.png', { srgb: false }), gain: cloth ? 1.7 : 1 });
     if (cloth || mn === 'wattle' || mn === 'hanging' || mn === 'thatch' && name === 'farm') o.material.side = THREE.DoubleSide;
@@ -169,7 +170,7 @@ function glowMat(mn, file, tint) {
   if (mn === 'ember') { const m = new THREE.MeshBasicMaterial({ map: tex('tex/glow.jpg', { repeat: false }), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }); m.color.setRGB(2.6, 0.7, 0.12); return m; }
   if (mn.endsWith('_side') || mn === 'reed') return cropMat(file, tint, true);
   if (mn === 'brook') { const m = new THREE.MeshBasicMaterial(); m.color.setRGB(0.62, 0.72, 0.86); return m; }
-  if (mn === 'hedge') return landMat(tex(file), tint);
+  if (mn === 'hedge') { const m = landMat(tex(file), tint); m.side = THREE.DoubleSide; return m; }
   if (W.mats[mn] && W.mats[mn][0] === 'tex:crop.jpg') return cropMat(file, tint, false);
   if (file) return farMat(file, tint, mn === 'mud' ? 0.4 : mn === 'soil' ? 0.55 : mn === 'fallow' ? 0.62 : 0.8);
   const m = new THREE.MeshBasicMaterial(); m.color.setRGB(1.3, 1.7, 2.6); return m;      // the sky seen through the vault's loop
@@ -242,6 +243,55 @@ function makeTrees(list) {
   list.forEach((t, i) => { e.set(0, (i * 2.399) % 6.283, 0); q.setFromEuler(e); M.compose(new THREE.Vector3(t[0], 0, -t[1]), q, new THREE.Vector3(t[2] * (0.85 + (i % 5) * 0.07), t[2], t[2] * (0.85 + (i % 3) * 0.1))); mesh.setMatrixAt(i, M); });
   mesh.frustumCulled = false; groups.world.add(mesh); ROOMS.trees = mesh;
 }
+// ---------- work on the farm: things get done by people, in loops you can stand and watch ----------
+// The plough team goes up the furrow, turns on the headland, comes back down the next land and turns again. The ploughman walks behind
+// at the stilts. The farmhand carries six sacks, one at a time, from the pile to the cart; when the cart is full he carries them back.
+function makeFarmWork() {
+  const T = W.farm.team, P = people.figs.ploughman, F = people.figs.farmhand, V = THREE.Vector3;
+  // --- the team's path: a closed loop in Blender metres (x, y); s runs along it
+  const x0 = T.rest[0], x1 = T.back, yS = T.south, yN = T.north, R = Math.abs(x1 - x0) / 2, cx = (x0 + x1) / 2, L1 = yS - yN, LT = Math.PI * R, LOOP = 2 * L1 + 2 * LT;
+  const at = (s) => { s = ((s % LOOP) + LOOP) % LOOP;
+    if (s < L1) return [x0, yS - s, 0, -1]; s -= L1;
+    if (s < LT) { const a = s / R; return [cx + (x0 - cx) * Math.cos(a), yN - R * Math.sin(a), -Math.sign(x0 - cx) * Math.sin(a), -Math.cos(a)]; } s -= LT;
+    if (s < L1) return [x1, yN + s, 0, 1]; s -= L1; const a = s / R; return [cx + (x1 - cx) * Math.cos(a), yS + R * Math.sin(a), -Math.sign(x1 - cx) * Math.sin(a), Math.cos(a)]; };
+  const blobs = new THREE.Group(), bm = new THREE.MeshBasicMaterial({ map: tex('tex/blob.png', { repeat: false }), transparent: true, depthWrite: false, opacity: 0.55, color: 0x000000 });
+  for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.PlaneGeometry(i < 2 ? 1.5 : 1.3, i < 2 ? 2.9 : 2.2).rotateX(-Math.PI / 2), bm); b.renderOrder = 1; blobs.add(b); } groups.world.add(blobs); ROOMS.teamBlobs = blobs;
+  const rest = new V(T.rest[0], 0, -T.rest[1]), m1 = new THREE.Matrix4(), m2 = new THREE.Matrix4(), m3 = new THREE.Matrix4(), tmp = new V(); let s = 3, phase = 0;
+  const local = (lx, ly) => tmp.set(lx, 0, -ly).sub(rest).applyMatrix4(m2).add(rest).applyMatrix4(m1);       // a rest-pose point (Blender x, y) carried along with the team
+  P.drive = (f, dt, t, walkW) => { const v = 0.62 * (0.85 + 0.15 * Math.sin(t * 0.9)); s += v * dt; phase = (phase + v * dt / 1.19) % 1;
+    const p = at(s), phi = Math.atan2(p[2], -p[3]); m1.makeTranslation(p[0] - T.rest[0], 0, -(p[1] - T.rest[1])); m2.makeRotationY(phi); m3.makeTranslation(-rest.x, 0, -rest.z);
+    WORK.xf.makeTranslation(p[0], 0, -p[1]).multiply(m2).multiply(m3);
+    WORK.circles.length = 0; T.ox.forEach((o, i) => { const q = local(o[0], o[1]); WORK.circles.push([q.x, -q.z, 0.85]); blobs.children[i].position.set(q.x, 0.03, q.z); blobs.children[i].rotation.y = phi; });
+    { const q = local(T.rest[0], T.rest[1] + 0.3); WORK.circles.push([q.x, -q.z, 0.6]); blobs.children[2].position.set(q.x, 0.03, q.z); blobs.children[2].rotation.y = phi; }
+    const q = local(T.rest[0], T.rest[1] + T.man); f.root.position.set(q.x, 0.03 - f.feet, q.z); f.root.rotation.y = Math.atan2(p[2], -p[3]); walkW(f, phase, 1, ['pw_a', 'pw_p', 'pw_b', 'pw_q']); };
+  // --- the sacks: six real sacks that are either on the pile, in his arms, or on the cart
+  const prof = [[0, 0], [0.18, 0.02], [0.23, 0.19], [0.21, 0.38], [0.1, 0.53], [0.07, 0.56], [0.115, 0.62], [0, 0.6]].map((p) => new THREE.Vector2(p[0], p[1]));
+  const sm = new THREE.MeshStandardMaterial({ map: tex('tex/hessian_230.webp'), normalMap: tex('tex/hessian_230_nor.webp', { srgb: false }), roughness: 0.95, metalness: 0, envMap: env.out }); sm.color.setRGB(0.9, 0.84, 0.74);
+  const sacks = new THREE.InstancedMesh(new THREE.LatheGeometry(prof, 9), sm, 6); sacks.frustumCulled = false; groups.world.add(sacks); ROOMS.sacks = sacks;
+  const C = W.farm.work.cart, ca = C[2] * Math.PI / 180, cartPt = (lx, ly) => [C[0] + lx * Math.cos(ca) - ly * Math.sin(ca), C[1] + lx * Math.sin(ca) + ly * Math.cos(ca)];
+  const pile = W.farm.work.pile, slotPile = (i) => new V(pile[0] - 0.27 + 0.5 * (i % 3) + (i > 2 ? 0.2 : 0), 0.003, -(pile[1] - 0.25 + 0.5 * Math.floor(i / 3)));
+  const slotCart = (i) => { const q = cartPt(-0.62 + 0.62 * (i % 3), -0.24 + 0.48 * Math.floor(i / 3)); return new V(q[0], 0.79 - 0.03 * (i % 3), -q[1]); };
+  const standPile = [pile[0] - 0.95, pile[1] - 0.05], sc = cartPt(-1.75, 0.0), standCart = [sc[0], sc[1]];
+  const where = [0, 0, 0, 0, 0, 0], M = new THREE.Matrix4(), q4 = new THREE.Quaternion(), one = new V(1, 1, 1), hands = new V();       // 0 = pile, 1 = cart
+  const put = (i, pos, tilt = 0) => { q4.setFromAxisAngle(new V(1, 0, 0), tilt); M.compose(pos, q4, one); sacks.setMatrixAt(i, M); sacks.instanceMatrix.needsUpdate = true; };
+  for (let i = 0; i < 6; i++) put(i, slotPile(i));
+  const job = { dir: 1, i: 0, st: 'go', t: 0, x: W.farm.people.farmhand.pos[0], y: W.farm.people.farmhand.pos[1], yaw: 0, ph: 0, carry: false };
+  F.drive = (f, dt, t, walkW) => { const src = job.dir > 0 ? standPile : standCart, dst = job.dir > 0 ? standCart : standPile, idx = job.dir > 0 ? job.i : 5 - job.i;
+    const from = job.dir > 0 ? slotPile(idx) : slotCart(idx), to = job.dir > 0 ? slotCart(idx) : slotPile(idx), face = job.dir > 0 ? (job.carry ? [C[0], C[1]] : pile) : (job.carry ? pile : [C[0], C[1]]);
+    const walk = (tg, sp) => { const dx = tg[0] - job.x, dy = tg[1] - job.y, d = Math.hypot(dx, dy); if (d < 0.06) return true; const st = Math.min(d, sp * dt); job.x += dx / d * st; job.y += dy / d * st; job.yaw = lerpAng(job.yaw, Math.atan2(dx, -dy), Math.min(1, dt * 6)); job.ph = (job.ph + st / 1.19) % 1; return false; };
+    let go = 0, bend = 0;
+    if (job.st === 'go') { go = 1; if (walk(src, 1.15)) { job.st = 'lift'; job.t = 0; } }
+    else if (job.st === 'lift') { job.t += dt / 1.3; job.yaw = lerpAng(job.yaw, Math.atan2(face[0] - job.x, -(face[1] - job.y)), Math.min(1, dt * 5)); bend = Math.sin(Math.min(job.t, 1) * Math.PI); if (job.t > 0.5) job.carry = true; if (job.t >= 1) job.st = 'carry'; }
+    else if (job.st === 'carry') { go = 1; if (walk(dst, 0.85)) { job.st = 'set'; job.t = 0; } }
+    else if (job.st === 'set') { job.t += dt / 1.3; job.yaw = lerpAng(job.yaw, Math.atan2(face[0] - job.x, -(face[1] - job.y)), Math.min(1, dt * 5)); bend = Math.sin(Math.min(job.t, 1) * Math.PI); if (job.t > 0.5 && job.carry) { job.carry = false; put(idx, to); }
+      if (job.t >= 1) { job.i++; job.st = 'go'; if (job.i > 5) { job.i = 0; job.dir = -job.dir; job.st = 'rest'; job.t = 0; } } }
+    else { job.t += dt / 3.5; if (job.t >= 1) job.st = 'go'; }       // a breather when the cart is full (or empty)
+    f.root.position.set(job.x, 0.003 - f.feet, -job.y); f.root.rotation.y = job.yaw;
+    if (go) walkW(f, job.ph, 1); else { f.w[f.i('carry')] = 1; } f.lean = bend;
+    if (job.carry) { hands.set(job.x + Math.sin(job.yaw) * 0.36, 0.95 - 0.45 * bend * (job.st === 'lift' ? (1 - job.t) * 2 : job.st === 'set' ? job.t * 2 : 0), -job.y + Math.cos(job.yaw) * 0.36); put(idx, hands, 0.35); }
+    else if (job.st === 'lift') put(idx, from); };
+}
+
 // the field gate at the end of the lane: a five-bar gate on its hinge post. It swings open when the king walks up to it and stays open.
 let gate = null;
 function makeGate() {
@@ -356,6 +406,7 @@ function blocked(x, y, rad, h) {
     else { if (b.length > 5 && Math.abs(b[5] - h) > 1.3) continue; if (x > b[1] - rad && x < b[2] + rad && y > b[3] - rad && y < b[4] + rad) return true; }
   }
   if (people) for (const c of people.circles()) if (Math.abs(c[3] - h) < 1.3 && Math.hypot(x - c[0], y - c[1]) < c[2] + rad) return true;
+  for (const c of WORK.circles) if (Math.abs(h) < 1.3 && Math.hypot(x - c[0], y - c[1]) < c[2] + rad) return true;
   if (gate && gate.k < 0.75 && y > 67.3 && y < 68.7 && Math.abs(x) < 2.3) return true;
   if (treasury && treasury.shown().sacks > 0 && h < -2) { const b = W.vault.sacks; if (x > b[1] - rad && x < b[2] + rad && y > b[3] - rad && y < b[4] + rad) return true; }
   return false;
@@ -542,7 +593,7 @@ async function start() {
       makeGate(); makeFlames(fl); WALK.open.add('vault'); WALK.open.add('out'); WALK.open.add('north'); if (plug) plug.visible = false; ready2 = true; renderer.compile(scene, camera);
       // the farm comes last, while you are still in the castle: same scene, no break
       for (const a of W.farm.animals) { const yaw = a.yaw * Math.PI / 180; LIFE.neck[a.n] = new THREE.Vector4(a.neck[0], a.neck[2], -a.neck[1], yaw); LIFE.tail[a.n] = new THREE.Vector4(a.tailroot[0], a.tailroot[2], -a.tailroot[1], a.kind === 'ox' ? 2 : a.graze && a.kind !== 'sow' ? 1 : 0); }
-      await Promise.all([loadRoom('farm', 'farm'), loadRoom('farm_ground', 'farm_ground'), loadRoom('farm_life', 'farm_life'), loadRoom('farm_far', null)]); await people.addFarm(); makeTrees(W.farm.trees || []);
+      await Promise.all([loadRoom('farm', 'farm'), loadRoom('farm_ground', 'farm_ground'), loadRoom('farm_life', 'farm_life'), loadRoom('farm_team', 'farm_team'), loadRoom('farm_far', null)]); await people.addFarm(); makeTrees(W.farm.trees || []); makeFarmWork();
       WALK.open.add('farm'); ready3 = true; renderer.compile(scene, camera); });
   if (Q.has('at') || Q.has('all')) await rest; else rest.catch((e) => console.error(e));
   renderer.compile(scene, camera);
@@ -552,12 +603,12 @@ async function start() {
 const EXPO = { hall: 1.0, stair: 1.05, vault: 1.15, yard: 1.0, gate: 0.9, out: 0.58, cot: 1.3, solar: 1.3, kitchen: 1.7, chapel: 1.8, guest: 1.5, guard: 1.3, marshal: 1.4, cell: 1.8, farm: 0.58, barn: 3.0,
   kdoor: 1.0, chdoor: 1.0, gudoor: 1.0, gdoor: 1.0 };
 // what is drawn from where: indoors the farm is put away, out on the land the castle's insides are
-const INDOOR = ['hall_floor', 'hall_walls', 'hall_roof', 'hall_props', 'hall_cloth', 'hall_glow', 'stair', 'vault', 'vault_glow', 'north', 'service', 'east', 'gate', 'new_glow'], LAND = ['farm', 'farm_ground', 'farm_life', 'farm_far', 'cottage'];
+const LANDX = ['farm_team', 'sacks', 'teamBlobs'], INDOOR = ['hall_floor', 'hall_walls', 'hall_roof', 'hall_props', 'hall_cloth', 'hall_glow', 'stair', 'vault', 'vault_glow', 'north', 'service', 'east', 'gate', 'new_glow'], LAND = ['farm', 'farm_ground', 'farm_life', 'farm_far', 'cottage'];
 let visKey = '';
 function setVisible() {
   const z = K.zone, deep = ['solar', 'vault', 'stair', 'kitchen', 'chapel', 'guest', 'guard', 'marshal', 'cell'].includes(z) || (z === 'hall' && K.y < 18), far = (z === 'farm' || z === 'barn' || z === 'cot') || (z === 'out' && K.y > 60);
   const key = (deep ? 'd' : '') + (far ? 'f' : ''); if (key === visKey) return; visKey = key;
-  for (const n of INDOOR) if (ROOMS[n]) ROOMS[n].visible = !far; for (const n of LAND) if (ROOMS[n]) ROOMS[n].visible = !deep;
+  for (const n of INDOOR) if (ROOMS[n]) ROOMS[n].visible = !far; for (const n of LAND.concat(LANDX)) if (ROOMS[n]) ROOMS[n].visible = !deep;
   if (hallDark) hallDark.visible = far; if (people) people.show(!far, !deep); if (treasury && treasury.group) treasury.group.visible = !far;
 }
 function tick() {
@@ -572,5 +623,5 @@ function tick() {
   renderer.render(scene, camera);
   if (frames === 3) window.__ready = true;
 }
-window.KINGDOM = { get gate() { return gate; }, setTreasury, renderer, K, cam, input, WALK, ROOMS, get ready3() { return ready3; }, get W() { return W; }, get people() { return people; }, get treasury() { return treasury; }, get frames() { return frames; }, get ready2() { return ready2; }, U, standUp, sitDown };
+window.KINGDOM = { WORK, get gate() { return gate; }, setTreasury, renderer, K, cam, input, WALK, ROOMS, get ready3() { return ready3; }, get W() { return W; }, get people() { return people; }, get treasury() { return treasury; }, get frames() { return frames; }, get ready2() { return ready2; }, U, standUp, sitDown };
 start().catch((e) => { console.error(e); $('hint').textContent = 'Could not load the hall: ' + e.message; });
