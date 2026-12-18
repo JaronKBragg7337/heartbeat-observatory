@@ -65,6 +65,12 @@ Downloaded but not used: mixed_stone_tiles, castle_wall_slates.
 ## Tools
 
 - **three.js 0.170.0** (MIT licence), served from `game/vendor/three/` (unmodified copies; licence in that folder).
+- **Basis Universal transcoder** (Binomial LLC, Apache-2.0 licence), shipped: `game/vendor/three/examples/jsm/libs/basis/basis_transcoder.js` and `.wasm`, the unmodified copies that come with three.js 0.170.0.
+  It turns our compressed pictures (`.ktx2`) into the format the phone's graphics chip holds. With it, also unmodified from three.js 0.170.0 (MIT): `KTX2Loader.js`, `WorkerPool.js`, `ColorSpaces.js`,
+  `ktx-parse.module.js` (Don McCurdy, MIT) and `zstddec.module.js` (Don McCurdy, MIT; Zstandard by Meta, BSD).
+- **KTX-Software 4.4.2** (The Khronos Group, Apache-2.0 licence): the `ktx` tool that writes the `.ktx2` pictures (`blender/tools/ktx_pack.py`). Used to build, not shipped.
+  Official Windows build `KTX-Software-4.4.2-Windows-x64.exe` from https://github.com/KhronosGroup/KTX-Software/releases/tag/v4.4.2
+  (sha256 1f323b0fec19794f5e6c0425a61d4b1da396872a10be862d105f4f4b2d2957fe), unpacked without installing into `blender/tools/bin/ktx-4.4.2/`. It contains the Basis Universal and astc-encoder (Arm, Apache-2.0) encoders.
 - **Blender 5.1** with Cycles and the **MPFB** add-on: used to build, pose and light. Not shipped.
 
 ## Made by us (no outside source)

@@ -7,7 +7,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { SUN_GLSL, makePeople } from './people.mjs';
+import { makeAnimals } from './animals.mjs';
 import { makeTreasury, money } from './treasury.mjs';
+import { makeKtx } from './ktx.mjs';
 
 const Q = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -25,10 +27,10 @@ const U = { time: { value: 0 }, exposure: { value: 1.0 } };
 const manager = new THREE.LoadingManager(), later = new THREE.LoadingManager();
 manager.onProgress = (u, n, t) => { $('bar').style.width = Math.round(n / t * 100) + '%'; };
 let texL = new THREE.TextureLoader(manager), gltfL = new GLTFLoader(manager), hdrL = new RGBELoader(manager);
-const texCache = {};
+const texCache = {}; const KTX = makeKtx(THREE, renderer, Q, A);       // compressed pictures with the plain ones as fallback (ktx.mjs; ?ktx=0 old path)
 function tex(file, { srgb = true, repeat = true } = {}) {
   const k = file + srgb; if (texCache[k]) return texCache[k];
-  const t = texL.load(A + file); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  const t = KTX.tex(A + file, texL); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.flipY = false; t.anisotropy = 4; return (texCache[k] = t);
 }
@@ -140,7 +142,7 @@ function cropMat(file, tint, side) {
 }
 
 // ---------- the world ----------
-let W, DIR, people = null, treasury = null, ready2 = false, ready3 = false, doorGlow = null, plug = null, hallDark = null;
+let W, DIR, animals = null, people = null, treasury = null, ready2 = false, ready3 = false, doorGlow = null, plug = null, hallDark = null;
 const env = {}, groups = { world: new THREE.Group() }, ROOMS = {}; scene.add(groups.world);
 async function loadRoom(name, lmName) {
   const g = await glb('world/' + name + '.glb'); const lm = lmName ? tex('world/' + lmName + '_lm.webp', { srgb: false, repeat: false }) : null;
@@ -248,22 +250,8 @@ function makeTrees(list) {
 // at the stilts. The farmhand carries six sacks, one at a time, from the pile to the cart; when the cart is full he carries them back.
 function makeFarmWork() {
   const T = W.farm.team, P = people.figs.ploughman, F = people.figs.farmhand, V = THREE.Vector3;
-  // --- the team's path: a closed loop in Blender metres (x, y); s runs along it
-  const x0 = T.rest[0], x1 = T.back, yS = T.south, yN = T.north, R = Math.abs(x1 - x0) / 2, cx = (x0 + x1) / 2, L1 = yS - yN, LT = Math.PI * R, LOOP = 2 * L1 + 2 * LT;
-  const at = (s) => { s = ((s % LOOP) + LOOP) % LOOP;
-    if (s < L1) return [x0, yS - s, 0, -1]; s -= L1;
-    if (s < LT) { const a = s / R; return [cx + (x0 - cx) * Math.cos(a), yN - R * Math.sin(a), -Math.sign(x0 - cx) * Math.sin(a), -Math.cos(a)]; } s -= LT;
-    if (s < L1) return [x1, yN + s, 0, 1]; s -= L1; const a = s / R; return [cx + (x1 - cx) * Math.cos(a), yS + R * Math.sin(a), -Math.sign(x1 - cx) * Math.sin(a), Math.cos(a)]; };
-  const blobs = new THREE.Group(), bm = new THREE.MeshBasicMaterial({ map: tex('tex/blob.png', { repeat: false }), transparent: true, depthWrite: false, opacity: 0.55, color: 0x000000 });
-  for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.PlaneGeometry(i < 2 ? 1.5 : 1.3, i < 2 ? 2.9 : 2.2).rotateX(-Math.PI / 2), bm); b.renderOrder = 1; blobs.add(b); } groups.world.add(blobs); ROOMS.teamBlobs = blobs;
-  const rest = new V(T.rest[0], 0, -T.rest[1]), m1 = new THREE.Matrix4(), m2 = new THREE.Matrix4(), m3 = new THREE.Matrix4(), tmp = new V(); let s = 3, phase = 0;
-  const local = (lx, ly) => tmp.set(lx, 0, -ly).sub(rest).applyMatrix4(m2).add(rest).applyMatrix4(m1);       // a rest-pose point (Blender x, y) carried along with the team
-  P.drive = (f, dt, t, walkW) => { const v = 0.62 * (0.85 + 0.15 * Math.sin(t * 0.9)); s += v * dt; phase = (phase + v * dt / 1.19) % 1;
-    const p = at(s), phi = Math.atan2(p[2], -p[3]); m1.makeTranslation(p[0] - T.rest[0], 0, -(p[1] - T.rest[1])); m2.makeRotationY(phi); m3.makeTranslation(-rest.x, 0, -rest.z);
-    WORK.xf.makeTranslation(p[0], 0, -p[1]).multiply(m2).multiply(m3);
-    WORK.circles.length = 0; T.ox.forEach((o, i) => { const q = local(o[0], o[1]); WORK.circles.push([q.x, -q.z, 0.85]); blobs.children[i].position.set(q.x, 0.03, q.z); blobs.children[i].rotation.y = phi; });
-    { const q = local(T.rest[0], T.rest[1] + 0.3); WORK.circles.push([q.x, -q.z, 0.6]); blobs.children[2].position.set(q.x, 0.03, q.z); blobs.children[2].rotation.y = phi; }
-    const q = local(T.rest[0], T.rest[1] + T.man); f.root.position.set(q.x, 0.03 - f.feet, q.z); f.root.rotation.y = Math.atan2(p[2], -p[3]); walkW(f, phase, 1, ['pw_a', 'pw_p', 'pw_b', 'pw_q']); };
+  // --- the plough team and the cart horse have skeletons now and live in animals.mjs: it drives the team, the plough, the ploughman and his hands
+  animals.work(P);
   // --- the sacks: six real sacks that are either on the pile, in his arms, or on the cart
   const prof = [[0, 0], [0.18, 0.02], [0.23, 0.19], [0.21, 0.38], [0.1, 0.53], [0.07, 0.56], [0.115, 0.62], [0, 0.6]].map((p) => new THREE.Vector2(p[0], p[1]));
   const sm = new THREE.MeshStandardMaterial({ map: tex('tex/hessian_230.webp'), normalMap: tex('tex/hessian_230_nor.webp', { srgb: false }), roughness: 0.95, metalness: 0, envMap: env.out }); sm.color.setRGB(0.9, 0.84, 0.74);
@@ -287,8 +275,9 @@ function makeFarmWork() {
       if (job.t >= 1) { job.i++; job.st = 'go'; if (job.i > 5) { job.i = 0; job.dir = -job.dir; job.st = 'rest'; job.t = 0; } } }
     else { job.t += dt / 3.5; if (job.t >= 1) job.st = 'go'; }       // a breather when the cart is full (or empty)
     f.root.position.set(job.x, 0.003 - f.feet, -job.y); f.root.rotation.y = job.yaw;
-    if (go) walkW(f, job.ph, 1); else { f.w[f.i('carry')] = 1; } f.lean = bend;
-    if (job.carry) { hands.set(job.x + Math.sin(job.yaw) * 0.36, 0.95 - 0.45 * bend * (job.st === 'lift' ? (1 - job.t) * 2 : job.st === 'set' ? job.t * 2 : 0), -job.y + Math.cos(job.yaw) * 0.36); put(idx, hands, 0.35); }
+    if (go) walkW(f, job.ph, 1, job.carry ? ['carry'] : undefined); else { f.w[f.i('carry')] = 1; } f.lean = bend;
+    if (job.carry && f.hold) put(idx, f.hold(hands), 0.35);       // the sack rides on his two hands (people.mjs)
+    else if (job.carry) { hands.set(job.x + Math.sin(job.yaw) * 0.36, 0.95 - 0.45 * bend * (job.st === 'lift' ? (1 - job.t) * 2 : job.st === 'set' ? job.t * 2 : 0), -job.y + Math.cos(job.yaw) * 0.36); put(idx, hands, 0.35); }
     else if (job.st === 'lift') put(idx, from); };
 }
 
@@ -593,7 +582,7 @@ async function start() {
       makeGate(); makeFlames(fl); WALK.open.add('vault'); WALK.open.add('out'); WALK.open.add('north'); if (plug) plug.visible = false; ready2 = true; renderer.compile(scene, camera);
       // the farm comes last, while you are still in the castle: same scene, no break
       for (const a of W.farm.animals) { const yaw = a.yaw * Math.PI / 180; LIFE.neck[a.n] = new THREE.Vector4(a.neck[0], a.neck[2], -a.neck[1], yaw); LIFE.tail[a.n] = new THREE.Vector4(a.tailroot[0], a.tailroot[2], -a.tailroot[1], a.kind === 'ox' ? 2 : a.graze && a.kind !== 'sow' ? 1 : 0); }
-      await Promise.all([loadRoom('farm', 'farm'), loadRoom('farm_ground', 'farm_ground'), loadRoom('farm_life', 'farm_life'), loadRoom('farm_team', 'farm_team'), loadRoom('farm_far', null)]); await people.addFarm(); makeTrees(W.farm.trees || []); makeFarmWork();
+      await Promise.all([loadRoom('farm', 'farm'), loadRoom('farm_ground', 'farm_ground'), loadRoom('farm_life', 'farm_life'), loadRoom('farm_far', null)]); await people.addFarm(); animals = await makeAnimals(Object.assign({ ROOMS, WORK, people }, ctx)); makeTrees(W.farm.trees || []); makeFarmWork();
       WALK.open.add('farm'); ready3 = true; renderer.compile(scene, camera); });
   if (Q.has('at') || Q.has('all')) await rest; else rest.catch((e) => console.error(e));
   renderer.compile(scene, camera);
@@ -603,7 +592,7 @@ async function start() {
 const EXPO = { hall: 1.0, stair: 1.05, vault: 1.15, yard: 1.0, gate: 0.9, out: 0.58, cot: 1.3, solar: 1.3, kitchen: 1.7, chapel: 1.8, guest: 1.5, guard: 1.3, marshal: 1.4, cell: 1.8, farm: 0.58, barn: 3.0,
   kdoor: 1.0, chdoor: 1.0, gudoor: 1.0, gdoor: 1.0 };
 // what is drawn from where: indoors the farm is put away, out on the land the castle's insides are
-const LANDX = ['farm_team', 'sacks', 'teamBlobs'], INDOOR = ['hall_floor', 'hall_walls', 'hall_roof', 'hall_props', 'hall_cloth', 'hall_glow', 'stair', 'vault', 'vault_glow', 'north', 'service', 'east', 'gate', 'new_glow'], LAND = ['farm', 'farm_ground', 'farm_life', 'farm_far', 'cottage'];
+const LANDX = ['animals', 'sacks'], INDOOR = ['hall_floor', 'hall_walls', 'hall_roof', 'hall_props', 'hall_cloth', 'hall_glow', 'stair', 'vault', 'vault_glow', 'north', 'service', 'east', 'gate', 'new_glow'], LAND = ['farm', 'farm_ground', 'farm_life', 'farm_far', 'cottage'];
 let visKey = '';
 function setVisible() {
   const z = K.zone, deep = ['solar', 'vault', 'stair', 'kitchen', 'chapel', 'guest', 'guard', 'marshal', 'cell'].includes(z) || (z === 'hall' && K.y < 18), far = (z === 'farm' || z === 'barn' || z === 'cot') || (z === 'out' && K.y > 60);
@@ -625,3 +614,4 @@ function tick() {
 }
 window.KINGDOM = { WORK, get gate() { return gate; }, setTreasury, renderer, K, cam, input, WALK, ROOMS, get ready3() { return ready3; }, get W() { return W; }, get people() { return people; }, get treasury() { return treasury; }, get frames() { return frames; }, get ready2() { return ready2; }, U, standUp, sitDown };
 start().catch((e) => { console.error(e); $('hint').textContent = 'Could not load the hall: ' + e.message; });
+window.KINGDOM.ktx = KTX;
