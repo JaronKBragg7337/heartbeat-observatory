@@ -32,7 +32,9 @@ export function storedSacks(ctx) {
   upright.push([-10.4,87.30,.221,-1.2,.99,false],[-9.90,87.05,.221,.3,1.04,false]);
   slumped.push([-10.50,86.75,.221,-2.3,1,false]);
   for(const [variant,locations,fill] of [[5,upright,1],[8,slumped,.55]]) {
-    const sack=makeClothSack(ctx,animals.lit,variant);sack.update(fill,1,0);
+    // On test walks reserve geometry for the clerk. Only the fixed back pile changes.
+    const sides=ctx.Q?.get('dev')==='1'?12:20;
+    const sack=makeClothSack(ctx,animals.lit,variant,sides);sack.update(fill,1,0);
     // No direct sun in the back of the barn. Keep the same weave and
     // normal map, with a separate material so daylight cargo is unchanged.
     const mesh=new T.InstancedMesh(sack.root.geometry,sack.root.material.clone(),locations.length);

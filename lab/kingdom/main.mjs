@@ -575,9 +575,14 @@ canvas.addEventListener('pointerdown', (e) => {
 canvas.addEventListener('pointermove', (e) => {
   if (e.pointerId === stick.id) { const R = 52; let dx = e.clientX - stick.ox, dy = e.clientY - stick.oy; const l = Math.hypot(dx, dy); if (l > R) { dx *= R / l; dy *= R / l; }
     input.sx = dx / R; input.sy = -dy / R; knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`; }
-  else if (e.pointerId === look.id) { const dx = e.clientX - look.x, dy = e.clientY - look.y; look.x = e.clientX; look.y = e.clientY; const k = 0.0052 * (camera.fov / 55) * SET.sens;
-    cam.yaw -= dx * k; cam.pitch = THREE.MathUtils.clamp(cam.pitch - dy * k * (SET.invert ? -1 : 1), -1.05, 0.95); }
+  else if (e.pointerId === look.id) {
+    dragLook(e.clientX-look.x,e.clientY-look.y);look.x=e.clientX;look.y=e.clientY;
+  }
 });
+function dragLook(dx,dy) {
+  const k = 0.0052 * (camera.fov / 55) * SET.sens;
+  cam.yaw -= dx * k; cam.pitch = THREE.MathUtils.clamp(cam.pitch - dy * k * (SET.invert ? -1 : 1), -1.05, 0.95);
+}
 const up = (e) => { if (e.pointerId === stick.id) { stick.id = null; input.sx = input.sy = 0; stickHome(); } if (e.pointerId === look.id) look.id = null; };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); input.keys.add(k); $('hintWalk').classList.add('gone');
@@ -678,6 +683,11 @@ async function start() {
   renderer.compile(scene, camera);
   $('loading').classList.add('done'); setTimeout(() => { $('loading').style.display = 'none'; }, 800);
   renderer.setAnimationLoop(tick);
+  if(Q.get('dev')==='1'){
+    import('./clerk.mjs').then(({startClerk})=>startClerk({...ctx,people,K,cam,camera,WALK,ROOMS,WORK,
+      regionAt,regH,blocked,MAPNAME,SET,game:KINGDOM,trimField,paint,dragLook})).then(c=>KINGDOM.clerk=c)
+      .catch(()=>{debug?.note('clerk unavailable');console.warn('Royal clerk unavailable');});
+  }
 }
 const EXPO = { hall: 1.0, stair: 1.05, vault: 1.15, yard: 1.0, gate: 0.9, out: 0.58, cot: 1.3, solar: 1.3, kitchen: 1.7, chapel: 1.8, guest: 1.5, guard: 1.3, marshal: 1.4, cell: 1.8, farm: 0.58, barn: 3.0,
   kdoor: 1.0, chdoor: 1.0, gudoor: 1.0, gdoor: 1.0 };
@@ -706,7 +716,10 @@ function setVisible() {
   if (hallDark) hallDark.visible = far; if (people) people.show(!far, !deep); if (treasury && treasury.group) treasury.group.visible = !far;
 }
 function tick() {
-  const dt = Math.min(clock.getDelta(), 0.05); U.time.value += dt; frames++;
+  paint(Math.min(clock.getDelta(), 0.05));
+}
+function paint(dt) {
+  U.time.value += dt; frames++;
   moveKing(dt); setVisible(); updateShell?.(); placeCamera(dt); tickGate(dt);
   KINGDOM.walter?.step(dt);
   people.update(dt, U.time.value, K);
@@ -717,6 +730,7 @@ function tick() {
   if (want !== act) { act = want; const b = $('actBtn'); b.hidden = !act; b.textContent = act === 'sit' ? 'Sit' : act === 'stand' ? 'Stand up' : 'Fill or empty (test)'; }
   if (KINGDOM.crops) KINGDOM.crops.update(camera.position.x,-camera.position.z);
   trimField(camera);
+  KINGDOM.clerk?.update(dt);
   renderer.render(scene, camera);
   if (frames === 3) window.__ready = true;
 }

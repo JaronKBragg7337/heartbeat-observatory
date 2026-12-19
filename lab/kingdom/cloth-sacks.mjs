@@ -2,7 +2,7 @@
 // indexed mesh. Only positions and normals move when the load changes.
 const materials=new WeakMap();
 const {sin,cos,PI}=Math;
-const N=20, turn=2*PI;
+const turn=2*PI;
 const linen=[1.04,1.00,.90], seam=[.68,.51,.34], cord=[.39,.24,.115], corn=[1.69,1.12,.39];
 // The grain line divides the loaded belly (0..1) from the slack neck
 // (1..2). Width, gathered width, crease amplitude and baked fold shade.
@@ -17,7 +17,7 @@ const rings=[
 const grainRow=8, neck=11, rim=15;
 const clamp=x=>Math.max(0,Math.min(1,x));
 
-export function makeClothSack({THREE,tex},lit,variant=0) {
+export function makeClothSack({THREE,tex},lit,variant=0,N=20) {
   let mat=materials.get(lit);
   if(!mat) {
     mat=lit(new THREE.MeshStandardMaterial({

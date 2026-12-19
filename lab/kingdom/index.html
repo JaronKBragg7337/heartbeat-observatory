@@ -3,6 +3,14 @@
 <head>
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
+<script>
+if (new URLSearchParams(location.search).get('dev') === '1') {
+  // Take the one-day write grant out of history before loading any modules.
+  let grant = new URLSearchParams(location.hash.slice(1)).get('clerk');
+  if (grant) history.replaceState(null, '', location.pathname + location.search);
+  window.takeClerkInvite = () => { const g=grant; grant=null; delete window.takeClerkInvite; return g; };
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="hb:no-editor" content="true">
 <meta name="hb:no-phone" content="true">
@@ -124,14 +132,22 @@
   </div>
 </section>
 <script>
-if (new URLSearchParams(location.search).get('debug') === '1') {
+if (window.takeClerkInvite || new URLSearchParams(location.search).get('debug') === '1') {
+  const showLog = new URLSearchParams(location.search).get('debug') === '1';
   const box = document.createElement('div');
   box.id = 'king-debug';
   box.textContent = 'K2 starting';
-  document.body.append(box);
+  if (showLog) document.body.append(box);
   const watch = window.kingWatch = {
-    stage: 'modules', notes: [],
+    stage: 'modules', notes: [], recent: [],
     note(text) {
+      if (window.takeClerkInvite || new URLSearchParams(location.search).get('dev') === '1') {
+        const item=String(text);
+        // Record local game labels only. No exception text, page URLs or console arguments.
+        this.recent.push({ms: Math.round(performance.now()), label:
+          /^[a-zA-Z0-9_. ()-]{1,70}$/.test(item) && !/[a-zA-Z0-9_-]{30,}/.test(item) ? item : 'game error'});
+        if(this.recent.length>16)this.recent.shift();
+      }
       if (!this.notes.includes(text)) this.notes.push(text);
       if (this.notes.length > 3) this.notes.shift();
       box.textContent = 'K2 ' + this.stage + ' ' + this.notes.join(' • ');
@@ -146,7 +162,11 @@ if (new URLSearchParams(location.search).get('debug') === '1') {
   const view = document.getElementById('view');
   view.addEventListener('webglcontextlost', () => watch.note('graphics context lost'));
   view.addEventListener('webglcontextrestored', () => watch.note('graphics restored'));
-  import('./diagnostics.mjs').catch(() => watch.note('diagnostics missing'));
+  if (window.takeClerkInvite) {
+    const logError=console.error;
+    console.error=function(...args){ watch.note(watch.stage+' console error'); return logError.apply(this,args); };
+  }
+  if (showLog) import('./diagnostics.mjs').catch(() => watch.note('diagnostics missing'));
 }
 </script>
 <script type="module" src="./main.mjs"></script>
