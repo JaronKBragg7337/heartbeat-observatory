@@ -250,6 +250,23 @@ export function makeSoil(ctx,holder,plot,route) {
     mesh.visible=!!indices;
   }
 
+  // Cast vertically only when a handful is thrown. Check the actual active
+  // triangles, including clods, so grain lands on a crest or in the groove.
+  api.heightAt=(x,y)=>{
+    const z=-y;
+    let top=0;
+    for(let t=0;t<indices;t+=3) {
+      const a=index[t]*3,b=index[t+1]*3,c=index[t+2]*3;
+      const ax=xyz[a],az=xyz[a+2],bx=xyz[b],bz=xyz[b+2],cx=xyz[c],cz=xyz[c+2];
+      if(x<Math.min(ax,bx,cx)||x>Math.max(ax,bx,cx)||z<Math.min(az,bz,cz)||z>Math.max(az,bz,cz)) continue;
+      const det=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz);
+      if(Math.abs(det)<1e-10)continue;
+      const u=((bz-cz)*(x-cx)+(cx-bx)*(z-cz))/det;
+      const v=((cz-az)*(x-cx)+(ax-cx)*(z-cz))/det;
+      if(u>=0 && v>=0 && u+v<=1) top=Math.max(top,u*xyz[a+1]+v*xyz[b+1]+(1-u-v)*xyz[c+1]);
+    }
+    return top;
+  };
   update(route.defaultS,route.lanes[0].to);
   api.removed=retireRidges(THREE,ROOMS.farm_ground,mud,plot);
   api.relit=relight(THREE,ROOMS.farm_ground,tex('tex/fallow.jpg'),plot);

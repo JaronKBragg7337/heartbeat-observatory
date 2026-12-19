@@ -8,6 +8,7 @@
 import { SUN_GLSL } from './people.mjs';
 import { createPloughRoute } from './plough-route.mjs';
 import { makeSoil } from './soil.mjs';
+import { makeSowing } from './sowing.mjs';
 
 export async function makeAnimals(ctx) {
   const { THREE, groups, W, DIR, tex, glbOnce, env, ROOMS, WORK, people, Q } = ctx;
@@ -196,6 +197,8 @@ export async function makeAnimals(ctx) {
   const TM = { s: Number.isFinite(at) ? Math.min(land.length,Math.max(0,at)) : land.defaultS, px: 0, py: 0, yawP: -Math.PI / 2, init: false, f: [0, 0, 0], manPhase: 0, lastMan: null, v: OXV, hands: [new V3(), new V3()], handErr: [0, 0], kappa: 0 };
   ox2.phase = 0.37;
   const soil=makeSoil(ctx,holder,plot,land);
+  api.TM=TM;
+  const sowing=makeSowing(ctx,holder,lit,land,plot,soil,api,reach);
   function stepTeam(dt) {
     const old=TM.init?TM.f[2]:land.sample(TM.s).yaw;
     // Keep the straight speed in metres per second. Ease off as the
@@ -230,6 +233,7 @@ export async function makeAnimals(ctx) {
       // The distant walk normally skips poses. The handles keep moving,
       // so Hugh needs both grip targets on each frame that shows his rig.
       if (man.level>=0 && man.level<=2) man.force=Math.max(man.force||0,1);
+      if(sowing.active)return sowing.pose(man,walkW);
       man.root.position.set(TM.px-Math.cos(yp)*MAN,.03-man.feet,-(TM.py-Math.sin(yp)*MAN));
       man.root.rotation.y=Math.atan2(Math.cos(yp),-Math.sin(yp));
       walkW(man,TM.manPhase,TM.done?0:1,['pw_a','pw_p','pw_b','pw_q']);
@@ -255,6 +259,7 @@ export async function makeAnimals(ctx) {
   function drive(man, dt, t, walkW) {
     let adv = api.manual ? api.pending : dt * api.speed; if (api.manual) api.pending = 0;
     const n = Math.max(1, Math.ceil(adv / SUB)); for (let i = 0; i < n; i++) { stepHaul(adv / n); stepTeam(adv / n); }
+    sowing.step(adv);
     poseHaul(adv, t); poseTeam(adv, t, man, walkW);
     soil.update(TM.s,-people.figs.king.root.position.z);
     linkGeo.attributes.position.needsUpdate = true;
@@ -262,9 +267,9 @@ export async function makeAnimals(ctx) {
     for (const sg of [1, -1]) WORK.circles.push([f[0] + c * 0.2 - s * sg * OXLAT, f[1] + s * 0.2 + c * sg * OXLAT, 0.85]); WORK.circles.push([TM.px - Math.cos(TM.yawP) * 0.3, TM.py - Math.sin(TM.yawP) * 0.3, 0.6]);
     const hf = H.f; WORK.circles.push([hf[0] + Math.cos(hf[2]) * 0.2, hf[1] + Math.sin(hf[2]) * 0.2, 0.95], [hf[0] + Math.cos(hf[2]) * 1.2, hf[1] + Math.sin(hf[2]) * 1.2, 0.5], [H.ax, H.ay, 1.05], [H.ax + Math.cos(H.yawC) * 1.2, H.ay + Math.sin(H.yawC) * 1.2, 0.8]);
   }
-  function post(man) { for (let i = 0; i < 2; i++) TM.handErr[i] = reach(man, i ? 'r' : 'l', TM.hands[i]); }
+  function post(man) { if(sowing.active)return sowing.post(man); for (let i = 0; i < 2; i++) TM.handErr[i] = reach(man, i ? 'r' : 'l', TM.hands[i]); }
   function work(P) { P.drive = drive; P.post = post; if (P.blob) P.blob.scale.setScalar(1); }
-  Object.assign(api, { H, TM, haul, land, soil, work, drive, horse, ox1, ox2, cart, plough, wheels, holder,
+  Object.assign(api, { H, TM, haul, land, soil, sowing, work, drive, horse, ox1, ox2, cart, plough, wheels, holder,
     count: () => { let tris = 0, draws = 0; holder.traverse((o) => { if (o.isMesh && o.visible) { draws++; tris += Math.min(o.geometry.drawRange.count,o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { tris, draws }; } });
   // for the proof pictures only: a camera held where a test puts it (api.view = { p: [x, height, y], l: [x, height, y], fov }), and pegs in the ground to judge sliding against
   ctx.scene.onBeforeRender = (r, sc, cam) => { const v = api.view; if (!v || !cam.isPerspectiveCamera) return; cam.position.set(v.p[0], v.p[1], -v.p[2]); cam.lookAt(v.l[0], v.l[1], -v.l[2]); if (v.fov && cam.fov !== v.fov) { cam.fov = v.fov; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); };

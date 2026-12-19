@@ -97,8 +97,8 @@ html, body { margin: 0; height: 100%; background: #0c0a08; color: #efe4cc; overf
 #hud .title { flex: 1; min-width: 0; } #hud .title small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #quick { position: fixed; right: calc(12px + env(safe-area-inset-right)); top: calc(62px + env(safe-area-inset-top)); display: grid; gap: 8px; }
 #quick button { padding: 6px 12px; min-height: 34px; min-width: 52px; }
-#wheatBtn[hidden], #wheatBook[hidden] { display: none; }
-#keys #wheatBtn { min-width:70px; min-height:44px; }
+#sowBtn[hidden], #wheatBtn[hidden], #wheatBook[hidden] { display: none; }
+#keys #sowBtn, #keys #wheatBtn { min-width:70px; min-height:44px; }
 #wheatBook { position:fixed; z-index:2; left:50%; bottom:calc(12px + env(safe-area-inset-bottom)); transform:translateX(-50%);
  display:flex; align-items:center; padding:2px; color:#fff1d5; background:rgba(32,22,12,.92); border:1px solid #a58a5b; border-radius:9px;
  box-shadow:0 4px 16px #21140644; }
