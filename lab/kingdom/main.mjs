@@ -8,6 +8,7 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { SUN_GLSL, makePeople } from './people.mjs';
 import { makeAnimals } from './animals.mjs';
+import { makeCrops } from './crops.mjs';
 import { makeTreasury, money } from './treasury.mjs';
 import { drawKingdomMap } from './map.mjs';
 import { installShell } from './shell.mjs';
@@ -206,6 +207,7 @@ async function loadRoom(name, lmName) {
   g.scene.traverse((o) => {
     if (!o.isMesh) return;
     const mn = o.material.name, def = W.mats[mn] || [null, [1, 1, 1]], file = matFile(def[0]), cloth = name === 'hall_cloth';
+    if (name==='farm_far' && (mn==='wheat' || mn==='wheat_side')) o.userData.wheatSheet=true;
     if (name === 'farm_life' || name === 'farm_team') o.material = lifeMat({ map: file ? tex(file) : white, tint: def[1], lm, hair: mn === 'hair', xf: name === 'farm_team' ? WORK.xf : IDENT });
     else if (!lm) o.material = glowMat(mn, file, def[1]);
     else o.material = staticMat({ map: file ? tex(file) : white, tint: def[1], lm, rushes: mn === 'floor' ? 1 : mn === 'earth' ? 0.55 : 0, sway: cloth, haze: tex('tex/haze.png', { srgb: false }), gain: cloth ? 1.7 : 1 });
@@ -717,6 +719,7 @@ async function start() {
       // the farm comes last, while you are still in the castle: same scene, no break
       for (const a of W.farm.animals) { const yaw = a.yaw * Math.PI / 180; LIFE.neck[a.n] = new THREE.Vector4(a.neck[0], a.neck[2], -a.neck[1], yaw); LIFE.tail[a.n] = new THREE.Vector4(a.tailroot[0], a.tailroot[2], -a.tailroot[1], a.kind === 'ox' ? 2 : a.graze && a.kind !== 'sow' ? 1 : 0); }
       await Promise.all([loadRoom('farm', 'farm'), loadRoom('farm_ground', 'farm_ground'), loadRoom('farm_life', 'farm_life'), loadRoom('farm_far', null)]); stage('workers');
+      KINGDOM.crops=makeCrops(ctx,ROOMS.farm_far);
       for (const name of ['farm','farm_ground','farm_far','cottage']) {
         ROOMS[name].updateMatrixWorld(true);
         ROOMS[name].traverse(mesh=>{
@@ -772,6 +775,7 @@ function tick() {
   { const g = THREE.MathUtils.smoothstep(W.dims.len - K.y, 5.0, 17.0) * (K.zone === 'hall' ? 1 : 0); doorGlow.material.color.setRGB(0.95 * g, 0.88 * g, 0.72 * g); doorGlow.visible = g > 0.01; }
   const want = K.mode === 'sit' ? 'stand' : nearChair() ? 'sit' : nearChest() ? 'coin' : '';
   if (want !== act) { act = want; const b = $('actBtn'); b.hidden = !act; b.textContent = act === 'sit' ? 'Sit' : act === 'stand' ? 'Stand up' : 'Fill or empty (test)'; }
+  if (KINGDOM.crops) KINGDOM.crops.update(camera.position.x,-camera.position.z);
   trimField(camera);
   renderer.render(scene, camera);
   if (frames === 3) window.__ready = true;
