@@ -153,9 +153,9 @@ export async function makeAnimals(ctx) {
   const HX = 2.35, HITCH = HX + 0.25, RW = 0.62, TRACK = 0.68, SHAFT_Z = 0.74;       // horse origin ahead of the axle; the shaft loops; wheel radius; half the track; shaft height on the level cart
   const cart = new THREE.Group(), tip = new THREE.Group(); holder.add(cart); cart.add(tip); tip.position.y = RW; const body = part('cart', tip); body.position.y = -RW;
   const wheels = [1, -1].map((sg) => { const g = part('wheel', cart); g.position.set(0, RW, -sg * TRACK); return { sg, g, roll: 0, last: null }; });
-  const prof = [[0, 0], [0.18, 0.02], [0.23, 0.19], [0.21, 0.38], [0.1, 0.53], [0.07, 0.56], [0.115, 0.62], [0, 0.6]].map((p) => new THREE.Vector2(p[0], p[1]));
-  const sacks = new THREE.InstancedMesh(new THREE.LatheGeometry(prof, 9), MATS.sack(), 6); sacks.frustumCulled = false; tip.add(sacks); { const m = new M4(), e = new THREE.Euler(), q = new Qn(), one = new V3(1, 1, 1);
-    for (let i = 0; i < 6; i++) { e.set(0.06 * ((i * 7) % 3 - 1), i * 1.3, 0.05 * ((i * 5) % 3 - 1)); q.setFromEuler(e); m.compose(new V3(-0.62 + 0.62 * (i % 3), 0.15 + 0.012 * (i % 2), -(-0.24 + 0.48 * Math.floor(i / 3))), q, one); sacks.setMatrixAt(i, m); } }
+  // Walter owns the four physical sacks. The axle and tip carry them
+  // through each turn. There is no permanent cargo on the wagon.
+  api.tip=tip;
   // the haul: north up the east side of the hay meadow past the ox shed and the paddock, round on the headland, down the far side, back along the hedge
   const XE = -23.2, YS = 75.6, YN = 105.6, RN = 8, RS = 6, XW = XE - 2 * RN;
   const haul = makePath(XE, YS + RS, Math.PI / 2, [['f', YN - RN - YS - RS], ['a', RN, 90], ['a', RN, 90], ['f', YN - RN - YS - RS], ['a', RS, 90], ['f', XE - XW - 2 * RS], ['a', RS, 90]]);
@@ -163,10 +163,23 @@ export async function makeAnimals(ctx) {
   const H = { s: Q.has('cart') ? parseFloat(Q.get('cart')) : haul.len - 14, v: HV, wait: 0, ax: 0, ay: 0, yawC: Math.PI / 2, init: false, f: [0, 0, 0], lastS: 0 };
   const tl = new V3(), tr = new V3(), t2 = new V3(), t3 = new V3();
   function stepHaul(dt) {
+    let d,want;
+    if(api.journey) {
+      const q=api.journey;
+      if(Math.abs(q.s-H.s)>.4) {
+        H.init=false;
+        for(const w of wheels)w.last=null;
+        for(const l of horse.legs){l.locked=false;l.off.set(0,0,0);l.mark=null;}
+        H.s=q.s;
+      }
+      d=q.s-H.s; H.v=want=q.v;H.wait=q.v>0?0:1;
+    } else {
     const toStop = ((STOP - H.s) % haul.len + haul.len) % haul.len;
-    let want = HV; if (toStop > 3) H.done = false; if (H.wait > 0) { H.wait -= dt; want = 0; if (H.wait <= 0) H.done = true; } else if (toStop < 1.6 && !H.done) { want = Math.max(0.06, HV * toStop / 1.6); if (toStop < 0.03) { H.wait = api.wait; want = 0; } }
+    want = HV; if (toStop > 3) H.done = false; if (H.wait > 0) { H.wait -= dt; want = 0; if (H.wait <= 0) H.done = true; } else if (toStop < 1.6 && !H.done) { want = Math.max(0.06, HV * toStop / 1.6); if (toStop < 0.03) { H.wait = api.wait; want = 0; } }
     const acc = want > H.v ? 0.55 : 2.2; H.v += Math.max(-acc * dt, Math.min(acc * dt, want - H.v)); if (want === 0 && H.v < 0.05) H.v = 0;
-    const d = H.v * dt; H.s += d; horse.phase = (horse.phase + d / horse.stride) % 1; horse.idleT = (horse.idleT + dt) % horse.info.idleSeconds;
+    d=H.v*dt;
+    }
+    H.s += d; horse.phase = (horse.phase + d / horse.stride) % 1; horse.idleT = (horse.idleT + dt) % horse.info.idleSeconds;
     const goWant = H.v > 0.02 ? 1 : 0; horse.go += Math.max(-dt * 2.2, Math.min(dt * 3.0, goWant - horse.go));
     const pulling = H.wait <= 0 && H.v < HV * 0.8 && want > H.v; horse.lean += ((pulling ? 1 : H.v > 0.1 ? 0.22 : 0) - horse.lean) * Math.min(1, dt * 3.5);
     const f = frame(haul, H.s, 0.55, 0.65, H.f), hx = f[0] + Math.cos(f[2]) * 0.25, hy = f[1] + Math.sin(f[2]) * 0.25;       // the hitch: the loops on the back pad

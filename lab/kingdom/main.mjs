@@ -10,6 +10,7 @@ import { SUN_GLSL, makePeople } from './people.mjs';
 import { makeAnimals } from './animals.mjs';
 import { makeCrops } from './crops.mjs';
 import { makeHarvest } from './harvest.mjs';
+import { makeWalter } from './walter.mjs';
 import { makeTreasury, money } from './treasury.mjs';
 import { drawKingdomMap } from './map.mjs';
 import { installShell } from './shell.mjs';
@@ -208,6 +209,7 @@ async function loadRoom(name, lmName) {
   g.scene.traverse((o) => {
     if (!o.isMesh) return;
     const mn = o.material.name, def = W.mats[mn] || [null, [1, 1, 1]], file = matFile(def[0]), cloth = name === 'hall_cloth';
+    if (name==='farm' && (mn==='hessian'||mn==='rope')) o.userData.storePart=mn;
     if (name==='farm_far' && (mn==='wheat' || mn==='wheat_side')) o.userData.wheatSheet=true;
     if (name === 'farm_life' || name === 'farm_team') o.material = lifeMat({ map: file ? tex(file) : white, tint: def[1], lm, hair: mn === 'hair', xf: name === 'farm_team' ? WORK.xf : IDENT });
     else if (!lm) o.material = glowMat(mn, file, def[1]);
@@ -306,11 +308,7 @@ function makeTrees(list) {
   list.forEach((t, i) => { e.set(0, (i * 2.399) % 6.283, 0); q.setFromEuler(e); M.compose(new THREE.Vector3(t[0], 0, -t[1]), q, new THREE.Vector3(t[2] * (0.85 + (i % 5) * 0.07), t[2], t[2] * (0.85 + (i % 3) * 0.1))); mesh.setMatrixAt(i, M); });
   mesh.frustumCulled = false; groups.world.add(mesh); ROOMS.trees = mesh;
 }
-// ---------- work on the farm: things get done by people, in loops you can stand and watch ----------
-// The plough team goes up the furrow, turns on the headland, comes back down the next land and turns again. The ploughman walks behind
-// at the stilts. The farmhand carries six sacks, one at a time, from the pile to the cart; when the cart is full he carries them back.
-// The farmhand can work as soon as the sacks and yard exist. The ploughman
-// joins when the animals, cart and plough are complete. Keep one retry path.
+// The farm rig, carter and reaper share the horse, cart and raised store.
 async function loadTeam(ctx) {
   const man = people.figs.ploughman;
   man.waitForGear = true;
@@ -325,6 +323,7 @@ async function loadTeam(ctx) {
       animals = await makeAnimals({ ...ctx, ROOMS, WORK, people });
       animals.work(man);
       KINGDOM.harvest=makeHarvest({...ctx,people,animals,crops:KINGDOM.crops,WORK});
+      KINGDOM.walter=makeWalter({...ctx,people,animals,harvest:KINGDOM.harvest,ROOMS,WORK,WALK});
       man.waitForGear = false;
       ready3 = true;
       stage('ready');
@@ -350,69 +349,6 @@ function refreshVisibility() {
   setVisible();
   updateShell?.();
 }
-function makeFarmWork() {
-  const F = people.figs.farmhand, V = THREE.Vector3;
-  // --- the sacks: six real sacks that are either on the pile, in his arms, or on the cart
-  const prof = [[0, 0], [0.18, 0.02], [0.23, 0.19], [0.21, 0.38], [0.1, 0.53], [0.07, 0.56], [0.115, 0.62], [0, 0.6]].map((p) => new THREE.Vector2(p[0], p[1]));
-  const sm = new THREE.MeshStandardMaterial({ map: tex('tex/hessian_230.webp'), normalMap: tex('tex/hessian_230_nor.webp', { srgb: false }), roughness: 0.95, metalness: 0, envMap: env.out }); sm.color.setRGB(0.9, 0.84, 0.74);
-  const sacks = new THREE.InstancedMesh(new THREE.LatheGeometry(prof, 9), sm, 6); sacks.frustumCulled = false; groups.world.add(sacks); ROOMS.sacks = sacks;
-  const C = W.farm.work.cart, ca = C[2] * Math.PI / 180, cartPt = (lx, ly) => [C[0] + lx * Math.cos(ca) - ly * Math.sin(ca), C[1] + lx * Math.sin(ca) + ly * Math.cos(ca)];
-  const pile = W.farm.work.pile, slotPile = (i) => new V(pile[0] - 0.27 + 0.5 * (i % 3) + (i > 2 ? 0.2 : 0), 0.003, -(pile[1] - 0.25 + 0.5 * Math.floor(i / 3)));
-  const slotCart = (i) => { const q = cartPt(-0.62 + 0.62 * (i % 3), -0.24 + 0.48 * Math.floor(i / 3)); return new V(q[0], 0.79 - 0.03 * (i % 3), -q[1]); };
-  const standPile = [pile[0] - 0.95, pile[1] - 0.05], sc = cartPt(-1.75, 0.0), standCart = [sc[0], sc[1]];
-  const M = new THREE.Matrix4(), q4 = new THREE.Quaternion(), one = new V(1, 1, 1), hands = new V();
-  const put = (i, pos, tilt = 0) => { q4.setFromAxisAngle(new V(1, 0, 0), tilt); M.compose(pos, q4, one); sacks.setMatrixAt(i, M); sacks.instanceMatrix.needsUpdate = true; };
-  for (let i = 0; i < 6; i++) put(i, slotPile(i));
-  // Retire only build_farm.py's fixed pile circle. Keep the cart, barn
-  // and all other obstacles, and leave the exported walk data untouched.
-  const oldPile = WALK.blocks.findIndex(b => b.length === 5 && b[0] === 'c' &&
-    b[1] === pile[0] && b[2] === pile[1] && b[3] === 0.8 && b[4] === 0);
-  if (oldPile >= 0) WALK.blocks = WALK.blocks.filter((_, i) => i !== oldPile);
-  // The six instance matrices are also the source for collisions. Project
-  // the sack's profile rings along its tilted local up axis while carried.
-  // The renderer uses (x, height, -y) for the walker's world coordinates.
-  WORK.blocksSack = (x, y, rad, h) => {
-    if (!sacks.visible) return false;
-    const a = sacks.instanceMatrix.array;
-    for (let m = 0; m < sacks.count * 16; m += 16) {
-      const dx = x - a[m + 12], dy = y + a[m + 14], base = a[m + 13];
-      if (Math.abs(dx) > 1 + rad || Math.abs(dy) > 1 + rad || h > base + .62 || h + 1.75 < base) continue;
-      for (const ring of prof) {
-        const u = dx - ring.y * a[m + 4], v = dy + ring.y * a[m + 6];
-        if (u * u + v * v < (rad + ring.x) ** 2) return true;
-      }
-    }
-    return false;
-  };
-  const job = { dir: 1, i: 0, st: 'go', t: 0, x: W.farm.people.farmhand.pos[0], y: W.farm.people.farmhand.pos[1], yaw: 0, ph: 0, carry: false };
-  WORK.job = job;
-  F.drive = (f, dt, t, walkW) => { const src = job.dir > 0 ? standPile : standCart, dst = job.dir > 0 ? standCart : standPile, idx = job.dir > 0 ? job.i : 5 - job.i;
-    const from = job.dir > 0 ? slotPile(idx) : slotCart(idx), to = job.dir > 0 ? slotCart(idx) : slotPile(idx), face = job.dir > 0 ? (job.carry ? [C[0], C[1]] : pile) : (job.carry ? pile : [C[0], C[1]]);
-    const walk = (tg, sp) => { const dx = tg[0] - job.x, dy = tg[1] - job.y, d = Math.hypot(dx, dy); if (d < 0.06) return true; const st = Math.min(d, sp * dt); job.x += dx / d * st; job.y += dy / d * st; job.yaw = lerpAng(job.yaw, Math.atan2(dx, -dy), Math.min(1, dt * 6)); job.ph = (job.ph + st / 1.19) % 1; return false; };
-    let go = 0, bend = 0;
-    if (job.st === 'go') { go = 1; if (walk(src, 1.15)) { job.st = 'lift'; job.t = 0; } }
-    else if (job.st === 'lift') { job.t += dt / 1.3; job.yaw = lerpAng(job.yaw, Math.atan2(face[0] - job.x, -(face[1] - job.y)), Math.min(1, dt * 5)); bend = Math.sin(Math.min(job.t, 1) * Math.PI); if (job.t > 0.5) job.carry = true; if (job.t >= 1) job.st = 'carry'; }
-    else if (job.st === 'carry') { go = 1; if (walk(dst, 0.85)) { job.st = 'set'; job.t = 0; } }
-    else if (job.st === 'set') { job.t += dt / 1.3; job.yaw = lerpAng(job.yaw, Math.atan2(face[0] - job.x, -(face[1] - job.y)), Math.min(1, dt * 5)); bend = Math.sin(Math.min(job.t, 1) * Math.PI); if (job.t > 0.5 && job.carry) { job.carry = false; put(idx, to); }
-      if (job.t >= 1) { job.i++; job.st = 'go'; if (job.i > 5) { job.i = 0; job.dir = -job.dir; job.st = 'rest'; job.t = 0; } } }
-    else { job.t += dt / 3.5; if (job.t >= 1) job.st = 'go'; }       // a breather when the cart is full (or empty)
-    f.root.position.set(job.x, 0.003 - f.feet, -job.y); f.root.rotation.y = job.yaw;
-    if (go) walkW(f, job.ph, 1, job.carry ? ['carry'] : undefined); else { f.w[f.i('carry')] = 1; } f.lean = bend;
-    if (job.carry && !f.hold) { hands.set(job.x + Math.sin(job.yaw) * 0.36, 0.95 - 0.45 * bend * (job.st === 'lift' ? (1 - job.t) * 2 : job.st === 'set' ? job.t * 2 : 0), -job.y + Math.cos(job.yaw) * 0.36); put(idx, hands, 0.35); }
-    else if (job.st === 'lift' && !job.carry) put(idx, from); };
-  // Follow the hands after posing, including the first frame back in view.
-  people.hooks.push(() => {
-    if (!F.root.visible || !job.carry || !F.hold) return;
-    try { put(job.dir > 0 ? job.i : 5 - job.i, F.hold(hands), .35); }
-    catch (err) {
-      // Use the position estimate above if this rig cannot supply hand bones.
-      debug?.note('sack grip failed');
-      console.error(err);
-      F.hold = null;
-    }
-  });
-}
-
 // the field gate at the end of the lane: a five-bar gate on its hinge post. It swings open when the king walks up to it and stays open.
 let gate = null;
 function makeGate() {
@@ -730,7 +666,7 @@ async function start() {
         });
       }
       await people.addFarm();
-      makeFarmWork();
+      people.figs.farmhand.waitForGear=true;
       WALK.open.add('farm');
       const teamTask = loadTeam(ctx);
       try { makeTrees(W.farm.trees || []); }
@@ -772,6 +708,7 @@ function setVisible() {
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.05); U.time.value += dt; frames++;
   moveKing(dt); setVisible(); updateShell?.(); placeCamera(dt); tickGate(dt);
+  KINGDOM.walter?.step(dt);
   people.update(dt, U.time.value, K);
   if (treasury) treasury.update(dt, U.time.value);
   U.exposure.value += ((EXPO[K.region] || EXPO[K.zone] || 1) - U.exposure.value) * Math.min(1, dt * 1.6);

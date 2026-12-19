@@ -263,6 +263,8 @@ function harvestControls(api,people) {
   const [back,next,close]=book.querySelectorAll('button'),label=book.querySelector('strong');
   const field=[['cut','Cut and bind'],['dry','Dry for a day']];
   const inside=[['thresh','Thresh'],['sort','Winnow'],['full','Full sack'],['fill','Part sack'],['packed','Tied sacks']];
+  const transport=[['lift','First sack'],['short','Short sack'],['load','Load cart'],['drive','On the road'],['hoist','Hoist'],['pour','Into the bin'],['return','Empty return']];
+  const barn=inside.concat(transport);
   let pages=null,index=0,home=null,station=null;
   // These are temporary, walkable viewpoints. Return to the player's
   // previous position on Done. Walking out of the preview keeps the walk.
@@ -273,7 +275,8 @@ function harvestControls(api,people) {
     index=(i+pages.length)%pages.length;
     const [name,line]=pages[index];
     const y=Math.floor((Math.max(76,Math.min(274,home.y))-76)/2)*2+76;
-    const [x0,y0,x1,y1,pitch]=pages===field?[.91,y-.17,3.25,y+.43,-.39]:
+    const delivery=window.KINGDOM.walter?.views[name];
+    const [x0,y0,x1,y1,pitch]=delivery?delivery:pages===field?[.91,y-.17,3.25,y+.43,-.39]:
       name==='thresh'||name==='sort'?[-14.68,84.14,-12.60,85.02,name==='thresh'?-.46:-.32]:
       name==='full'?[-12.72,82.72,-11.18,84.20,-.43]:
       name==='fill'?[-11.83,84.16,-11.02,85.74,-.51]:[-12.76,83.85,-10.86,85.13,-.45];
@@ -281,7 +284,8 @@ function harvestControls(api,people) {
     station=[x0,y0];
     Object.assign(K,{x:x0,y:y0,yaw:yaw+pi});
     Object.assign(cam,{first:true,yaw,pitch});
-    api.preview(name,y);
+    window.KINGDOM.walter?.preview(delivery?name:null);
+    api.preview(delivery?'packed':name,y);
     label.textContent=line;book.hidden=false;
     document.getElementById('hintWalk')?.classList.add('gone');
     const wheat=document.getElementById('wheatBook');
@@ -294,14 +298,16 @@ function harvestControls(api,people) {
       Object.assign(K,{x:home.x,y:home.y,yaw:home.yaw});
       Object.assign(cam,home.cam);
     } else cam.first=home.cam.first;
-    home=station=null;book.hidden=true;api.preview(null);
+    home=station=null;book.hidden=true;api.preview(null);window.KINGDOM.walter?.preview(null);
   }
   launch.onclick=()=>book.hidden?show(0):exit();
   back.onclick=()=>show(index-1);next.onclick=()=>show(index+1);close.onclick=exit;
   document.getElementById('wheatBtn')?.addEventListener('click',exit);
   return k=>{
     if(station && Math.hypot(k.x-station[0],k.y-station[1])>.38)exit();
-    const near=k.x>=-17 && k.x<=-10 && k.y>=81 && k.y<=88.9?inside:
+    if(station){launch.hidden=true;return;}
+    const near=k.x>=-17 && k.x<=-10 && k.y>=81 && k.y<=88.9?barn:
+      k.x>=-46 && k.x< -18 && k.y>=77 && k.y<=108?transport:
       k.x>=-.15 && k.x<10 && k.y>=74 && k.y<=278?field:null;
     if(near!==pages){exit();pages=near;}
     const hidden=!pages||!book.hidden;
