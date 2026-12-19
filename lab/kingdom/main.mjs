@@ -414,9 +414,14 @@ let gate = null;
 function makeGate() {
   const g = W.out.gate; if (!g) return; const piv = new THREE.Group(); piv.position.set(g.hinge[0], 0, -g.hinge[1]);
   const wood = new THREE.MeshStandardMaterial({ map: tex('tex/old_planks_02.webp'), roughness: 0.92, metalness: 0, envMap: env.out, envMapIntensity: 1.0 }); wood.color.setRGB(0.8, 0.72, 0.6);
-  const box = (w, h, d, x, y, z = 0, rz = 0) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wood); b.position.set(x, y, z); b.rotation.z = rz; piv.add(b); };
+  // All nine boards turn about the same hinge with the same wood finish.
+  const boards=[];
+  const box=(w,h,d,x,y,z=0,rz=0)=>{
+    boards.push(new THREE.BoxGeometry(w,h,d).rotateZ(rz).translate(x,y,z));
+  };
   for (const y of [0.28, 0.52, 0.76, 1.0, 1.24]) box(g.w, 0.085, 0.035, 0.1 + g.w / 2, y);
   for (const x of [0.14, g.w / 2 + 0.1, g.w + 0.06]) box(0.05, 1.16, 0.1, x, 0.76); box(Math.hypot(g.w - 0.12, 0.92), 0.08, 0.03, 0.1 + g.w / 2, 0.76, -0.035, Math.atan2(0.92, g.w - 0.12));
+  piv.add(new THREE.Mesh(mergeGeometries(boards),wood));
   groups.world.add(piv); gate = { piv, k: 0, want: 0, open: g.open * Math.PI / 180, c: [g.hinge[0] + g.w / 2, g.hinge[1]] };
 }
 function tickGate(dt) { if (!gate) return; if (WALK.open.has('farm') && Math.hypot(K.x - gate.c[0], K.y - gate.c[1]) < 4.2) gate.want = 1;
@@ -712,6 +717,13 @@ async function start() {
       // the farm comes last, while you are still in the castle: same scene, no break
       for (const a of W.farm.animals) { const yaw = a.yaw * Math.PI / 180; LIFE.neck[a.n] = new THREE.Vector4(a.neck[0], a.neck[2], -a.neck[1], yaw); LIFE.tail[a.n] = new THREE.Vector4(a.tailroot[0], a.tailroot[2], -a.tailroot[1], a.kind === 'ox' ? 2 : a.graze && a.kind !== 'sow' ? 1 : 0); }
       await Promise.all([loadRoom('farm', 'farm'), loadRoom('farm_ground', 'farm_ground'), loadRoom('farm_life', 'farm_life'), loadRoom('farm_far', null)]); stage('workers');
+      for (const name of ['farm','farm_ground','farm_far','cottage']) {
+        ROOMS[name].updateMatrixWorld(true);
+        ROOMS[name].traverse(mesh=>{
+          if (mesh.isMesh && mesh.visible && !mesh.isSkinnedMesh)
+            fieldBoxes.push({mesh,box:new THREE.Box3().setFromObject(mesh,true).expandByScalar(.12)});
+        });
+      }
       await people.addFarm();
       makeFarmWork();
       WALK.open.add('farm');
@@ -730,7 +742,21 @@ const EXPO = { hall: 1.0, stair: 1.05, vault: 1.15, yard: 1.0, gate: 0.9, out: 0
   kdoor: 1.0, chdoor: 1.0, gudoor: 1.0, gdoor: 1.0 };
 // what is drawn from where: indoors the farm is put away, out on the land the castle's insides are
 const LANDX = ['animals', 'sacks'], INDOOR = ['hall_floor', 'hall_walls', 'hall_roof', 'hall_props', 'hall_cloth', 'hall_glow', 'stair', 'vault', 'vault_glow', 'north', 'service', 'east', 'gate', 'new_glow'], LAND = ['farm', 'farm_ground', 'farm_life', 'farm_far', 'cottage'];
-let visKey = '';
+// Only rigid scenery is eligible. The camera can see a small fraction
+// of these batches from downfield. The crops sway by up to 7 cm.
+const fieldBoxes=[], viewPlanes=new THREE.Frustum(), viewMatrix=new THREE.Matrix4();
+function trimField(camera) {
+  if (!fieldBoxes.length) return;
+  const active=K.y>60 && !animals?.view;
+  if (!active && !fieldWasTrimmed) return;
+  if (active) {
+    camera.updateMatrixWorld();
+    viewPlanes.setFromProjectionMatrix(viewMatrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+  }
+  for (const {mesh,box} of fieldBoxes) mesh.visible=!active || viewPlanes.intersectsBox(box);
+  fieldWasTrimmed=active;
+}
+let fieldWasTrimmed=false, visKey = '';
 function setVisible() {
   const z = K.zone, deep = ['solar', 'vault', 'stair', 'kitchen', 'chapel', 'guest', 'guard', 'marshal', 'cell'].includes(z) || (z === 'hall' && K.y < 18), far = (z === 'farm' || z === 'barn' || z === 'cot') || (z === 'out' && K.y > 60);
   const key = (deep ? 'd' : '') + (far ? 'f' : ''); if (key === visKey) return; visKey = key;
@@ -746,6 +772,7 @@ function tick() {
   { const g = THREE.MathUtils.smoothstep(W.dims.len - K.y, 5.0, 17.0) * (K.zone === 'hall' ? 1 : 0); doorGlow.material.color.setRGB(0.95 * g, 0.88 * g, 0.72 * g); doorGlow.visible = g > 0.01; }
   const want = K.mode === 'sit' ? 'stand' : nearChair() ? 'sit' : nearChest() ? 'coin' : '';
   if (want !== act) { act = want; const b = $('actBtn'); b.hidden = !act; b.textContent = act === 'sit' ? 'Sit' : act === 'stand' ? 'Stand up' : 'Fill or empty (test)'; }
+  trimField(camera);
   renderer.render(scene, camera);
   if (frames === 3) window.__ready = true;
 }

@@ -3,6 +3,10 @@
 import { catalog, validateCatalog, peopleFor } from './catalog.mjs';
 import { coins, countF, exchange, openTreasury, PENNY } from './money.mjs';
 
+import { startFarm, changeFarm, advanceFarm, checkFarm, farmBusy } from './farm.mjs';
+export { farmView, supplyFacts } from './farm.mjs';
+export { traceItem } from './history.mjs';
+
 const MIN = 60000, DAY = 1440 * MIN;
 const START = 14 * 60 * MIN; // milliseconds since midnight on the opening 1 July
 const RULES = 1, MAP = 1;
@@ -72,11 +76,16 @@ function initial({ profile, vaultF, seed }) {
 }
 
 export function createWorld({ worldId = globalThis.crypto.randomUUID(), profile = 'food',
-                              vaultF = 40 * PENNY, seed = 1300 } = {}) {
+                              vaultF = 40 * PENNY, seed = 1300, farm } = {}) {
   check(idOK(worldId), 'Invalid world ID');
   validateCatalog();
   const settings = { profile, vaultF, seed };
   const state = initial(settings);
+  // Preserve every byte of the original M0 opening if no survey is supplied.
+  if (farm!==undefined) {
+    settings.farm = structuredClone(farm);
+    startFarm(state,settings.farm);
+  }
   return freeze({ worldId, rulerId:'king', rulesVersion:RULES, mapVersion:MAP, revision:0,
     opening:{ settings, catalogVersion:catalog.version, date:'01 July', state }, state, chronicle:[] });
 }
@@ -96,11 +105,17 @@ export function availableF({ state }) {
 function reserve(state,order) {
   const r = Object.hasOwn(routes,order.routeId) && routes[order.routeId];
   check(r, 'Unknown route');
+  check(!farmBusy(state,r.workerId) && !state.farm?.missing.includes(r.workerId),
+    'Worker unavailable for delivery');
   const shift = latestShift(state,r);
   check(shift, 'No worker on duty for the full journey');
   check(!state.jobs.some(j => active(j) && (j.workerId === r.workerId || j.lotId === r.lotId)), 'Already reserved');
   const worker = lookup(state.people,r.workerId), lot = lookup(state.lots,r.lotId);
   check(worker.placeId === r.from && lot.holderId === r.from, 'Worker or cargo unavailable');
+  if (state.farm && r.id==='flour') {
+    check(lot.quantity>0 && state.tickMs-lot.atMs<14*DAY,'No sound flour remains');
+    check(!state.farm.missing.includes(r.receiverId),'Receiver unavailable');
+  }
   const amountF = r.id === 'pay' ? state.hire.owedF : 0;
   check(amountF <= availableF({state}), 'Insufficient silver, debt remains outstanding');
   if (r.id === 'pay') {
@@ -176,6 +191,10 @@ function advance(state,ms) {
   const effects = [];
   for (const { job, at } of pending) {
     if (at > end) break;
+    if (state.farm) {
+      advanceFarm(state,at);
+      state.tickMs = at;
+    }
     if (job.phase === 'reserved') {
       job.phase = 'expired';
       job.finishedAt = at;
@@ -185,12 +204,14 @@ function advance(state,ms) {
     }
     effects.push({ kind:job.phase, jobId:job.id, workerId:job.workerId, tickMs:at });
   }
+  if (state.farm) advanceFarm(state,end);
   state.tickMs = end;
   return effects;
 }
 
 function transition(state,order) {
   if (order.kind === 'advance') return advance(state,order.ms);
+  if (order.kind === 'farm') return [changeFarm(state,order.action)];
   if (order.kind === 'reserve') return [reserve(state,order)];
   const job = lookup(state.jobs,order.jobId);
   if (order.kind === 'depart') return [depart(state,job)];
@@ -202,6 +223,7 @@ function transition(state,order) {
 }
 
 function checkState(state,settings) {
+  if (state.farm) checkFarm(state);
   const { vault, overflow, pouch, manor, purses } = state.money;
   const totalF = [vault,overflow,manor,pouch.stock,...purses.map(p => p.stock)].reduce((n,c) => n+countF(c),0);
   check(totalF === settings.vaultF, 'Silver lost or created');
@@ -227,7 +249,7 @@ function checkState(state,settings) {
   check(countF(pouch.stock) === carriedF && availableF({state}) >= 0, 'Pouch or reservation mismatch');
 }
 
-const fields = { advance:'ms', reserve:'routeId', cancel:'jobId', depart:'jobId', handover:'jobId' };
+const fields = { farm:'action', advance:'ms', reserve:'routeId', cancel:'jobId', depart:'jobId', handover:'jobId' };
 export function makeOrder(world,id,kind,value) {
   check(Object.hasOwn(fields,kind), 'Unknown order');
   return { id, kind, worldId:world.worldId, expectedRevision:world.revision,

@@ -12,19 +12,23 @@ function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79
 export async function makeTreasury(ctx) {
   const { THREE, groups, W, tex, U, merge, env } = ctx; const V = W.vault, g = new THREE.Group(); groups.world.add(g);
   g.position.set(V.xf.pos[0], V.xf.pos[1], V.xf.pos[2]); g.rotation.y = V.xf.rotY; g.updateMatrixWorld(true);       // the vault was built about its own axis, then set at the foot of the stair
+  // The contents can sleep behind closed walls. Keep the lights in their
+  // original parent so crossing the field gate never recompiles lit shaders.
+  const contents=new THREE.Group();
+  g.add(contents);
   const R = 0.0155, T = 0.0024;       // a little larger than a real penny so it reads on a phone
   // ---- coin ----
   const cg = new THREE.CylinderGeometry(R, R, T, 14, 1); { const uv = cg.attributes.uv, n = cg.attributes.normal;
     for (let i = 0; i < uv.count; i++) { if (n.getY(i) > 0.5) uv.setXY(i, uv.getX(i) * 0.5, uv.getY(i)); else if (n.getY(i) < -0.5) uv.setXY(i, 0.5 + uv.getX(i) * 0.5, uv.getY(i)); else uv.setXY(i, 0.25, 0.92); } }
   const silver = new THREE.MeshStandardMaterial({ map: tex('tex/coin.jpg', { repeat: false }), normalMap: tex('tex/coin_nor.jpg', { srgb: false, repeat: false }), metalness: 1.0, roughness: 0.38, envMapIntensity: 3.0 });
   silver.color.setRGB(0.95, 0.95, 0.93);
-  const MAXC = 900, coins = new THREE.InstancedMesh(cg, silver, MAXC); coins.frustumCulled = false; g.add(coins);
+  const MAXC = 900, coins = new THREE.InstancedMesh(cg, silver, MAXC); coins.frustumCulled = false; contents.add(coins);
   // ---- heap in the chest ----
   const ch = V.chest, hw = ch.w / 2 - 0.02, hd = ch.d / 2 - 0.02, NX = 18, NZ = 10;
   const heapGeo = new THREE.PlaneGeometry(hw * 2, hd * 2, NX, NZ).rotateX(-Math.PI / 2);
   { const uv = heapGeo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 6.0, uv.getY(i) * 2.6); }
   const heapMat = new THREE.MeshStandardMaterial({ map: tex('tex/pile.jpg'), normalMap: tex('tex/pile_nor.jpg', { srgb: false }), metalness: 1.0, roughness: 0.45, envMapIntensity: 2.4 }); heapMat.color.setRGB(0.9, 0.9, 0.88);
-  const heap = new THREE.Mesh(heapGeo, heapMat); heap.position.set(ch.p[0], ch.p[1], ch.p[2]); g.add(heap);
+  const heap = new THREE.Mesh(heapGeo, heapMat); heap.position.set(ch.p[0], ch.p[1], ch.p[2]); contents.add(heap);
   const bump = (x, z, s) => 0.5 * Math.sin(x * 9.1 + s) * Math.cos(z * 12.3 + s * 2.0) + 0.35 * Math.sin(x * 21.0 + z * 17.0 + s);
   let level = 0;
   const heapY = (x, z) => { const ex = 1 - (x / hw) ** 2, ez = 1 - (z / hd) ** 2; return 0.05 + level * (ch.h - 0.13) + level * 0.14 * Math.max(ex, 0) * Math.max(ez, 0) + 0.012 * bump(x, z, 1.3) * level; };
@@ -39,14 +43,16 @@ export async function makeTreasury(ctx) {
     const cord = new THREE.TorusGeometry(0.047, 0.009, 6, 14).rotateX(Math.PI / 2).translate(0, 0.272, 0); const cc = new Float32Array(cord.attributes.position.count * 3); for (let i = 0; i < cc.length; i += 3) { cc[i] = 0.3; cc[i + 1] = 0.2; cc[i + 2] = 0.12; }
     cord.setAttribute('color', new THREE.BufferAttribute(cc, 3)); sg = merge([sg, cord]); }
   const sackMat = new THREE.MeshStandardMaterial({ map: tex('tex/hessian_230.webp'), normalMap: tex('tex/hessian_230_nor.webp', { srgb: false }), roughness: 1.0, metalness: 0, envMapIntensity: 1.6, vertexColors: true }); sackMat.color.setRGB(0.66, 0.63, 0.56); sackMat.normalScale.set(2.2, 2.2);
-  const MAXS = 36, sacks = new THREE.InstancedMesh(sg, sackMat, MAXS); sacks.frustumCulled = false; g.add(sacks);
+  const MAXS = 36, sacks = new THREE.InstancedMesh(sg, sackMat, MAXS); sacks.frustumCulled = false; contents.add(sacks);
   const shade = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.62, 0.62).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tex('tex/blob.png', { repeat: false }), transparent: true, depthWrite: false, opacity: 0.7, color: 0x000000 }), MAXS);
-  shade.frustumCulled = false; shade.renderOrder = 1; g.add(shade);
+  shade.frustumCulled = false; shade.renderOrder = 1; contents.add(shade);
   // slots for the sacks: on the floor in front of the chest step, nearest first, then a second and third layer
   const b = V.bags, slots = [], bx0 = b.x0 + 1.55, bx1 = b.x1 + 0.1, by = -(b.y1 + 0.02);
   const r0 = rng(77);
-  for (let layer = 0; layer < 3; layer++) for (let row = 0; row < 3 - layer; row++) { const n = 6 - layer; for (let i = 0; i < n; i++) {
-    const x = bx0 + (bx1 - bx0) * ((i + 0.5 + (layer % 2) * 0.5 * 0) / n) + (layer * 0.15) + (r0() - 0.5) * 0.06, z = by + row * 0.3 + layer * 0.15 + (r0() - 0.5) * 0.05;
+  // Six columns at all three heights give 18 + 12 + 6 places. Narrowing
+  // each successive layer used to leave the last four sacks without a slot.
+  for (let layer = 0; layer < 3; layer++) for (let row = 0; row < 3 - layer; row++) { const n = 6; for (let i = 0; i < n; i++) {
+    const x = bx0 + (bx1 - bx0) * ((i + 0.5) / n) + (r0() - 0.5) * 0.06, z = by + row * 0.3 + layer * 0.15 + (r0() - 0.5) * 0.05;
     slots.push([x, layer * 0.24, z, r0() * 6.28, 0.9 + r0() * 0.22, layer, 0.9 + r0() * 0.25]); } }
   // lights for the silver: the torches and the candle (the baked room does not use them)
   const lamps = [];
@@ -79,5 +85,5 @@ export async function makeTreasury(ctx) {
   function update(dt, t) { for (const l of lamps) { const f = t * 7 + l.userData.ph * 3; l.intensity = l.userData.base * (0.86 + 0.1 * Math.sin(f * 1.3) + 0.06 * Math.sin(f * 2.9 + 1)); } }
   const chestWorld = g.localToWorld(new THREE.Vector3(ch.p[0], ch.p[1], ch.p[2]));
   for (const m of [silver, heapMat, sackMat]) m.envMap = env.vault;
-  return { set, update, chestWorld, shown: () => ({ coins: coins.count, sacks: sacks.count, level }) };
+  return { group: contents, set, update, chestWorld, shown: () => ({ coins: coins.count, sacks: sacks.count, level }) };
 }

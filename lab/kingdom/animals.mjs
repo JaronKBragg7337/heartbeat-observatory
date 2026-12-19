@@ -6,6 +6,8 @@
 // sun term), keep their painted coats and hair cards, and throw real shadows along the sun.
 // All positions in this file are Blender metres (x, y) unless a name says "world": three.js is (x, height, -y).
 import { SUN_GLSL } from './people.mjs';
+import { createPloughRoute } from './plough-route.mjs';
+import { makeSoil } from './soil.mjs';
 
 export async function makeAnimals(ctx) {
   const { THREE, groups, W, DIR, tex, glbOnce, env, ROOMS, WORK, people, Q } = ctx;
@@ -186,38 +188,52 @@ export async function makeAnimals(ctx) {
   }
 
   // ---------- the plough team ----------
-  const T = W.farm.team, X0 = T.rest[0], X1 = T.back, YSO = T.south, YNO = 112.2, ALPHA = 46, RT = Math.abs(X1 - X0) / 2 / (2 * Math.cos(ALPHA * Math.PI / 180) - 1), LEG = YSO - YNO;
-  const turn = [['a', RT, ALPHA], ['a', RT, -(180 + 2 * ALPHA)], ['a', RT, ALPHA]];
-  const land = makePath(X0, YSO, -Math.PI / 2, [['f', LEG], ...turn, ['f', LEG], ...turn]);
-  const OXV = 0.62, OXLAT = 0.47, YOKE_X = 0.9, YOKE_Z = 1.455, PL = 4.6 + YOKE_X, MAN = 2.0, HANDLE = [-1.64, 0.265, 1.035];
+  const plot=W.farm.strips.find(p=>p.field==='fallow' && p.acre===1);
+  const land=createPloughRoute(plot);
+  const OXV = 200/360, OXLAT = 0.47, YOKE_X = 0.9, YOKE_Z = 1.455, MAN = 2.0, HANDLE = [-1.64, 0.265, 1.035];
+  const at = Q.has('team') ? Number(Q.get('team')) : land.defaultS;
   const yoke = part('yoke', holder), plough = new THREE.Group(); holder.add(plough); part('plough', plough);
-  const TM = { s: Q.has('team') ? parseFloat(Q.get('team')) : 8, px: 0, py: 0, yawP: -Math.PI / 2, init: false, f: [0, 0, 0], manPhase: 0, lastMan: null, v: OXV, hands: [new V3(), new V3()], handErr: [0, 0], kappa: 0 };
+  const TM = { s: Number.isFinite(at) ? Math.min(land.length,Math.max(0,at)) : land.defaultS, px: 0, py: 0, yawP: -Math.PI / 2, init: false, f: [0, 0, 0], manPhase: 0, lastMan: null, v: OXV, hands: [new V3(), new V3()], handErr: [0, 0], kappa: 0 };
   ox2.phase = 0.37;
-  // the furrow the share is cutting: a dark turned strip that grows behind the plough on the down leg (the ground there is drawn unploughed)
-  const FUR0 = 116.4, FURN = 80, furGeo = new THREE.PlaneGeometry(1, 1, 1, FURN), furrow = new THREE.Mesh(furGeo, lit(new THREE.MeshStandardMaterial({ map: tex('tex/fallow.jpg'), roughness: 1, metalness: 0 }))); furrow.material.color.setRGB(0.5, 0.36, 0.26);
-  { const p = furGeo.attributes.position, uv = furGeo.attributes.uv; for (let i = 0; i <= FURN; i++) for (let k = 0; k < 2; k++) { const j = i * 2 + k; p.setXYZ(j, X0 - 0.15 + (k ? 0.3 : -0.42), 0.035 + (k ? 0.0 : 0.05), -FUR0); uv.setXY(j, k * 0.4, i * 0.3); } furrow.frustumCulled = false; holder.add(furrow); }
-  let furY = FUR0;
-  function cutTo(y) { if (y >= furY) return; furY = y; const p = furGeo.attributes.position; for (let i = 0; i <= FURN; i++) { const yy = FUR0 + (furY - FUR0) * i / FURN; p.setZ(i * 2, -yy); p.setZ(i * 2 + 1, -yy); } p.needsUpdate = true; }
-  const fo = [0, 0, 0];
+  const soil=makeSoil(ctx,holder,plot,land);
   function stepTeam(dt) {
-    const f0 = frame(land, TM.s, 0.5, 0.7, fo), yawBefore = f0[2]; const turning = Math.abs(TM.kappa) > 0.02; TM.v += ((turning ? 0.5 : OXV) - TM.v) * Math.min(1, dt * 1.5);
-    const d = TM.v * (0.9 + 0.1 * Math.sin(TM.s * 0.8)) * dt; TM.s += d; const f = frame(land, TM.s, 0.5, 0.7, TM.f); TM.kappa = d > 1e-6 ? wrap(f[2] - yawBefore) / d : TM.kappa;
-    [ox1, ox2].forEach((o, i) => { const own = d * (1 - TM.kappa * (i ? 1 : -1) * OXLAT); o.phase = (o.phase + (d + own) / 2 / o.stride) % 1; });       // on the turn the inner ox covers less ground: half of that comes out of its pace, half out of the length of its steps (the pinned hooves see to that)
-    const yx = f[0] + Math.cos(f[2]) * YOKE_X, yy = f[1] + Math.sin(f[2]) * YOKE_X;
-    if (!TM.init) { TM.init = true; TM.px = yx - Math.cos(f[2]) * PL; TM.py = yy - Math.sin(f[2]) * PL; }
-    const yp = Math.atan2(yy - TM.py, yx - TM.px); TM.px = yx - Math.cos(yp) * PL; TM.py = yy - Math.sin(yp) * PL; TM.yawP = yp; TM.yx = yx; TM.yy = yy;       // the plough is drawn by the chain: it trails the yoke
-    const mx = TM.px - Math.cos(yp) * MAN, my = TM.py - Math.sin(yp) * MAN; if (TM.lastMan) TM.manPhase = (TM.manPhase + Math.hypot(mx - TM.lastMan[0], my - TM.lastMan[1]) / people.STRIDE) % 1; TM.lastMan = [mx, my];
-    if (Math.abs(wrap(yp + Math.PI / 2)) < 0.2 && Math.abs(TM.px - X0) < 0.3) cutTo(TM.py - 0.3);
+    const old=TM.init?TM.f[2]:land.sample(TM.s).yaw;
+    // Keep the straight speed in metres per second. Ease off as the
+    // headland approaches, lift, steer the oxen and lower on the next line.
+    const row=land.lanes[TM.lane??0];
+    const v=TM.s>row.endS-1 || TM.s<row.startS+1 ? .40 : OXV;
+    TM.v+=(v-TM.v)*Math.min(1,dt*1.8);
+    const d=Math.min(land.length-TM.s,TM.v*dt);
+    TM.s+=d;
+    const p=land.sample(TM.s);
+    TM.init=true; TM.lane=p.lane; TM.cut=p.cut; TM.lift=p.lift; TM.done=p.done;
+    TM.f[0]=p.x; TM.f[1]=p.y; TM.f[2]=p.yaw;
+    TM.kappa=d>1e-6?wrap(p.yaw-old)/d:0;
+    for (const [i,o] of [ox1,ox2].entries()) {
+      const own=d*(1-TM.kappa*(i?1:-1)*OXLAT);
+      o.phase=(o.phase+(d+own)/2/o.stride)%1;
+    }
+    TM.yx=p.x+Math.cos(p.yaw)*YOKE_X; TM.yy=p.y+Math.sin(p.yaw)*YOKE_X;
+    TM.px=p.px; TM.py=p.py; TM.yawP=p.yawP;
+    const mx=p.px-Math.cos(p.yawP)*MAN, my=p.py-Math.sin(p.yawP)*MAN;
+    if (TM.lastMan) TM.manPhase=(TM.manPhase+Math.hypot(mx-TM.lastMan[0],my-TM.lastMan[1])/people.STRIDE)%1;
+    TM.lastMan=[mx,my];
   }
-  const hw = new V3();
   function poseTeam(dt, t, man, walkW) {
     const f = TM.f, c = Math.cos(f[2]), s = Math.sin(f[2]);
-    [ox1, ox2].forEach((o, i) => { const sg = i ? 1 : -1; place(o, f[0] - s * sg * OXLAT, f[1] + c * sg * OXLAT, f[2]); o.go = 1; poseRig(o); alive(o, t); pinFeet(o, dt, api.lock); });
+    [ox1, ox2].forEach((o, i) => { const sg = i ? 1 : -1; place(o, f[0] - s * sg * OXLAT, f[1] + c * sg * OXLAT, f[2]); o.go = TM.done ? Math.max(0,o.go-3*dt) : 1; o.idleT=(o.idleT+dt)%o.info.idleSeconds; poseRig(o); alive(o, t); pinFeet(o, dt, api.lock); });
     yoke.position.set(TM.yx, YOKE_Z, -TM.yy); yoke.rotation.y = f[2] + Math.PI;
-    const yp = TM.yawP, lift = Math.min(0.1, Math.abs(TM.kappa) * 0.5); plough.position.set(TM.px, 0.03 + lift, -TM.py); plough.rotation.y = yp; plough.updateMatrixWorld(true);
+    const yp = TM.yawP; plough.position.set(TM.px, .004 + TM.lift, -TM.py); plough.rotation.y = yp; plough.updateMatrixWorld(true);
     t2.set(2.2, 0.66, 0).applyMatrix4(plough.matrixWorld); t3.set(TM.yx, YOKE_Z - 0.09, -TM.yy); link(4, t2, t3, 0.012);
     for (let i = 0; i < 2; i++) TM.hands[i].set(HANDLE[0], HANDLE[2], (i ? 1 : -1) * HANDLE[1]).applyMatrix4(plough.matrixWorld);       // 0 = his left hand (plough +y side)
-    if (man) { man.root.position.set(TM.px - Math.cos(yp) * MAN, 0.03 - man.feet, -(TM.py - Math.sin(yp) * MAN)); man.root.rotation.y = Math.atan2(Math.cos(yp), -Math.sin(yp)); walkW(man, TM.manPhase, 1, ['pw_a', 'pw_p', 'pw_b', 'pw_q']); }
+    if (man) {
+      // The distant walk normally skips poses. The handles keep moving,
+      // so Hugh needs both grip targets on each frame that shows his rig.
+      if (man.level>=0 && man.level<=2) man.force=Math.max(man.force||0,1);
+      man.root.position.set(TM.px-Math.cos(yp)*MAN,.03-man.feet,-(TM.py-Math.sin(yp)*MAN));
+      man.root.rotation.y=Math.atan2(Math.cos(yp),-Math.sin(yp));
+      walkW(man,TM.manPhase,TM.done?0:1,['pw_a','pw_p','pw_b','pw_q']);
+    }
   }
   // his hands on the stilts: a two-bone reach for each arm, after his pose is set
   const sh = new V3(), el = new V3(), wr = new V3(), pole = new V3(), tg = new V3(), ax = new V3();
@@ -240,6 +256,7 @@ export async function makeAnimals(ctx) {
     let adv = api.manual ? api.pending : dt * api.speed; if (api.manual) api.pending = 0;
     const n = Math.max(1, Math.ceil(adv / SUB)); for (let i = 0; i < n; i++) { stepHaul(adv / n); stepTeam(adv / n); }
     poseHaul(adv, t); poseTeam(adv, t, man, walkW);
+    soil.update(TM.s,-people.figs.king.root.position.z);
     linkGeo.attributes.position.needsUpdate = true;
     WORK.circles.length = 0; const f = TM.f, c = Math.cos(f[2]), s = Math.sin(f[2]);
     for (const sg of [1, -1]) WORK.circles.push([f[0] + c * 0.2 - s * sg * OXLAT, f[1] + s * 0.2 + c * sg * OXLAT, 0.85]); WORK.circles.push([TM.px - Math.cos(TM.yawP) * 0.3, TM.py - Math.sin(TM.yawP) * 0.3, 0.6]);
@@ -247,8 +264,8 @@ export async function makeAnimals(ctx) {
   }
   function post(man) { for (let i = 0; i < 2; i++) TM.handErr[i] = reach(man, i ? 'r' : 'l', TM.hands[i]); }
   function work(P) { P.drive = drive; P.post = post; if (P.blob) P.blob.scale.setScalar(1); }
-  Object.assign(api, { H, TM, haul, land, work, drive, horse, ox1, ox2, cart, plough, wheels, holder,
-    count: () => { let tris = 0, draws = 0; holder.traverse((o) => { if (o.isMesh && o.visible) { draws++; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { tris, draws }; } });
+  Object.assign(api, { H, TM, haul, land, soil, work, drive, horse, ox1, ox2, cart, plough, wheels, holder,
+    count: () => { let tris = 0, draws = 0; holder.traverse((o) => { if (o.isMesh && o.visible) { draws++; tris += Math.min(o.geometry.drawRange.count,o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { tris, draws }; } });
   // for the proof pictures only: a camera held where a test puts it (api.view = { p: [x, height, y], l: [x, height, y], fov }), and pegs in the ground to judge sliding against
   ctx.scene.onBeforeRender = (r, sc, cam) => { const v = api.view; if (!v || !cam.isPerspectiveCamera) return; cam.position.set(v.p[0], v.p[1], -v.p[2]); cam.lookAt(v.l[0], v.l[1], -v.l[2]); if (v.fov && cam.fov !== v.fov) { cam.fov = v.fov; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); };
   api.mark = (x, y, h = 0.25) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, h, 6), new THREE.MeshBasicMaterial({ color: 0xfff6d0 })); m.position.set(x, h / 2, -y); holder.add(m); return m; };
