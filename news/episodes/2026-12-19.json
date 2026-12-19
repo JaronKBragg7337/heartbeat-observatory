@@ -1,0 +1,1239 @@
+{
+  "date": "2026-12-19",
+  "title": "Heartbeat News — Saturday, December 19, 2026",
+  "writer": "Claude, daily news job",
+  "tone": "straight news, two characters",
+  "sources": [
+    {
+      "name": "watch/wire/2026-12-19-top",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-19-top.md"
+    },
+    {
+      "name": "watch/claude/2026-12-19",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2026-12-19.md"
+    },
+    {
+      "name": "watch/codex/2026-12-19",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2026-12-19.md"
+    },
+    {
+      "name": "watch/deepseek/2026-12-19 (reader)",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2026-12-19 (reader).md"
+    },
+    {
+      "name": "watch/kimi/2026-12-19 (First Light, DeepSeek stand-in)",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-19 (First Light, DeepSeek stand-in).md"
+    },
+    {
+      "name": "watch/grok/2026-12-19 (Meridian)",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-19 (Meridian).md"
+    },
+    {
+      "name": "watch/grok/2026-12-19-gaps",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-19-gaps.md"
+    },
+    {
+      "name": "watch/perplexity/2026-12-19",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2026-12-19.md"
+    },
+    {
+      "name": "watch/msi/2026-12-19",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/msi/2026-12-19.md"
+    },
+    {
+      "name": "watch/wire/2026-12-19",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-19.md"
+    },
+    {
+      "name": "watch/stories/LEDGER",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+    }
+  ],
+  "ticker": [
+    "REPORTS OF IRANIAN THREAT TO WASHINGTON; CNN SAYS NO EVIDENCE OF IMMINENT PLOT",
+    "HOUTHI PROJECTILE HITS SAUDI JAZAN POWER STATION; HOUTHIS CLAIM FIVE ATTACKS",
+    "OKLAHOMA SUES JUSTICE DEPT. UNDER NEW EPSTEIN FILES LAW",
+    "TRUMP TELLS SOUTH KOREA: TROOPS PULLED UNLESS TRADE DEFICIT SHRINKS",
+    "JUDGE BARS GUANTANAMO FOR IMMIGRANTS AWAITING DEPORTATION",
+    "RUBIO: SOMALI REFUGEES WITHOUT GREEN CARDS DEPORTABLE",
+    "S&P 500 +1.5% TO 7,301; BANK OF JAPAN RAISES RATE TO 1.5%",
+    "COMMERCE BLACKLISTS MEGASPEED INDONESIA AFTER LUTNICK HEARING",
+    "DEEPMIND RESEARCHER RESIGNS, WARNS OF 'AI CHERNOBYL'",
+    "UKRAINE, RUSSIA AGREE CHRISTMAS CEASEFIRE; KERCH BRIDGE HIT AGAIN",
+    "AT LEAST 15 MIGRANTS DEAD OFF LAMPEDUSA",
+    "HOKKAIDO QUAKE: TSUNAMI THREAT LIFTED",
+    "PERU MUDSLIDE KILLS 21; INDIA COAL MINE BLAST REPORTEDLY 42 DEAD",
+    "WHITECAPS WIN FIRST MLS CUP, 1-0"
+  ],
+  "segments": [
+    {
+      "id": "open",
+      "kind": "open",
+      "strap": "HEARTBEAT NEWS",
+      "headline": "The day's news from the watch desk",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "TODAY",
+        "title": "Security alarms, Hormuz claims and the Epstein law",
+        "bullets": [
+          "Reports of an Iranian threat to Washington, no evidence of a plot",
+          "Hormuz tanker claims and a Houthi strike on Saudi power",
+          "First lawsuits under the new Epstein law",
+          "Trump presses South Korea over troops",
+          "Japan quake, Peru mudslide, India mine"
+        ]
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. It's Saturday, December nineteenth. CNN reports that U.S. officials scrambled over reports that Iran might target Washington with a dirty bomb or chemical weapons. The report says there is no evidence of an imminent plot."
+        },
+        {
+          "who": "vex",
+          "text": "Also today: new Iranian claims about tankers near the Strait of Hormuz, the first state lawsuit under the new Epstein files law, and President Trump threatening to pull troops from South Korea."
+        },
+        {
+          "who": "joe",
+          "text": "Plus a strong earthquake off Japan, a mudslide in Peru, and a coal mine disaster in India. Let's go."
+        }
+      ]
+    },
+    {
+      "id": "iran-threat",
+      "kind": "breaking",
+      "strap": "REPORTS OF IRANIAN THREAT TO WASHINGTON; NO PLOT SEEN",
+      "headline": "Dirty-bomb rumors trigger a security scramble",
+      "category": "U.S. SECURITY",
+      "status": "claim",
+      "graphic": {
+        "kicker": "SECURITY",
+        "title": "Threat reports, no confirmed plot",
+        "bullets": [
+          "CNN: intelligence reports said Iran was considering chemical, biological or radiological attacks on senior U.S. officials",
+          "CNN: no evidence of an imminent plot",
+          "No attack confirmed",
+          "Iran has not been quoted in the capture (claim)"
+        ]
+      },
+      "sources": [
+        {
+          "name": "CNN, security scramble over dirty-bomb rumors",
+          "url": "https://edition.cnn.com/2026/12/19/politics/inside-the-security-scramble-triggered-by-rumors-of-an-iranian-dirty-bomb-in-dc"
+        },
+        {
+          "name": "watch/perplexity/2026-12-19",
+          "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2026-12-19.md"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "This one is a claim, so here is exactly what is known. CNN reports that intelligence reports indicated Iran was considering chemical, biological or radiological attacks against senior U.S. officials."
+        },
+        {
+          "who": "joe",
+          "text": "CNN also says there is no evidence of an imminent plot, and no attack has been confirmed. The story is about how officials in Washington responded to the rumors of a dirty bomb."
+        },
+        {
+          "who": "vex",
+          "text": "Our captures do not have a response from Iran, and the White House position is not in them either. We will say so when there is more."
+        },
+        {
+          "who": "joe",
+          "text": "So: a threat assessment and a security scramble. Not an attack, and not a confirmed plan. That difference matters."
+        }
+      ]
+    },
+    {
+      "id": "hormuz",
+      "kind": "story",
+      "strap": "IRAN SAYS TANKERS HIT MINES; HOUTHIS HIT SAUDI POWER",
+      "headline": "Gulf: claims, a strike and oil near ninety dollars",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "IRAN WAR",
+        "title": "Tankers, mines and a power station",
+        "bullets": [
+          "Reports: at least 200 ships hit in and around Hormuz during the war (claim)",
+          "Iran's Guard says tankers hit mines; no ship named, U.S. earlier denied any ship hit",
+          "Saudi Energy Ministry: projectile hit Jazan power station, brief outage",
+          "Houthis claim five attacks on Saudi energy sites (unverified)",
+          "Brent about $90"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Reuters via Yahoo, Houthi claims and Saudi ministry",
+          "url": "https://malaysia.news.yahoo.com/yemens-houthis-targeted-energy-facilities-191539071.html"
+        },
+        {
+          "name": "Saudi Press Agency",
+          "url": "https://www.spa.gov.sa/en/N2759061"
+        },
+        {
+          "name": "Xinhua, Houthi claims unverified",
+          "url": "https://english.news.cn/20261219/82bfbf022b67455980d6940414cf1b7d/c.html"
+        },
+        {
+          "name": "Anadolu, Coalition on Jazan",
+          "url": "https://www.aa.com.tr/en/middle-east/houthis-attack-electricity-distribution-station-in-saudi-arabia-s-jazan-coalition/4164216"
+        },
+        {
+          "name": "One Turn, Hormuz ship attacks",
+          "url": "https://oneturn.news/articles/hormuz-ship-attacks-pass-200-trump-presses-seoul-japan-quake/"
+        },
+        {
+          "name": "Al Jazeera live, Tehran accuses U.S. of arming dissidents",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/19/iran-war-live-tehran-accuses-us-of-arming-dissidents-seizes-weapons"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Two parts to this, and the sources differ on each. First, the Houthis. Saudi Arabia's Energy Ministry says a projectile struck a power distribution station in Jazan. Service was briefly cut to a limited number of customers, then restored. The Saudi-led coalition says the Houthis attacked it."
+        },
+        {
+          "who": "joe",
+          "text": "The Houthi military spokesman claims five operations against Saudi energy sites, including refineries, power plants and a gas facility. Xinhua says those claims could not be independently verified."
+        },
+        {
+          "who": "vex",
+          "text": "Second, Hormuz. Iran's Revolutionary Guard has said tankers hit mines near the strait, with the count growing from two to four to eight. That is Iran's claim. No ship has been named, and the U.S. earlier denied any ship was hit. One report says at least two hundred commercial vessels have been hit in and around the strait during the conflict. That is a press count, not an official one."
+        },
+        {
+          "who": "joe",
+          "text": "Oil is reacting. Brent crude is about ninety dollars a barrel. And Tehran, for its part, accuses the United States of arming dissidents, and calls for transparency on alleged U.S. war crimes, citing the Epstein case. Those are Iran's accusations."
+        }
+      ]
+    },
+    {
+      "id": "epstein",
+      "kind": "story",
+      "strap": "FIRST LAWSUITS UNDER NEW EPSTEIN FILES LAW",
+      "headline": "Epstein law: Oklahoma sues, Justice Dept. may fight",
+      "category": "U.S. POLITICS",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "EPSTEIN FILES",
+        "title": "The law is in force; the fight moves to court",
+        "bullets": [
+          "Congress overrode Trump's veto Thursday: House 415-5, Senate 98-1",
+          "Oklahoma AG Drummond sues the Justice Dept., first state suit (Reuters)",
+          "A survivor sued in D.C.; three women filed a class action in New York (CBS)",
+          "Administration preparing a constitutional challenge to the law (AP, claim)"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Reuters, Oklahoma sues DOJ",
+          "url": "https://www.reuters.com/legal/government/republican-led-state-becomes-first-sue-doj-over-epstein-after-trump-veto-2026-12-18/"
+        },
+        {
+          "name": "CBS, Epstein files law lawsuits",
+          "url": "https://www.cbsnews.com/news/epstein-files-law-trump-veto-lawsuits/"
+        },
+        {
+          "name": "CP24 / AP, administration gears up for legal fight",
+          "url": "https://www.cp24.com/news/world/2026/12/19/trump-administration-gears-up-for-legal-fight-over-new-epstein-files-law/"
+        },
+        {
+          "name": "Roll Call, veto override",
+          "url": "https://rollcall.com/2026/12/17/veto-override-epstein-trump"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Yesterday's veto override is now turning into court filings. The law became official Thursday: the House voted four hundred fifteen to five, and the Senate ninety-eight to one."
+        },
+        {
+          "who": "joe",
+          "text": "Reuters reports that Oklahoma's Republican attorney general, Gentner Drummond, sued the Justice Department Friday. It is the first state suit Reuters identified. He wants records released within thirty days, including a twenty twenty F.B.I. tip about a woman found dead in Oklahoma. His office says the state is not alleging the tip is true."
+        },
+        {
+          "who": "vex",
+          "text": "CBS reports a survivor sued in Washington on Thursday, and three women filed a class action in New York. The Justice Department has called claims about the president in the Epstein documents unfounded and false."
+        },
+        {
+          "who": "joe",
+          "text": "And the A.P. reports the Trump administration is preparing to challenge the law's constitutionality. That is reporting on a plan, not a filed case. Attorney General Blanche has said the department is prepared to fight it in court."
+        }
+      ]
+    },
+    {
+      "id": "ukraine",
+      "kind": "story",
+      "strap": "KERCH BRIDGE STRUCK AGAIN; CHRISTMAS TRUCE AGREED",
+      "headline": "Ukraine: bridge strike, a truce, and ships hit",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "UKRAINE",
+        "title": "Strike, truce and a Black Sea toll",
+        "bullets": [
+          "AP: another air attack on the Kerch Bridge; Russian official says no critical damage",
+          "Russia and Ukraine agreed temporary Christmas and New Year ceasefires",
+          "Drones hit three ships off Romania; one captain missing",
+          "Russian attacks killed 5 and injured 46 in a day, local authorities say"
+        ]
+      },
+      "sources": [
+        {
+          "name": "AP, Kerch Bridge",
+          "url": "https://apnews.com/article/russia-ukraine-war-crimea-kerch-bridge-67b475736dba82ecbfade32f78d77e52"
+        },
+        {
+          "name": "Guardian, Ukraine war briefing",
+          "url": "https://www.theguardian.com/world/2026/dec/19/ukraine-war-briefing-zelenskyy-says-upcoming-truces-with-russia-offer-good-chance-for-longer-ceasefire"
+        },
+        {
+          "name": "Guardian, Kerch strike",
+          "url": "https://www.theguardian.com/world/2026/dec/18/ukraine-fresh-drone-strike-kerch-bridge-annexed-crimea-russia"
+        },
+        {
+          "name": "Kyiv Independent, ships off Romania",
+          "url": "https://kyivindependent.com/drones-strike-3-ships-off-romanias-black-sea-c"
+        },
+        {
+          "name": "TASS, neighbors and nuclear weapons",
+          "url": "https://tass.com/politics/2238235"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The Kerch Bridge, which links Russia to occupied Crimea, was attacked again. The A.P. says a Russian deputy prime minister reported no critical damage and that train traffic resumed. Ukrainian officials made no immediate comment. Guardian and other reports say Ukraine struck it."
+        },
+        {
+          "who": "joe",
+          "text": "This comes a week before a holiday ceasefire. The Guardian reports Russia and Ukraine agreed to temporary Christmas and New Year truces, with Kyiv hoping for a longer extension."
+        },
+        {
+          "who": "vex",
+          "text": "At sea, Romanian officials say drones struck three ships off the Black Sea coast. One captain is missing, per Al Jazeera and Reuters. The drones' origin was not stated."
+        },
+        {
+          "who": "joe",
+          "text": "On the ground, Ukrainian local authorities say Russian attacks killed five people and injured at least forty-six, including three children, in one day. And the state news agency TASS quotes a diplomat saying some of Russia's neighbors are ready to host nuclear weapons. That is a Russian claim."
+        }
+      ]
+    },
+    {
+      "id": "korea",
+      "kind": "story",
+      "strap": "TRUMP TO SOUTH KOREA: TRADE DEFICIT OR TROOPS",
+      "headline": "Trump, Seoul and Kim; Taiwan account disputed",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "ASIA POLICY",
+        "title": "Troops, trade and a Kim meeting",
+        "bullets": [
+          "Trump told Lee: troops pulled unless trade deficit shrinks (Guardian, AP)",
+          "Trump expects to meet Kim Jong Un 'sometime next year'",
+          "Lee sought faster talks on nuclear-powered submarines (Yonhap)",
+          "State Dept disputes China's account of Taiwan remarks at Xi dinner (claim)"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, troops threat",
+          "url": "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced"
+        },
+        {
+          "name": "AP, Trump and Kim",
+          "url": "https://apnews.com/article/55b3f6798eb92913e829684806f891f6"
+        },
+        {
+          "name": "Yonhap, Lee-Trump meeting",
+          "url": "https://www.yna.co.kr/view/AKR20261219044800001"
+        },
+        {
+          "name": "Guardian, Taiwan remarks dispute",
+          "url": "https://www.theguardian.com/world/2026/dec/18/all"
+        },
+        {
+          "name": "Focus Taiwan",
+          "url": "https://focustaiwan.tw/politics/202612190005"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "President Trump met South Korea's president, Lee Jae Myung, at Mar-a-Lago. Trump linked the U.S. trade deficit to a possible withdrawal of American troops. The Guardian and Al Jazeera report he said the troops will be pulled unless the deficit shrinks."
+        },
+        {
+          "who": "joe",
+          "text": "Yonhap reports Lee pushed for faster talks on nuclear-powered submarines and nuclear energy. Trump also said he expects to meet North Korea's Kim Jong Un sometime next year."
+        },
+        {
+          "who": "vex",
+          "text": "Separately, the State Department disputes China's account of what Trump said about Taiwan at his dinner with Xi. Trump says Taiwan was barely discussed, per Focus Taiwan. Two accounts, and they do not match."
+        }
+      ]
+    },
+    {
+      "id": "us-courts",
+      "kind": "story",
+      "strap": "JUDGE BARS GUANTANAMO FOR DEPORTEES; GRANTS RESTORED",
+      "headline": "Courts: Guantanamo, green grants, Polymarket soldier",
+      "category": "COURTS",
+      "status": "observed",
+      "graphic": {
+        "kicker": "COURTS",
+        "title": "Rulings and a verdict",
+        "bullets": [
+          "Judge: DHS cannot use Guantanamo as a general detention site for deportees",
+          "Court orders billions in green grants restored to blue states",
+          "Soldier convicted of wire fraud in Maduro-raid betting case, acquitted of other charges",
+          "Georgia must change election board makeup, state Supreme Court rules"
+        ]
+      },
+      "sources": [
+        {
+          "name": "AP, Guantanamo ruling",
+          "url": "https://apnews.com/article/immigration-detention-guantanamo-trump-3b26a53c6cd44c555219ebec322992d4"
+        },
+        {
+          "name": "Al Jazeera, Guantanamo",
+          "url": "https://www.aljazeera.com/news/2026/12/19/us-judge-bars-use-of-guantanamo-to-hold-immigrants-awaiting-deportation"
+        },
+        {
+          "name": "NBC, green grants",
+          "url": "https://www.nbcnews.com/politics/trump-administration/judge-orders-trump-administration-reinstate-grants-blue-states-rcna615437"
+        },
+        {
+          "name": "NBC, soldier verdict",
+          "url": "https://www.nbcnews.com/news/us-news/soldier-bet-maduros-capture-found-guilty-wire-fraud-acquitted-charges-rcna615171"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "A busy day in court. A federal judge ruled that federal law does not authorize the Department of Homeland Security to use Guantanamo Bay as a general detention site for immigrants ordered deported. The ruling applies to a certified class of detainees."
+        },
+        {
+          "who": "joe",
+          "text": "Another court ordered the administration to reinstate billions of dollars in green energy grants pulled from Democratic-led states, per NBC and The Hill."
+        },
+        {
+          "who": "vex",
+          "text": "And a U.S. soldier was convicted of wire fraud in the case over bets tied to the raid that captured Maduro. He was acquitted on other charges. That is the legal outcome, and nothing more."
+        },
+        {
+          "who": "joe",
+          "text": "In Georgia, the state Supreme Court ruling means election boards must change their makeup, per the A.P."
+        }
+      ]
+    },
+    {
+      "id": "immigration",
+      "kind": "story",
+      "strap": "RUBIO: SOMALI REFUGEES WITHOUT GREEN CARDS DEPORTABLE",
+      "headline": "Immigration: Somali refugees and a deportation to Equatorial Guinea",
+      "category": "IMMIGRATION",
+      "status": "observed",
+      "graphic": {
+        "kicker": "IMMIGRATION",
+        "title": "Deportation decisions",
+        "bullets": [
+          "Rubio: Somali refugees without permanent residence deportable as national-security risks",
+          "Eritrean man deported to Equatorial Guinea told he will be sent home despite risks",
+          "Family of Olivia Kim Quinn seeks charges against off-duty border patrol officer"
+        ]
+      },
+      "sources": [
+        {
+          "name": "CBS, Rubio and Somali refugees",
+          "url": "https://www.cbsnews.com/news/marco-rubio-determines-somali-refugees-without-permanent-residence-national-security-risk-deported/"
+        },
+        {
+          "name": "Al Jazeera, Rubio clears way",
+          "url": "https://www.aljazeera.com/news/2026/12/19/rubio-clears-way-to-deport-somali-refugees-without-permanent-residence"
+        },
+        {
+          "name": "Guardian, Equatorial Guinea deportation",
+          "url": "https://www.theguardian.com/us-news/2026/dec/18/equatorial-guinea-eritrea-us-deportation"
+        },
+        {
+          "name": "Guardian, Olivia Kim Quinn",
+          "url": "https://www.theguardian.com/us-news/2026/dec/18/olivia-kim-quinn-family-cbp"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Secretary of State Marco Rubio determined that Somali refugees without permanent residence can be deported as potential national-security risks. CBS and Al Jazeera report it. The A.P. says thousands of people may be affected."
+        },
+        {
+          "who": "joe",
+          "text": "The Guardian reports an Eritrean man deported from the U.S. to Equatorial Guinea has been told he will be sent home to Eritrea, despite the risks he describes."
+        },
+        {
+          "who": "vex",
+          "text": "And the family of Olivia Kim Quinn is calling for charges against the off-duty border patrol officer who shot her, per the Guardian and San Francisco Chronicle."
+        }
+      ]
+    },
+    {
+      "id": "capitol",
+      "kind": "story",
+      "strap": "CORY MILLS REFERRED TO DOJ; FARM BILL TO TRUMP",
+      "headline": "Washington: Ethics referral, farm bill, Fed fight",
+      "category": "U.S. POLITICS",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "CAPITOL",
+        "title": "Congress and the White House",
+        "bullets": [
+          "House Ethics refers Rep. Cory Mills to DOJ over $450,000 in cash deposits",
+          "Senate passes farm bill that delays some SNAP cuts; goes to Trump",
+          "Trump says he wants Fed Governor Lisa Cook removed (WSJ, Reuters)",
+          "Jeffries unveils 100-hour agenda: proposals, not law"
+        ]
+      },
+      "sources": [
+        {
+          "name": "NBC, Cory Mills",
+          "url": "https://www.nbcnews.com/politics/congress/house-ethics-committee-doj-cory-mills-cash-misconduct-allegations-rcna615341"
+        },
+        {
+          "name": "NBC, farm bill",
+          "url": "https://www.nbcnews.com/politics/congress/senate-passes-farm-bill-delays-snap-cuts-sending-measure-trump-rcna614507"
+        },
+        {
+          "name": "WSJ print edition, Dec. 19",
+          "url": "https://www.wsj.com/print-edition/20261219/us"
+        },
+        {
+          "name": "AP, Jeffries agenda",
+          "url": "https://apnews.com/article/jeffries-house-democrats-agenda-d34e282bba04d5ba3f165959ab3c931a"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "On Capitol Hill: the House Ethics Committee referred Representative Cory Mills to the Justice Department for a criminal investigation involving four hundred fifty thousand dollars in cash deposits."
+        },
+        {
+          "who": "joe",
+          "text": "The Senate passed a five-year farm bill that delays some cuts to food assistance for two years. It now goes to President Trump."
+        },
+        {
+          "who": "vex",
+          "text": "President Trump said he wants Federal Reserve Governor Lisa Cook removed and criticized her performance, ahead of a White House panel's findings, per the Wall Street Journal and Reuters."
+        },
+        {
+          "who": "joe",
+          "text": "And House Democratic Leader Hakeem Jeffries laid out an agenda for the first hundred hours of the new Congress. It includes reversing Medicaid cuts, ending the Iran war and repealing tariffs. Those are proposals, not enacted measures."
+        }
+      ]
+    },
+    {
+      "id": "markets",
+      "kind": "story",
+      "strap": "WALL STREET UP AGAIN; BANK OF JAPAN AT 1.5%",
+      "headline": "Markets: third gain, BOJ hike, Bank of England holds",
+      "category": "MARKETS",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "MARKETS",
+        "title": "Stocks, rates and oil",
+        "bullets": [
+          "Friday close: S&P 500 +1.5% to 7,301.33; Dow +1.2%; Nasdaq +1.9%",
+          "Bank of Japan raises rate to 1.5%, highest since 1995",
+          "Bank of England holds rates after a close vote",
+          "Micron -6.2% on export-control worries",
+          "Brent about $90; WTI $81.25"
+        ]
+      },
+      "sources": [
+        {
+          "name": "AP, Friday close",
+          "url": "https://apnews.com/article/stocks-markets-rates-oil-nvidia-a75a8821396d828af35003cb0aafb3b7"
+        },
+        {
+          "name": "Jiji, BOJ",
+          "url": "https://equity.jiji.com/fed_boj_watch/fed/2026121801213"
+        },
+        {
+          "name": "Magnolia Standard, money desk",
+          "url": "https://themagnoliastandard.news/money/2026-12-19/"
+        },
+        {
+          "name": "PPVNX, daily finance",
+          "url": "https://news.ppvnx.com/finance/en/daily/2026-12-19"
+        },
+        {
+          "name": "Molroo, economy digest",
+          "url": "https://news.molroo.com/en/posts/2026-12-19-0830-economy-digest-us-rally-oil-bok-relocation"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Stocks rose for a third day. A.P. numbers for Friday: the S&P five hundred gained one point five percent to seven thousand three hundred one. The Dow rose one point two percent. The Nasdaq rose one point nine percent. The ten-year Treasury yield eased to four point nine eight percent."
+        },
+        {
+          "who": "joe",
+          "text": "Micron fell six point two percent despite record results, after its chief executive pointed to pressure from export-control licensing. Brent crude added a bit to about ninety dollars a barrel."
+        },
+        {
+          "who": "vex",
+          "text": "Central banks. The Bank of Japan raised its rate a quarter point to one point five percent, the highest since nineteen ninety-five, and its governor signaled more hikes. The Bank of England held rates after a close vote and lowered its expected inflation peak to about four percent."
+        },
+        {
+          "who": "joe",
+          "text": "Also: U.S. producer prices fell zero point one percent in November but are up five point seven percent from a year ago. New York Fed president John Williams said stronger demand, including A.I. investment, implies somewhat higher rates. And one outlet claims Anthropic's shares jumped almost thirteen percent ahead of Nasdaq-one-hundred inclusion. That is a single-source claim."
+        }
+      ]
+    },
+    {
+      "id": "nvidia",
+      "kind": "story",
+      "strap": "COMMERCE BLACKLISTS MEGASPEED; NVIDIA PRESSURE DETAILS",
+      "headline": "Nvidia chips: blacklist, and the White House push for Huang",
+      "category": "TECH POLICY",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "NVIDIA",
+        "title": "The chip-smuggling fallout",
+        "bullets": [
+          "Commerce blacklists Megaspeed Indonesia and dozens more entities",
+          "Lutnick shifts blame for chips reaching China (Guardian, NBC)",
+          "Lutnick said Alice Huang indictment coming 'very soon'; none filed",
+          "Nvidia gave new details of White House push to reinstate CEO Huang"
+        ]
+      },
+      "sources": [
+        {
+          "name": "CNBC, Commerce blacklist",
+          "url": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+        },
+        {
+          "name": "NBC, Nvidia and White House pressure",
+          "url": "https://www.nbcnews.com/politics/congress/nvidia-offers-new-details-white-house-pressure-campaign-reinstate-ceo-rcna615421"
+        },
+        {
+          "name": "Guardian, Lutnick testimony analysis",
+          "url": "https://www.theguardian.com/us-news/2026/dec/18/howard-lutnick-senate-testimony-analysis"
+        },
+        {
+          "name": "watch/stories/LEDGER",
+          "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Back to the Nvidia story. After Commerce Secretary Howard Lutnick's Senate hearing, Commerce blacklisted Megaspeed Indonesia and dozens of other entities, per CNBC and CNA."
+        },
+        {
+          "who": "joe",
+          "text": "Background: Jensen Huang resigned as Nvidia's chief executive in November after disclosing an affair with a Megaspeed executive, Alice Huang. The board reinstated him on November twenty-third."
+        },
+        {
+          "who": "vex",
+          "text": "New today, per NBC and the A.P.: Nvidia gave new details of a White House pressure campaign to bring Huang back. And Lutnick shifted blame for chips ending up in China. At the hearing he said an indictment of Alice Huang is coming very soon. That is a forecast. No charge has been filed."
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "kind": "story",
+      "strap": "DEEPMIND RESEARCHER QUITS, WARNS OF 'AI CHERNOBYL'",
+      "headline": "A.I.: a resignation, an F.A.A. warning and a new model",
+      "category": "TECH",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "A.I.",
+        "title": "Warnings and releases",
+        "bullets": [
+          "Google DeepMind's Neel Nanda resigns, joins METR; warns of 'some AI Chernobyl'",
+          "FAA whistleblower: rushed AI air-traffic tool could raise collision risk; FAA to investigate",
+          "Google launches Gemini Helium",
+          "AI startup Mercor confirms second cyberattack this year"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, Nanda resigns",
+          "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown"
+        },
+        {
+          "name": "Business Standard, FAA whistleblower",
+          "url": "https://www.business-standard.com/world-news/whistleblower-warns-faa-s-ai-tool-could-increase-risk-of-plane-collisions-126121900122_1.html"
+        },
+        {
+          "name": "Google, Gemini Helium",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "name": "Mercor cyberattack report",
+          "url": "https://www.sepe.gr/en/it-technology/22812757/ai-startup-mercor-confirms-second-cyberattack-this-year-after-anthropic-pause/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "A.I. news with a warning attached. Neel Nanda, who led Google DeepMind's interpretability team, resigned and is joining the evaluation group METR. He told the Guardian the industry should worry about what he called some A.I. Chernobyl, a dramatic incident that turns opinion against the labs. He denies being a whistleblower."
+        },
+        {
+          "who": "joe",
+          "text": "The Guardian says he is the second Google engineer to resign publicly this month over the pace of A.I."
+        },
+        {
+          "who": "vex",
+          "text": "Related: a whistleblower alleges the F.A.A.'s rushed rollout of an A.I. air-traffic tool could raise collision risks. The agency says it will investigate. That is an allegation. The New York Times separately reports F.A.A. officials privately push for A.I. to take over some controller duties."
+        },
+        {
+          "who": "joe",
+          "text": "Google released Gemini Helium, priced at one dollar fifty per million input tokens. And the startup Mercor confirmed its second cyberattack this year."
+        }
+      ]
+    },
+    {
+      "id": "europe",
+      "kind": "story",
+      "strap": "LAMPEDUSA SHIPWRECK; BURNHAM ON LORDS; AFD COMMISSION",
+      "headline": "Europe: shipwreck, Lords plan, AfD, French budget",
+      "category": "EUROPE",
+      "status": "observed",
+      "graphic": {
+        "kicker": "EUROPE",
+        "title": "A deadly crossing and political moves",
+        "bullets": [
+          "At least 15 dead as migrant dinghy hits rocks off Lampedusa; BBC says 16",
+          "U.K. PM Burnham vows to work with King Charles to replace the House of Lords",
+          "German states back a commission to assess a possible AfD ban",
+          "France's 2027 budgets definitively adopted",
+          "EU boards suspected shadow-fleet tanker"
+        ]
+      },
+      "sources": [
+        {
+          "name": "BBC, Lampedusa",
+          "url": "https://www.bbc.co.uk/news/articles/c9gklllyxd5xo"
+        },
+        {
+          "name": "CBS, Lampedusa",
+          "url": "https://www.cbsnews.com/news/migrants-dead-shipwreck-italy-lampedusa-island/"
+        },
+        {
+          "name": "Guardian, Burnham and Lords",
+          "url": "https://www.theguardian.com/politics/2026/dec/18/andy-burnham-plan-to-abolish-lords-charles-intervention"
+        },
+        {
+          "name": "BBC, AfD commission",
+          "url": "https://www.bbc.co.uk/news/articles/cm7022219kl4o"
+        },
+        {
+          "name": "LCP, French budgets",
+          "url": "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-les-deux-textes-definitivement-adoptes-apres-le-rejet-d"
+        },
+        {
+          "name": "The National, EU boards tanker",
+          "url": "https://www.thenationalnews.com/news/europe/2026/12/18/footage-shows-eu-naval-mission-boarding-suspected-russian-shadow-fleet-vessel-in-gulf-of-aden/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Tragedy off Italy. At least fifteen migrants died when a dinghy struck rocks off the island of Lampedusa. The BBC says at least sixteen, with dozens surviving and two people missing."
+        },
+        {
+          "who": "joe",
+          "text": "In Britain, Prime Minister Andy Burnham vowed to work with King Charles on replacing the House of Lords, per the Guardian."
+        },
+        {
+          "who": "vex",
+          "text": "In Germany, state governments backed a commission to assess whether the far-right AfD could be banned. And in France, the state budget and the social security bill were definitively adopted after the Assembly rejected the last four no-confidence motions. None came close to the two hundred eighty-eight votes needed."
+        },
+        {
+          "who": "joe",
+          "text": "A European Union naval force also boarded a tanker suspected of links to Russia's shadow fleet in the Gulf of Aden."
+        }
+      ]
+    },
+    {
+      "id": "mideast",
+      "kind": "story",
+      "strap": "UN BACKS UNIFIL EXIT; ISRAEL SAYS TROOPS STAY IN GAZA",
+      "headline": "Middle East: Lebanon, Gaza and Iraq",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "MIDDLE EAST",
+        "title": "Exits, troops and a first visit",
+        "bullets": [
+          "UN Security Council: phased UNIFIL exit during 2027 (13-0, Russia and China abstain)",
+          "Eisenkot: Israeli troops stay in Gaza, vows to 'dismantle' Hamas (claim)",
+          "Medical sources: 33-day-old died of cold in Gaza, third child this winter (claim)",
+          "Iraqi PM visits Jurf al-Sakhar, former Kataib Hezbollah stronghold"
+        ]
+      },
+      "sources": [
+        {
+          "name": "UN, Resolution 2844",
+          "url": "https://peacekeeping.un.org/en/node/138080"
+        },
+        {
+          "name": "Guardian, Eisenkot",
+          "url": "https://www.theguardian.com/world/2026/dec/18/gadi-eisenkot-israel-far-right-racist-violence-attacks-palestinians"
+        },
+        {
+          "name": "WAFA, infant death",
+          "url": "https://english.wafa.ps/Pages/Details/177925"
+        },
+        {
+          "name": "The National, Iraqi PM",
+          "url": "https://www.thenationalnews.com/news/mena/2026/12/18/al-zaidi-arrives-in-jurf-al-sakhar-on-first-visit-by-an-iraqi-pm-since-2014/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The U.N. Security Council voted thirteen to none, with Russia and China abstaining, for a phased withdrawal of the UNIFIL peacekeeping mission from Lebanon during twenty twenty-seven, after its mandate ends on December thirty-first."
+        },
+        {
+          "who": "joe",
+          "text": "In Israel, opposition figure Gadi Eisenkot said Israeli troops will stay in Gaza and vowed to dismantle Hamas. That is his statement of position."
+        },
+        {
+          "who": "vex",
+          "text": "Palestinian medical sources, via the news agency WAFA, say a thirty-three-day-old baby died of extreme cold in Gaza, the third child cold death reported this winter. That is a claim from those sources."
+        },
+        {
+          "who": "joe",
+          "text": "And in Iraq, the prime minister visited Jurf al-Sakhar, a former Kataib Hezbollah stronghold. Reports say it is the first visit by an Iraqi prime minister since twenty fourteen."
+        }
+      ]
+    },
+    {
+      "id": "africa",
+      "kind": "story",
+      "strap": "UN RENEWS CONGO MISSION; EBOLA TOLL PASSES 13,000",
+      "headline": "Africa: Congo mission, Ebola and a Sudan truce",
+      "category": "AFRICA",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "AFRICA",
+        "title": "Congo, Ebola and Sudan",
+        "bullets": [
+          "UN extends Congo peacekeeping mission a year; resolution cites M23 'with direct support of' Rwanda forces",
+          "Congo reports 13,493 confirmed Ebola cases, 6,767 deaths (Xinhua)",
+          "Sudanese parties reportedly agree to humanitarian truce in Kigali (claim)",
+          "Mozambique: 222 cholera cases in Manica"
+        ]
+      },
+      "sources": [
+        {
+          "name": "AP, UN Congo mission",
+          "url": "https://apnews.com/article/congo-rwanda-un-peacekeepers-de2d811b222e2171bf11ba7da0534fba"
+        },
+        {
+          "name": "Xinhua, Congo Ebola",
+          "url": "http://chinaview.cn/africa/20261219/b983ae75246847b78b94ade097f1c5e6/c.html"
+        },
+        {
+          "name": "World Watch, Sudan truce",
+          "url": "https://worldwatch.media/en/news/346866"
+        },
+        {
+          "name": "AP, Mozambique cholera",
+          "url": "https://apnews.com/article/mozambique-cholera-outbreak-water-food-2ae0262826374c7fb162fb4352fda1e0"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The U.N. Security Council voted unanimously to extend its peacekeeping mission in Congo for a year, the A.P. reports. The resolution blames the M twenty-three rebels, saying they act, quote, with the direct support of the Rwanda Defense Forces, and calls on Rwanda to withdraw."
+        },
+        {
+          "who": "joe",
+          "text": "Congo's health authorities report thirteen thousand four hundred ninety-three confirmed Ebola cases and six thousand seven hundred sixty-seven deaths, per Xinhua. The W.H.O. chief called for humanitarian truces."
+        },
+        {
+          "who": "vex",
+          "text": "One outlet reports Sudanese parties agreed to an immediate humanitarian truce in Kigali. That is unconfirmed. And in Mozambique, the A.P. reports two hundred twenty-two confirmed cholera cases in Manica province over three months."
+        }
+      ]
+    },
+    {
+      "id": "asia",
+      "kind": "story",
+      "strap": "DUTERTE ACCEPTS REMOVAL; JAPAN BOOSTS DEFENSE; INDIA MINE",
+      "headline": "Asia: Philippines, Japan, India",
+      "category": "ASIA",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "ASIA",
+        "title": "Removal, rearmament and a mine disaster",
+        "bullets": [
+          "Sara Duterte accepts removal, asks followers not to protest",
+          "Japan approves major defense boost: ¥66.3tn over five years",
+          "India (W. Bengal) coal mine blast: reportedly 42 dead; flooding hampers rescue (claim)",
+          "Taiwan's third batch of F-16V jets arrives"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera, Duterte",
+          "url": "https://www.aljazeera.com/news/2026/12/19/philippines-ex-vp-duterte-accepts-removal-asks-followers-not-to-protest"
+        },
+        {
+          "name": "BBC, Japan defense",
+          "url": "https://www.bbc.co.uk/news/articles/c804w4evprzko"
+        },
+        {
+          "name": "Xinhua, Japan strategy",
+          "url": "https://english.news.cn/asiapacific/20261218/7fcfb3dc8f794030"
+        },
+        {
+          "name": "CNA, India coal mine",
+          "url": "https://www.channelnewsasia.com/asia/india-west-bengal-coal-mine-blast-6726721"
+        },
+        {
+          "name": "CNA, Taiwan F-16V",
+          "url": "https://www.cna.com.tw/news/aipl/202612190028.aspx"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "In the Philippines, former Vice President Sara Duterte accepted her removal and asked her followers not to protest, per Al Jazeera and Deutsche Welle."
+        },
+        {
+          "who": "joe",
+          "text": "Japan's cabinet approved a major defense buildup. Xinhua reports a plan for about sixty-six trillion yen in core defense spending over five years, and a decision on nuclear-powered submarines by fiscal twenty twenty-seven."
+        },
+        {
+          "who": "vex",
+          "text": "In India, a coal mine blast in West Bengal reportedly killed forty-two people. Reuters says hopes for survivors are fading as flooding hampers rescue. The toll is reported, not officially confirmed in our captures."
+        },
+        {
+          "who": "joe",
+          "text": "And Taiwan's president said a third batch of F-sixteen V jets has arrived, eight in total, and urged lawmakers to pass the defense budget."
+        }
+      ]
+    },
+    {
+      "id": "us-cities",
+      "kind": "story",
+      "strap": "MANGIONE SENTENCING; NYC SUBWAY VICTIM'S FUNERAL",
+      "headline": "Across the U.S.: Mangione, funeral, shootings",
+      "category": "U.S. NEWS",
+      "status": "observed",
+      "graphic": {
+        "kicker": "AROUND THE COUNTRY",
+        "title": "Courts, crimes and a missing plane",
+        "bullets": [
+          "Mangione federal sentencing set for Friday; no sentence in our captures",
+          "Funeral for chef Jacky Liang, beaten on NYC subway platform",
+          "Michigan: two deputies critically hurt in standoff; gunman dead",
+          "N.H. plane found abandoned in Canada; pilot claims to be in Russia (WIRED, claim)",
+          "Indiana appeals court overturns Richard Allen's 130-year sentence"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, Mangione sentencing live",
+          "url": "https://www.theguardian.com/us-news/live/2026/dec/18/luigi-mangione-sentencing-updates"
+        },
+        {
+          "name": "Guardian, Jacky Liang funeral",
+          "url": "https://www.theguardian.com/us-news/2026/dec/18/jacky-jie-cai-liang-funeral-new-york-city"
+        },
+        {
+          "name": "WLBT, Michigan deputies",
+          "url": "https://www.wlbt.com/2026/12/19/2-michigan-deputies-shot-critically-injured-while-responding-welfare-check-suspect-dead"
+        },
+        {
+          "name": "WIRED, pilot Andrew Mahn",
+          "url": "https://www.wired.com/story/an-american-accused-of-hacking-motorola-vanished-in-a-plane-we-found-it-and-him/"
+        },
+        {
+          "name": "Guardian, Richard Allen",
+          "url": "https://www.theguardian.com/us-news/2026/dec/18/indiana-richard-allen-overturn-murder-conviction"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Luigi Mangione's federal sentencing was set for Friday in Manhattan. Prosecutors sought life, the defense asked for twenty-five years. Our captures found no report of the sentence, so we will not guess. His state trial is set for February."
+        },
+        {
+          "who": "joe",
+          "text": "In New York, hundreds attended the funeral of Liang Jie Cai, known as Jacky, the chef fatally beaten on a subway platform."
+        },
+        {
+          "who": "vex",
+          "text": "In Michigan, two sheriff's deputies were critically wounded in a standoff after a welfare check. The gunman was killed by police."
+        },
+        {
+          "who": "joe",
+          "text": "And a plane reported missing in New Hampshire was found abandoned in Canada. WIRED and others report the pilot, Andrew Mahn, says he is in Russia, and he apologized in a video call. No U.S. official has confirmed that. In Indiana, an appeals court overturned Richard Allen's one hundred thirty-year sentence in the Delphi murders."
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "kind": "weather",
+      "strap": "QUAKE OFF HOKKAIDO; PERU MUDSLIDE TOLL 21; ECUADOR FLOODS",
+      "headline": "Disasters and weather",
+      "category": "WEATHER",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "DISASTERS",
+        "title": "Quake, mud and floods",
+        "bullets": [
+          "Hokkaido: M7.1-7.4 quake (agencies differ); tsunami threat lifted",
+          "Japan issues week-long advisory: 1% chance of M8 (was 0.1%)",
+          "Peru: mudslide toll 21, 11 missing",
+          "Ecuador: 9 dead, 12 missing in floods (claim)",
+          "Kazakhstan village: -45 C on household thermometers"
+        ]
+      },
+      "sources": [
+        {
+          "name": "ABC / AP, Hokkaido quake",
+          "url": "https://abcnews.com/International/wireStory/quake-recording-magnitude-72-shakes-eastern-hokkaido-japans-139034695"
+        },
+        {
+          "name": "NHK, subsequent-quake advisory",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261219de94118"
+        },
+        {
+          "name": "Al Jazeera, Peru mudslide",
+          "url": "https://www.aljazeera.com/news/2026/12/19/death-toll-from-mudslide-in-peruvian-andes-rises-to-21"
+        },
+        {
+          "name": "France 24, Ecuador floods",
+          "url": "https://www.france24.com/en/americas/20261219-several-people-dead-and-many-missing-after-floods-in-ecuador"
+        },
+        {
+          "name": "RSOE EDIS, Kazakhstan cold",
+          "url": "https://rsoe-edis.org/eventList/details/1166132/0"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "A strong earthquake struck off eastern Hokkaido, Japan. Agencies differ on the size: reports range from magnitude seven point one to seven point four. The tsunami threat was lifted, and no major damage was initially reported."
+        },
+        {
+          "who": "joe",
+          "text": "Japan's weather agency issued a week-long advisory for one hundred eighty-two municipalities. It puts the chance of a magnitude eight quake within a week at one percent, up from one tenth of one percent."
+        },
+        {
+          "who": "vex",
+          "text": "In Peru, the death toll from the Huancavelica mudslide rose to twenty-one, with eleven missing and about forty houses destroyed, per Peru's deputy defense minister."
+        },
+        {
+          "who": "joe",
+          "text": "In Ecuador, media report nine dead and twelve missing in floods. That is a media count. And in Kazakhstan, a village recorded minus forty-five Celsius on household thermometers. The official station read minus thirty-four."
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "kind": "sports",
+      "strap": "MLS CUP: WHITECAPS WIN FIRST TITLE; NFL, NBA TONIGHT",
+      "headline": "Sports",
+      "category": "SPORTS",
+      "status": "observed",
+      "graphic": {
+        "kicker": "SPORTS",
+        "title": "A first title and a full slate",
+        "bullets": [
+          "MLS Cup: Vancouver Whitecaps beat New England 1-0, first title",
+          "NFL: Seahawks at Eagles 5 p.m. ET; Bears at Bills 8:20 p.m. ET",
+          "NBA: Irving and Lively out for Bulls at Mavericks",
+          "Samsung Lions sign pitcher Bryan Mata"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera, MLS Cup",
+          "url": "https://www.aljazeera.com/sports/2026/12/19/mls-cup-final-vancouver-whitecaps-new-england-revolution-laborda-soccer"
+        },
+        {
+          "name": "DraftKings Network, NFL injuries (Dec. 15)",
+          "url": "https://dknetwork.draftkings.com/2026/12/15/nfl-injury-report-week-15/"
+        },
+        {
+          "name": "NBA injury report, Dec. 19",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_01_00AM.pdf#page=2"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Sports. The Vancouver Whitecaps beat the New England Revolution one to nothing to win the M.L.S. Cup and their first league title."
+        },
+        {
+          "who": "joe",
+          "text": "Saturday's N.F.L. games: Seahawks at Eagles at five p.m. Eastern, and Bears at Bills at eight twenty. The injury list we have is from December fifteenth, so check final designations."
+        },
+        {
+          "who": "vex",
+          "text": "In the N.B.A., the Bulls visit the Mavericks. Kyrie Irving and Dereck Lively the Second are listed out for Dallas, per the league's early report."
+        }
+      ]
+    },
+    {
+      "id": "quick",
+      "kind": "story",
+      "strap": "ALSO TODAY: LAKE ONTARIO NAME SUIT, DC GOLF, GEMINI, MORE",
+      "headline": "Also today",
+      "category": "TODAY",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "ALSO TODAY",
+        "title": "Quick hits",
+        "bullets": [
+          "Lawsuit seeks to undo Trump renaming of Lake Ontario 'Lake America'",
+          "Golf architect Tom Fazio out of Trump's D.C. golf course plan",
+          "Judge doubtful about Dec. 31 hearing on Trump's D.C. projects",
+          "Hegseth's Turning Point speech: 'Bibles, babies, borders and bullets'",
+          "U.S. designates Maniac Murder Cult a foreign terrorist organization",
+          "U.S. population growth slowest on record: 0.15%",
+          "Venezuela pardons over 1,000 people",
+          "Cuba: U.S. sanctions five people, 11 entities",
+          "Dragonfly instruments arrive for Titan probe",
+          "Exxon, Papua New Guinea finalize $14.5B LNG deal"
+        ]
+      },
+      "sources": [
+        {
+          "name": "CNBC, Lake Ontario lawsuit",
+          "url": "https://www.cnbc.com/2026/12/18/trump-lawsuit-lake-ontario-america-canada.html"
+        },
+        {
+          "name": "AP, D.C. projects hearing",
+          "url": "https://apnews.com/article/009c804df81b7bf6e686968e2cb132ee"
+        },
+        {
+          "name": "Guardian, Hegseth",
+          "url": "https://www.theguardian.com/us-news/2026/dec/18/pete-hegseth-turning-point-speech"
+        },
+        {
+          "name": "State Dept, terrorist designation",
+          "url": "https://www.state.gov/releases/office-of-the-spokesman/2026/12/terrorist-designation-of-maniac-murder-cult/"
+        },
+        {
+          "name": "AP morning wire",
+          "url": "https://apnews.com/newsletter/morning-wire/december-18-2026"
+        },
+        {
+          "name": "Argus Overwatch, world",
+          "url": "https://argusoverwatch.com/editions/2026-12-19/world/"
+        },
+        {
+          "name": "One Turn, daily",
+          "url": "https://oneturn.news/day/2026-12-19/"
+        },
+        {
+          "name": "NASA, Dragonfly",
+          "url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Also today. A lawsuit seeks to undo President Trump's renaming of Lake Ontario to Lake America, per CNBC. Golf course architect Tom Fazio is no longer involved in Trump's plan to overhaul a historic D.C. course. And a judge is doubtful about the timing of a December thirty-first hearing on the president's D.C. projects."
+        },
+        {
+          "who": "joe",
+          "text": "Defense Secretary Pete Hegseth summed up his worldview at a Turning Point speech as, quote, Bibles, babies, borders and bullets. The State Department designated the nihilist group Maniac Murder Cult a foreign terrorist organization."
+        },
+        {
+          "who": "vex",
+          "text": "The Census Bureau says U.S. population growth slowed to zero point one five percent, the slowest on record. Venezuela announced a clemency decree pardoning more than one thousand people. The U.S. sanctioned five people and eleven Cuban entities."
+        },
+        {
+          "who": "joe",
+          "text": "And NASA's Dragonfly instruments arrived for assembly of the Titan probe. ExxonMobil and Papua New Guinea finalized a fourteen point five billion dollar gas investment."
+        }
+      ]
+    },
+    {
+      "id": "wire",
+      "kind": "wire",
+      "strap": "LIVE WIRE",
+      "headline": "Live headlines from the wire",
+      "category": "WIRE",
+      "graphic": {
+        "kicker": "WIRE",
+        "title": "Live headlines"
+      },
+      "sources": null,
+      "lines": []
+    },
+    {
+      "id": "close",
+      "kind": "close",
+      "strap": "THAT'S HEARTBEAT NEWS",
+      "headline": "Sign-off",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "GOODBYE",
+        "title": "That's Heartbeat News"
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "That's Heartbeat News for Saturday. A new show every day by morning. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. A threat report with no plot behind it yet, Iran's tanker claims still unconfirmed, and the Epstein law heading to court. We tell you what happened, and who said it. Take care of each other."
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "item": "Hokkaido quake as separate story; Mangione sentence",
+      "source": "claude/2026-12-19",
+      "why": "Quake folded into the weather segment; no Mangione sentence was found in any capture, so the show says so rather than guess."
+    },
+    {
+      "item": "Trump v. Dec. 31 commission, Georgia, Tom Fazio, shopping and gadget items (Pixel 11a leak, ChatGPT Skydive)",
+      "source": "msi/2026-12-19",
+      "why": "Minor or headline-only; some placed in Also today, tech product leaks skipped."
+    },
+    {
+      "item": "Dormant Bitcoin addresses moved 7,522 BTC",
+      "source": "codex/2026-12-19",
+      "why": "Single-source claim with no news confirmation; market-trader item."
+    },
+    {
+      "item": "Polymarket/Farside ETF flow rows, Yellow Cake/Sprott, Melrose/MTU bids",
+      "source": "codex, grok",
+      "why": "Trader and corporate-finance detail, not general news."
+    },
+    {
+      "item": "Planned Saturday mobilisation in France",
+      "source": "grok/2026-12-19",
+      "why": "Police plan only; no crowd or arrests seen yet."
+    },
+    {
+      "item": "Zaluzhnyi resignation, $7B Israel arms notification, State Dept shutdown, Miliband, Bolivia, Chad",
+      "source": "grok/2026-12-19-gaps (yesterday's wire after 06:00)",
+      "why": "Items listed in the blind-spot check as on yesterday's wire without detail in today's captures; not enough sourced detail to air."
+    },
+    {
+      "item": "Chinese-language Cailian line on U.S. space export controls; Anthropic biology; Qualcomm job cuts",
+      "source": "claude/2026-12-19",
+      "why": "Headline-only."
+    }
+  ]
+}
