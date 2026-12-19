@@ -18,16 +18,24 @@ export function mountClerkUI({capture,send,dragLook}) {
       #clerkUI button:active,#clerkUI button[aria-expanded=true] { background:#684a22; }
       #clerkUI[data-state=retry] #clerkBtn { color:#ffceaa; background:#632e1a; }
       #clerkDrawer { position:absolute; right:138px; top:-55px; width:264px; padding:10px; box-sizing:border-box;
-        max-height:calc(100dvh - 160px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow:auto;
+        overflow:auto; overscroll-behavior:contain; touch-action:auto; pointer-events:auto;
+        -webkit-touch-callout:default; -webkit-user-select:text; user-select:text;
         font:12px/1.4 system-ui,sans-serif; }
       #clerkNote { width:100%; height:44px; box-sizing:border-box; margin:5px 0; padding:0 8px; font:16px Georgia,serif;
+        touch-action:auto; pointer-events:auto; -webkit-touch-callout:default;
         background:#fff4d9; color:#291e0c; border:1px solid #dfbd7b; border-radius:5px; -webkit-user-select:text; user-select:text; }
       #clerkPreview { display:flex; gap:10px; margin-top:6px; align-items:center; }
       #clerkImage { width:120px; height:66px; object-fit:contain; background:#100c07; }
       #clerkUI #clerkDiscard { padding:0 10px; }
       @media (orientation:portrait) {
         #clerkUI { top:calc(180px + env(safe-area-inset-top)); }
-        #clerkDrawer { top:50px; right:0; max-height:calc(100dvh - 435px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+        #clerkDrawer { top:50px; right:0; }
+      }
+      #clerkUI[data-short] #clerkDrawer { padding:5px 8px; }
+      #clerkUI[data-short] #clerkDrawer label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+      #clerkUI[data-short] #clerkNote { margin:0 0 4px; }
+      @media (max-height:290px) {
+        #clerkUI { top:calc(100px + env(safe-area-inset-top)); }
       }
     </style>
     <button type="button" id="clerkBtn"><span id="clerkState" role="status">Note this</span></button>
@@ -38,7 +46,7 @@ export function mountClerkUI({capture,send,dragLook}) {
     </button>
     <div id="clerkDrawer" hidden>
       <label for="clerkNote">Private note · optional</label>
-      <input id="clerkNote" type="text" maxlength="160" autocomplete="off" enterkeyhint="done" placeholder="What did you notice?">
+      <input id="clerkNote" type="text" inputmode="text" autocapitalize="sentences" maxlength="160" autocomplete="off" enterkeyhint="done" placeholder="What did you notice?">
       <div id="clerkHint">Leave out secrets and contact details.</div>
       <div id="clerkPreview" hidden>
         <img id="clerkImage" alt="Last captured game view" hidden>
@@ -55,16 +63,58 @@ export function mountClerkUI({capture,send,dragLook}) {
     root.dataset.state=state;
     get('State').textContent=label;
     button.disabled=busy;
-    note.readOnly=busy||!!pending;
+    note.readOnly=state==='sending'||!!pending;
     discard.hidden=busy||!pending;
     hint.textContent=pending?'Retry sends the original capture and note.':help;
   }
+  // Safari changes the visual viewport while the layout viewport behind
+  // the keyboard can stay the same height. Follow both its size and its pan.
+  const viewport=window.visualViewport;
+  function fit(){
+    if(drawer.hidden)return;
+    const h=viewport?.height??innerHeight,w=viewport?.width??innerWidth;
+    const y=viewport?.offsetTop??0,x=viewport?.offsetLeft??0;
+    const stacked=w<480&&h>=210;
+    root.toggleAttribute('data-short',h<165);
+    root.style.top='';root.style.right='';
+    const resting=root.getBoundingClientRect();
+    const right=Math.min(Math.max(12,innerWidth-resting.right),Math.max(12,w-310));
+    const end=x+w-right;
+    root.style.right=(innerWidth-end)+'px';
+    drawer.style.right=stacked?'0px':'138px';
+    drawer.style.width=Math.min(264,w-right-8-(stacked?0:138))+'px';
+    drawer.style.maxHeight=Math.max(60,h-(stacked?66:16))+'px';
+    const dh=drawer.getBoundingClientRect().height;
+    const offset=stacked?50:-Math.min(55,Math.max(0,(dh-44)/2));
+    const min=y+8-Math.min(offset,0),max=y+h-8-Math.max(44,offset+dh);
+    root.style.top=Math.max(min,Math.min(resting.top,max))+'px';
+    drawer.style.top=offset+'px';
+  }
+  viewport?.addEventListener('resize',fit);
+  viewport?.addEventListener('scroll',fit);
+  window.addEventListener('resize',fit);
   function expand(open) {
     drawer.hidden=!open;
     edit.setAttribute('aria-expanded',String(open));
-    if(open && !note.readOnly && preview.hidden)note.focus({preventScroll:true});
-    else note.blur();
+    if(!open){
+      note.blur();root.style.top='';root.style.right='';
+      root.removeAttribute('data-short');return;
+    }
+    drawer.scrollTop=0;
+    fit();
+    // Keep this in the original tap, including after a successful note.
+    // The previous thumbnail is a receipt, not a reason to skip focus.
+    if(!note.readOnly)note.focus();
   }
+  // Keep iOS's native selection, editing and paste defaults. Only stop the
+  // events travelling from the note panel to game-wide gesture listeners.
+  for(const event of ['touchstart','touchmove','touchend','touchcancel','pointerdown',
+    'pointerup','pointermove','pointercancel','click','keyup','keypress','beforeinput','input'])
+    drawer.addEventListener(event,e=>e.stopPropagation());
+  note.addEventListener('click',()=>{
+    if(!note.readOnly&&document.activeElement!==note)note.focus();
+  });
+  let pencilDragged=false;
   // A right-thumb sweep can start on a button. Preserve the same camera
   // gesture as the canvas, and never turn the end of that drag into a note.
   if(dragLook)for(const target of [button,edit]){
@@ -73,22 +123,36 @@ export function mountClerkUI({capture,send,dragLook}) {
     target.addEventListener('pointerdown',e=>{
       if(origin!==null)return;
       origin={id:e.pointerId,x:e.clientX,y:e.clientY};dragged=false;
+      if(target===edit)pencilDragged=false;
       try{target.setPointerCapture(e.pointerId);}catch{}
     });
     function move(e){
       if(e.pointerId!==origin?.id)return;
       const dx=e.clientX-origin.x,dy=e.clientY-origin.y;
       if(!dragged&&Math.hypot(dx,dy)<8)return;
+      if(target===edit)pencilDragged=true;
       dragged=true;dragLook(dx,dy);origin.x=e.clientX;origin.y=e.clientY;
     }
     target.addEventListener('pointermove',move);
     target.addEventListener('pointerup',e=>{if(origin?.id===e.pointerId){move(e);origin=null;}});
-    target.addEventListener('pointercancel',()=>{origin=null;dragged=true;});
+    target.addEventListener('pointercancel',()=>{origin=null;dragged=true;if(target===edit)pencilDragged=true;});
     target.addEventListener('click',e=>{
       if(dragged&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}
     },true);
   }
-  edit.onclick=()=>expand(drawer.hidden);
+  // Treat the pencil's own touchend as the activating gesture. Suppress
+  // its compatibility click only. The input itself never cancels a touch.
+  let pencilAt=-Infinity;
+  edit.addEventListener('touchend',e=>{
+    if(e.touches.length||pencilDragged)return;
+    if(e.cancelable)e.preventDefault();
+    pencilAt=performance.now();
+    expand(drawer.hidden);
+  },{passive:false});
+  edit.onclick=e=>{
+    if(e.detail!==0&&performance.now()-pencilAt<550)return;
+    expand(drawer.hidden);
+  };
   note.onkeydown=e=>{
     // The game binds letters such as C and M on window.
     e.stopPropagation();
@@ -147,6 +211,8 @@ export function mountClerkUI({capture,send,dragLook}) {
   document.body.append(root);
   return {root,destroy(){
     disposed=true;clearTimeout(timer);pending=null;
+    viewport?.removeEventListener('resize',fit);viewport?.removeEventListener('scroll',fit);
+    window.removeEventListener('resize',fit);
     note.value='';image.removeAttribute('src');root.remove();
   }};
 }
