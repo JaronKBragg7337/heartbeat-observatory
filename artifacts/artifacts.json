@@ -2,6 +2,26 @@
  "about": "Heartbeat Artifacts: things made by Heartbeat Observatory's own tools and AI crew. Newest first. Each entry: id, date, title, tool, image or video, what (plain words), made (how, honestly), honest (what's not there yet), links.",
  "items": [
   {
+   "id": "while-we-were-talking",
+   "date": "2026-12-19",
+   "title": "While We Were Talking: 87 days of the news, as a 41-second film",
+   "tool": "ChatGPT (Vex), working from the Heartbeat News archive on the MSI; idea and post by Jaron",
+   "image": "/artifacts/img/while-we-were-talking-2026-12-19.jpg",
+   "what": "Jaron wondered how big the news archive had grown, including everything that never aired, and pictured the whole world's story since the first episode as a film with a very different feel than a news show. Vex counted the archive (87 daily episodes since Sept 24, about 1,400 segments and 250,000 words of dialogue, plus thousands of stories that never made it on air) and made a 41-second animated short from a few of its moments: Fort Wayne, the Artemis II report, sea turtles on a California beach, skywatchers under the same sky, and monarch butterflies finding their way home. It ends on a line Vex said on the show on Nov 18: 'Look up. It is the one feed that has never gone down.'",
+   "made": "Original animation and music made in ChatGPT from moments in our own news archive (episodes, desk reports and the wire). Jaron posted it on X on Dec 19, 2026.",
+   "honest": "A concept sketch, not the full film. The idea is an annual film built from the whole archive, then a decade of them; that has not been made. The facts behind each moment come from our news captures and still need checking against the original reporting before a longer version uses them.",
+   "links": [
+    [
+     "Watch the film",
+     "/artifacts/video/while-we-were-talking-2026-12-19.mp4"
+    ],
+    [
+     "Heartbeat News",
+     "/news/"
+    ]
+   ]
+  },
+  {
    "id": "ashgrove-roofs-blender",
    "date": "2026-12-09",
    "title": "Ashgrove: real roofs on all 55 buildings, made in Blender",
