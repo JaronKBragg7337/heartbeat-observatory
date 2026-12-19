@@ -269,7 +269,22 @@ export async function makeAnimals(ctx) {
   }
   function post(man) { if(sowing.active)return sowing.post(man); for (let i = 0; i < 2; i++) TM.handErr[i] = reach(man, i ? 'r' : 'l', TM.hands[i]); }
   function work(P) { P.drive = drive; P.post = post; if (P.blob) P.blob.scale.setScalar(1); }
-  Object.assign(api, { H, TM, haul, land, soil, sowing, work, drive, horse, ox1, ox2, cart, plough, wheels, holder,
+  // Keep simulating both teams. Skip only off-camera bodies, equipment
+  // and their projected shadows, with a margin beyond either end.
+  const sphere=new THREE.Sphere();
+  function trim(planes) {
+    function seen(x,y,r) {
+      if(!planes)return true;
+      sphere.center.set(x,.85,-y);sphere.radius=r;
+      return planes.intersectsSphere(sphere);
+    }
+    const team=seen(TM.f[0],TM.f[1],5.8)||seen(TM.px,TM.py,5.5);
+    const wagon=seen(H.f[0],H.f[1],5.6)||seen(H.ax,H.ay,5.3);
+    ox1.root.visible=ox2.root.visible=yoke.visible=plough.visible=team;
+    horse.root.visible=cart.visible=wagon;
+    linkMesh.visible=team||wagon;
+  }
+  Object.assign(api, { reach, lit, trim, H, TM, haul, land, soil, sowing, work, drive, horse, ox1, ox2, cart, plough, wheels, holder,
     count: () => { let tris = 0, draws = 0; holder.traverse((o) => { if (o.isMesh && o.visible) { draws++; tris += Math.min(o.geometry.drawRange.count,o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { tris, draws }; } });
   // for the proof pictures only: a camera held where a test puts it (api.view = { p: [x, height, y], l: [x, height, y], fov }), and pegs in the ground to judge sliding against
   ctx.scene.onBeforeRender = (r, sc, cam) => { const v = api.view; if (!v || !cam.isPerspectiveCamera) return; cam.position.set(v.p[0], v.p[1], -v.p[2]); cam.lookAt(v.l[0], v.l[1], -v.l[2]); if (v.fov && cam.fov !== v.fov) { cam.fov = v.fov; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); };

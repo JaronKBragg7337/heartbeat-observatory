@@ -1,3 +1,4 @@
+import { freeHands } from './free-hands.mjs';
 // The people. Every person is a real human figure (MakeHuman base, our own clothes) on ONE shared skeleton (53 bones), moved by
 // ONE shared motion library (assets/people/motions.glb: walk, carry, jog, step, bow, sit, give, take) that is re-aimed onto each
 // body when it is first needed. A person file holds only that person's own poses (how he stands and what he holds).
@@ -676,6 +677,11 @@ export async function makePeople(ctx) {
   async function addFarm() {
     const P = ctx.W.farm.people, a = matSet(1), b = matSet(1);
     await Promise.all([extra('labourer', 'ploughman', a, P.ploughman.pos, P.ploughman.look, 'work', 'plough', 'out', { shadow: true }), extra('labourer', 'farmhand', b, P.farmhand.pos, P.farmhand.look, 'work', 'carry', 'out', { shadow: true })]);
+    const kit=matSet(1);
+    const alice=await extra('goodwife','alice',kit,[3.25,95.5,0],[3.25,96.5],'work','stand','out',{shadow:true,armsOwn:true});
+    freeHands(THREE,alice);
+    alice.land=true;alice.waitForGear=true;
+    kit.M.wool.color.setRGB(1.58,1.24,1.05);
     b.M.wool.color.setRGB(0.8, 1.05, 0.8); for (const k of ['ploughman', 'farmhand']) figs[k].land = true;
     if (figs.farmhand.body.palette) figs.farmhand.palette = figs.farmhand.body.palette.map((c, i) => (i === 1 ? [c[0] * 0.8, c[1] * 1.05, c[2] * 0.8] : c));
     // where a thing carried in both arms sits: on the two hands (main.mjs puts the sack here)

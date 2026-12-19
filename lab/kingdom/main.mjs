@@ -9,6 +9,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { SUN_GLSL, makePeople } from './people.mjs';
 import { makeAnimals } from './animals.mjs';
 import { makeCrops } from './crops.mjs';
+import { makeHarvest } from './harvest.mjs';
 import { makeTreasury, money } from './treasury.mjs';
 import { drawKingdomMap } from './map.mjs';
 import { installShell } from './shell.mjs';
@@ -323,6 +324,7 @@ async function loadTeam(ctx) {
     try {
       animals = await makeAnimals({ ...ctx, ROOMS, WORK, people });
       animals.work(man);
+      KINGDOM.harvest=makeHarvest({...ctx,people,animals,crops:KINGDOM.crops,WORK});
       man.waitForGear = false;
       ready3 = true;
       stage('ready');
@@ -756,6 +758,7 @@ function trimField(camera) {
     camera.updateMatrixWorld();
     viewPlanes.setFromProjectionMatrix(viewMatrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
   }
+  animals?.trim(active?viewPlanes:null);
   for (const {mesh,box} of fieldBoxes) mesh.visible=!active || viewPlanes.intersectsBox(box);
   fieldWasTrimmed=active;
 }

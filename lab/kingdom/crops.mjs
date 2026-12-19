@@ -27,6 +27,7 @@ function fieldMaterial({THREE,tex,U},stages) {
   return new THREE.ShaderMaterial({
     side:THREE.DoubleSide,
     uniforms:{clock:U.time,exposure:U.exposure,ages:{value:stages},
+      cut:{value:new THREE.Vector3(-1,0,0)},
       stalks:{value:tex('tex/stalks.png')},grain:{value:tex('tex/crop.jpg')},
       mud:{value:tex('tex/brown_mud_dry.webp')},earth:{value:tex('tex/dirt_floor.webp')}},
     vertexShader:`
@@ -69,6 +70,7 @@ function fieldMaterial({THREE,tex,U},stages) {
     }`,
     fragmentShader:`
     uniform sampler2D stalks,grain,mud,earth;
+    uniform vec3 cut;
     uniform float exposure;
     varying vec3 info;
     varying vec2 st;
@@ -84,6 +86,16 @@ function fieldMaterial({THREE,tex,U},stages) {
       float amber=stage.y;
       float head=stage.z;
       float age=stage.w;
+      // The steel passes across successive 70 cm swaths. Clip the planted
+      // stems at a ragged knee-low line. Keep the roots and let light in.
+      if(info.x<.5 && cut.x>=0.) {
+        float swath=clamp(floor((p.x-2.9)/.70),0.,6.);
+        bool reaped=swath<cut.x || (swath==cut.x && (-p.y-cut.y)*cut.z<=0.);
+        if(reaped) {
+          if(pos.y>.224+.042*sin(p.x*81.+p.y*31.) || (part>.5 && part<1.5))discard;
+          if(part<.5)h=.25;
+        }
+      }
       if(part>.5 && (h<.001 || (part<2.5 && d<3.4) || (part>5.5 && head<.01))) discard;
       if(part>1.5 && part<3.5 && h<.23) discard;
       vec3 c;
@@ -271,6 +283,7 @@ export function makeCrops(ctx,ground) {
   const far=bed(THREE,material,7800,'Dated wheat strips'), near=bed(THREE,material,24500,'Wheat at hand');
   let current=openingTickMs, mode=null, lastX=NaN,lastY=NaN;
   const view={plots,far:far.mesh,near:near.mesh,preview,update,at,dates:[],mode};
+  view.cut=(lane=-1,edge=0,dir=0)=>material.uniforms.cut.value.set(mode===null?lane:-1,edge,dir);
   const controls=ctx.Q.get('hud')==='0'?null:wheatControls(view);
   function at(ms) {
     const dates=wheatDates(plots,ms,mode);
