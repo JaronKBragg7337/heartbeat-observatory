@@ -5,6 +5,7 @@
 // page is missing. Run it locally too: `node tools/stamp-shared.mjs` (add --check to only report).
 //
 // Stamped into every .html page unless the page opts out with a marker comment:
+//   clerk      - developer notes, except Kingdom                 opt out: <!-- hb:no-clerk -->
 //   analytics  - Vercel Web Analytics                         opt out: <!-- hb:no-analytics -->
 //   editor     - /hb-editor.js (admin Edit button + phone fixes) opt out: <!-- hb:no-editor -->
 //   phone      - /bubble.js (the messages phone)               opt out: <!-- hb:no-phone -->  (pages with their own phone,
@@ -19,7 +20,33 @@ const root = join(fileURLToPath(import.meta.url), "..", "..");
 const CHECK = process.argv.includes("--check");
 const SKIP_DIRS = new Set(["node_modules", ".git", ".vercel", "tests", "supabase", "docs", "tools", "api"]);
 
+// Keep the one-day invitation out of history, analytics and route logs.
+// Normal visitors don't load the clerk module or the screenshot library.
+function startClerk() {
+  const l=location,P=URLSearchParams;
+  if(window!==window.top||new P(l.search).get("dev")!=="1")return;
+  const q=new P(l.hash.slice(1)),grant=q.get("clerk");
+  if(grant!==null){
+    q.delete("clerk");
+    history.replaceState(history.state,"",l.pathname+l.search+(q+""?"#"+q:""));
+  }
+  import("/hb-clerk/site.mjs").then(m => m.start(grant)).catch(() => {});
+}
+const clerkTag = '<script data-hb-clerk>(' + startClerk.toString().replace(" startClerk","").replace(/\n\s*/g,"") + ')();</script>\n';
+function clerkPosition(html) {
+  // Avoid script-like strings in comments, fallback text and templates.
+  const source=html.replace(/<!--[\s\S]*?-->|<(template|textarea|noscript|style|title|xmp)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,s=>" ".repeat(s.length));
+  const charset=source.match(/<meta\b[^>]*\bcharset\s*=[^>]*>/i);
+  const script=source.search(/<script\b/i);
+  if(charset&&(script<0||charset.index<script))return charset.index+charset[0].length;
+  const head=source.match(/<head\b[^>]*>/i);
+  if(head)return head.index+head[0].length;
+  const doc=source.match(/<(?:html\b[^>]*|!doctype\s+html[^>]*)>/i);
+  return doc?doc.index+doc[0].length:Math.max(0,script);
+}
+
 const PIECES = [
+  { id: "clerk", has: /<script\b[^>]*\bdata-hb-clerk\b/i, optOut: "hb:no-clerk", where: "early", tag: clerkTag },
   { id: "analytics", has: /_vercel\/insights\/script\.js/, optOut: "hb:no-analytics", where: "head",
     tag: '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};try{if(localStorage.getItem("hb-internal")==="1")window.va("beforeSend",function(){return null})}catch(e){}</script>\n<script defer src="/_vercel/insights/script.js"></script>\n' },
   { id: "editor", has: /\/hb-editor\.js/, optOut: "hb:no-editor", where: "body", tag: '<script defer src="/hb-editor.js"></script>\n' },
@@ -48,12 +75,20 @@ function* pages(dir) {
 let changed = 0, missing = [];
 for (const file of pages(root)) {
   let html = readFileSync(file, "utf8");
-  if (!/<\/body>/i.test(html) || !/<\/head>/i.test(html)) continue;   // fragments / partial templates
+  const full=/<\/body>/i.test(html)&&/<\/head>/i.test(html);
+  if(!full&&!/^\s*<!doctype\s+html\b/i.test(html))continue;  // allow standalone documents with optional end tags
   const before = html;
   for (const piece of PIECES) {
-    if (piece.has.test(html) || (piece.optOut && html.includes(piece.optOut))) continue;
+    if (piece.id === "clerk" && /^lab\/kingdom(?:\/|$)/i.test(relative(root, file).split(sep).join("/"))) continue;
+    if(!full&&piece.id!=="clerk")continue;
+    const searchable=piece.id==="clerk"?html.replace(/<!--[\s\S]*?-->/g,""):html;
+    if (piece.has.test(searchable) || (piece.optOut && html.includes(piece.optOut))) continue;
     missing.push(`${relative(root, file).split(sep).join("/")}: ${piece.id}`);
-    if (piece.where === "head") html = html.replace(/<\/head>/i, piece.tag + "</head>");
+    if (piece.where === "early") {
+      // Retain the charset in the first 1024 bytes, ahead of other scripts.
+      const at=clerkPosition(html);
+      html=html.slice(0,at)+piece.tag+html.slice(at);
+    } else if (piece.where === "head") html = html.replace(/<\/head>/i, piece.tag + "</head>");
     else { const i = html.search(/<\/body>(?![\s\S]*<\/body>)/i); html = html.slice(0, i) + piece.tag + html.slice(i); }
   }
   if (html !== before && !CHECK) { writeFileSync(file, html); changed++; }

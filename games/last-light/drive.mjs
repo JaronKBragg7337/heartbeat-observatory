@@ -11,10 +11,12 @@ import {createTurf} from './turf.mjs';
 import {race,rank,tick,order,plans,colors,towSeconds} from './race.mjs';
 import {raceView} from './race-view.mjs';
 import {connect,canRejoin} from './net.mjs';
-import {decode} from './wire.mjs';
+import {encode,decode} from './wire.mjs';
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
+const replay=window.__HB_CLERK_REPLAY__===true;
+const receipt=replay?window.__HB_CLERK_STATE__:null;
 let baseline=saved('season');
 const season=restoreSeason(baseline);
 function changedElsewhere(){
@@ -30,7 +32,7 @@ function commit(){
   return save('season',baseline)?'':saveNotice('season');
 }
 let career=params.has('season')&&!['solo','online','duel','profile','weather'].some(k=>params.has(k));
-const venue=circuit(career?round(season).id:params.get('track')??saved('track'));
+const venue=circuit(receipt?.track??(career?round(season).id:params.get('track')??saved('track')));
 document.title='Last Light Circuit • '+venue.name+' • Heartbeat Observatory';
 $('venue').textContent=$('menuVenue').textContent=venue.short.toUpperCase();
 $('track').setAttribute('aria-label',venue.name);
@@ -50,12 +52,12 @@ main().catch(err=>{
 
 async function main(){
   const {createLook}=await import('./render/look.mjs');
-  const quality=params.get('q')==='high'?'high':'low';
+  const quality=(receipt?.quality??params.get('q'))==='high'?'high':'low';
   const look=await createLook($('track'),{quality,pixelRatio:Math.min(devicePixelRatio,quality==='high'?2:1.5)});
   const [road,models]=await Promise.all([look.loadTrack(venue.id),fetch('./cars.json').then(r=>r.json())]);
   const testing=params.has('test');
-  const sky=conditions(road,params.get('weather')==='rain'); // Turn 12: rain night is a Race setup choice.
-  const profile=testing?params.get('profile'):null;
+  const sky=conditions(road,receipt?receipt.wet===true:params.get('weather')==='rain'); // Turn 12: rain night is a Race setup choice.
+  const profile=receipt?.model??(testing?params.get('profile'):null);
   const model=models.find(m=>m.id===profile)??models[0];
   const preview=model.id!=='coupe';
   let weather;
@@ -79,7 +81,7 @@ async function main(){
     save('learned','1');phase='run';last=performance.now();
   }
   function join(){
-    if(net||!full||phase!=='grid'||preview||career||sky.wet)return;
+    if(replay||net||!full||phase!=='grid'||preview||career||sky.wet)return;
     views[0].setPaint(colors[0]);
     $('online').textContent='Connecting…';
     net=connect(venue.id,packet=>{
@@ -145,7 +147,7 @@ async function main(){
   function grid(){
     net?.stop();net=null;me=0;player=views[0];messageUntil=0;driver='';
     turf.clear();fieldView.clear();stalledAt=null;
-    full=!solo&&!params.has('duel');
+    full=!solo&&!(receipt?receipt.mode==='duel':params.has('duel'));
     w=full?race(road,model):start(road,model,solo); w.assist=assist;
     views[0].setPaint(paint(season));
     if(career)setupSeason(w,season);
@@ -298,7 +300,9 @@ async function main(){
   addEventListener('resize',resize);
   const T=look.THREE;
   const target=new T.Vector3(),eye=new T.Vector3();
+  let displayed=1;
   function display(f){
+    displayed=f;
     weather=weatherFrame(road,sky,w,me);
     look.setWeather?.(weather);
     for(const [i,c] of w.cars.entries()){
@@ -416,12 +420,43 @@ async function main(){
   look.THREE.DefaultLoadingManager.onLoad=()=>{dirty=true};
   display(1);
   $('cockpit').hidden=false; $('loading').hidden=true;
-  if(params.has('online')||canRejoin(venue.id))join();
+  if(!replay&&(params.has('online')||canRejoin(venue.id)))join();
   if(params.has('test')){
     window.sprint={look,read:()=>({w,phase,camera,me,weather,turf:turf.stats()}),step(ticks){
       while(ticks-->0 && phase==='run'&&!net) simulate();
       if(phase==='garage')garage.render();else display(1);last=performance.now();
     }};
   }
-  requestAnimationFrame(frame);
+  // Freeze a local copy of the rendered field. The wire codec projects just
+  // race physics, never a driver's name, live seats or stored career data.
+  function capture(){
+    look.render();
+    const packet=JSON.parse(encode({...w,events:[]}));
+    return {v:1,track:venue.id,mode:full?'field':solo?'solo':'duel',model:model.id,
+      quality,wet:sky.wet,phase,camera,me,assist,paint:views[0].materials.paint.color.getHex(),
+      previous,displayed,packet};
+  }
+  async function restore(state){
+    if(!replay||state?.v!==1||state.track!==venue.id||state.model!==model.id||
+      !['field','solo','duel'].includes(state.mode)||!cameras.includes(state.camera)||
+      !Number.isInteger(state.me)||state.me<0||state.me>=state.packet.cars.length||
+      !Number.isFinite(state.displayed))throw new Error('Invalid race replay');
+    solo=state.mode==='solo';career=false;assist=state.assist===true;
+    grid();
+    if(state.packet.cars.length!==w.cars.length||state.previous.length!==w.cars.length)
+      throw new Error('Wrong race grid');
+    w=decode({...state.packet,events:[]},w,road);
+    previous=state.previous;camera=state.camera;me=state.me;player=views[me];
+    if(Number.isInteger(state.paint))views[0].setPaint(state.paint);
+    phase=state.phase==='grid'?'grid':'run';
+    $('online').hidden=true;
+    $('setup').hidden=$('prompt').hidden=phase!=='grid';
+    if(state.phase==='paused'){pausedFrom=phase;phase='paused';menu()}
+    const render=()=>display(clamp(state.displayed,0,1));
+    look.THREE.DefaultLoadingManager.onLoad=render;
+    render();
+  }
+  const register=()=>window.hbClerk?.register({id:'last-light',capture,restore});
+  if(window.hbClerk)register();else addEventListener('hb-clerk-ready',register,{once:true});
+  if(!replay)requestAnimationFrame(frame);
 }

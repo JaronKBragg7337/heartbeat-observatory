@@ -4,6 +4,7 @@
 (function () {
 "use strict";
 const T = window.TOWN, C = T.CODE, W = T.World, m4 = T.m4;
+const replay = window.__HB_CLERK_REPLAY__ === true;
 let gl, prog, lineProg, skyProg, sky, lb;
 const M = () => T.Mats;
 
@@ -167,6 +168,13 @@ function frame(ts) {
   P.animateDoors(dt);
   Cam.update(dt);
   lerpLight(night ? SUN_NIGHT : SUN_DAY, dt);
+  draw(ts);
+}
+
+/* A synchronous still refreshes WebGL without moving, scheduling another
+   loop, changing interior residency or dragging an item under the pointer. */
+function draw(ts, still = false) {
+  const Cam = T.Cam;
   T.GL.resize();
 
   const ex = Cam.eye[0], ey = Cam.eye[1], ez = Cam.eye[2];
@@ -177,7 +185,7 @@ function frame(ts) {
   m4.mul(vp, proj, view);
   planes = T.frustum(vp, planes);
 
-  updateInteriors(ex, ez);
+  if (!still) updateInteriors(ex, ez);
 
   T.GL.drawCalls = 0; T.GL.tris = 0;
   gl.clearColor(L.fog[0], L.fog[1], L.fog[2], 1);
@@ -278,7 +286,7 @@ function frame(ts) {
   gl.disable(gl.BLEND);
 
   /* inspection layer + edit gizmos share the line pass */
-  T.Edit.update();
+  if (!still) T.Edit.update();
   if (T.Debug.on || T.Edit.on) {
     if (T.Debug.on) T.Debug.buildLines(lb, ex, ez, ey);
     else lb.clear();
@@ -482,10 +490,10 @@ function setLoad(p, msg) {
   if (msg) document.getElementById("loadMsg").textContent = msg;
 }
 
-async function boot() {
+async function boot(recordedTime) {
   const canvas = document.getElementById("gl");
   gl = T.GL.init(canvas);
-  addEventListener("resize", () => T.GL.resize());
+  addEventListener("resize", () => replay && T.renderFrame ? T.renderFrame() : T.GL.resize());
 
   setLoad(0.05, "compiling shaders");
   await wait();
@@ -506,8 +514,10 @@ async function boot() {
      Everything in this block is optional by design: if the sim or the world
      state fails in any way, the founding town still loads, exactly as before. */
   let worldRecords = [];
+  const scratch = replay && new Map();
+  const storage = replay && { getItem: k => scratch.get(k) ?? null, setItem: (k, v) => scratch.set(k, v) };
   try {
-    const doc = window.ASH && ASH.worldLoad(localStorage);
+    const doc = window.ASH && ASH.worldLoad(storage || localStorage);
     if (doc && doc.records && doc.records.length) worldRecords = doc.records;
   } catch (e) { console.error("world records unreadable; founding town only", e); }
   await T.Town.buildAsync(20260804, (p, msg) => setLoad(0.28 + p * 0.32, `Building ${msg}`), worldRecords, wait);
@@ -591,8 +601,8 @@ async function boot() {
          function of the wall clock and the town has one population. */
       const WORLD_GENESIS_MS = Date.UTC(2026, 7, 6, 0, 0, 0);   // 2026-08-06T00:00Z
       const outcome = ASH.bootWorld({
-        storage: localStorage, seed: "ashgrove-001", townSeed: 20260804,
-        nowMs: Date.now(), genesisMs: WORLD_GENESIS_MS,
+        storage: storage || localStorage, seed: "ashgrove-001", townSeed: 20260804,
+        nowMs: recordedTime ?? Date.now(), genesisMs: WORLD_GENESIS_MS,
         adapter,
         tryBuild: (records) => {
           /* a rebuild replaces every chunk mesh and drops every cached
@@ -629,12 +639,12 @@ async function boot() {
 
   /* ---- the visible layer of that world: people and pets walking the day --
      Same optional-by-design discipline as the world block above. */
-  try { if (window.ASH) T.Npcs.init({ storage: localStorage }); }
+  try { if (window.ASH) T.Npcs.init({ storage: storage || localStorage }); }
   catch (e) { console.error("NPC layer failed; town stands without it", e); }
 
   /* D15: keep stepping world days LIVE while the town is watched (usually a
      no-op — one day per real day; the tick is cheap and self-guarding) */
-  setInterval(liveWorldTick, 20000);
+  if (!replay) setInterval(liveWorldTick, 20000);
 
   setLoad(0.88, "milling doors");
   await wait();
@@ -647,6 +657,11 @@ async function boot() {
 
   setLoad(0.96, "validating");
   await wait();
+  if (replay) {
+    T.renderFrame = () => draw(performance.now(), true);
+    document.getElementById("load").style.display = "none";
+    return;  // no saved edits, settings writes, input bindings or live loop
+  }
   const restored = T.Edit.load();
   T.Debug.audit();
   T.Debug.wire();
@@ -751,7 +766,78 @@ T.onKey = function (e) {
   }
 };
 
-addEventListener("DOMContentLoaded", () => boot().catch((err) => {
+/* Both Ashgrove entry points share this renderer. Only numeric scene data
+   crosses the note boundary. Never read shell users, messages or saves here. */
+function registerClerk() {
+  const P = T.Player, cam = T.Cam;
+  const modes = ["fps", "orbit", "tour"];
+  const colours = ["dir", "sun", "sky", "gnd", "fog", "skyTop", "horiz"];
+  const numbers = (v, n) => Array.isArray(v) && v.length === n && v.every(Number.isFinite);
+  let started;
+  function capture() {
+    draw(performance.now(), true);
+    const near = (x, z, r) => Math.hypot(x - cam.eye[0], z - cam.eye[2]) <= r;
+    const doors = [], items = [];
+    W.doors.forEach((d, i) => {
+      if ((d.open || d.target) && near(d.cx, d.cz, 34)) doors.push([i, d.open, d.target]);
+    });
+    W.items.forEach((a, i) => {
+      if (near(a.x, a.z, 30) || near(a.home.x, a.home.z, 30)) {
+        const row = [i, a.x, a.y, a.z, a.yaw, +!!a.deleted];
+        if (numbers(row, 6)) items.push(row);
+      }
+    });
+    return {
+      v: 1, at: Number.isSafeInteger(T.Npcs.wallNowOverride) ? T.Npcs.wallNowOverride : Date.now(),
+      player: [...P.pos, P.yaw, P.pitch, ...P.vel], noclip: !!P.noclip,
+      mode: modes.indexOf(cam.mode), camera: [...cam.eye, cam.yaw, cam.pitch],
+      subject: W.buildings.indexOf(cam.subject), xray: !!cam.xray,
+      night, light: [...colours.flatMap(k => L[k]), L.fogNear, L.fogFar],
+      hudHidden: !!T.Debug.hudHidden, debug: !!T.Debug.on,
+      clock: T.Settings.clock !== false, npcs: T.Settings.npcs !== false,
+      interiors: liveInteriors.filter(b => b === cam.subject || b.dist <= (cam.mode === "fps" ? 42 : 300))
+        .map(b => W.buildings.indexOf(b)),
+      doors: doors.slice(0, 256), items: items.slice(0, 256)
+    };
+  }
+  async function restore(s) {
+    if (!replay || s?.v !== 1 || !Number.isSafeInteger(s.at) || s.at <= 0 || !numbers(s.player, 8) ||
+        !numbers(s.camera, 5) || ![0, 1, 2].includes(s.mode) || !numbers(s.light, 23) ||
+        !Number.isInteger(s.subject) || !Array.isArray(s.interiors) || !s.interiors.every(Number.isInteger) ||
+        !Array.isArray(s.doors) || s.doors.length > 256 || !s.doors.every(d => numbers(d, 3)) ||
+        !Array.isArray(s.items) || s.items.length > 256 || !s.items.every(a => numbers(a, 6))) throw Error("Invalid Ashgrove replay");
+    await (started ||= boot(s.at));
+    P.pos = s.player.slice(0, 3); P.vel = s.player.slice(5);
+    P.yaw = s.player[3]; P.pitch = s.player[4]; P.noclip = !!s.noclip;
+    cam.mode = modes[s.mode]; cam.subject = W.buildings[s.subject] || null; cam.xray = !!s.xray;
+    cam.eye = s.camera.slice(0, 3); cam.yaw = s.camera[3]; cam.pitch = s.camera[4];
+    document.body.classList.toggle("orbiting", cam.mode === "orbit");
+    night = !!s.night;
+    colours.forEach((k, i) => { L[k] = s.light.slice(i * 3, i * 3 + 3); });
+    L.fogNear = s.light[21]; L.fogFar = s.light[22];
+    T.Debug.hudHidden = !!s.hudHidden; T.Debug.on = !!s.debug;
+    if (T.Debug.hudHidden) document.getElementById("topright").style.display = "none";
+    T.Settings.clock = !!s.clock; T.Settings.npcs = !!s.npcs;
+    for (const i of s.interiors) T.requestInterior(W.buildings[i]);
+    for (const [i, open, target] of s.doors) {
+      const d = W.doors[i];
+      if (d) { d.open = open; d.target = target; d.col.off = open > 0.25; }
+    }
+    for (const [i, x, y, z, yaw, del] of s.items) {
+      const a = W.items[i];
+      if (a) { Object.assign(a, { x, y, z, yaw, deleted: !!del }); W.syncItem(a); }
+    }
+    P.updateContext();
+    T.Npcs.wallNowOverride = s.at;
+    T.Npcs.update(0.125, performance.now());
+    T.renderFrame();
+  }
+  const register = () => window.hbClerk?.register({ id: "ashgrove", capture, restore });
+  if (window.hbClerk) register();
+  else addEventListener("hb-clerk-ready", register, { once: true });
+}
+
+addEventListener("DOMContentLoaded", () => (replay ? Promise.resolve() : boot()).then(registerClerk).catch((err) => {
   document.getElementById("loadMsg").textContent = "error: " + err.message;
   console.error(err);
 }));

@@ -403,7 +403,7 @@ window.HBLoading = (() => {
   };
 })();
 // This must also run on a first visit, when there is no saved town to migrate.
-try { localStorage.setItem("ashgrove-seen", "1"); } catch (_) {}
+if (!window.__HB_CLERK_REPLAY__) try { localStorage.setItem("ashgrove-seen", "1"); } catch (_) {}
 /* World 3 shared-world migration. Runs BEFORE the town boots.
    Until 2026-08-06 each browser founded Ashgrove with its own genesis
    timestamp, so every player had a town with a different birthday, a
@@ -413,6 +413,7 @@ try { localStorage.setItem("ashgrove-seen", "1"); } catch (_) {}
    world refounds onto the shared clock; growth committed before this is
    lost, which at one day old is a few buildings at most. */
 (function () {
+  if (window.__HB_CLERK_REPLAY__) return;
   var KEY = "ashgrove-world-v1";
   var SHARED_GENESIS = Date.UTC(2026, 7, 6, 0, 0, 0);
   try {
@@ -478,10 +479,10 @@ try { localStorage.setItem("ashgrove-seen", "1"); } catch (_) {}
 <script defer src="cinema.js?v=2026-11-05-placemap" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="roofs.js?v=2026-12-09-t2" onload="HBLoading.resource()" onerror="HBLoading.resource()"></script>
 <script defer src="eastside.js?v=2026-12-09-roofs2" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
-<script defer src="town/render/main.js?v=2026-12-09-roofs-first" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
+<script defer src="town/render/main.js?v=2026-12-19-clerk" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="/shell/shell.js?v=2026-11-05-clean" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="destinations.js?v=2026-11-05-placemap" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
-<script defer src="main.js?v=2026-11-05-clean" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
+<script defer src="main.js?v=2026-12-19-clerk" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script type="module" src="placemap.js?v=2026-11-05-route"></script>
 <script defer src="/hb-editor.js"></script>
 <script defer src="/bubble.js?v=2"></script>

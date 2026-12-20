@@ -22,6 +22,7 @@
    ========================================================================== */
 (function () {
 "use strict";
+if (window.__HB_CLERK_REPLAY__) return;  // a still view never joins the multiplayer room
 
 const T = window.TOWN;
 if (!T) { console.warn("world3: the town did not load"); return; }
