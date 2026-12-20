@@ -5,13 +5,12 @@ import {makeSender} from './clerk-send.mjs';
 import {createWorld,makeOrder,applyOrder,validateWorld} from './sim/world.mjs';
 import {encodeSave,decodeSave} from './sim/save.mjs';
 
-// The lab scene has independent theatre clocks. It does not yet own the
-// campaign store. Follow the current save if present, otherwise take an
-// opening simulation snapshot advanced by the actual lab time.
+// Capture the exact settled world. The standalone animation study and
+// notes from earlier builds keep their own demonstration clocks.
 function saveSource({game,W,U}) {
   let opening;
   return ()=>{
-    const active=game.world??game.sim?.world;
+    const active=game.living?.snapshot?.()??game.world??game.sim?.world;
     if(active)return {world:active,source:'campaign'};
     opening??=createWorld({profile:'slice',farm:{strips:W.farm.strips}});
     const ms=Math.max(0,Math.round(U.time.value*1000));
@@ -104,7 +103,7 @@ export async function startClerk(ctx) {
     const tickMs=world.state.tickMs, seconds=Math.floor(tickMs/1000);
     const trail=rec.snapshot();
     const errors=window.kingWatch?.recent?.map(({ms,label})=>({ms,label}))??[];
-    return {id:crypto.randomUUID(),version:1,build:{version:'ring1-clerk.2',baseCommit:'38b60b71'},
+    return {id:crypto.randomUUID(),version:1,build:{version:'ring1-living.1',baseCommit:'730de434'},
       king,clerk,camera:view,scene:stage,device:device(renderer),clock:{utc:new Date().toISOString(),
         source:kind,tickMs,day:Math.floor(seconds/86400)+1,hour:Math.floor(seconds/3600)%24,minute:Math.floor(seconds/60)%60},
       save:encodeSave(world,validateWorld),trail,errors,image};
@@ -120,6 +119,7 @@ export async function startClerk(ctx) {
     const world=decodeSave(data.save,validateWorld);
     renderer.setAnimationLoop(null);
     game.world=world;
+    ctx.living?.restore?.(data.clock?.source==='campaign'?world:null);
     Object.assign(K,pick(king,kingFields));
     K.from=king.from?pick(king.from,'x y yaw'):null;
     K.reg=ctx.regionAt(K.x,K.y,K.h,.3,.9);

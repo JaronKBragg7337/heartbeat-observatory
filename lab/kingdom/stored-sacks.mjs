@@ -1,6 +1,7 @@
 // The old farm was light-baked in a single GLB. Keep the shaded planks,
 // scoop, measure and every other rope. Only remove the sacks on this deck.
 import {makeClothSack} from './cloth-sacks.mjs';
+import {SACK} from './sim/grain.mjs';
 
 export function storedSacks(ctx) {
   const {THREE:T,ROOMS,animals}=ctx, stock=new T.Group(),pt=new T.Vector3();
@@ -31,6 +32,7 @@ export function storedSacks(ctx) {
   }
   upright.push([-10.4,87.30,.221,-1.2,.99,false],[-9.90,87.05,.221,.3,1.04,false]);
   slumped.push([-10.50,86.75,.221,-2.3,1,false]);
+  const racks=[];
   for(const [variant,locations,fill] of [[5,upright,1],[8,slumped,.55]]) {
     // On test walks reserve geometry for the clerk. Only the fixed back pile changes.
     const sides=ctx.Q?.get('dev')==='1'?12:20;
@@ -48,8 +50,33 @@ export function storedSacks(ctx) {
       const k=(x < -10 ? .36 : side ? .31 : .24)*(1+.16*Math.sin(4*i));
       mesh.setColorAt(i,shade.setRGB(k,k*.95,k*.88));
     });
-    mesh.computeBoundingSphere();stock.add(mesh);
+    mesh.computeBoundingSphere();stock.add(mesh);racks.push(mesh);
   }
   stock.userData={count:upright.length+slumped.length,removed};
+  // In the living farm the back boards hold only the real waiting overflow.
+  // Deposited grain belongs to the granary. Keep demo matrices unmodified.
+  const board=[...upright,...slumped].filter(p=>!p[5]);
+  const waiting=new T.InstancedMesh(racks[0].geometry,racks[0].material,board.length);
+  waiting.name='Bagged grain awaiting the carter';
+  waiting.visible=false;waiting.frustumCulled=false;stock.add(waiting);
+  let prior=null;
+  stock.setWaiting=rows=>{
+    const key=rows?rows.map(row=>row.id+'/'+row.units).join(','):null;
+    if(prior===key)return;
+    prior=key;
+    for(const mesh of racks)mesh.visible=!rows;
+    const n=Math.min(board.length,rows?.length??0);
+    waiting.visible=n>0;waiting.count=n;
+    stock.userData.count=rows?n:upright.length+slumped.length;
+    stock.userData.ids=rows?.map(row=>row.id)??[];
+    for(let i=0;i<n;i++){
+      const [x,y,h,yaw,scale]=board[i];
+      model.position.set(x,h,-y);model.rotation.set(0,yaw,0);
+      model.scale.set(1,scale*(.55+.45*rows[i].units/SACK),1);
+      model.updateMatrix();waiting.setMatrixAt(i,model.matrix);
+      waiting.setColorAt(i,shade.setRGB(.30,.28,.26));
+    }
+    if(n){waiting.instanceMatrix.needsUpdate=true;waiting.instanceColor.needsUpdate=true;}
+  };
   return stock;
 }

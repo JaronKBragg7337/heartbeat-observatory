@@ -117,3 +117,64 @@ body:has(#reapBook:not([hidden])) #hintWalk { display:none; }
   #turn { bottom: auto; top: calc(62px + env(safe-area-inset-top)); left: calc(14px + env(safe-area-inset-left)); transform: none; }
   #stick { left: calc(14px + env(safe-area-inset-left)); }
 }
+
+/* The clerk's clock sits alongside the purse. Only its face takes touches. */
+#reignBtn, #clerkReturn { font: inherit; pointer-events: auto; background: #1c130ce0; color: #f7e8c6; border: 1px solid #c49d69a6; cursor: pointer; }
+#reignBtn { min-height: 44px; min-width: 90px; border-radius: 8px; padding: 3px 10px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+#reignBtn span { display: block; text-transform: uppercase; font-size: 10px; letter-spacing: .13em; margin-bottom: 3px; color: #e5bf7d; }
+#reignBtn b { font-size: 17px; font-weight: 500; }
+#reignBtn.fast { background: #6e2516; border-color: #f0c68b; }
+#reignBtn.fast span { color: white; }
+#clerkReturn { position: fixed; z-index: 2; top: calc(62px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); text-align: left;
+  border-radius: 8px; width: min(375px,58vw); padding: 10px 14px; font-size: 14px; line-height: 1.3; box-shadow: 0 8px 26px #14080055; }
+#clerkReturn b { display: block; color: #e9c786; margin-bottom: 2px; }
+#reign { padding: 0; width: min(665px, 94vw); max-height: 90vh; max-height: 90dvh; box-sizing: border-box; overscroll-behavior: contain; color: #322214;
+  background: radial-gradient(ellipse at center,#faf1da,#e8d9b9); box-shadow: 0 18px 75px #0009; border: 1px solid #c5a675; border-radius: 10px;
+  font-size: 15px; line-height: 1.34; font-variant-numeric: tabular-nums; }
+#reign::backdrop { background: #0e0805b8; }
+#reign header { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1; padding: 10px 19px;
+  background: #382619; color: #f8edd7; border-bottom: 2px solid #ad8647; }
+#reign header small { display: block; letter-spacing: .2em; color: #e5c185; font: 10px/1.3 Georgia,serif; }
+#reign h2 { margin: 0; font-weight: 500; line-height: 1.1; font-size: 23px; }
+#reign h3 { margin: 0 0 7px; color: #69301e; font-size: 16px; }
+#reign .leaves { display: grid; grid-template-columns: 1.16fr 1fr; }
+#reign .leaf { padding: 15px 18px; min-width: 0; }
+#reign .leaf+.leaf { border-left: 1px solid #a7815390; }
+#reign p { margin: 4px 0 10px; }
+#reign .instruction, #reignSave { font-size: 13px; }
+#reignSave { padding-top: 9px; border-top: 1px solid #a7815380; }
+#reignAway { padding: 8px 10px; background: #b58b4e22; border-left: 2px solid #935a38; margin-bottom: 10px; }
+#reignAway p { font-size: 14px; margin: 2px 0; }
+#reign .rates { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin: 6px 0; }
+#reign button { min-height: 44px; cursor: pointer; background: #fff8e77a; color: #3d2717; padding: 5px 10px; border: 1px solid #956e4299; border-radius: 7px; font: inherit; }
+#reign button[aria-pressed=true], #reign #recallCart { color: #fdf4de; background: #614228; }
+#reign .rates button { padding: 4px; font-size: 14px; }
+#reign .rates b { display: block; font-size: 13px; }
+#reign #reignClose { background: transparent; color: #fff1d5; border-color: #ecc78da1; min-width: 68px; }
+#reign #tillBell { width: 100%; }
+#reign summary { color: #6f291f; cursor: pointer; line-height: 44px; }
+#reign dl { display: grid; grid-template-columns: max-content auto; gap: 6px 12px; margin: 0 0 11px; }
+#reign dt { font-weight: bold; }
+#reign dd { margin: 0; }
+#reign #recallCart { margin: 0 0 15px; }
+#reign #teamNote { border-top: 1px solid #a7815380; padding-top: 8px; }
+@media(max-width:560px) {
+  #reign .leaves { grid-template-columns: 1fr; }
+  #reign .leaf+.leaf { border-left: 0; border-top: 1px solid #a7815390; }
+  #hud { gap: 6px; }
+  #hud .title b { font-size: 13px; letter-spacing: .15em; }
+  #hud .purse b { font-size: 15px; }
+  #reignBtn { min-width: 72px; padding: 3px 5px; }
+  #clerkReturn { top: 30vh; width: 75vw; }
+}
+@media(max-height:430px) {
+  #reign { max-height: 96vh; font-size: 14px; }
+  #reign header { padding: 5px 15px; }
+  #reign .leaf { padding: 10px 14px; }
+  #reign .instruction, #reignSave { margin-bottom: 3px; }
+  #reign h3 { margin-bottom: 4px; font-size: 15px; }
+  #reign dl { gap: 3px 10px; margin-bottom: 6px; }
+  #reign #teamNote { margin-bottom: 5px; padding-top: 5px; font-size: 13px; }
+  #reign #recallCart { margin-bottom: 8px; }
+  #reign #breadStore { margin-bottom: 0; font-size: 13px; }
+}

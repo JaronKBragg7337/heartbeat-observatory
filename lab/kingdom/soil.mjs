@@ -1,5 +1,5 @@
-// One measured fallow parcel. No crop, harvest or stock change is inferred
-// from this demonstration. The share's route is the only source of cut length.
+// One detailed working strip and a low-cost silhouette for finished strips.
+// The share's route is the only source of cut length.
 const clamp = (x,lo,hi)=>Math.max(lo,Math.min(x,hi));
 function noise(n) {
   let i=Math.imul(n ^ (n>>>16),0x45d9f3b);
@@ -36,7 +36,7 @@ function retireRidges(THREE,ground,mud,plot) {
 // The near meadow has the old ridges' shadows baked into it. Unshare the
 // two triangles with their neighbour, then sample the sunlit edge of the
 // same parcel for lighting. The ground texture and adjacent UVs stay put.
-function relight(THREE,ground,fallow,plot) {
+function relight(THREE,ground,fallow,plot,scale=.35) {
   const v=new THREE.Vector3(), eps=.002;
   let count=0;
   ground.traverse(o=>{
@@ -60,7 +60,7 @@ function relight(THREE,ground,fallow,plot) {
       }
     }
     if (!selected.length) return;
-    for (const k of selected) uv1.setX(k,right+.35*(uv1.getX(k)-right));
+    for (const k of selected) uv1.setX(k,right+scale*(uv1.getX(k)-right));
     count+=selected.length/3;
     o.geometry=g;
   });
@@ -76,6 +76,7 @@ export function cutAt(lane,s) {
 // at unrelated scales in fixed world space. The material never stretches
 // when the oxen advance. Relief and the dark seam are in metres.
 export function makeSoil(ctx,holder,plot,route) {
+  const demo=route;
   const {THREE,ROOMS,U,tex,DIR}=ctx;
   const mud=tex('tex/brown_mud_dry.webp'), dirt=tex('tex/dirt_floor.webp');
   const material=new THREE.ShaderMaterial({
@@ -159,7 +160,7 @@ export function makeSoil(ctx,holder,plot,route) {
         const q=noise(id+j*53);
         // Close the seam without disturbing the outside of the strip.
         const outer=j===0 || j===profile.length-1;
-        const boundary=dir*a>0 ? i===0 : i===route.lanes.length-1;
+        const boundary=(dir*a>0)!==!!route.ascending ? i===0 : i===route.lanes.length-1;
         const side=outer ? a*lane.width+(boundary ? -Math.sign(a)*(.022+wobble) : Math.sign(a)*.002)
           : a*lane.width+(.5-q)*.045;
         const ridge=j===4 || j===5;
@@ -212,7 +213,67 @@ export function makeSoil(ctx,holder,plot,route) {
     band(lane,i,d,zone,settled);
     chunks(lane,i,d,zone,settled);
   }
-  function update(s,kingY) {
+  let background=null,previous='';
+  function completed(routes) {
+    const key=routes.map(p=>p.id).join(',');
+    if(key===previous)return;
+    previous=key;
+    if(!routes.length){background.visible=false;return;}
+    if(!background) {
+      background=api.completed=new THREE.Mesh(new THREE.BufferGeometry(),material);
+      background.name='Settled furrows';
+      background.frustumCulled=false;
+      holder.add(background);
+    }
+    // A three-point ridge, one draw shared by all distant strips.
+    const pos=[],tone=[],faces=[];
+    for(const p of routes)for(const row of p.lanes) {
+      const base=tone.length;
+      for(const y of [row.from,row.to])for(const [offset,h,shade] of [[-.5,.007,.69],[.19,.084,1.04],[.5,.007,.69]]) {
+        pos.push(row.x+offset*row.width,h,-y);
+        tone.push(shade);
+      }
+      for(let j=base;j<base+2;j++)faces.push(j,j+1,j+3,j+1,j+4,j+3);
+    }
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    g.setAttribute('value',new THREE.Float32BufferAttribute(tone,1));
+    g.setIndex(faces);
+    background.geometry.dispose();
+    background.geometry=g;
+    background.visible=true;
+  }
+  // The old field asset also bakes a completed strip 2 into the meadow.
+  // Keep this only for the original demo. The live world starts unworked.
+  let liveGround=false, swaps;
+  function switchGround(on) {
+    if(on===liveGround)return;
+    liveGround=on;
+    if(!swaps) {
+      swaps=[];
+      const ground=ROOMS.farm_ground,fallow=tex('tex/fallow.jpg');
+      ground.traverse(mesh=>{
+        const map=mesh.material?.uniforms?.map?.value;
+        if(mesh.isMesh && (map===mud || map===fallow)) {
+          swaps.push({mesh,demo:mesh.geometry});
+          if(map===mud)mesh.geometry=mesh.geometry.clone();
+        }
+      });
+      const both={x:[-13.6,plot.x[1]],y:plot.y};
+      api.retired=retireRidges(THREE,ground,mud,both);
+      relight(THREE,ground,fallow,both,.17);
+      for(const s of swaps)s.live=s.mesh.geometry;
+    }
+    for(const s of swaps)s.mesh.geometry=on?s.live:s.demo;
+  }
+  function update(s,kingY,live=null) {
+    switchGround(!!live);
+    const next=live?.detail??demo;
+    if(next!==route) {
+      route=next;lastS=-1;doneRows=-1;api.fronts.length=0;
+    }
+    if(live || previous)completed(live?.settled??[]);
+    if(live)s=live.pose?.s??live.detail?.length??0;
     const zone=Math.round(kingY);
     if (lastZone===zone && s===lastS) return;
     lastS=s;
@@ -267,9 +328,10 @@ export function makeSoil(ctx,holder,plot,route) {
     }
     return top;
   };
-  update(route.defaultS,route.lanes[0].to);
+  update(ctx.living?.view ? 0 : route.defaultS,route.lanes[0].to);
   api.removed=retireRidges(THREE,ROOMS.farm_ground,mud,plot);
   api.relit=relight(THREE,ROOMS.farm_ground,tex('tex/fallow.jpg'),plot);
+  switchGround(!!ctx.living?.view);
   holder.add(mesh);
   return api;
 }

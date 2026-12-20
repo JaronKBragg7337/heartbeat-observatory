@@ -1,6 +1,7 @@
 // Wheat, from the dated field ledger. This view reads the planting dates.
 // Looking back in time does not issue an order or change food or seed stocks.
 import { openingTickMs, openingSownMs, wheatAt } from './sim/crop-dates.mjs';
+import { cropSurvey, cropDates } from './living-crops.mjs';
 const DAY=86400000;
 const clamp=(a,l,h)=>Math.max(l,Math.min(h,a));
 const demonstration=[3,14,97,225,262,270,5,19,165,268];
@@ -23,15 +24,15 @@ export function wheatDates(plots,nowMs,preview=null) {
 
 // A fixed strip surface, a stand of background stems, and individual plants
 // near the eye. All share the same wind, sowing clock and colour transitions.
-function fieldMaterial({THREE,tex,U},stages) {
+function fieldMaterial({THREE,tex,U},stages,parcels) {
   return new THREE.ShaderMaterial({
     side:THREE.DoubleSide,
     uniforms:{clock:U.time,exposure:U.exposure,ages:{value:stages},
-      cut:{value:new THREE.Vector3(-1,0,0)},
+      parcels:{value:parcels},
       stalks:{value:tex('tex/stalks.png')},grain:{value:tex('tex/crop.jpg')},
       mud:{value:tex('tex/brown_mud_dry.webp')},earth:{value:tex('tex/dirt_floor.webp')}},
     vertexShader:`
-    uniform vec4 ages[10];
+    uniform vec4 ages[39],parcels[39];
     uniform float clock;
     attribute vec3 field;
     attribute vec2 foot;
@@ -39,15 +40,22 @@ function fieldMaterial({THREE,tex,U},stages) {
     varying vec2 st;
     varying vec3 pos;
     varying vec4 stage;
+    varying vec4 parcel;
     varying float light;
     void main(){
       stage=ages[int(field.x+.5)];
+      parcel=parcels[int(field.x+.5)];
       float part=field.y;
       float h=stage.x;
       float r=field.z;
       vec3 p=position;
       vec2 bed=part>3.5 ? foot : p.xz;
       if(part>3.5) p.xz=bed+(p.xz-bed)*(.48+.52*smoothstep(.03,.85,h));
+      if(parcel.w>3.5){
+        // Pea leaves spread out below short, hanging pods.
+        if(part>4.5 && part<5.5)p.xz=bed+(p.xz-bed)*1.45;
+        if(part>5.5){p.xz=bed+(p.xz-bed)*1.23;p.y=1.73-p.y;}
+      }
       float d=length(cameraPosition.xz-bed);
       float wave=sin(2.48*bed.x+.82*bed.y+clock*1.54);
       float eddy=sin(-1.9*bed.x+1.9*bed.y+clock*2.28);
@@ -70,12 +78,12 @@ function fieldMaterial({THREE,tex,U},stages) {
     }`,
     fragmentShader:`
     uniform sampler2D stalks,grain,mud,earth;
-    uniform vec3 cut;
     uniform float exposure;
     varying vec3 info;
     varying vec2 st;
     varying vec3 pos;
     varying vec4 stage;
+    varying vec4 parcel;
     varying float light;
     void main(){
       float part=info.y;
@@ -88,13 +96,14 @@ function fieldMaterial({THREE,tex,U},stages) {
       float age=stage.w;
       // The steel passes across successive 70 cm swaths. Clip the planted
       // stems at a ragged knee-low line. Keep the roots and let light in.
-      if(info.x<.5 && cut.x>=0.) {
-        float swath=clamp(floor((p.x-2.9)/.70),0.,6.);
-        bool reaped=swath<cut.x || (swath==cut.x && (-p.y-cut.y)*cut.z<=0.);
-        if(reaped) {
-          if(pos.y>.224+.042*sin(p.x*81.+p.y*31.) || (part>.5 && part<1.5))discard;
-          if(part<.5)h=.25;
-        }
+      bool reaped=false;
+      if(parcel.z>0.) {
+        float swath=clamp(floor((p.x-parcel.x)/.70),0.,6.);
+        float north=clamp(-p.y-parcel.y,0.,200.);
+        float progress=swath*200.+(mod(swath,2.)<.5?north:200.-north);
+        reaped=progress<=parcel.z;
+        if(reaped && (pos.y>.224+.042*sin(p.x*81.+p.y*31.) || (part>.5 && part<1.5)))discard;
+        if(reaped && part<.5)h=.25;
       }
       if(part>.5 && (h<.001 || (part<2.5 && d<3.4) || (part>5.5 && head<.01))) discard;
       if(part>1.5 && part<3.5 && h<.23) discard;
@@ -107,19 +116,24 @@ function fieldMaterial({THREE,tex,U},stages) {
         c=(a*.84+b*.16)*vec3(2.16,1.57,1.11);
         c*=.80+.22*drill+.12*sin(st.x*8.98);
         c*=1.-.71*smoothstep(.02,.7,h);
+        if(reaped)c+=vec3(.17,.095,.028)*smoothstep(.42,.97,drill)*(.6+.4*sin(p.y*61.));
         if(age>=0. && age<7.) c*=.95+.23*smoothstep(.4,.93,drill);
       } else {
         float vari=.043*sin(p.x*3.+p.y*.9)+.06*sin(p.y*1.62-p.x*.48);
         float g=clamp(amber+vari+.15*(r-.5),0.,1.);
         vec3 straw=mix(vec3(.246,.343,.086),vec3(.79,.41,.108),g);
         vec3 ear=mix(vec3(.37,.50,.122),vec3(1.13,.64,.192),g);
+        if(parcel.w>.5 && parcel.w<1.5){straw*=vec3(.80,.91,1.16);ear*=vec3(.84,.98,1.21);}
+        if(parcel.w>1.5 && parcel.w<2.5){straw*=vec3(.92,1.08,.78);ear*=vec3(1.05,.98,.79);}
+        if(parcel.w>2.5 && parcel.w<3.5){straw*=vec3(.83,.94,1.14);ear*=vec3(.98,1.15,1.48);}
+        if(parcel.w>3.5){straw*=vec3(.57,.78,.58);ear*=vec3(.69,.87,.57);}
         if(part<1.5){
           vec2 uv=p*vec2(.73,.55);
           float tex=texture2D(grain,uv+.04*sin(uv.yx*2.4)).r;
           float gust=texture2D(grain,mat2(.21,.17,-.17,.21)*p).r;
-          float row=sin(6.28318*((p.x-2.9-info.x*5.5)/.175+.04*sin(p.y*2.4)));
+          float row=sin(6.28318*((p.x-parcel.x)/.175+.04*sin(p.y*2.4)));
           float cover=smoothstep(.06,.55,h);
-          float seedRow=cos(6.28318*((p.x-2.9-info.x*5.5)/.175));
+          float seedRow=cos(6.28318*((p.x-parcel.x)/.175));
           if (seedRow>.8+cover || abs(row*.5+tex-.5)>.15+.87*cover+.27*smoothstep(18.,80.,d)) discard;
           c=mix(straw,ear,.56*head)*(.35+1.33*tex+.65*gust);
           c*=.53+.36*smoothstep(4.6,11.,d)+.09*row;
@@ -142,7 +156,7 @@ function fieldMaterial({THREE,tex,U},stages) {
         }else{
           // Two staggered ranks of kernels, with a pale ridge down the ear.
           float x=2.*st.x-1., y=st.y;
-          float glume=fract(y*8.5-abs(x)*.43+step(.0,x)*.5);
+          float glume=fract(parcel.w>3.5 ? y*4. : y*8.5-abs(x)*.43+step(.0,x)*.5);
           float width=(.36+.63*sqrt(max(0.,4.*y*(1.-y))))*(.77+.23*sin(3.14159*glume));
           if(abs(x)>width) discard;
           c=ear*(.40+.39*sin(glume*3.14159)+.25*(1.-abs(x)))*(.49+.58*r)*(.78+.29*y);
@@ -170,7 +184,7 @@ function bed(THREE,material,triangles,name) {
   g.setAttribute('position',attr(pos,3)); g.setAttribute('field',attr(data,3));
   g.setAttribute('uv',attr(uv,2)); g.setIndex(attr(ix,1));
   const mesh=new THREE.Mesh(g,material);
-  mesh.frustumCulled=false; mesh.name=name;
+  mesh.userData.cropBatch=true; mesh.name=name;
   let n=0,t=0,id=0,part=0,r=0,fx=0,fy=0;
   function v(x,h,y,u,z) {
     root[n*2]=fx; root[n*2+1]=-fy;
@@ -195,23 +209,33 @@ function bed(THREE,material,triangles,name) {
       if (c) {a.addUpdateRange(0,c); a.needsUpdate=true;}
     }
     mesh.visible=!!t;
+    if(n){
+      const box=g.boundingBox??=new THREE.Box3();
+      box.makeEmpty();
+      const point=new THREE.Vector3();
+      for(let i=0;i<n;i++)box.expandByPoint(point.fromArray(pos,i*3));
+      box.max.y=1.6; box.expandByScalar(.28);
+      box.getBoundingSphere(g.boundingSphere??=new THREE.Sphere());
+    }
   }
-  function distant(plots) {
+  function distant(plots,dates) {
     n=t=0;
     for (const [i,plot] of plots.entries()) {
+      if(dates[i].kind<0)continue;
       id=i; r=random(i);
       const [x,b]=plot.x,[a,end]=plot.y;
       part=0; flat(x,a,b,end,0);
       part=2;
       for(const y of [a,end]) blade(x,y,b,y,1,0,3.4);
-      for(let y=a;y<end;y+=3.125) {
+      const step=plots.length>10 ? 6.25 : 3.125;
+      for(let y=a;y<end;y+=step) {
         part=2;
-        for(const edge of [x,b]) blade(edge,y,edge,y+3.125,1,y/1.6,3.125/1.6);
+        for(const edge of [x,b]) blade(edge,y,edge,y+step,1,y/1.6,step/1.6);
         part=1;
         for(let j=0;j<4;j++) {
           const p=x+(b-x)*j/4, q=x+(b-x)*(j+1)/4;
           const l=j===0?.86:1, m=j===3?.86:1;
-          v(p,l,y,0,0);v(q,m,y,1,0);v(p,l,y+3.125,0,1);v(q,m,y+3.125,1,1);face();
+          v(p,l,y,0,0);v(q,m,y,1,0);v(p,l,y+step,0,1);v(q,m,y+step,1,1);face();
         }
       }
     }
@@ -240,9 +264,10 @@ function bed(THREE,material,triangles,name) {
       v(x+dx*1.48-u,1,y+dy*1.48-z,0,1);v(x+dx*1.48+u,1,y+dy*1.48+z,1,1);face();
     }
   }
-  function close(plots,x,y) {
+  function close(plots,x,y,dates) {
     n=t=0;
     for (const [i,plot] of plots.entries()) {
+      if(dates[i].kind<0)continue;
       id=i;
       const [a,b]=plot.x,[lo,hi]=plot.y;
       if(x<a-7.6 || x>b+7.6 || y<lo-7.6 || y>hi+7.6) continue;
@@ -278,20 +303,40 @@ export function makeCrops(ctx,ground) {
   const {THREE,W}=ctx;
   const plots=W.farm.strips.filter(p=>p.crop==='wheat').sort((a,b)=>a.acre-b.acre);
   if (plots.length!==10) throw new Error('Expected the opening ten wheat strips');
-  const ages=plots.map(()=>new THREE.Vector4());
-  const material=fieldMaterial(ctx,ages);
-  const far=bed(THREE,material,7800,'Dated wheat strips'), near=bed(THREE,material,24500,'Wheat at hand');
+  const survey=cropSurvey(W.farm.strips);
+  const ages=survey.map(()=>new THREE.Vector4()), parcels=survey.map(()=>new THREE.Vector4());
+  const material=fieldMaterial(ctx,ages,parcels);
+  const far=bed(THREE,material,15300,'Dated field strips'), near=bed(THREE,material,24500,'Crops at hand');
   let current=openingTickMs, mode=null, lastX=NaN,lastY=NaN;
-  const view={plots,far:far.mesh,near:near.mesh,preview,update,at,dates:[],mode};
-  view.cut=(lane=-1,edge=0,dir=0)=>material.uniforms.cut.value.set(mode===null?lane:-1,edge,dir);
-  const controls=ctx.Q.get('hud')==='0'?null:wheatControls(view);
+  let layout='',active=plots,tick=null;
+  const view={plots,survey,far:far.mesh,near:near.mesh,preview,update,at,dates:[],mode};
+  const sheets=[];
+  ground.traverse(o=>{
+    if(o.userData.wheatSheet)o.visible=false;
+    if(o.userData.cropSheet)sheets.push(o);
+  });
+  view.cut=(lane=-1,edge=0,dir=0)=>{
+    if(ctx.living?.view || mode!==null)return;
+    const [lo,hi]=plots[0].y;
+    parcels[0].z=lane<0?0:lane>=7?1400:lane*200+clamp(dir>0?edge-lo:hi-edge,0,200);
+  };
+  const controls=ctx.Q.get('hud')==='0'||ctx.living?.view?null:wheatControls(view);
   function at(ms) {
-    const dates=wheatDates(plots,ms,mode);
-    current=ms;
+    const live=ctx.living?.view;
+    const dates=live?cropDates(survey,live):wheatDates(plots,ms,mode);
+    active=live?survey:plots;
+    current=ms;tick=live?.tickMs??null;
     view.dates=dates;
     for(let i=0;i<dates.length;i++){
-      const d=dates[i], headed=clamp((d.ageDays-210)/6,0,1);
+      const d=dates[i], headed=d.headed??clamp((d.ageDays-210)/6,0,1);
       ages[i].set(d.height,d.gold,headed,d.ageDays);
+      parcels[i].set(active[i].x[0],active[i].y[0],(d.harvestedCm||0)/100,d.kind??0);
+    }
+    const key=dates.map(d=>d.kind<0?'0':'1').join('');
+    if(key!==layout){
+      layout=key;lastX=NaN;
+      for(const o of sheets)o.visible=!live;
+      far.distant(active,dates);
     }
     return dates;
   }
@@ -300,15 +345,15 @@ export function makeCrops(ctx,ground) {
     return at(current);
   }
   function update(x,y) {
+    const now=ctx.living?.view?.tickMs??null;
+    if(tick!==now)at(now??openingTickMs);
     x=Math.round(x*2)*.5;y=Math.round(y*2)*.5;
     if(x===lastX && y===lastY)return;
     lastX=x;lastY=y;
     controls?.(x,y);
-    near.close(plots,x,y);
+    near.close(active,x,y,view.dates);
   }
-  far.distant(plots); at(current); update(0,0);
-  // Retain the original soil, rye, and all non-wheat geometry.
-  ground.traverse(o=>{if(o.userData.wheatSheet) o.visible=false;});
+  at(current); update(0,0);
   ground.add(far.mesh,near.mesh);
   return view;
 }

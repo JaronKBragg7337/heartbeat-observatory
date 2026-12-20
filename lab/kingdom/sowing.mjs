@@ -40,7 +40,7 @@ export function makeSowing(ctx,holder,lit,land,plot,soil,animals,reach) {
   const api={path,bag,grain,active:false,previewing:false,elapsed:0,phase:0,
     handErr:[0,0],flights:[],casts:0,landed:0,preview,seek,step,pose,post};
   const tm=animals.TM;
-  let saved=null,last=-1,btn=null,at=path.sample(0),handful=false;
+  let saved=null,last=-1,btn=null,at=path.sample(0),handful=false,live=false;
   if(Q.get('hud')!=='0') {
     btn=document.createElement('button');
     btn.id='sowBtn'; btn.type='button';btn.hidden=true;
@@ -60,6 +60,7 @@ export function makeSowing(ctx,holder,lit,land,plot,soil,animals,reach) {
   // A reversible look ahead. Restore even a partially sown strip exactly
   // where the player left it. The cart and the court keep their own time.
   function preview(y=null) {
+    if(y!==null && ctx.living?.view)return;
     if(y===null) {
       if(!saved)return;
       const {s,v,phase,elapsed}=saved;
@@ -82,7 +83,22 @@ export function makeSowing(ctx,holder,lit,land,plot,soil,animals,reach) {
       btn.setAttribute('aria-label',saved?'End sowing preview':'Preview Hugh sowing the ploughed strip');
     }
   }
-  function step(dt) {
+  function step(dt,field=null) {
+    if(field) {
+      if(btn)btn.hidden=true;
+      const next=field.sow;
+      if(!live || !next || at.job!==next.job || next.elapsed<api.elapsed || next.elapsed-api.elapsed>1) {
+        if(!live || api.active || next)clear();
+        handful=false;
+      }
+      live=true;
+      api.active=!!next;
+      bag.root.visible=grain.visible=false;
+      api.elapsed=next?.elapsed??0;
+      if(next)at=api.at=next;
+      return;
+    }
+    if(live){live=false;seek(0);}
     if(btn) {
       const {x,z}=people.figs.king.root.position;
       const near=x>=-15 && x<=1.5 && -z>=108 && -z<=306;
@@ -104,10 +120,10 @@ export function makeSowing(ctx,holder,lit,land,plot,soil,animals,reach) {
     man.root.position.set(x,.03-man.feet,-y);
     man.root.rotation.y=Math.atan2(Math.cos(yaw),-Math.sin(yaw));
     walk(man,0,!done && api.elapsed>2?1:0);
-    const row=path.lanes[lane], cycles=(api.elapsed-row.start)/period;
+    const row=path.lanes[lane], cycles=live?at.seconds/period:(api.elapsed-row.start)/period;
     api.cycle=Math.floor(cycles);
     api.phase=sowing?cycles-api.cycle:0;
-    api.fill=Math.max(0,1-api.elapsed/path.duration);
+    api.fill=live?at.fill:Math.max(0,1-api.elapsed/path.duration);
     if(man.level<0 || man.level>2 || man.hidden)return;
     bag.root.visible=true;
     bag.root.position.set(x,.03,-y);
@@ -184,7 +200,7 @@ export function makeSowing(ctx,holder,lit,land,plot,soil,animals,reach) {
     // Only release from a posed hand, never on a headland or a skipped frame.
     if(at.sowing && api.phase>=release && api.phase<.68 && id!==last) {
       last=id;
-      if(man.dist<18)broadcast(p.set(0,.085,0).applyMatrix4(man.bones.hand_r.matrixWorld),path.lanes[at.lane],id);
+      if(man.dist<18)broadcast(p.set(0,.085,0).applyMatrix4(man.bones.hand_r.matrixWorld),at.row??path.lanes[at.lane],id);
     }
     handful=at.sowing && api.phase>.14 && api.phase<release && man.dist<18;
     draw(b.hand_r.matrixWorld);

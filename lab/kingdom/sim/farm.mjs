@@ -2,6 +2,7 @@
 // cargo and history. No animation, frame or camera position creates work.
 import { createLandRegistry } from './land.mjs';
 import { furrowView, passDurationMs, stageAt, ripeAt } from './furrows.mjs';
+import { openingSownMs } from './crop-dates.mjs';
 import { CAPACITY, PORTION, harvest, sacksFor, seedRequired } from './grain.mjs';
 import { kitchen, kitchenTimes, pantry, pantryInHand, sumUnits } from './provisions.mjs';
 import { haul, retireCargo } from './haul.mjs';
@@ -38,10 +39,7 @@ export function startFarm(state,{strips,capacity=CAPACITY,missing=[],roadOpen=tr
     requireThat(p.crop===cropFor(p.field,p.stripIndex) &&
       p.areaCm2===(planted?9800000:11000000), 'Unexpected farm survey');
     passDurationMs(p);
-    // The opening is already in progress. Winter ripens July 1–13.
-    // The later spring fields show green stems and peas with pods.
-    const age = p.field==='winter' ? 271-p.stripIndex : 69+p.stripIndex;
-    const sownMs = planted ? -age*DAY : null;
+    const sownMs = openingSownMs(p.field,p.stripIndex);
     return {...p,sownMs,soil:planted?'planted':'rested',pass:null,cutLanes:0,standing:planted,season:0,
       // Crop ground uses 4.9 m, leaving grass margins on wider strips.
       cropAreaCm2:Math.min(p.areaCm2,490*20000)};

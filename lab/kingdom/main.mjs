@@ -16,6 +16,8 @@ import { drawKingdomMap } from './map.mjs';
 import { installShell } from './shell.mjs';
 import { cameraSpace } from './camera-space.mjs';
 import { makeKtx } from './ktx.mjs';
+import { bindReign, elsewhere } from './reign-ui.mjs';
+import { countF, PENNY } from './sim/money.mjs';
 
 const Q = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -211,6 +213,7 @@ async function loadRoom(name, lmName) {
     const mn = o.material.name, def = W.mats[mn] || [null, [1, 1, 1]], file = matFile(def[0]), cloth = name === 'hall_cloth';
     if (name==='farm' && (mn==='hessian'||mn==='rope')) o.userData.storePart=mn;
     if (name==='farm_far' && (mn==='wheat' || mn==='wheat_side')) o.userData.wheatSheet=true;
+    if (name==='farm_far' && ['rye','rye_side','barley','oats','peas'].includes(mn)) o.userData.cropSheet=true;
     if (name === 'farm_life' || name === 'farm_team') o.material = lifeMat({ map: file ? tex(file) : white, tint: def[1], lm, hair: mn === 'hair', xf: name === 'farm_team' ? WORK.xf : IDENT });
     else if (!lm) o.material = glowMat(mn, file, def[1]);
     else o.material = staticMat({ map: file ? tex(file) : white, tint: def[1], lm, rushes: mn === 'floor' ? 1 : mn === 'earth' ? 0.55 : 0, sway: cloth, haze: tex('tex/haze.png', { srgb: false }), gain: cloth ? 1.7 : 1 });
@@ -301,7 +304,7 @@ function makeHorizon() {
 function makeTrees(list) {
   const parts = [], lump = (x, y, z, r) => { const s = new THREE.IcosahedronGeometry(r, 1); s.translate(x, y, z); parts.push(s); };
   lump(0, 0.66, 0, 0.3); lump(0.2, 0.56, 0.1, 0.24); lump(-0.2, 0.58, -0.08, 0.25); lump(0.05, 0.86, -0.05, 0.2); lump(-0.05, 0.5, 0.2, 0.22);
-  const crown = mergeGeometries(parts.map((p) => p.toNonIndexed())); const c = new Float32Array(crown.attributes.position.count * 3).fill(1); crown.setAttribute('color', new THREE.BufferAttribute(c, 3));
+  const crown = mergeGeometries(parts.map((p) => p.index ? p.toNonIndexed() : p)); const c = new Float32Array(crown.attributes.position.count * 3).fill(1); crown.setAttribute('color', new THREE.BufferAttribute(c, 3));
   const trunk = new THREE.CylinderGeometry(0.035, 0.05, 0.5, 6).toNonIndexed(); trunk.translate(0, 0.25, 0); const tc = new Float32Array(trunk.attributes.position.count * 3); for (let i = 0; i < tc.length; i += 3) { tc[i] = 1.3; tc[i + 1] = 0.8; tc[i + 2] = 0.5; } trunk.setAttribute('color', new THREE.BufferAttribute(tc, 3));
   const geo = mergeGeometries([crown, trunk]); const m = landMat(tex('tex/leafy_grass.webp'), [0.17, 0.25, 0.11], true);
   const mesh = new THREE.InstancedMesh(geo, m, list.length), M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
@@ -511,9 +514,11 @@ const nearChair = () => K.mode === 'free' && Math.hypot(K.x - 0, K.y - 2.35) < 1
 const nearChest = () => treasury && K.zone === 'vault' && K.pos.distanceTo(treasury.chestWorld) < 3.2;
 const lerpAng = (a, b, k) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return a + d * k; };
 function moveKing(dt) {
+  if(KINGDOM.living?.fast){K.speed=0;dt=0;}
   let mx = input.sx, my = input.sy;
   if (input.keys.has('w') || input.keys.has('arrowup')) my += 1; if (input.keys.has('s') || input.keys.has('arrowdown')) my -= 1;
   if (input.keys.has('d') || input.keys.has('arrowright')) mx += 1; if (input.keys.has('a') || input.keys.has('arrowleft')) mx -= 1;
+  if(KINGDOM.living?.fast)mx=my=0;
   let mag = Math.min(1, Math.hypot(mx, my)); const seat = people.seat;
   if (K.mode === 'sit') { K.sit = 1; K.speed = 0; if (mag > 0.35) standUp(); }
   else if (K.mode === 'rising') { K.t += dt / 0.9; const k = THREE.MathUtils.smoothstep(K.t, 0, 1); K.sit = 1 - k; K.y = seat.y + 0.95 * k; K.x = seat.x; K.yaw = Math.PI; if (K.t >= 1) K.mode = 'free'; }
@@ -610,12 +615,26 @@ function drawMap() { drawKingdomMap({ K, WALK, W, MAPNAME }); }
 let act = '';
 $('actBtn').addEventListener('click', () => { if (act === 'sit') sitDown(); else if (act === 'stand') standUp(); else if (act === 'coin') stepTreasury(); });
 let demo = 0; const DEMO = [20800, 86400, 40, 2640, 9000];
-function stepTreasury() { demo = (demo + 1) % DEMO.length; setTreasury(DEMO[demo]); }
+function stepTreasury() { if(KINGDOM.living?.clock)return; demo = (demo + 1) % DEMO.length; setTreasury(DEMO[demo]); }
 function setTreasury(p) { p = Math.max(0, Math.round(p)); $('treasury').innerHTML = money(p); if (treasury) treasury.set(p); KINGDOM.pence = p; }
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w >= h ? 55 : 82; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 250));
 
 // ---------- start ----------
+function getPose() {
+  return {x:K.x,y:K.y,h:K.h,yaw:K.yaw,free:K.mode==='free',look:cam.yaw,pitch:cam.pitch};
+}
+function restorePosition(p) {
+  const valid=p && [p.x,p.y,p.h,p.yaw,p.look,p.pitch].every(Number.isFinite);
+  const r=valid && p.free && regionAt(p.x,p.y,p.h,.1,.9);
+  if(r && !blocked(p.x,p.y,.27,regH(r,p.x,p.y))) {
+    Object.assign(K,{x:p.x,y:p.y,h:regH(r,p.x,p.y),yaw:p.yaw,mode:'free',sit:0,speed:0,reg:r});
+  }else{
+    Object.assign(K,{x:0,y:1.4,h:.7,yaw:Math.PI,mode:'sit',sit:1,speed:0,reg:null,zone:'hall'});
+  }
+  cam.yaw=valid?p.look:.14;cam.pitch=valid?p.pitch:-.08;
+  K.pos.set(K.x,K.h,-K.y);refreshVisibility();
+}
 const clock = new THREE.Clock(); let frames = 0, pm;
 async function start() {
   stage('world');
@@ -628,6 +647,7 @@ async function start() {
   await envLoad('hall'); scene.environment = env.hall;
   stage('hall');
   const ctx = { THREE, scene, groups, W, DIR, U, tex, glb, glbOnce, readJSON, retryAsset, A, white, renderer, Q, LM_DECODE, merge: mergeGeometries, env };
+  ctx.living=KINGDOM.living=bindReign({W,Q,K,cam,input,openPanel,getPose,restore:restorePosition});
   await Promise.all([loadRoom('hall_floor', 'hall_floor'), loadRoom('hall_walls', 'hall_walls'), loadRoom('hall_roof', 'hall_roof'), loadRoom('hall_props', 'hall_props'),
     loadRoom('hall_cloth', 'hall_cloth'), loadRoom('hall_glow', null), makePeople(ctx).then((p) => { people = p; })]);
   makeShafts(); makeDust(); makeSky(); makeHorizon();
@@ -637,7 +657,8 @@ async function start() {
   // until the chamber block has arrived the small door by the high table shows only dark; and from far outside, the hall doorway is dark
   plug = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.7), new THREE.MeshBasicMaterial({ color: 0x030202 })); plug.position.set(-4.3, 0.54 + 1.3, 0.9); plug.rotation.y = Math.PI; groups.world.add(plug);
   hallDark = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 5.2), new THREE.MeshBasicMaterial({ color: 0x060504 })); hallDark.position.set(0, 2.6, -(W.dims.len - 0.3)); hallDark.visible = false; groups.world.add(hallDark);
-  setTreasury(Q.has('treasury') ? parseInt(Q.get('treasury'), 10) : 20800);
+  const treasuryPence=ctx.living?.clock ? countF(ctx.living.snapshot().state.money.vault)/PENNY : 20800;
+  setTreasury(Q.has('treasury') ? parseInt(Q.get('treasury'), 10) : treasuryPence);
   resize();
   if (Q.has('look')) { const a = Q.get('look').split(',').map(Number); cam.yaw = a[0]; cam.pitch = a[1] || 0; }
   if (Q.has('at')) { const a = Q.get('at').split(',').map(Number); K.x = a[0]; K.y = a[1]; K.mode = 'free'; K.sit = 0; K.h = Q.has('h') ? parseFloat(Q.get('h')) : 0; if (a.length > 2) K.yaw = a[2]; if (a.length > 3) cam.yaw = a[3]; else cam.yaw = K.yaw + Math.PI; if (a.length > 4) cam.pitch = a[4]; }
@@ -666,7 +687,7 @@ async function start() {
       for (const name of ['farm','farm_ground','farm_far','cottage']) {
         ROOMS[name].updateMatrixWorld(true);
         ROOMS[name].traverse(mesh=>{
-          if (mesh.isMesh && mesh.visible && !mesh.isSkinnedMesh)
+          if (mesh.isMesh && mesh.visible && !mesh.isSkinnedMesh && !mesh.userData.cropBatch)
             fieldBoxes.push({mesh,box:new THREE.Box3().setFromObject(mesh,true).expandByScalar(.12)});
         });
       }
@@ -678,9 +699,10 @@ async function start() {
       catch (e) { debug?.note('trees failed'); console.error(e); }
       await teamTask;
       renderer.compile(scene, camera); });
-  if (Q.has('at') || Q.has('all')) await rest;
+  if (Q.has('at') || Q.has('all') || ctx.living?.savedPosition?.free) await rest;
   else rest.catch(e => { debug?.note('load stopped ' + debug.stage); console.error(e); });
   renderer.compile(scene, camera);
+  ctx.living?.ready?.();
   $('loading').classList.add('done'); setTimeout(() => { $('loading').style.display = 'none'; }, 800);
   renderer.setAnimationLoop(tick);
   if(Q.get('dev')==='1'){
@@ -716,17 +738,31 @@ function setVisible() {
   if (hallDark) hallDark.visible = far; if (people) people.show(!far, !deep); if (treasury && treasury.group) treasury.group.visible = !far;
 }
 function tick() {
+  KINGDOM.living?.frame?.();
   paint(Math.min(clock.getDelta(), 0.05));
 }
 function paint(dt) {
   U.time.value += dt; frames++;
   moveKing(dt); setVisible(); updateShell?.(); placeCamera(dt); tickGate(dt);
   KINGDOM.walter?.step(dt);
+  const live=KINGDOM.living?.view;
+  // Hugh also drives both teams and Alice owns the stacks. Run those
+  // updates even while their people are on watch or collecting bread.
+  if(ready3 && live){
+    for(const f of [people.figs.ploughman,people.figs.alice])f.root.visible=ROOMS.animals.visible;
+  }
   people.update(dt, U.time.value, K);
+  if(ready3 && live){
+    for(const [f,id] of [[people.figs.ploughman,'field2'],[people.figs.alice,'field1']]){
+      f.waitForGear=!!elsewhere(live,id);
+      if(f.waitForGear)f.root.visible=false;
+      if(!f.root.visible&&f.blob)f.blob.visible=false;
+    }
+  }
   if (treasury) treasury.update(dt, U.time.value);
   U.exposure.value += ((EXPO[K.region] || EXPO[K.zone] || 1) - U.exposure.value) * Math.min(1, dt * 1.6);
   { const g = THREE.MathUtils.smoothstep(W.dims.len - K.y, 5.0, 17.0) * (K.zone === 'hall' ? 1 : 0); doorGlow.material.color.setRGB(0.95 * g, 0.88 * g, 0.72 * g); doorGlow.visible = g > 0.01; }
-  const want = K.mode === 'sit' ? 'stand' : nearChair() ? 'sit' : nearChest() ? 'coin' : '';
+  const want = K.mode === 'sit' ? 'stand' : nearChair() ? 'sit' : !KINGDOM.living?.clock && nearChest() ? 'coin' : '';
   if (want !== act) { act = want; const b = $('actBtn'); b.hidden = !act; b.textContent = act === 'sit' ? 'Sit' : act === 'stand' ? 'Stand up' : 'Fill or empty (test)'; }
   if (KINGDOM.crops) KINGDOM.crops.update(camera.position.x,-camera.position.z);
   trimField(camera);

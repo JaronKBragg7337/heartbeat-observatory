@@ -9,6 +9,49 @@ import { SUN_GLSL } from './people.mjs';
 import { createPloughRoute } from './plough-route.mjs';
 import { makeSoil } from './soil.mjs';
 import { makeSowing } from './sowing.mjs';
+import { makeHugh } from './living-hugh.mjs';
+
+// The demo grazes two ewes on strip 3. Every strip is worked in the live
+// rotation, so keep them on grass in the paddock, including eyes, animated
+// neck and tail pivots, and the exact two circular walk obstacles.
+function graze({THREE,ROOMS,W}) {
+  const life=ROOMS.farm_life;
+  const ewes=W.farm.animals.filter(a=>a.kind==='ewe');
+  const ids=new Set(ewes.map(a=>a.n)), pivots=new Map(), parts=[];
+  const blocks=ewes.map(a=>W.walk.blocks.find(b=>b[0]==='c' && b[1]===a.at[0] && b[2]===a.at[1]));
+  let active=false;
+  return on=>{
+    if(!life || on===active)return;
+    if(!parts.length) {
+      life.updateMatrixWorld(true);
+      life.traverse(o=>{
+        if(!o.isMesh || !o.geometry.attributes.uv3)return;
+        const {position,uv3}=o.geometry.attributes;
+        const p=new THREE.Vector3(), inverse=o.matrixWorld.clone().invert();
+        const xyz=new Float32Array(position.count*3);
+        let used=false;
+        for(let i=0;i<position.count;i++) {
+          p.fromBufferAttribute(position,i);
+          if(ids.has(Math.round(uv3.getX(i)))) {
+            p.applyMatrix4(o.matrixWorld); p.z+=10.5; p.applyMatrix4(inverse);
+            used=true;
+          }
+          p.toArray(xyz,i*3);
+        }
+        if(!used)return;
+        parts.push({g:o.geometry,position,moved:new THREE.BufferAttribute(xyz,3)});
+        for(const k of ['uNeck','uTail'])for(const id of ids) {
+          const pivot=o.material.uniforms[k].value[id];
+          pivots.set(pivot,pivot.z);
+        }
+      });
+    }
+    active=on;
+    for(const {g,position,moved} of parts)g.setAttribute('position',on?moved:position);
+    for(const [pivot,z] of pivots)pivot.z=z+(on?10.5:0);
+    blocks.forEach((block,i)=>{if(block)block[2]=ewes[i].at[1]-(on?10.5:0);});
+  };
+}
 
 export async function makeAnimals(ctx) {
   const { THREE, groups, W, DIR, tex, glbOnce, env, ROOMS, WORK, people, Q } = ctx;
@@ -162,11 +205,13 @@ export async function makeAnimals(ctx) {
   const HV = 1.12, STOP = 9.5; api.wait = 7;       // walking pace under load; where it halts (beside the ox shed) and for how long
   const H = { s: Q.has('cart') ? parseFloat(Q.get('cart')) : haul.len - 14, v: HV, wait: 0, ax: 0, ay: 0, yawC: Math.PI / 2, init: false, f: [0, 0, 0], lastS: 0 };
   const tl = new V3(), tr = new V3(), t2 = new V3(), t3 = new V3();
+  let previousPath=haul;
   function stepHaul(dt) {
+    const path=api.journey?.path??haul;
     let d,want;
     if(api.journey) {
       const q=api.journey;
-      if(Math.abs(q.s-H.s)>.4) {
+      if(path!==previousPath || Math.abs(q.s-H.s)>.4) {
         H.init=false;
         for(const w of wheels)w.last=null;
         for(const l of horse.legs){l.locked=false;l.off.set(0,0,0);l.mark=null;}
@@ -182,7 +227,8 @@ export async function makeAnimals(ctx) {
     H.s += d; horse.phase = (horse.phase + d / horse.stride) % 1; horse.idleT = (horse.idleT + dt) % horse.info.idleSeconds;
     const goWant = H.v > 0.02 ? 1 : 0; horse.go += Math.max(-dt * 2.2, Math.min(dt * 3.0, goWant - horse.go));
     const pulling = H.wait <= 0 && H.v < HV * 0.8 && want > H.v; horse.lean += ((pulling ? 1 : H.v > 0.1 ? 0.22 : 0) - horse.lean) * Math.min(1, dt * 3.5);
-    const f = frame(haul, H.s, 0.55, 0.65, H.f), hx = f[0] + Math.cos(f[2]) * 0.25, hy = f[1] + Math.sin(f[2]) * 0.25;       // the hitch: the loops on the back pad
+    previousPath=path;
+    const f = frame(path, H.s, 0.55, 0.65, H.f), hx = f[0] + Math.cos(f[2]) * 0.25, hy = f[1] + Math.sin(f[2]) * 0.25;       // the hitch: the loops on the back pad
     if (!H.init) { H.init = true; H.ax = hx - Math.cos(f[2]) * HITCH; H.ay = hy - Math.sin(f[2]) * HITCH; }
     let yc = Math.atan2(hy - H.ay, hx - H.ax); const rel = wrap(f[2] - yc), MAXA = 0.19; if (Math.abs(rel) > MAXA) yc = f[2] - Math.sign(rel) * MAXA;       // the shafts let the horse turn only so far before the cart must come round
     const nax = hx - Math.cos(yc) * HITCH, nay = hy - Math.sin(yc) * HITCH;
@@ -204,6 +250,9 @@ export async function makeAnimals(ctx) {
   // ---------- the plough team ----------
   const plot=W.farm.strips.find(p=>p.field==='fallow' && p.acre===1);
   const land=createPloughRoute(plot);
+  const project=makeHugh(W.farm.strips,land);
+  const pasture=graze(ctx);
+  let live=null,demo=null;
   const OXV = 200/360, OXLAT = 0.47, YOKE_X = 0.9, YOKE_Z = 1.455, MAN = 2.0, HANDLE = [-1.64, 0.265, 1.035];
   const at = Q.has('team') ? Number(Q.get('team')) : land.defaultS;
   const yoke = part('yoke', holder), plough = new THREE.Group(); holder.add(plough); part('plough', plough);
@@ -221,7 +270,9 @@ export async function makeAnimals(ctx) {
     TM.v+=(v-TM.v)*Math.min(1,dt*1.8);
     const d=Math.min(land.length-TM.s,TM.v*dt);
     TM.s+=d;
-    const p=land.sample(TM.s);
+    applyTeam(land.sample(TM.s),d,old);
+  }
+  function applyTeam(p,d,old) {
     TM.init=true; TM.lane=p.lane; TM.cut=p.cut; TM.lift=p.lift; TM.done=p.done;
     TM.f[0]=p.x; TM.f[1]=p.y; TM.f[2]=p.yaw;
     TM.kappa=d>1e-6?wrap(p.yaw-old)/d:0;
@@ -235,9 +286,35 @@ export async function makeAnimals(ctx) {
     if (TM.lastMan) TM.manPhase=(TM.manPhase+Math.hypot(mx-TM.lastMan[0],my-TM.lastMan[1])/people.STRIDE)%1;
     TM.lastMan=[mx,my];
   }
+  function follow(view,kingX) {
+    if(!live)demo={s:TM.s,v:TM.v,lane:TM.lane,manPhase:TM.manPhase};
+    const previous=live;
+    api.liveTeam=live=project(view,kingX);
+    // Rest at the paddock when the ledger has no pass in progress.
+    const p=live.pose??{s:0,x:-13.6,y:101.7,yaw:-Math.PI/2,px:-13.6,py:101.7,
+      yawP:-Math.PI/2,lift:0,lane:null,cut:false,done:true};
+    const jump=!previous || previous.plotId!==live.plotId || Math.abs(p.s-TM.s)>.65 || p.s<TM.s;
+    if(jump) {
+      TM.lastMan=null;
+      for(const o of [ox1,ox2])for(const l of o.legs){l.locked=false;l.off.set(0,0,0);l.mark=null;}
+    }
+    TM.s=p.s; TM.v=p.done?0:p.cut?188/360:live.detail.lanes[p.lane].turn/50;
+    applyTeam(p,0,p.yaw);
+    // Use absolute distance for the walk cycle even after a reload or skip.
+    ox1.phase=(p.s/ox1.stride)%1;
+    ox2.phase=(.37+p.s/ox2.stride)%1;
+  }
   function poseTeam(dt, t, man, walkW) {
     const f = TM.f, c = Math.cos(f[2]), s = Math.sin(f[2]);
     [ox1, ox2].forEach((o, i) => { const sg = i ? 1 : -1; place(o, f[0] - s * sg * OXLAT, f[1] + c * sg * OXLAT, f[2]); o.go = TM.done ? Math.max(0,o.go-3*dt) : 1; o.idleT=(o.idleT+dt)%o.info.idleSeconds; poseRig(o); alive(o, t); pinFeet(o, dt, api.lock); });
+    if(live && !live.pose) {
+      if(man) {
+        man.root.position.set(-11.9,.03-man.feet,-101.1);
+        man.root.rotation.y=-Math.PI/2;
+        man.w[man.i('stand')]=1;
+      }
+      return;
+    }
     yoke.position.set(TM.yx, YOKE_Z, -TM.yy); yoke.rotation.y = f[2] + Math.PI;
     const yp = TM.yawP; plough.position.set(TM.px, .004 + TM.lift, -TM.py); plough.rotation.y = yp; plough.updateMatrixWorld(true);
     t2.set(2.2, 0.66, 0).applyMatrix4(plough.matrixWorld); t3.set(TM.yx, YOKE_Z - 0.09, -TM.yy); link(4, t2, t3, 0.012);
@@ -271,16 +348,32 @@ export async function makeAnimals(ctx) {
   const SUB = 1 / 90; let fps = { n: 0, t: 0 };
   function drive(man, dt, t, walkW) {
     let adv = api.manual ? api.pending : dt * api.speed; if (api.manual) api.pending = 0;
-    const n = Math.max(1, Math.ceil(adv / SUB)); for (let i = 0; i < n; i++) { stepHaul(adv / n); stepTeam(adv / n); }
-    sowing.step(adv);
-    poseHaul(adv, t); poseTeam(adv, t, man, walkW);
-    soil.update(TM.s,-people.figs.king.root.position.z);
+    const view=ctx.living?.view, king=people.figs.king.root.position;
+    pasture(!!view);
+    if(view)follow(view,king.x);
+    else if(live) {
+      live=api.liveTeam=null;
+      Object.assign(TM,demo,{init:false,lastMan:null});
+    }
+    const wagon=api.journey?.available!==false;
+    const n = Math.max(1, Math.ceil(adv / SUB));
+    for(let i=0;i<n;i++){if(wagon)stepHaul(adv/n);if(!live)stepTeam(adv/n);}
+    if(!wagon)previousPath=null;
+    sowing.step(adv,live);
+    if(wagon)poseHaul(adv,t);
+    poseTeam(adv,t,man,walkW);
+    soil.update(TM.s,-king.z,live);
     linkGeo.attributes.position.needsUpdate = true;
+    // The distant castle view skips the camera's field cull entirely.
+    // Apply availability here too, before that optional second pass.
+    trim(null);
     WORK.circles.length = 0; const f = TM.f, c = Math.cos(f[2]), s = Math.sin(f[2]);
-    for (const sg of [1, -1]) WORK.circles.push([f[0] + c * 0.2 - s * sg * OXLAT, f[1] + s * 0.2 + c * sg * OXLAT, 0.85]); WORK.circles.push([TM.px - Math.cos(TM.yawP) * 0.3, TM.py - Math.sin(TM.yawP) * 0.3, 0.6]);
+    for (const sg of [1, -1]) WORK.circles.push([f[0] + c * 0.2 - s * sg * OXLAT, f[1] + s * 0.2 + c * sg * OXLAT, 0.85]);
+    if(!live || live.pose) WORK.circles.push([TM.px - Math.cos(TM.yawP) * 0.3, TM.py - Math.sin(TM.yawP) * 0.3, 0.6]);
+    if(!wagon)return;
     const hf = H.f; WORK.circles.push([hf[0] + Math.cos(hf[2]) * 0.2, hf[1] + Math.sin(hf[2]) * 0.2, 0.95], [hf[0] + Math.cos(hf[2]) * 1.2, hf[1] + Math.sin(hf[2]) * 1.2, 0.5], [H.ax, H.ay, 1.05], [H.ax + Math.cos(H.yawC) * 1.2, H.ay + Math.sin(H.yawC) * 1.2, 0.8]);
   }
-  function post(man) { if(sowing.active)return sowing.post(man); for (let i = 0; i < 2; i++) TM.handErr[i] = reach(man, i ? 'r' : 'l', TM.hands[i]); }
+  function post(man) { if(live && !live.pose)return; if(sowing.active)return sowing.post(man); for (let i = 0; i < 2; i++) TM.handErr[i] = reach(man, i ? 'r' : 'l', TM.hands[i]); }
   function work(P) { P.drive = drive; P.post = post; if (P.blob) P.blob.scale.setScalar(1); }
   // Keep simulating both teams. Skip only off-camera bodies, equipment
   // and their projected shadows, with a margin beyond either end.
@@ -292,10 +385,13 @@ export async function makeAnimals(ctx) {
       return planes.intersectsSphere(sphere);
     }
     const team=seen(TM.f[0],TM.f[1],5.8)||seen(TM.px,TM.py,5.5);
-    const wagon=seen(H.f[0],H.f[1],5.6)||seen(H.ax,H.ay,5.3);
-    ox1.root.visible=ox2.root.visible=yoke.visible=plough.visible=team;
+    const working=team && (!live || !!live.pose);
+    const wagon=api.journey?.available!==false && (seen(H.f[0],H.f[1],5.6)||seen(H.ax,H.ay,5.3));
+    ox1.root.visible=ox2.root.visible=team;
+    yoke.visible=plough.visible=working;
     horse.root.visible=cart.visible=wagon;
-    linkMesh.visible=team||wagon;
+    linkMesh.visible=working||wagon;
+    linkGeo.setDrawRange(wagon?0:96,(wagon?96:0)+(working?24:0));
   }
   Object.assign(api, { reach, lit, trim, H, TM, haul, land, soil, sowing, work, drive, horse, ox1, ox2, cart, plough, wheels, holder,
     count: () => { let tris = 0, draws = 0; holder.traverse((o) => { if (o.isMesh && o.visible) { draws++; tris += Math.min(o.geometry.drawRange.count,o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { tris, draws }; } });

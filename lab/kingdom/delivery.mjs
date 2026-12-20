@@ -5,14 +5,14 @@ import { carterRoute } from './carter-route.mjs';
 const pi=Math.PI,clip=x=>Math.min(1,Math.max(0,x)),ease=x=>clip(x)**2*(3-2*clip(x));
 const turn=(a,b,t)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*ease(t);
 const dock=9.5, west=16+8*pi+8.6;
-export const bay=i=>90.65+1.4*Math.floor(i/2);
-export const platform=i=>[-10.696,84.05+.58*i];
+export const bay=i=>90.65+1.4*Math.floor((i%4)/2);
+export const platform=i=>[-10.696+(i>=4?.46:0),84.05+.58*(i%4)];
 export function side(i,westSide=false) {
   const sg=westSide?-1:1;
   return [(westSide?-39.2:-23.2)+sg*(i<2? .86:-.86),(westSide?91.35:88.75)+sg*(i%2?-.54:.54)];
 }
 // Walk a polyline with turns while empty or with a load.
-function line(points,pace) {
+export function walkLine(points,pace) {
   const a=[];let duration=0;
   for(let j=1;j<points.length;j++){
     const [x,y]=points[j-1],[X,Y]=points[j],dx=X-x,dy=Y-y,len=Math.hypot(dx,dy);
@@ -50,7 +50,7 @@ export function deliveryPlan(haul,lots) {
       add('step',i,1.15);
     }
   }
-  const approach=line([side(3),[-24.23,87.28],[-24.2,86.96],[-21.96,86.96],[-21.92,91.08]],1.08);
+  const approach=walkLine([side(3),[-24.23,87.28],[-24.2,86.96],[-21.96,86.96],[-21.92,91.08]],1.08);
   add('join',3,approach.duration,approach);
   const speed=1.12;
   add('out',0,(west-dock)/speed+1.5);
@@ -61,13 +61,13 @@ export function deliveryPlan(haul,lots) {
   }
   for(let i=0;i<4;i++) {
     const path=between(i);
-    const empty=line([i===0?stop:queue(i-1),...path.slice(0,-1).reverse()],1.22);
-    const full=line(path,.85);
+    const empty=walkLine([i===0?stop:queue(i-1),...path.slice(0,-1).reverse()],1.22);
+    const full=walkLine(path,.85);
     add('approach',i,empty.duration,empty);
     add('take',i,1.8);add('toHoist',i,Math.max(1.7,full.duration),full);
     add('hang',i,1.75);add('hoist',i,3.3);add('pour',i,2.6);add('lower',i,2.9);
   }
-  const home=line([queue(3),stop],1.16);
+  const home=walkLine([queue(3),stop],1.16);
   add('leave',3,home.duration,home);
   add('return',3,(haul.len+dock-west)/speed+1.5);
   const cargo=Object.freeze(lots.slice());

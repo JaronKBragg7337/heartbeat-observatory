@@ -1,7 +1,7 @@
 // Alice and the first dated wheat strip. Positions on the survey are
 // (east,north). Three uses (east,height,-north). The same person changes
 // stations. A preview never adds grain to the permanent store.
-import { harvestClock } from './harvest-clock.mjs';
+import { harvestClock, livingHarvest } from './harvest-clock.mjs';
 import { makeHarvestGear } from './harvest-gear.mjs';
 import { makeClothSack } from './cloth-sacks.mjs';
 import { SACK } from './sim/grain.mjs';
@@ -12,7 +12,9 @@ const pi=Math.PI;
 
 export function makeHarvest(ctx) {
   const {THREE:T,people,animals,crops,Q}=ctx;
-  const clock=harvestClock(crops.plots[0]), alice=people.figs.alice, lit=animals.lit;
+  const demo=harvestClock(crops.plots[0]), alice=people.figs.alice, lit=animals.lit;
+  const project=livingHarvest(crops.survey);
+  let clock=demo;
   const group=new T.Group();group.name='Alice and the harvest'; animals.holder.add(group);
   const gear=makeHarvestGear(ctx,lit), {sickle,staff,beater,scoop,sheaf}=gear;
   // Match the cut straw to the golden stand under the outdoor sun.
@@ -35,11 +37,11 @@ export function makeHarvest(ctx) {
   const model=new T.Object3D(), base=new T.Object3D(), V=T.Vector3;
   const L=new V(),R=new V(),v=new V(),a=new V(),b=new V(),c=new V(),axis=new V(),up=new V(0,1,0);
   let elapsed=clock.jump('cut',96),view=null,pose,hide=false;
-  const api={clock,preview,seek,manual:false,pending:0,mode:null,group,gear,sacks,kernels,pile,handErr:[0,0],
+  const api={clock:demo,survey:crops.survey,preview,seek,manual:false,pending:0,mode:null,group,gear,sacks,kernels,pile,handErr:[0,0],
     get elapsed(){return view??elapsed;},get state(){return pose;}};
-  const controls=Q.get('hud')==='0'?null:harvestControls(api,people);
+  const controls=Q.get('hud')==='0'||ctx.living?.view?null:harvestControls(api,people);
   function preview(name=null,y=96) {
-    view=name===null?null:name==='full'?clock.stops.fill+143:clock.jump(name,y);
+    view=name===null?null:name==='full'?demo.stops.fill+143:demo.jump(name,y);
     api.mode=name;
   }
   function seek(t) {
@@ -51,23 +53,47 @@ export function makeHarvest(ctx) {
     base.position.set(x,.008,-y);base.rotation.y=yaw;base.updateMatrix();
     alice.root.position.copy(base.position);alice.root.position.y-=alice.feet;alice.root.rotation.y=yaw;
   }
-  function stack(i) {
+  function stack(i,row=clock) {
     // Leave each bundle lying between two rows after it is tied.
-    const j=i%100,n=Math.floor(i/100),dir=clock.direction(n);
-    const x=clock.left(n)+.35-dir*.38, y=clock.start(n)+dir*(2*j+1.46);
+    const j=i%100,n=Math.floor(i/100),dir=row.direction(n);
+    const x=row.left(n)+.35-dir*.38, y=row.start(n)+dir*(2*j+1.46);
     model.position.set(x,.13,-y);model.rotation.set(-dir*pi/2,.12*Math.sin(i*13),0,'YXZ');
     model.scale.setScalar(1);model.updateMatrix();
   }
-  function stacks(s,k) {
+  function stacks(s,k,live) {
     let n=0;
-    if(s.phase==='cut'||s.phase==='dry') {
+    const inBarn=live?live.barn&&Math.hypot(k.x+12.6,k.y-84.5)<14:s.phase==='thresh'||s.phase==='sort';
+    if(live){
+      // Keep the closest stacks across all outstanding batches in the same
+      // draw call. The cart owns them from the first fork to the last unload.
+      const visible=[];
+      for(const field of live.fields){
+        const row=field.clock;
+        if(Math.abs(k.x-row.left(3))>14)continue;
+        for(let lane=0;lane<7;lane++){
+          const dir=row.direction(lane), dy=(k.y-row.start(lane))*dir;
+          const dx=k.x-(row.left(lane)+.35-dir*.38);
+          const last=Math.min(99,field.bundles-1-lane*100,Math.floor((dy+10)/2));
+          for(let j=Math.max(0,Math.floor((dy-12)/2));j<=last;j++){
+            const d=dx*dx+(dy-2*j-1.46)**2;
+            if(d<100)visible.push({d,i:lane*100+j,row});
+          }
+        }
+      }
+      visible.sort((a,b)=>a.d-b.d);
+      for(const bundle of visible){
+        if(n>=(inBarn?19:24))break;
+        stack(bundle.i,bundle.row);pile.setMatrixAt(n++,model.matrix);
+      }
+    }else if(s.phase==='cut'||s.phase==='dry') {
       for(let i=Math.min(s.bundles-1,699);i>=0 && n<24;i--){
         const lane=Math.floor(i/100), fraction=(k.y-clock.start(lane))*clock.direction(lane);
         if(Math.abs(i%100*2+1.46-fraction)>10)continue;
         if(Math.abs(k.x-clock.left(lane))>13)continue;
         stack(i);pile.setMatrixAt(n++,model.matrix);
       }
-    } else if(s.phase==='thresh' || s.phase==='sort'){
+    }
+    if(inBarn){
       for(let i=0;i<5;i++) {
         model.position.set(-12.98+.19*i,.095,-84.47+(i%2)*.11);
         model.rotation.set(pi*.5,.11*(i-2),0,'YXZ');model.scale.set(.93,.94,.72);
@@ -79,23 +105,34 @@ export function makeHarvest(ctx) {
   function drive(f,dt,t,walk) {
     const k=people.figs.king.root.position, king={x:k.x,y:-k.z};
     controls?.(king);
-    const step=api.manual?api.pending:dt;api.pending=0;
-    if(view===null)elapsed+=step;else view+=step;
-    const s=pose=clock.sample(view??elapsed), field=s.phase==='cut', dry=s.phase==='dry';
-    hide=crops.mode!==null || !!api.transferred;
+    const live=ctx.living?.view?project(ctx.living.view):null;
+    if(live){
+      pose=live.pose;clock=live.clock??demo;elapsed=pose.t;
+      view=null;api.mode=null;
+    }else{
+      clock=demo;
+      const step=api.manual?api.pending:dt;
+      if(view===null)elapsed+=step;else view+=step;
+      pose=demo.sample(view??elapsed);
+    }
+    api.pending=0;
+    const s=pose, field=s.phase==='cut', dry=s.phase==='dry';
+    hide=!live && (crops.mode!==null || !!api.transferred);
     for(const p of parts)p.visible=false;
     kernels.count=0;
     group.visible=!hide;
     f.lean=0;
-    if(field)crops.cut(s.lane,s.edge,s.dir);
-    else crops.cut(7);
-    if(!hide)stacks(s,king);
+    if(!live){
+      if(field)crops.cut(s.lane,s.edge,s.dir);
+      else crops.cut(7);
+    }
+    if(!hide)stacks(s,king,live);
     if(field) {
       place(s.x,s.y,s.yaw);
       f.lean=s.work?1.16+.29*Math.sin(pi*s.swing):1.25-.64*Math.sin(s.bind*pi);
       if(s.walking)walk(f,0,s.turn>0?1:.60);
       f.w[f.i('stand')]=1;
-    } else if(dry) {
+    } else if(dry || s.phase==='idle') {
       place(2.16,78,.84);
       f.w[f.i('stand')]=1;
     } else if(s.phase==='thresh'||s.phase==='sort') {
@@ -105,12 +142,16 @@ export function makeHarvest(ctx) {
     } else {
       // The east bay's planks are 22 cm above the threshing floor.
       const y0=84.05;
-      const sidestep=s.i<3?ease((s.tie-.73)/.27):0;
+      const sidestep=s.i<clock.lots.length-1?ease((s.tie-.73)/.27):0;
       place(-11.315,y0+.58*(s.i+sidestep)+.04,pi/2);
       if(sidestep>0)walk(f,0,1);
       f.w[f.i('stand')]=1;
       f.lean=s.phase==='packed'? .22:1.05+.20*Math.cos(s.u*2*pi);
       for(let i=0;i<=s.i;i++){
+        if(!sacks[i]){
+          const next=makeClothSack(ctx,lit,i);
+          sacks.push(next);parts.push(next.root);group.add(next.root);
+        }
         const sack=sacks[i];
         sack.root.visible=!hide;
         sack.root.position.set(-10.696,.221,-y0-.58*i);
@@ -244,7 +285,7 @@ export function makeHarvest(ctx) {
     if(s.phase==='cut')cut(f,s);
     else if(s.phase==='thresh')flail(f,s);
     else if(s.phase==='sort')winnow(f,s);
-    else if(s.phase==='fill' && (s.tie<.73 || s.i===3))fill(f,s);
+    else if(s.phase==='fill' && (s.tie<.73 || s.i===clock.lots.length-1))fill(f,s);
   }
   alice.drive=drive;alice.post=post;alice.waitForGear=false;
   return api;

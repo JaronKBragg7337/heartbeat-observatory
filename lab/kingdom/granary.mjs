@@ -1,5 +1,6 @@
 // The two bin centres are (-42.15,90.65) and (-42.15,92.05) in the survey.
 // Work locally in Three axes. The loading face is east, along +X.
+import { BUSHEL } from './sim/grain.mjs';
 const X=-42.5,Z=-91.35, bins=[.70,-.70];
 const oak=[1.09,.78,.57], ash=[1.57,1.27,.94], end=[.61,.46,.35];
 const stone=[1.02,1.08,1.13], iron=[.30,.38,.43], peg=[2.06,1.38,.68];
@@ -290,6 +291,37 @@ export function makeGranary({THREE:T,tex,DIR},lit) {
     }
     pos.needsUpdate=true;
   }
+  // A chalk tally on the east boards makes one sack readable even though
+  // that deposit raises the surface of a 360-bushel store by less than 1 mm.
+  let tally,canvas,lastUnits,lastCapacity;
+  function showStock(units,capacity,near) {
+    if(!near){ if(tally)tally.visible=false;return; }
+    if(!tally){
+      canvas=document.createElement('canvas');
+      canvas.width=512;canvas.height=220;
+      const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
+      const material=new T.MeshBasicMaterial({map,toneMapped:false});
+      tally=new T.Mesh(new T.PlaneGeometry(.94,.404),material);
+      tally.name='Granary chalk tally';
+      tally.position.set(X+.864,1.22,Z+bins[0]);tally.rotation.y=PI/2;
+      root.add(tally);
+    }
+    tally.visible=true;
+    if(units===lastUnits&&capacity===lastCapacity)return;
+    lastUnits=units;lastCapacity=capacity;
+    const c=canvas.getContext('2d');
+    c.fillStyle='#362419';c.fillRect(0,0,512,220);
+    c.strokeStyle='#986835';c.lineWidth=5;c.strokeRect(7,7,498,206);
+    c.fillStyle='#ecd19d';c.font='bold 38px Georgia, serif';c.textAlign='center';
+    c.fillText('GRAIN IN STORE',256,54);
+    c.fillStyle='#fff2cf';c.font='bold 54px Georgia, serif';
+    c.fillText((units/BUSHEL).toFixed(2)+' bushels',256,117,460);
+    c.font='36px Georgia, serif';
+    c.fillText(units.toLocaleString('en-US')+' measures',256,164,458);
+    c.fillStyle='#725337';c.fillRect(30,182,452,10);
+    c.fillStyle='#deb46d';c.fillRect(30,182,452*units/capacity,10);
+    tally.material.map.needsUpdate=true;
+  }
   update([0,0]);
-  return {root,update};
+  return {root,update,showStock,get fills(){ return beds.map(b=>b.fill); }};
 }
