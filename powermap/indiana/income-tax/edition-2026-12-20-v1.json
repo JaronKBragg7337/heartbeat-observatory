@@ -1,0 +1,1087 @@
+{
+  "version": "1.0",
+  "as_of": "2026-12-20",
+  "jurisdiction": "Indiana",
+  "claim": "Indiana’s individual income tax rate is already 3.15% this year.",
+  "scope": "This check covers the state rate on Indiana adjusted gross income for a full-year resident with a January 1 start. County tax, credits, withholding, nonresidents and other tax periods are outside the example.",
+  "notice": "For education only. This is not legal advice.",
+  "record": "https://powermap.heartbeatobservatory.com/indiana/income-tax/",
+  "answers": [
+    {
+      "iso": "2022-07-01",
+      "year": 2022,
+      "day": "July 1, 2022",
+      "short": "Jul 1",
+      "rate": "3.23%",
+      "verdict": "False",
+      "law": "law22",
+      "place": "HEA 1002 §4 · p. 3 · (b)(3)",
+      "excerpt": "before January 1, 2023, three and twenty-three hundredths percent (3.23%).",
+      "then": "The law took effect July 1. The tax year had already begun on January 1, so it kept the old rate. The cut was for years starting after December 31, 2022.",
+      "after": "The 2022 return still used 3.23%, even if filed in 2023. The next law changed 2024 without reopening 2022.",
+      "refs": [
+        "law22",
+        "law13"
+      ],
+      "extra": [
+        "f2022",
+        "scope23"
+      ],
+      "form": "f2022"
+    },
+    {
+      "iso": "2023-01-01",
+      "year": 2023,
+      "day": "January 1, 2023",
+      "short": "Jan 1",
+      "rate": "3.15%",
+      "verdict": "True",
+      "law": "law22",
+      "place": "HEA 1002 §4 · p. 3 · (b)(4)",
+      "excerpt": "after December 31, 2022, and before January 1, 2025, three and fifteen hundredths percent (3.15%).",
+      "then": "The first qualifying year began that morning. Under the law then in force, 2024 was scheduled for the same rate.",
+      "after": "The March bulletin still showed both years at 3.15%. The law signed May 4, 2023 changed only future years, starting with 3.05% in 2024.",
+      "refs": [
+        "law22"
+      ],
+      "extra": [
+        "march",
+        "gov23",
+        "law23",
+        "scope23"
+      ],
+      "form": "f2023"
+    },
+    {
+      "iso": "2024-01-01",
+      "year": 2024,
+      "day": "January 1, 2024",
+      "short": "Jan 1",
+      "rate": "3.05%",
+      "verdict": "False",
+      "law": "law23",
+      "place": "HEA 1001 §95 · pp. 141-142 · (a)(5)",
+      "excerpt": "before January 1, 2025, three and five-hundredths percent (3.05%).",
+      "then": "The new budget law replaced the earlier 3.15% schedule. Its rate section took effect January 1 and covered years starting after December 31, 2023.",
+      "after": "The 2024 return and the December 2026 budget table confirm 3.05%. The older bulletin described a schedule that changed.",
+      "refs": [
+        "law23",
+        "scope23",
+        "law22"
+      ],
+      "extra": [
+        "f2024",
+        "budget",
+        "march"
+      ],
+      "form": "f2024"
+    },
+    {
+      "iso": "2025-01-01",
+      "year": 2025,
+      "day": "January 1, 2025",
+      "short": "Jan 1",
+      "rate": "3.00%",
+      "verdict": "False",
+      "law": "law23",
+      "place": "HEA 1001 §95 · p. 142 · (a)(6)",
+      "excerpt": "before January 1, 2026, three percent (3%).",
+      "then": "The 2023 budget law set three percent for the year beginning that day. The 3.05% period had ended.",
+      "after": "The act signed April 16, 2025 kept 3.00% for 2025. The return confirms it, despite a later guide giving the previous year’s rate.",
+      "refs": [
+        "law23",
+        "scope23"
+      ],
+      "extra": [
+        "gov25",
+        "law25",
+        "f2025",
+        "kip"
+      ],
+      "form": "f2025"
+    },
+    {
+      "iso": "2026-01-01",
+      "year": 2026,
+      "day": "January 1, 2026",
+      "short": "Jan 1",
+      "rate": "2.95%",
+      "verdict": "False",
+      "law": "law25",
+      "place": "SEA 451 §1 · p. 2 · (b)(7)",
+      "excerpt": "before January 1, 2027, two and ninety-five hundredths percent (2.95%).",
+      "then": "The 2023 law scheduled 2.95%. The 2025 act kept that rate for 2026. A May 2025 alert put the next cut a year too early.",
+      "after": "The 2026 return and the December 18 budget table confirm the rate. Neither is needed to decide what the law said in January.",
+      "refs": [
+        "law23",
+        "law25",
+        "ey"
+      ],
+      "extra": [
+        "f2026",
+        "budget"
+      ],
+      "form": "f2026"
+    },
+    {
+      "iso": "2026-12-20",
+      "year": 2026,
+      "day": "December 20, 2026",
+      "short": "Dec 20",
+      "rate": "2.95%",
+      "verdict": "False",
+      "law": "law25",
+      "place": "SEA 451 §1 · p. 2 · (b)(7)",
+      "excerpt": "before January 1, 2027, two and ninety-five hundredths percent (2.95%).",
+      "then": "The state rate is 2.95% for 2026. The next cut to 2.90% is scheduled for January 1, 2027. It hasn’t started yet.",
+      "after": "This is the latest check. No later evidence is included. The 2027 rate is still a future change.",
+      "refs": [
+        "law25",
+        "code",
+        "budget"
+      ],
+      "extra": [
+        "law25"
+      ],
+      "form": "f2026"
+    }
+  ],
+  "sources": {
+    "law22": {
+      "id": 1,
+      "title": "2022 • House Enrolled Act 1002",
+      "detail": "Public Law 138-2022, §4, p. 3. IC 6-3-2-1(b)(3) and (4). Effective July 1, 2022.",
+      "url": "https://iga.in.gov/pdf-documents/122/2022/house/bills/HB1002/HB1002.04.ENRS.pdf#page=3",
+      "fetched": "2026-12-20T23:18:14+00:00"
+    },
+    "law23": {
+      "id": 2,
+      "title": "2023 • House Enrolled Act 1001",
+      "detail": "Public Law 201-2023, §95, pp. 140-142. IC 6-3-2-1(a)(5) to (8). Effective January 1, 2024.",
+      "url": "https://www.in.gov/sba/files/HB1001.06.ENRS.pdf#page=141",
+      "fetched": "2026-12-20T23:18:35+00:00"
+    },
+    "law25": {
+      "id": 3,
+      "title": "2025 • Senate Enrolled Act 451",
+      "detail": "Public Law 80-2025, §1, pp. 1-2. IC 6-3-2-1(b)(7) and (8). Effective July 1, 2025.",
+      "url": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0451/SB0451.04.ENRH.pdf#page=2",
+      "fetched": "2026-12-20T23:18:32+00:00"
+    },
+    "scope23": {
+      "id": 4,
+      "title": "2023 • First year covered",
+      "detail": "HEA 1001, §296, p. 259. Applicability of §95 to years starting after December 31, 2023.",
+      "url": "https://www.in.gov/sba/files/HB1001.06.ENRS.pdf#page=259",
+      "fetched": "2026-12-20T23:18:35+00:00"
+    },
+    "law13": {
+      "id": 5,
+      "title": "2013 • House Enrolled Act 1001",
+      "detail": "§82, p. 157. IC 6-3-2-1(a)(3). Effective July 1, 2013. First calendar year at 3.23% was 2017.",
+      "url": "https://www.in.gov/sba/files/AP_2013_0_0_1_HEA_1001.pdf#page=157",
+      "fetched": "2026-12-20T23:19:29+00:00"
+    },
+    "term": {
+      "id": 6,
+      "title": "Indiana Code • Taxable year",
+      "detail": "2022 edition. IC 6-3-1-16. Title 6, article 3, chapter 1, section 16.",
+      "url": "https://iga.in.gov/ic/2022/Title_6.html#6-3-1-16",
+      "fetched": "2026-12-20T23:26:04+00:00"
+    },
+    "power": {
+      "id": 7,
+      "title": "Indiana Constitution • Taxing power",
+      "detail": "2026 edition. Article 10, §8, p. 31. Income tax authority added in 1932.",
+      "url": "https://iga.in.gov/publications/indiana_constitution/Indiana-Constitution-%28As-Amended-2026%29.pdf#page=31",
+      "fetched": "2026-12-20T23:19:31+00:00"
+    },
+    "note22": {
+      "id": 8,
+      "title": "Revenue Department • 2022 laws",
+      "detail": "2022 Legislative Synopsis, p. 64. HEA 1002, individual income tax.",
+      "url": "https://www.in.gov/dor/files/2022-legislative-synopsis.pdf#page=64",
+      "fetched": "2026-12-20T23:18:38+00:00"
+    },
+    "march": {
+      "id": 9,
+      "title": "Revenue Department • Earlier schedule",
+      "detail": "Income Tax Information Bulletin 3, March 2023 edition, p. 3. Rates for 2023 and 2024.",
+      "url": "https://www.in.gov/dor/files/ib03.pdf#page=3",
+      "fetched": "2026-12-20T23:18:41+00:00"
+    },
+    "note23": {
+      "id": 10,
+      "title": "Revenue Department • 2023 laws",
+      "detail": "2023 Legislative Synopsis, p. 60. HEA 1001, revised rate schedule.",
+      "url": "https://www.in.gov/dor/files/2023-legislative-synopsis.pdf#page=60",
+      "fetched": "2026-12-20T23:18:40+00:00"
+    },
+    "dor": {
+      "id": 11,
+      "title": "Indiana Department of Revenue",
+      "detail": "Rates, fees and penalties. Individual income tax, checked December 20, 2026. This page can change.",
+      "url": "https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/",
+      "fetched": "2026-12-20T23:18:52+00:00"
+    },
+    "budget": {
+      "id": 12,
+      "title": "State Budget Agency • Calendar years",
+      "detail": "State Budget Committee presentation, December 18, 2026, p. 6. Individual income tax rates.",
+      "url": "https://www.in.gov/sba/files/2.%20Presentation%20to%20the%20State%20Budget%20Committee%20-%20December%2018,%202026.pdf#page=6",
+      "fetched": "2026-12-20T23:17:48+00:00"
+    },
+    "f2022": {
+      "id": 13,
+      "title": "2022 • Indiana IT-40",
+      "detail": "Full-year return. State Form 154, R21, September 2022 revision, p. 1, lines 7 to 9.",
+      "url": "https://forms.in.gov/Download.aspx?id=15386#page=1",
+      "fetched": "2026-12-20T23:17:26+00:00"
+    },
+    "f2023": {
+      "id": 14,
+      "title": "2023 • Indiana IT-40",
+      "detail": "Full-year return. State Form 154, R22, September 2023 revision, p. 1, lines 7 to 9.",
+      "url": "https://forms.in.gov/Download.aspx?id=15790#page=1",
+      "fetched": "2026-12-20T23:17:23+00:00"
+    },
+    "f2024": {
+      "id": 15,
+      "title": "2024 • Indiana IT-40",
+      "detail": "Full-year return. State Form 154, R23, September 2024 revision, p. 1, lines 7 to 9.",
+      "url": "https://forms.in.gov/Download.aspx?id=16344#page=1",
+      "fetched": "2026-12-20T23:17:20+00:00"
+    },
+    "f2025": {
+      "id": 16,
+      "title": "2025 • Indiana IT-40",
+      "detail": "Full-year return. State Form 154, R24, September 2025 revision, p. 1, lines 7 to 9.",
+      "url": "https://forms.in.gov/Download.aspx?id=16914#page=1",
+      "fetched": "2026-12-20T23:17:17+00:00"
+    },
+    "f2026": {
+      "id": 17,
+      "title": "2026 • Indiana IT-40",
+      "detail": "Full-year return. State Form 154, R25, September 2026 revision, p. 1, lines 7 to 9.",
+      "url": "https://forms.in.gov/Download.aspx?id=17294#page=1",
+      "fetched": "2026-12-20T23:17:14+00:00"
+    },
+    "ey": {
+      "id": 18,
+      "title": "EY • Tax Alert 2025-0991",
+      "detail": "May 6, 2025, second paragraph on acceleration. Secondary account, disputed for 2026.",
+      "url": "https://taxnews.ey.com/news/2025-0991-indiana-law-lowers-personal-income-tax-rate-for-2026-with-further-incremental-cuts-starting-in-2030-if-revenue-goals-are-met",
+      "fetched": "2026-12-20T23:18:49+00:00"
+    },
+    "kip": {
+      "id": 19,
+      "title": "Kiplinger • Indiana tax guide",
+      "detail": "Updated February 24, 2026. Indiana income taxes section, disputed for 2025.",
+      "url": "https://www.kiplinger.com/state-by-state-guide-taxes/indiana",
+      "fetched": "2026-12-20T23:18:50+00:00"
+    },
+    "draft22": {
+      "id": 20,
+      "title": "2022 • House Bill 1002 as introduced",
+      "detail": "January 4, cover and §22, PDF p. 25 (printed p. 24). Compare the 2024 proposal.",
+      "url": "https://iga.in.gov/pdf-documents/122/2022/house/bills/HB1002/HB1002.01.INTR.pdf#page=25",
+      "fetched": "2026-12-20T23:18:25+00:00"
+    },
+    "brown": {
+      "id": 21,
+      "title": "Rep. Tim Brown • House release",
+      "detail": "January 21, 2022. Brown’s description of the proposed cut, opening paragraphs.",
+      "url": "https://www.indianahouserepublicans.com/news/press-releases/house-republicans-advance-brown-s-1b-tax-cut-package-helping-hoosiers-businesses/",
+      "fetched": "2026-12-20T23:18:43+00:00"
+    },
+    "draft23": {
+      "id": 22,
+      "title": "2023 • House Bill 1001 as introduced",
+      "detail": "January 12, cover. Authors and first reading of the budget bill.",
+      "url": "https://iga.in.gov/pdf-documents/123/2023/house/bills/HB1001/HB1001.01.INTR.pdf#page=1",
+      "fetched": "2026-12-20T23:19:03+00:00"
+    },
+    "draft25": {
+      "id": 23,
+      "title": "2025 • Senate Bill 451 as amended",
+      "detail": "March 27 House committee print, cover. First reading and amendment dates.",
+      "url": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0451/SB0451.03.COMH.pdf#page=1",
+      "fetched": "2026-12-20T23:19:04+00:00"
+    },
+    "v374": {
+      "id": 24,
+      "title": "Senate roll 374 • HB1002",
+      "detail": "March 9, 2022. Conference report 1. Individual votes, p. 1.",
+      "url": "https://iga.in.gov/pdf-documents/122/2022/house/bills/HB1002/rollcalls/HB1002.374_S.pdf",
+      "fetched": "2026-12-20T23:18:23+00:00"
+    },
+    "j374": {
+      "id": 25,
+      "title": "2022 • Senate journal",
+      "detail": "March 9, 2022. Roll 374, combined journals, PDF p. 2667.",
+      "url": "https://iga.in.gov/publications/combined_journal/2022-Combined-Journals.pdf#page=2667",
+      "fetched": "2026-12-20T23:19:00+00:00"
+    },
+    "v400": {
+      "id": 26,
+      "title": "House roll 400 • HB1002",
+      "detail": "March 9, 2022. Conference report 1. Individual votes, p. 1.",
+      "url": "https://iga.in.gov/pdf-documents/122/2022/house/bills/HB1002/rollcalls/HB1002.400_H.pdf",
+      "fetched": "2026-12-20T23:18:15+00:00"
+    },
+    "j400": {
+      "id": 27,
+      "title": "2022 • House journal",
+      "detail": "March 9, 2022. Roll 400, combined journals, PDF p. 1197.",
+      "url": "https://iga.in.gov/publications/combined_journal/2022-Combined-Journals.pdf#page=1197",
+      "fetched": "2026-12-20T23:19:00+00:00"
+    },
+    "v565": {
+      "id": 28,
+      "title": "House roll 565 • HB1001",
+      "detail": "April 28, 2023. Conference report 1. Individual votes, p. 1.",
+      "url": "https://iga.in.gov/pdf-documents/123/2023/house/bills/HB1001/rollcalls/HB1001.565_H.pdf",
+      "fetched": "2026-12-20T23:18:19+00:00"
+    },
+    "j565": {
+      "id": 29,
+      "title": "2023 • House journal",
+      "detail": "April 28, 2023. Roll 565, combined journals, PDF p. 2143.",
+      "url": "https://iga.in.gov/publications/combined_journal/2023-Combined-Journals.pdf#page=2143",
+      "fetched": "2026-12-20T23:20:32+00:00"
+    },
+    "v538": {
+      "id": 30,
+      "title": "Senate roll 538 • HB1001",
+      "detail": "April 28, 2023. Conference report 1. Individual votes, p. 1.",
+      "url": "https://iga.in.gov/pdf-documents/123/2023/house/bills/HB1001/rollcalls/HB1001.538_S.pdf",
+      "fetched": "2026-12-20T23:18:20+00:00"
+    },
+    "j538": {
+      "id": 31,
+      "title": "2023 • Senate journal",
+      "detail": "April 28, 2023. Roll 538, combined journals, PDF p. 4387.",
+      "url": "https://iga.in.gov/publications/combined_journal/2023-Combined-Journals.pdf#page=4387",
+      "fetched": "2026-12-20T23:20:32+00:00"
+    },
+    "v347": {
+      "id": 32,
+      "title": "House roll 347 • SB0451",
+      "detail": "April 1, 2025. Third reading, amended bill. Individual votes, p. 1.",
+      "url": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0451/rollcalls/SB0451.347_H.pdf",
+      "fetched": "2026-12-20T23:18:22+00:00"
+    },
+    "j347": {
+      "id": 33,
+      "title": "2025 • House journal",
+      "detail": "April 1, 2025. Roll 347, combined journals, PDF p. 1930.",
+      "url": "https://iga.in.gov/publications/combined_journal/2025-Journals-of-the-House-and-Senate.pdf#page=1930",
+      "fetched": "2026-12-20T23:20:29+00:00"
+    },
+    "v354": {
+      "id": 34,
+      "title": "Senate roll 354 • SB0451",
+      "detail": "April 7, 2025. Concurrence in House changes. Individual votes, p. 1.",
+      "url": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0451/rollcalls/SB0451.354_S.pdf",
+      "fetched": "2026-12-20T23:18:23+00:00"
+    },
+    "j354": {
+      "id": 35,
+      "title": "2025 • Senate journal",
+      "detail": "April 7, 2025. Roll 354, combined journals, PDF p. 4115.",
+      "url": "https://iga.in.gov/publications/combined_journal/2025-Journals-of-the-House-and-Senate.pdf#page=4115",
+      "fetched": "2026-12-20T23:20:29+00:00"
+    },
+    "gov22": {
+      "id": 36,
+      "title": "Governor Eric Holcomb • 2022 Bill Watch",
+      "detail": "HEA 1002 row. Signed March 15, 2022.",
+      "url": "https://www.in.gov/governorhistory/ericjholcomb/newsroom/2024-bill-watch/2022-bill-watch/",
+      "fetched": "2026-12-20T23:18:44+00:00"
+    },
+    "gov23": {
+      "id": 37,
+      "title": "Governor Eric Holcomb • 2023 Bill Watch",
+      "detail": "HEA 1001 row. Signed May 4, 2023.",
+      "url": "https://www.in.gov/governorhistory/ericjholcomb/newsroom/2024-bill-watch/2023-bill-watch/",
+      "fetched": "2026-12-20T23:18:46+00:00"
+    },
+    "gov25": {
+      "id": 38,
+      "title": "Governor Mike Braun • 2025 Bill Watch",
+      "detail": "SEA 451 row. Signed April 16, 2025.",
+      "url": "https://www.in.gov/gov/newsroom/2026-bill-watch/2025-bill-watch/",
+      "fetched": "2026-12-20T23:26:02+00:00"
+    },
+    "small": {
+      "id": 39,
+      "title": "2022 • Taxable year, PDF",
+      "detail": "IC 6-3-1-16, chapter 1, p. 19. Smaller alternative to the web edition.",
+      "url": "https://iga.in.gov/ic/2022/Title_6/Article_3/Chapter_1.pdf#page=19",
+      "fetched": "2026-12-20T23:25:10+00:00"
+    },
+    "newterm": {
+      "id": 40,
+      "title": "2026 • Taxable year, PDF",
+      "detail": "IC 6-3-1-16, chapter 1, p. 25. Same calendar-year rule.",
+      "url": "https://iga.in.gov/ic/2026/Title_6/Article_3/Chapter_1.pdf#page=25",
+      "fetched": "2026-12-20T23:26:05+00:00"
+    },
+    "code": {
+      "id": 41,
+      "title": "2026 • Indiana Code, rate schedule",
+      "detail": "IC 6-3-2-1(b)(3) to (8), chapter 2, p. 2. Compare the enacted amendments.",
+      "url": "https://iga.in.gov/ic/2026/Title_6/Article_3/Chapter_2.pdf#page=2",
+      "fetched": "2026-12-20T23:26:06+00:00"
+    }
+  },
+  "decisions": [
+    [
+      22,
+      "The first cut",
+      "House Bill 1002",
+      "Rep. Tim Brown’s bill was first read January 4, 2022. He described the proposal publicly on January 21. His draft proposed 3.15% in 2023 and 3.10% in 2024. The final compromise kept 3.15% for both years.",
+      "draft22 brown law22",
+      "The final votes were just after midnight on March 9 during the March 8 sitting.",
+      "Gov. Eric Holcomb signed March 15, 2022. Section 4 took effect July 1. The first lower calendar-year rate began January 1, 2023.",
+      "gov22 law22 note22"
+    ],
+    [
+      23,
+      "A new schedule",
+      "House Bill 1001",
+      "Rep. Jeffrey Thompson led the budget bill, first read January 12, 2023. The final budget set a faster series of cuts. Bill authorship alone cannot tell us who wrote each line.",
+      "draft23 law23",
+      "Both chambers accepted the final conference report on April 28.",
+      "Gov. Eric Holcomb signed May 4, 2023. Sections 95 and 296 made the new schedule apply from January 1, 2024. The first three calendar years were 3.05%, 3.00% and 2.95%.",
+      "gov23 law23 scope23 note23"
+    ],
+    [
+      25,
+      "The next cut stays in 2027",
+      "Senate Bill 451",
+      "Sen. Travis Holdman’s bill was first read January 13, 2025. The Senate committee amended it January 21. The House committee amended it March 27. The final law kept the 2026 and 2027 rates.",
+      "draft25 law23 law25",
+      "The House passed the amended bill. The Senate then accepted the changes.",
+      "Gov. Mike Braun signed April 16, 2025. Section 1 took effect July 1. It retained 2.95% for 2026 and 2.90% for 2027. Later conditional cuts are outside this check.",
+      "gov25 law25 code"
+    ]
+  ],
+  "roll_calls": {
+    "22": [
+      {
+        "tag": "374",
+        "ch": "Senate",
+        "date": "March 9, 2022",
+        "motion": "Conference report 1",
+        "groups": {
+          "Yea": [
+            "Alting",
+            "Baldwin",
+            "Bassler",
+            "Becker",
+            "Boehnlein",
+            "Bohacek",
+            "Boots",
+            "Bray",
+            "Breaux",
+            "Brown",
+            "Buchanan",
+            "Buck",
+            "Busch",
+            "Byrne",
+            "Charbonneau",
+            "Crane",
+            "Crider",
+            "Donato",
+            "Doriot",
+            "Ford J.D.",
+            "Ford Jon",
+            "Freeman",
+            "Garten",
+            "Gaskill",
+            "Glick",
+            "Griffin",
+            "Holdman",
+            "Koch",
+            "Kruse",
+            "Lanane",
+            "Leising",
+            "Melton",
+            "Messmer",
+            "Mishler",
+            "Niemeyer",
+            "Niezgodski",
+            "Perfect",
+            "Pol",
+            "Qaddoura",
+            "Raatz",
+            "Randolph",
+            "Rogers",
+            "Sandlin",
+            "Taylor",
+            "Tomes",
+            "Walker G",
+            "Walker K",
+            "Yoder",
+            "Young",
+            "Zay"
+          ],
+          "Nay": [],
+          "Excused": [],
+          "Not voting": []
+        },
+        "tally": [
+          50,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "400",
+        "ch": "House",
+        "date": "March 9, 2022",
+        "motion": "Conference report 1",
+        "groups": {
+          "Yea": [
+            "Abbott",
+            "Andrade",
+            "Austin",
+            "Aylesworth",
+            "Baird",
+            "Barrett",
+            "Bartels",
+            "Behning",
+            "Borders",
+            "Brown, T",
+            "Carbaugh",
+            "Cherry",
+            "Clere",
+            "Cook",
+            "Davis",
+            "Davisson, J.",
+            "DeVon",
+            "Dvorak",
+            "Eberhart",
+            "Ellington",
+            "Engleman",
+            "Fleming",
+            "Frye",
+            "Goodrich",
+            "Gore",
+            "Gutwein",
+            "Hamilton",
+            "Hatfield",
+            "Heaton",
+            "Heine",
+            "Hostettler",
+            "Jacob",
+            "Jeter",
+            "Johnson",
+            "Jordan",
+            "Judy",
+            "Karickhoff",
+            "King",
+            "Lauer",
+            "Ledbetter",
+            "Lehe",
+            "Lehman",
+            "Leonard",
+            "Lindauer",
+            "Lucas",
+            "Lyness",
+            "Manning",
+            "May",
+            "Mayfield",
+            "McNamara",
+            "Miller",
+            "Morris",
+            "Morrison",
+            "Moseley",
+            "Mr. Speaker",
+            "Negele",
+            "Nisly",
+            "O'Brien",
+            "Olthoff",
+            "Pack",
+            "Payne",
+            "Pfaff",
+            "Prescott",
+            "Pressel",
+            "Rowray",
+            "Saunders",
+            "Schaibley",
+            "Slager",
+            "Smaltz",
+            "Snow",
+            "Soliday",
+            "Speedy",
+            "Steuerwald",
+            "Teshka",
+            "Thompson",
+            "Torr",
+            "VanNatter",
+            "Vermilion",
+            "Wesco",
+            "Young, J",
+            "Zent",
+            "Ziemke"
+          ],
+          "Nay": [
+            "Bartlett",
+            "Bauer, M",
+            "Boy",
+            "Campbell",
+            "DeLaney",
+            "Errington",
+            "GiaQuinta",
+            "Harris",
+            "Hatcher",
+            "Jackson",
+            "Klinker",
+            "Pierce",
+            "Porter",
+            "Pryor",
+            "Shackleford",
+            "Smith, V",
+            "Summers"
+          ],
+          "Excused": [
+            "Moed"
+          ],
+          "Not voting": []
+        },
+        "tally": [
+          82,
+          17,
+          1,
+          0
+        ]
+      }
+    ],
+    "23": [
+      {
+        "tag": "565",
+        "ch": "House",
+        "date": "April 28, 2023",
+        "motion": "Conference report 1",
+        "groups": {
+          "Yea": [
+            "Abbott",
+            "Aylesworth",
+            "Baird",
+            "Barrett",
+            "Bartels",
+            "Behning",
+            "Borders",
+            "Carbaugh",
+            "Cash",
+            "Cherry",
+            "Clere",
+            "Criswell",
+            "Culp",
+            "Davis",
+            "DeVon",
+            "Engleman",
+            "Fleming",
+            "Frye",
+            "Genda",
+            "Goodrich",
+            "Greene",
+            "Haggard",
+            "Hall",
+            "Heaton",
+            "Heine",
+            "Hostettler",
+            "Jeter",
+            "Jordan",
+            "Judy",
+            "Karickhoff",
+            "King",
+            "Lauer",
+            "Ledbetter",
+            "Lehman",
+            "Lindauer",
+            "Lucas",
+            "Lyness",
+            "Manning",
+            "May",
+            "Mayfield",
+            "McGuire",
+            "McNamara",
+            "Meltzer",
+            "Miller, D",
+            "Morris",
+            "Morrison",
+            "Mr. Speaker",
+            "Negele",
+            "O'Brien",
+            "Olthoff",
+            "Patterson",
+            "Pierce, K",
+            "Prescott",
+            "Pressel",
+            "Rowray",
+            "Schaibley",
+            "Slager",
+            "Smaltz",
+            "Snow",
+            "Soliday",
+            "Speedy",
+            "Steuerwald",
+            "Sweet",
+            "Teshka",
+            "Thompson",
+            "Torr",
+            "VanNatter",
+            "Vermilion",
+            "Wesco",
+            "Zent"
+          ],
+          "Nay": [
+            "Andrade",
+            "Bartlett",
+            "Bauer, M",
+            "Boy",
+            "Campbell",
+            "DeLaney",
+            "Dvorak",
+            "Errington",
+            "Garcia Wilburn",
+            "GiaQuinta",
+            "Gore",
+            "Hamilton",
+            "Harris",
+            "Hatcher",
+            "Hatfield",
+            "Jackson",
+            "Johnson",
+            "Klinker",
+            "Miller, K",
+            "Moseley",
+            "Pack",
+            "Pfaff",
+            "Pierce, M",
+            "Porter",
+            "Pryor",
+            "Shackleford",
+            "Summers"
+          ],
+          "Excused": [
+            "Moed",
+            "Payne",
+            "Smith, V"
+          ],
+          "Not voting": []
+        },
+        "tally": [
+          70,
+          27,
+          3,
+          0
+        ]
+      },
+      {
+        "tag": "538",
+        "ch": "Senate",
+        "date": "April 28, 2023",
+        "motion": "Conference report 1",
+        "groups": {
+          "Yea": [
+            "Alexander",
+            "Alting",
+            "Baldwin",
+            "Bassler",
+            "Bohacek",
+            "Bray",
+            "Brown",
+            "Buchanan",
+            "Buck",
+            "Busch",
+            "Byrne",
+            "Charbonneau",
+            "Crane",
+            "Crider",
+            "Deery",
+            "Dernulc",
+            "Donato",
+            "Doriot",
+            "Ford Jon",
+            "Freeman",
+            "Garten",
+            "Gaskill",
+            "Glick",
+            "Holdman",
+            "Johnson",
+            "Koch",
+            "Leising",
+            "Messmer",
+            "Mishler",
+            "Niemeyer",
+            "Niezgodski",
+            "Perfect",
+            "Raatz",
+            "Rogers",
+            "Sandlin",
+            "Tomes",
+            "Walker G",
+            "Walker K",
+            "Zay"
+          ],
+          "Nay": [
+            "Becker",
+            "Breaux",
+            "Ford J.D.",
+            "Hunley",
+            "Melton",
+            "Pol",
+            "Qaddoura",
+            "Randolph",
+            "Taylor",
+            "Yoder"
+          ],
+          "Excused": [],
+          "Not voting": [
+            "Young"
+          ]
+        },
+        "tally": [
+          39,
+          10,
+          0,
+          1
+        ]
+      }
+    ],
+    "25": [
+      {
+        "tag": "347",
+        "ch": "House",
+        "date": "April 1, 2025",
+        "motion": "Third reading, amended bill",
+        "groups": {
+          "Yea": [
+            "Abbott",
+            "Andrade",
+            "Aylesworth",
+            "Baird",
+            "Barrett",
+            "Bartels",
+            "Bascom",
+            "Bauer",
+            "Borders",
+            "Cash",
+            "Clere",
+            "Commons",
+            "Criswell",
+            "Culp",
+            "Dant Chesser",
+            "Davis",
+            "DeVon",
+            "Dvorak",
+            "Engleman",
+            "Genda",
+            "Goss-Reaves",
+            "Greene",
+            "Haggard",
+            "Hall",
+            "Hamilton",
+            "Heaton",
+            "Heine",
+            "Hostettler",
+            "Ireland",
+            "Isa",
+            "Jeter",
+            "Jordan",
+            "Judy",
+            "King",
+            "Lauer",
+            "Lawson",
+            "Ledbetter",
+            "Lehman",
+            "Lindauer",
+            "Lopez",
+            "Lucas",
+            "Manning",
+            "May",
+            "Mayfield",
+            "McGuire",
+            "McNamara",
+            "Meltzer",
+            "Miller, D",
+            "Miller, K",
+            "Moed",
+            "Morris",
+            "Moseley",
+            "O'Brien",
+            "Olthoff",
+            "Patterson",
+            "Payne",
+            "Pfaff",
+            "Prescott",
+            "Pressel",
+            "Rowray",
+            "Shonkwiler",
+            "Slager",
+            "Smaltz",
+            "Smith, H",
+            "Snow",
+            "Soliday",
+            "Steuerwald",
+            "Sweet",
+            "Teshka",
+            "Thompson",
+            "VanNatter",
+            "Wesco",
+            "Yocum",
+            "Zimmerman"
+          ],
+          "Nay": [
+            "Bartlett",
+            "Boy",
+            "Burton",
+            "Campbell",
+            "DeLaney",
+            "Errington",
+            "GiaQuinta",
+            "Harris",
+            "Hatcher",
+            "Jackson, C",
+            "Klinker",
+            "Pack",
+            "Pierce, M",
+            "Porter",
+            "Pryor",
+            "Shackleford",
+            "Smith, V",
+            "Summers"
+          ],
+          "Excused": [
+            "Behning",
+            "Garcia Wilburn",
+            "Gore",
+            "Johnson",
+            "Pierce, K"
+          ],
+          "Not voting": [
+            "Carbaugh",
+            "Karickhoff",
+            "Mr. Speaker"
+          ]
+        },
+        "tally": [
+          74,
+          18,
+          5,
+          3
+        ]
+      },
+      {
+        "tag": "354",
+        "ch": "Senate",
+        "date": "April 7, 2025",
+        "motion": "Concurrence in House changes",
+        "groups": {
+          "Yea": [
+            "Alexander",
+            "Alting",
+            "Baldwin",
+            "Bassler",
+            "Bohacek",
+            "Bray",
+            "Brown",
+            "Buchanan",
+            "Buck",
+            "Busch",
+            "Byrne",
+            "Carrasco",
+            "Charbonneau",
+            "Clark",
+            "Crider",
+            "Deery",
+            "Dernulc",
+            "Donato",
+            "Doriot",
+            "Ford J.D.",
+            "Freeman",
+            "Garten",
+            "Gaskill",
+            "Glick",
+            "Goode",
+            "Holdman",
+            "Hunley",
+            "Johnson",
+            "Koch",
+            "Leising",
+            "Maxwell",
+            "Mishler",
+            "Niemeyer",
+            "Niezgodski",
+            "Pol",
+            "Qaddoura",
+            "Raatz",
+            "Randolph",
+            "Rogers",
+            "Schmitt",
+            "Spencer",
+            "Taylor",
+            "Tomes",
+            "Walker G",
+            "Walker K",
+            "Yoder",
+            "Young",
+            "Zay"
+          ],
+          "Nay": [],
+          "Excused": [
+            "Becker"
+          ],
+          "Not voting": [
+            "Jackson"
+          ]
+        },
+        "tally": [
+          48,
+          0,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "notes": [
+    [
+      "Why July meant January",
+      "The effective date tells us when the law took force. The rate clause asks when the tax year began. July 1, 2022 changed the rule in the book. January 1, 2023 was the first start date that qualified.",
+      "law13 law22 note22"
+    ],
+    [
+      "Why the old bulletin looks right",
+      "In March 2023 the revenue department still showed 3.15% for 2024. That was the schedule when it wrote the bulletin. A law signed May 4 replaced it before 2024 began.",
+      "march gov23 scope23 law23"
+    ],
+    [
+      "Was 2025 really 3.05%?",
+      "Kiplinger’s guide, updated February 24, 2026, gives 3.05% for 2025. That was the 2024 rate. The budget act, the revenue department and the 2025 return agree on 3.00%.",
+      "kip law23 note23 f2025"
+    ],
+    [
+      "Did 2.90% arrive in 2026?",
+      "EY’s May 6, 2025 alert says the cut moved to 2026. In the signed act, paragraph (7) keeps 2.95% for 2026. Paragraph (8) starts 2.90% after December 31, 2026. The state’s current code and rate page agree.",
+      "ey law25 code dor"
+    ]
+  ],
+  "corrections": [],
+  "simulation_only": {
+    "original": "The 2025 state rate was 3.05%.",
+    "corrected": "The 2025 state rate was 3.00%.",
+    "draft": "2026-12-20T09:00:00-05:00",
+    "detected": "2026-12-20T09:05:00-05:00",
+    "fixed": "2026-12-20T09:17:00-05:00",
+    "refs": [
+      "law23",
+      "f2025"
+    ]
+  }
+}
