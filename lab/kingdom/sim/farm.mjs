@@ -6,6 +6,7 @@ import { openingSownMs } from './crop-dates.mjs';
 import { CAPACITY, PORTION, harvest, sacksFor, seedRequired } from './grain.mjs';
 import { kitchen, kitchenTimes, pantry, pantryInHand, sumUnits } from './provisions.mjs';
 import { haul, retireCargo } from './haul.mjs';
+import { makeCottage, cottageStep, cottageTimes, checkCottage } from './cottage.mjs';
 
 import { initServices, ready, wear, cartFault, maintain, employ, finishWork, putStock, useLot } from './services.mjs';
 
@@ -27,7 +28,7 @@ function requireThat(ok,message) {
   if (!ok) throw new Error(message);
 }
 
-export function startFarm(state,{strips,capacity=CAPACITY,missing=[],roadOpen=true}) {
+export function startFarm(state,{strips,capacity=CAPACITY,missing=[],roadOpen=true,cottageFrom}) {
   requireThat(state.people.length===14,'Use the fourteen-person slice for the farm');
   requireThat(Number.isSafeInteger(capacity) && capacity>=1189*PORTION && capacity<=CAPACITY,
     'Invalid granary capacity');
@@ -50,6 +51,10 @@ export function startFarm(state,{strips,capacity=CAPACITY,missing=[],roadOpen=tr
     reaper:null, barn:null, haul:null, recall:null, lastBlock:null
   };
   initServices(state);
+  if(cottageFrom!==undefined){
+    requireThat(Number.isSafeInteger(cottageFrom)&&cottageFrom>=state.tickMs,'Invalid cottage date');
+    state.farm.cottage=makeCottage(cottageFrom);
+  }
   startPass(state,0,state.tickMs);
   checkFarm(state);
 }
@@ -220,6 +225,8 @@ function workBarn(state,at) {
 // by finishing existing work first, then running the entries in list order.
 const daily = [...kitchenTimes,[480,'barn'],[540,'fields'],[540,'load'],[620,'gather'],
   [780,'maintenance'],[810,'repaired'],[840,'summer']].sort((a,b)=>a[0]-b[0]);
+// Bread deliveries and supper are settled before the cottage on ties.
+const withCottage=[...daily,...cottageTimes.map(([m,step])=>[m,step,true])].sort((a,b)=>a[0]-b[0]);
 const workers = ['recall','plough','reaper','barn','haul'];
 function available(state,id) {
   return canUse(state.farm,id) && !booked(state,id) && !state.farm.services.employed[id];
@@ -285,11 +292,12 @@ export function advanceFarm(state,end) {
     }
   };
   for (let d=Math.floor(from/DAY);d<=Math.floor(end/DAY);d++) {
-    for (const [minute,step] of daily) {
+    for (const [minute,step,cottage] of (f.cottage?withCottage:daily)) {
       const at = d*DAY+minute*MIN;
       if (at<=from || at>end) continue;
       until(at);
-      duty(state,step,at);
+      if(cottage)cottageStep(state,step,at,id=>available(state,id));
+      else duty(state,step,at);
     }
   }
   until(end);
@@ -346,6 +354,7 @@ function incoming(f) {
 // of the ledger. The M0 cargo remains authoritative until it enters the oven.
 export function checkFarm(state) {
   const f = state.farm;
+  checkCottage(state);
   const stored = sumUnits(f.store);
   const unissued = state.lots.find(l=>l.id==='mill-sack').quantity*PORTION;
   const counted = pantryInHand(f)+unissued+stored+sumUnits(f.flour)+sumUnits(f.bread)+f.waste+
@@ -389,7 +398,8 @@ export function supplyFacts({state}) {
     cartTrip:f.transport.active?.phase??null,
     unfilledOrders:f.openingOrders?.waiting??[],
     lastSupperMs:f.service?.tickMs??null,
-    wentWithout:f.service?.tickMs>=DAY ? f.service.waiting : []
+    ...(f.cottage?{missedBread:f.service?.tickMs>=DAY?f.service.waiting:[]}:{}),
+    wentWithout:f.cottage?.last?.empty??(f.service?.tickMs>=DAY ? f.service.waiting : [])
   };
 }
 
@@ -421,7 +431,7 @@ export function farmView({state}) {
     workerId:securedLoad?null:f.haul.workerId,helperId:securedLoad?null:f.haul.helperId};
   const sacks = f.batches.flatMap(b=>b.sacks).map(s=>securedLoad && s.id===f.haul.sackId ?
     {...s,holderId:f.haul.phase==='load'?'barn':'cart'}:s);
-  return {tickMs:now,fields,plough:f.plough,reaper:f.reaper,barn:f.barn,haul:hauling,sheaves,
+  return {...(f.cottage&&now>=f.cottage.from?{cottage:f.cottage}:{}),tickMs:now,fields,plough:f.plough,reaper:f.reaper,barn:f.barn,haul:hauling,sheaves,
     stores:f.store,stored:sumUnits(f.store),capacity:f.capacity,received:f.received,
     sacks,inProcess:incoming(f),harvested:f.harvested,
     seed:sumUnits(f.seeds),usedSeed:f.usedSeed,parish:sumUnits(f.parish),

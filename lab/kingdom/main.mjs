@@ -211,6 +211,7 @@ async function loadRoom(name, lmName) {
   g.scene.traverse((o) => {
     if (!o.isMesh) return;
     const mn = o.material.name, def = W.mats[mn] || [null, [1, 1, 1]], file = matFile(def[0]), cloth = name === 'hall_cloth';
+    if (name==='farm' && (mn==='leaf'||mn==='beam'))o.userData.oldPlot=true;
     if (name==='farm' && (mn==='hessian'||mn==='rope')) o.userData.storePart=mn;
     if (name==='farm_far' && (mn==='wheat' || mn==='wheat_side')) o.userData.wheatSheet=true;
     if (name==='farm_far' && ['rye','rye_side','barley','oats','peas'].includes(mn)) o.userData.cropSheet=true;
@@ -367,7 +368,9 @@ function makeGate() {
   piv.add(new THREE.Mesh(mergeGeometries(boards),wood));
   groups.world.add(piv); gate = { piv, k: 0, want: 0, open: g.open * Math.PI / 180, c: [g.hinge[0] + g.w / 2, g.hinge[1]] };
 }
-function tickGate(dt) { if (!gate) return; if (WALK.open.has('farm') && Math.hypot(K.x - gate.c[0], K.y - gate.c[1]) < 4.2) gate.want = 1;
+function tickGate(dt) { if (!gate) return;
+  const maud=KINGDOM.cottage?.state;
+  if(maud?.active&&Math.abs(maud.positions.y-gate.c[1])<4.2)gate.want=1; if (WALK.open.has('farm') && Math.hypot(K.x - gate.c[0], K.y - gate.c[1]) < 4.2) gate.want = 1;
   gate.k += (gate.want - gate.k) * Math.min(1, dt * 1.6); const e = gate.k * gate.k * (3 - 2 * gate.k); gate.piv.rotation.y = e * gate.open; }
 
 // ---------- light shafts through the west windows, and the dust in them ----------
@@ -698,6 +701,12 @@ async function start() {
       try { makeTrees(W.farm.trees || []); }
       catch (e) { debug?.note('trees failed'); console.error(e); }
       await teamTask;
+      if(ctx.living?.view?.cottage&&animals){
+        try{
+          const {makeCottageScene}=await import('./cottage-scene.mjs');
+          KINGDOM.cottage=makeCottageScene({...ctx,animals,people,ROOMS,WALK});
+        }catch(error){debug?.note('cottage plot unavailable');console.warn('Cottage plot unavailable',error);}
+      }
       renderer.compile(scene, camera); });
   if (Q.has('at') || Q.has('all') || ctx.living?.savedPosition?.free) await rest;
   else rest.catch(e => { debug?.note('load stopped ' + debug.stage); console.error(e); });
@@ -751,7 +760,9 @@ function paint(dt) {
   if(ready3 && live){
     for(const f of [people.figs.ploughman,people.figs.alice])f.root.visible=ROOMS.animals.visible;
   }
+  KINGDOM.cottage?.update(live,K,U.time.value);
   people.update(dt, U.time.value, K);
+  KINGDOM.cottage?.finish();
   if(ready3 && live){
     for(const [f,id] of [[people.figs.ploughman,'field2'],[people.figs.alice,'field1']]){
       f.waitForGear=!!elsewhere(live,id);

@@ -27,14 +27,16 @@ function pack(record) {
 export function readReign(text) {
   check(typeof text==='string' && text.length<1000000);
   const record=JSON.parse(text.slice(text.indexOf('|')+1));
-  check(pack(record)===text && [1,2].includes(record.format) && stamp(record.wall) &&
+  check(pack(record)===text && [1,2,3].includes(record.format) && stamp(record.wall) &&
     stamp(record.tick) && record.tick>=openingTickMs && typeof record.id==='string' &&
     Array.isArray(record.orders) && record.orders.length<=2 && typeof record.survey==='string');
+  check(record.format===3?stamp(record.cottageFrom)&&record.cottageFrom>=openingTickMs&&
+    record.cottageFrom<=record.tick:record.cottageFrom===undefined);
   let last=openingTickMs;
   const seen=new Set();
   for(const {at,action} of record.orders){
     check(stamp(at)&&at>=last&&at<=record.tick&&!seen.has(action)&&
-      (action==='recall'||(action==='pay'&&record.format===2)));
+      (action==='recall'||(action==='pay'&&record.format>=2)));
     seen.add(action);last=at;
   }
   return record;
@@ -78,7 +80,7 @@ function perform(world,event) {
 }
 function replay(record,strips) {
   check(record.survey===JSON.stringify(strips));
-  let world=createWorld({worldId:record.id,profile:'slice',farm:{strips}});
+  let world=createWorld({worldId:record.id,profile:'slice',farm:{strips,...(record.format===3?{cottageFrom:record.cottageFrom}:{})}});
   const pending=schedule(record.orders);
   while(pending.length&&pending[0].at<=record.tick)world=perform(world,pending.shift());
   return {world:advance(world,record.tick),pending};
@@ -123,15 +125,23 @@ function noteSupper(state,bread) {
   }
   bread.causes[reason]=(bread.causes[reason]||0)+waiting.length;
 }
+function foodTally(c) {
+  return c?{eaten:{...c.eaten},instead:{...c.instead},covered:c.covered,empty:c.empty,spoiled:{...c.spoiled}}:null;
+}
+function foodChange(a,b) {
+  const delta=k=>Object.fromEntries(Object.keys(a[k]).map(i=>[i,b[k][i]-a[k][i]]));
+  return {eaten:delta('eaten'),instead:delta('instead'),covered:b.covered-a.covered,empty:b.empty-a.empty,spoiled:delta('spoiled')};
+}
 function tally(state) {
   const f=state.farm;
-  return {tick:state.tickMs,settledAt:state.hire.settledAt,harvest:f.harvested,food:f.consumed,missed:f.missed,
+  return {cottage:foodTally(f.cottage),tick:state.tickMs,settledAt:state.hire.settledAt,harvest:f.harvested,food:f.consumed,missed:f.missed,
     received:f.received,team:!!f.returnedMs,people:state.people.map(p=>p.id),
     bread:{opening:0,nights:0,people:new Set(),causes:{}}};
 }
 function difference(from,to,awayMs) {
   const now=tally(to);
   return {ms:now.tick-from.tick,awayMs,heldMs:Math.max(0,awayMs-AWAY_LIMIT),harvest:now.harvest-from.harvest,
+    ...(now.cottage?{cottage:foodChange(from.cottage,now.cottage)}:{}),
     receipt:now.settledAt!==from.settledAt?payment(to,[]):null,
     meals:(now.food-from.food)/PORTION,missed:now.missed-from.missed,
     bread:{...from.bread,people:from.bread.people.size},
@@ -139,10 +149,10 @@ function difference(from,to,awayMs) {
     arrivals:now.people.filter(id=>!from.people.includes(id))};
 }
 const newId=()=>globalThis.crypto.randomUUID();
-export function solo({strips,storage,now=Date.now,uuid=newId}) {
+export function solo({strips,storage,now=Date.now,uuid=newId,cottage=false}) {
   let last=null,record,base,pending,state,view,bill,summary=null,error='',blocked=false;
   let rate=PLAY,target=null,hidden=false,lastSave=0,lastWall=0,away=null;
-  const opening=()=>({format:1,id:uuid(),survey:JSON.stringify(strips),orders:[],
+  const opening=()=>({...(cottage?{format:3,cottageFrom:openingTickMs}:{format:1}),id:uuid(),survey:JSON.stringify(strips),orders:[],
     tick:openingTickMs,wall:now(),pose:null});
   function halt(msg) {
     error=msg;blocked=true;rate=PLAY;target=null;
@@ -167,7 +177,7 @@ export function solo({strips,storage,now=Date.now,uuid=newId}) {
   function checkpoint(pose=record.pose) {
     if(blocked)return false;
     try{checkFarm(state);}
-    catch{halt('The grain tally did not balance. Reload to recover the last good save.');return false;}
+    catch{halt('The food tally did not balance. Reload to recover the last good save.');return false;}
     return write({...record,wall:lastWall,tick:state.tickMs,pose});
   }
   function install({world,pending:events}) {
@@ -199,6 +209,10 @@ export function solo({strips,storage,now=Date.now,uuid=newId}) {
     try {
       last=storage.getItem(SLOT);
       record=last===null?opening():readReign(last);
+      // A dated introduction preserves the old journal, including every
+      // earlier empty supper. Only elapsed time beyond that checkpoint counts.
+      if(cottage&&record.format<3)record={...record,format:3,cottageFrom:record.tick};
+      if(record.format===3)cottage=true;
       install(replay(record,strips));
       const before=tally(state);
       lastWall=Math.max(now(),record.wall);
@@ -259,7 +273,7 @@ export function solo({strips,storage,now=Date.now,uuid=newId}) {
       if(pose===undefined)pose=record.pose;
       if(action==='recall'&&(state.farm.recall||state.team.some(t=>t.holderId!=='guard')))return false;
       if(action==='pay'&&(bill.phase!=='owed'||bill.owed<=0||bill.vault<bill.owed))return false;
-      const at=state.tickMs,next={...record,format:action==='pay'?2:record.format,
+      const at=state.tickMs,next={...record,format:action==='pay'?Math.max(2,record.format):record.format,
         pose,tick:at,wall:lastWall,orders:[...record.orders,{at,action}]};
       const changed=replay(next,strips);
       if(!write(next))return false;

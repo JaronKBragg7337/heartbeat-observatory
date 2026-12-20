@@ -630,7 +630,16 @@ export async function makePeople(ctx) {
     for (const who of ['chancellor', 'marshal', 'clerk', 'miller']) { const f = figs[who]; if (!f.root.visible) continue; if (who !== 'miller') { f.w.fill(0); f.w[0] = 1; } pose(f, dt, t, who === 'miller' && walk.state === 'walk' ? 0.4 : 1); }
     if (mil.blob) { mil.blob.position.set(mil.root.position.x, 0.015, mil.root.position.z); mil.blob.visible = mil.root.visible && mil.level >= 0; }
     const gw = figs.goodwife;
-    if (gw && gw.root.visible) { notice(gw, K, dt, { turn: 3.5, see: 7, max: 2.6, bow: 2.6 }); gw.w.fill(0); gw.w[gw.i('stand')] = 1; bowing(gw); gw.post = stirPost; pose(gw, dt, t, 1); }
+    if (gw?.root.visible && gw.outdoors) {
+      gw.w.fill(0);gw.w[gw.i('stand')]=1;
+      if(gw.walking)walkWeights(gw,0,1);
+      gw.post=gw.outdoors;pose(gw,dt,t,.5);
+    } else if (gw && gw.root.visible) { notice(gw, K, dt, { turn: 3.5, see: 7, max: 2.6, bow: 2.6 }); gw.w.fill(0); gw.w[gw.i('stand')] = 1; bowing(gw); gw.post = stirPost; pose(gw, dt, t, 1); }
+    if(gw?.blob){
+      gw.blob.visible=!!gw.outdoors&&gw.root.visible&&gw.level>=0&&gw.level<3;
+      if(gw.blob.visible)gw.blob.position.set(gw.root.position.x,.02,gw.root.position.z);
+      if(!gw.outdoors)for(const s of gw.shadows)s.visible=false;
+    }
     for (const f of extras) { if (!f.root.visible) continue; const near = Math.abs(K.pos.y - f.level0) < 1.5;
       if (f.drive) {
         // A bad animal frame must not stop the other worker or the whole scene.
@@ -659,7 +668,7 @@ export async function makePeople(ctx) {
   }
   const hooks = [];
   function kingEye() { protoWorld.call(kf.root, true); head.getWorldPosition(eye); eye.y += 0.105; return eye; }
-  async function addGoodwife() { const f = await load('goodwife', sets.cot, 'goodwife', { armsOwn: true }); stand(f, place.goodwife.pos, place.goodwife.look); sets.cot.setEnv(env.cot); sets.cot.M.wool.color.setScalar(2.3); }       // her woad-blue kirtle is dark; lifted so it reads by firelight
+  async function addGoodwife() { const f = await load('goodwife', sets.cot, 'goodwife', { armsOwn: true, shadow: true }); stand(f, place.goodwife.pos, place.goodwife.look); sets.cot.setEnv(env.cot); sets.cot.M.wool.color.setScalar(2.3); }       // her woad-blue kirtle is dark; lifted so it reads by firelight
   // stirring the pot: the ladle hand goes round, the body gives a little with it
   function stirPost(f, dt, t) { if (f.level > 1) return; if (f.key === 'cook') t += 1.3; stir(f, t); }
   function stir(f, t) { if (f.bow > 0.2) return; protoWorld.call(f.root, true); const right = new THREE.Vector3(1, 0, 0).applyQuaternion(f.root.quaternion), k = 1 - f.bow * 5;
@@ -688,7 +697,7 @@ export async function makePeople(ctx) {
     figs.farmhand.hold = (out) => { const f = figs.farmhand; protoWorld.call(f.root, true); f.bones.hand_l.getWorldPosition(va); f.bones.hand_r.getWorldPosition(vb); return out.copy(va).add(vb).multiplyScalar(0.5).add(vb.set(Math.sin(f.root.rotation.y) * 0.1, -0.035, Math.cos(f.root.rotation.y) * 0.1)); };
   }
   function show(indoor, land) { for (const f of all) { if (f === kf || f.ghost) continue; f.root.visible = !f.waitForGear && (f.land || f.key === 'goodwife' ? land : indoor); } }
-  const api = { update, replay, kingEye, figs, walk, seat, addGoodwife, addHousehold, addFarm, show, circles, STRIDE, stats, test, LOD, crowd, standins, all, play, load, matSet, stand, walkWeights, sets, hooks, bodies, MO, sunUniforms, bowing, v3, worldTwist, worldTurn, reach, holder, protoWorld, pose, lit, extras };
+  const api = { update, replay, kingEye, figs, walk, seat, addGoodwife, addHousehold, addFarm, show, circles, STRIDE, stats, test, LOD, crowd, standins, all, play, load, matSet, stand, walkWeights, sets, hooks, bodies, MO, sunUniforms, bowing, v3, worldTwist, worldTurn, reach, fitLeg, holder, protoWorld, pose, lit, extras };
   if (Q.has('ptest') || Q.has('crowd')) { const m = await import('./people_test.mjs'); await m.setup(api, ctx); }
   return api;
 }

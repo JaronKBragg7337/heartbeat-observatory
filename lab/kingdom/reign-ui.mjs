@@ -42,6 +42,77 @@ function breadNote(s,brief) {
   }
   return lines.join(' ');
 }
+function menu(items){
+  const rows=[['garden','garden bowl'],['egg','egg'],['milk','cup of milk','cups of milk'],['cheese','piece of cheese','pieces of cheese']];
+  return rows.filter(([k])=>items[k]).map(([k,s,p])=>unit(items[k],s,p)).join(', ');
+}
+const sumParts=parts=>parts.reduce((n,p)=>{n[p.kind]=(n[p.kind]||0)+p.units;return n;},{});
+function gap(c){
+  if(!c.covered&&!c.empty)return '';
+  const gap=c.covered+c.empty;
+  return unit(gap,'plate')+' without bread. '+number(c.covered)+
+    ' got other food. '+unit(c.empty,'plate')+' stayed empty.';
+}
+function cottageReport(c,brief){
+  if(!c)return '';
+  const text=menu(c.eaten),lost=menu(c.spoiled);
+  if(brief)return c.empty||c.covered?unit(c.covered,'plate')+' got other food instead. '+unit(c.empty,'empty plate')+'.':text?'Cottage food was served.':'';
+  const extra=menu(c.instead??{});
+  return [text?'Cottage food eaten · '+text+'.':'',c.covered||c.empty?
+    (extra?'In place of bread · '+extra+' on '+unit(c.covered,'plate')+'. ':'')+unit(c.empty,'plate')+' stayed empty.':'',lost?'Spoiled · '+lost+'.':''].filter(Boolean).join(' ');
+}
+function awayPage(s){
+  const host=$('reignReport');
+  host.replaceChildren();
+  if(!s)return;
+  const c=s.cottage;
+  function line(text,style=''){
+    const p=document.createElement('p');p.textContent=text;p.className=style;host.append(p);
+  }
+  if(!c||(!menu(c.eaten)&&!menu(c.spoiled)&&!c.empty)){line(report(s));return;}
+  if(c.covered||c.empty)line(unit(c.covered,'plate')+' got other food instead of bread. '+unit(c.empty,'plate')+' stayed empty.','plateCount');
+  const table=document.createElement('table');
+  const head=table.createTHead().insertRow(),body=table.createTBody();
+  for(const title of ['Cottage food','Eaten','In place of bread']){
+    const th=document.createElement('th');th.scope='col';th.textContent=title;head.append(th);
+  }
+  for(const [k,name] of [['garden','Garden bowls'],['egg','Eggs'],['milk','Cups of milk'],['cheese','Cheese pieces']]){
+    const row=body.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=name;row.append(th);
+    row.insertCell().textContent=number(c.eaten[k]);row.insertCell().textContent=number(c.instead[k]);
+  }
+  host.append(table);
+  if(menu(c.spoiled))line('Spoiled · '+menu(c.spoiled)+'.');
+  line(report({...s,cottage:null}));
+}
+function atCottage(v){
+  const c=v.cottage;
+  $('cottageEntry').hidden=!c;
+  if(!c)return;
+  const j=c.job,day=Math.floor(v.tickMs/DAY);
+  const task=j?({garden:j.winter?'Checking the beds':(j.ripe?'Picking ':'Tending ')+j.crop,
+    hens:j.fed?'Gathering eggs':'Checking the nest',goat:j.fed&&!j.winter?'Milking the goat':'Checking the goat',
+    homeward:'Bringing the basket home'})[j.task]:c.reason||'At the cottage';
+  put('maudDuty',c.trips.some(t=>t.workerId==='goodwife')?'Collecting food for home':task);
+  const last=c.last,now=c.lastCare;
+  put('cottageSupper',last?dateAt(last.tickMs).date+' · '+(last.parts.length?
+    menu(sumParts(last.parts))+' eaten. ':'')+(gap({covered:last.covered.length,empty:last.empty.length})||'Everyone had bread.'):
+    'The first cottage supper is recorded at 18:00, from 2 July onward.');
+  const lot=menu(sumParts(c.stock)),onRoad=menu(sumParts(c.trips.flatMap(t=>t.parts))),atHome=menu(sumParts(c.homes));
+  put('cottageStock',(lot?'In store · '+lot+'.':'Basket empty.')+(onRoad?' Going home · '+onRoad+'.':'')+(atHome?' At home · '+atHome+'.':''));
+  put('cottageRoute','Follow the lane past the gate. Maud tends the garden, hens and goat from 14:01 to 15:58.');
+  const crop=c.beds.slice().sort((a,b)=>a.due-b.due)[0];
+  const next=crop.due<=day?'ripe':dateAt(crop.due*DAY).date;
+  const care=now?(now.bowls?now.bowls+' bowls of '+now.crop+', ':'')+unit(now.eggs,'egg')+
+    (now.cheese?', 2 cups of milk pressed into cheese':now.milk?', 2 cups of milk':''):'';
+  put('cottageCare',(care?'Last round · '+care+'. ':'')+(day%360>=150&&day%360<240?'The beds rest in winter. ':'Next bed · '+crop.crop+' ('+next+'). ')+unit(c.feed,'feed bundle')+' left.'+
+    (c.missedCare?' '+unit(c.missedCare,'missed round')+'.':''));
+  const lost=menu(c.spoiled);
+  put('cottageLoss',lost?'Spoiled so far · '+lost+'.':'No cottage food has spoiled.');
+  const plates=last?.parts.map(p=>catalog.people.find(q=>q.id===p.personId).name+' · '+
+    (p.kind==='garden'?p.source:p.kind)+(p.covered?' instead of bread':' with bread'));
+  const missed=last?.empty.map(id=>catalog.people.find(q=>q.id===id).name);
+  put('cottagePlates',[plates?.join('  /  '),missed?.length?'Empty plates · '+missed.join(', '):''].filter(Boolean).join('. '));
+}
 function dated(ms) {
   const {year,date,clock}=dateAt(ms);
   return date+', Year '+year+' at '+clock;
@@ -59,6 +130,8 @@ export function report(s,brief=false) {
   if(!brief&&s.received)lines.push(unit(s.received,'measure')+' delivered to the granary.');
   if(s.meals)lines.push('Bread · '+unit(s.meals,'portion')+' eaten.');
   if(s.missed)lines.push(breadNote(s,brief));
+  const other=cottageReport(s.cottage,brief);
+  if(other)lines.push(other);
   if(s.team&&(!brief||!s.missed))lines.push('The cart and horses returned.');
   if(s.arrivals.length)lines.push(unit(s.arrivals.length,'new arrival')+'.');
   else if(!brief)lines.push('No newcomers.');
@@ -66,6 +139,7 @@ export function report(s,brief=false) {
 }
 const plot=id=>id.replace('plot-','').replace(/-0?(\d+)$/,' strip $1');
 export function elsewhere(v,id) {
+  if(v.cottage?.trips.some(t=>t.workerId===id))return 'Carrying cottage food';
   if(v.employed[id]?.role==='collect')return 'Taking bread home';
   const minute=Math.floor((v.tickMs%DAY)/60000);
   if(catalog.shifts.some(s=>s.personId===id&&s.duty==='watch'&&s.startMin<=minute&&minute<s.endMin))return 'On watch';
@@ -97,7 +171,7 @@ function mount({W,Q,input,openPanel,getPose,restore,setTreasury}) {
     const shadow=new Map();
     storage={getItem:k=>shadow.get(k)??null,setItem:(k,v)=>shadow.set(k,v)};
   }else try{storage=window.localStorage;}catch{}
-  const clock=solo({strips:W.farm.strips,storage});
+  const clock=solo({strips:W.farm.strips,storage,cottage:true});
   const hud=Q.get('hud')!=='0';
   let pose=clock.pose,canSavePose=false,seen=null,lastDraw=-Infinity,notice='',lastRate=0;
   const position=()=>canSavePose?getPose():pose;
@@ -157,7 +231,7 @@ function mount({W,Q,input,openPanel,getPose,restore,setTreasury}) {
         <p id="hireNote" role="status"></p>
         <button type="button" id="payGilbert" aria-describedby="hireNote"><b id="payLabel"></b></button>
       </section>
-      <div id="reignAway" hidden><h3>While you were away</h3><p id="reignReport"></p><p id="reignRemedy" hidden>You can return the team on credit under “On the farm”.</p></div>
+      <div id="reignAway" hidden><h3>While you were away</h3><div id="reignReport"></div><p id="reignRemedy" hidden>You can return the team on credit under “On the farm”.</p></div>
       <p id="reignSave" role="status"></p>
       <details id="chooseReign"><summary>New reign</summary><p>Keep this reign in the archive and start again on 1 July.</p>
         <button id="beginReign">Start a new reign</button></details>
@@ -167,6 +241,16 @@ function mount({W,Q,input,openPanel,getPose,restore,setTreasury}) {
       <dl><dt>Hugh</dt><dd id="reignHugh"></dd><dt>Alice</dt><dd id="reignAlice"></dd><dt>Walter</dt><dd id="reignWalter"></dd></dl>
       <p id="teamNote"></p><button id="recallCart">Return the cart and horses</button>
       <h3 id="inStore"></h3><p id="breadStore"></p>
+      <section id="cottageEntry" hidden>
+        <h3>At the cottage</h3>
+        <dl><dt>Maud</dt><dd id="maudDuty"></dd></dl>
+        <p id="cottageSupper"></p>
+        <p id="cottageStock"></p>
+        <details><summary>Garden, dairy and supper</summary>
+          <p id="cottageRoute"></p><p id="cottageCare"></p><p id="cottageLoss"></p>
+          <p id="cottagePlates" class="instruction"></p>
+        </details>
+      </section>
     </div>
   </div>`;
   const toast=document.createElement('button');
@@ -218,7 +302,7 @@ function mount({W,Q,input,openPanel,getPose,restore,setTreasury}) {
       toast.firstElementChild.textContent=notice?'Clerk’s warning':'While you were away · Tap for daybook';
       toast.lastElementChild.textContent=notice||report(seen,true);
       if(!notice)dismiss=setTimeout(()=>{toast.hidden=true;},10000);
-      $('reignAway').hidden=!inBook;put('reignReport',report(seen));
+      $('reignAway').hidden=!inBook;awayPage(seen);
     }
     if(!panel.open)return;
     put('reignDay',date+' · Year '+year+' · '+hm);
@@ -247,6 +331,7 @@ function mount({W,Q,input,openPanel,getPose,restore,setTreasury}) {
     const debt=paid||!b?'':' The crown still owes the miller '+b.owed+'d for cart hire.';
     put('teamNote',(v.recall?'The team is on its way back from the crossing.':
       held?'Return the cart and horses'+(paid?'':' on credit')+' for the next grain run.':'The miller has his team.')+debt);
+    atCottage(v);
     put('inStore','Granary · '+(v.stored/BUSHEL).toFixed(2)+' bushels');
     const grain=v.stores.reduce((n,l)=>n+(['wheat','rye'].includes(l.crop)?l.units:0),0);
     put('breadStore',number(v.stored)+' measures'+(grain===v.stored?' of bread grain':', '+number(grain)+' for bread')+'. '+number(v.seed)+' held for seed. '+unit(v.consumed/PORTION,'bread portion')+' eaten in all.');

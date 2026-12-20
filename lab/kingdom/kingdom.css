@@ -145,6 +145,17 @@ body:has(#reapBook:not([hidden])) #hintWalk { display:none; }
 #reignSave { padding-top: 9px; border-top: 1px solid #a7815380; }
 #reignAway { padding: 8px 10px; background: #b58b4e22; border-left: 2px solid #935a38; margin-bottom: 10px; }
 #reignAway p { font-size: 14px; margin: 2px 0; }
+#reignAway .plateCount { color: #652a16; font-size: 15px; font-weight: bold; margin: 5px 0; }
+#reignReport table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 14px; line-height: 1.24; margin: 8px 0; font-variant-numeric: tabular-nums; }
+#reignReport th, #reignReport td { text-align: right; padding: 4px 0; border-bottom: 1px solid #8c643e45; }
+#reignReport th:first-child { width: 43%; text-align: left; }
+#reignReport th:nth-child(2) { width: 21%; }
+#reignReport thead th:last-child { padding-left: 10px; }
+#reignReport thead th { color: #69301e; vertical-align: bottom; border-top: 1px solid #8c643e80; border-bottom-color: #8c643e80; }
+#reignReport tbody th { font-weight: normal; }
+#reign #cottageEntry { margin-top: 14px; padding-top: 10px; border-top: 1px solid #a7815390; }
+#reign #cottageEntry summary { line-height: 1.35; padding: 12px 0; min-height: 20px; }
+#reign #cottagePlates { line-height: 1.45; }
 #reign .rates { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin: 6px 0; }
 #reign button { min-height: 44px; cursor: pointer; background: #fff8e77a; color: #3d2717; padding: 5px 10px; border: 1px solid #956e4299; border-radius: 7px; font: inherit; }
 #reign button[aria-pressed=true], #reign #recallCart { color: #fdf4de; background: #614228; }
