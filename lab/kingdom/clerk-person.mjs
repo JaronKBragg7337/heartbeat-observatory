@@ -120,34 +120,182 @@ function tablet({THREE:T,tex,people},set) {
   for(const s of [-1,1]) {
     box(s*.079,0,0,.154,.022,.201,oak);
     box(s*.079,.012,0,.131,.004,.178,wax);
-    for(let i=0;i<5;i++)
-      box(s*.079,.014,-.064+i*.025,.104-.008*(i%3),.0015,.0023,[.90,.65,.28]);
+    // A scratch is flush in the wax. Keep just its exposed surface.
+    for(let i=0;i<5;i++) {
+      const x=s*.079,z=-.064+i*.025,w=.052-.004*(i%3),base=p.length/3;
+      for(const [u,v] of [[-w,-.0011],[-w,.0011],[w,.0011],[w,-.0011]]) {
+        p.push(x+u,.0145,z+v);uv.push(.1+u,.11+v);rgb.push(.90,.65,.28);
+      }
+      indices.push(base,base+1,base+2,base,base+2,base+3);
+    }
     box(0,.002,s*.064,.027,.027,.024,brass);
   }
-  box(-.093,.047,-.015,.009,.009,.157,[2.5,2.3,1.75],.57,.43);
+  // Model the grip in millimetres in the tablet frame. Each section is
+  // [x, y, z, half-width, half-depth]. The wrist goes inside the cuff.
+  // Transport the section frame around the bends without twisting it.
+  const skin=[.314,.164,.106],bone=[.73,.51,.25],bronze=[.47,.22,.057];
+  const vec=q=>new T.Vector3(q[0],q[1],q[2]);
+  function tube(sections,axis,n=8,color=skin,nail=null) {
+    const path=sections.map(vec);
+    let u=vec(axis);
+    const start=p.length/3;
+    for(let j=0;j<path.length;j++) {
+      const t=path[Math.min(j+1,path.length-1)].clone().sub(path[Math.max(j-1,0)]).normalize();
+      u.addScaledVector(t,-u.dot(t)).normalize();
+      const v=t.clone().cross(u);
+      const [,,,a,b=a,tone=1]=sections[j];
+      for(let k=0;k<n;k++) {
+        const ang=2*PI*k/n;
+        const q=path[j].clone().addScaledVector(u,a*cos(ang)).addScaledVector(v,b*sin(ang));
+        p.push(q.x*.001,q.y*.001,q.z*.001);
+        uv.push(-1,0);
+        const tint=Array.isArray(tone)?tone:color.map(c=>c*tone);
+        // A pale nail bed on the outward side of the final joint.
+        if(nail&&j>=path.length-3&&j<path.length-1) {
+          const out=q.clone().sub(path[j]).normalize();
+          const amount=Math.max(0,out.dot(nail)-.65);
+          tint[0]+=.25*amount;tint[1]+=.19*amount;tint[2]+=.17*amount;
+        }
+        rgb.push(...tint);
+        if(!j)continue;
+        const i=start+(j-1)*n+k,l=start+(j-1)*n+(k+1)%n;
+        indices.push(i,l,i+n,l,l+n,i+n);
+      }
+    }
+    const end=start+(path.length-1)*n;
+    for(let k=1;k<n-1;k++)indices.push(start,start+k+1,start+k,end,end+k,end+k+1);
+  }
+  // A gently rounded fingertip beyond the distal joint. The hidden root
+  // of each digit seats inside the palm instead of at its surface.
+  function finger(r,points) {
+    const end=vec(points.at(-1)),t=end.clone().sub(vec(points.at(-2))).normalize();
+    const rows=points.map((q,i)=>[...q,r*[.78,1.13,1.03,.94,.86][i],r*[.72,1.09,1.03,.94,.83][i],i===0?.74:i===2?1.07:1]);
+    rows.push([...end.clone().addScaledVector(t,.52*r).toArray(),r*.64,r*.61,1.03],
+      [...end.clone().addScaledVector(t,.77*r).toArray(),r*.29,r*.26]);
+    tube(rows,[0,1,0],8,skin,points[0][0]<0?vec([0,0,1]):vec([0,-1,0]));
+  }
+
+  // Right wrist and metacarpals, with the little finger down on the oak.
+  tube([[-185,62,-127,31,26,.54],[-180,62,-84,29,24,.82],[-167,59,-58,33,23],
+    [-151,57,-35,39,22],[-136,55,-9,40,18],[-129,55,4,33,13],[-124,54,9,23,8]],
+    [.54,.84,-.23],10);
+  // Index curls over the shaft, middle supports it. The other fingers
+  // tuck back into the palm. The thumb opposes the index across the pen.
+  finger(9.6,[[-140,71,-20],[-121,80,10],[-98,79,21],[-85,63,26],[-81,51,25.6]]);
+  finger(9.5,[[-139,60,-15],[-125,63,8],[-107,54,30],[-93,40,27],[-83,32,18]]);
+  finger(8.8,[[-144,49,-16],[-134,47,8],[-120,36,28],[-105,26,23],[-99,25,11]]);
+  finger(7.4,[[-153,36,-22],[-144,33,3],[-137,25,21],[-123,22,16],[-119,23,4]]);
+  tube([[-153,57,-58,17,14,.76],[-128,55,-39,18,16],[-106,55,-25,14,13],
+    [-85,55,-10,12,11,1.1],[-72,50,6,11,10],[-69,48,11,9,8],[-67,47,14,5,5]],
+    [0,1,0],8,skin,vec([1,0,0]));
+
+  // The other palm cups the outside edge. Four fingertips press up
+  // against the underside of the leaf. The thumb lies across its rim.
+  tube([[191,-9,-115,31,27,.56],[187,-12,-72,32,24,.85],[181,-15,-46,33,21],
+    [177,-19,-20,31,18],[176,-21,7,29,18],[174,-24,26,25,17],[170,-25,44,20,13],
+    [167,-24,56,13,10]], [0,1,0],10);
+  for(let i=0;i<4;i++) {
+    const z=48-20*i,r=[9.8,9.9,9.2,7.8][i],x=[101,94,99,113][i];
+    finger(r,[[177,-22,z-13],[163,-27,z-4],[146,-25,z+3],[x+17,-22,z+6],[x,-11-r*.84,z+7]]);
+  }
+  tube([[186,-14,-66,12,12,.76],[182,-4,-53,19,18],[175,10,-39,18,16],[160,23,-25,14,13],
+    [140,27,-17,13,11,1.07],[120,24.5,-11,12,11],[112,24,-9,10,9],[107,24,-8,5,5]],
+    [0,0,1],10,skin,vec([0,1,0]));
+
+  // Tapered bone point on the wax, grip between the three finger pads,
+  // two ferrules and a flattened burnisher at the other end.
+  const tip=vec([-54,14,28]),direction=vec([-.61,.74,-.29]).normalize();
+  tube([[0,.42,.42,bronze],[9,3,3,bone],[15,3.85,3.85,bone],[18,4.1,4.1,bronze],
+    [21,3.9,3.9,bone],[122,4.4,4.4,bone],[124,5.1,5.1,bronze],[127,5.1,5.1,bronze],
+    [129,4.2,4.2,bone],[143,5,3,bone],[153,7,1.6,bone]].map(([d,a,b,c])=>
+      [...tip.clone().addScaledVector(direction,d).toArray(),a,b,c]),[0,0,1],8,bone);
+
   const g=new T.BufferGeometry();
   for(const [key,values,n] of [['position',p,3],['color',rgb,3],['uv',uv,2]])
     g.setAttribute(key,new T.Float32BufferAttribute(values,n));
   g.setIndex(indices); g.computeVertexNormals();
   const m=people.lit(new T.MeshStandardMaterial({map:tex('tex/rough_wood.webp'),
-    roughness:.79,vertexColors:true}),set.sunOn,null,'royal-tablet');
+    roughness:.79,vertexColors:true}),set.sunOn,sh=>{
+      // Negative U marks skin and bone. Only the tablet takes the oak grain.
+      sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',
+        '#include <map_fragment>\nif(vMapUv.x<0.0)diffuseColor=vec4(diffuse,opacity);');
+    },'royal-tablet');
   const o=new T.Mesh(g,m);
   o.name='Wax diptych';
   o.rotation.x=-.16;
   return o;
 }
 
-// The court clerk carries a parchment and hanging seal baked into both
-// low-detail rigs. Exclude those detached pieces only on this instance.
-function withoutPetition(T,geo) {
-  const out=new T.BufferGeometry(),p=geo.attributes.position,indices=[];
-  const paper=i=>Math.abs(p.getX(i))<.12 && p.getY(i)>.95 && p.getY(i)<1.3 && p.getZ(i)>.19;
+// The original sleeve rims end in open loops. Continue each rim inward
+// to a dark lining. Copy the weights so the lining follows the forearm.
+function lineCuffs(T,geo,indices) {
+  const {position:p,color}=geo.attributes;
+  const rim=i=>color.getW(i)>.99&&Math.abs(p.getX(i))>.36&&
+    p.getY(i)>.87&&p.getY(i)<1.10&&p.getZ(i)>.10;
+  const open=new Map(),n=p.count;
+  for(let t=0;t<indices.length;t+=3)for(let k=0;k<3;k++) {
+    const a=indices[t+k],b=indices[t+(k+1)%3];
+    if(!rim(a)||!rim(b))continue;
+    if(!open.delete(b*n+a))open.set(a*n+b,[a,b]);
+  }
+  const loops=[];
+  for(const side of [-1,1]) {
+    const next=new Map([...open.values()].filter(([a])=>p.getX(a)*side>0));
+    const start=next.keys().next().value,loop=[];
+    let i=start;
+    while(next.has(i)&&loop.length<next.size) {
+      loop.push(i);i=next.get(i);
+      if(i===start)break;
+    }
+    if(i===start&&loop.length>=5)loops.push(loop);
+  }
+  if(!loops.length)return;
+  const extra=loops.flat();
+  for(const [key,attr] of Object.entries(geo.attributes)) {
+    const {itemSize,normalized,array}=attr;
+    const dst=new T.BufferAttribute(new array.constructor((n+extra.length)*itemSize),itemSize,normalized);
+    for(let i=0;i<dst.count;i++) {
+      const src=i<n?i:extra[i-n];
+      for(let k=0;k<itemSize;k++)dst.setComponent(i,k,attr.getComponent(src,k));
+    }
+    geo.setAttribute(key,dst);
+  }
+  const inner=geo.attributes.position,dye=geo.attributes.color;
+  let off=n;
+  for(const loop of loops) {
+    const centre=new T.Vector3(),v=new T.Vector3();
+    for(const i of loop)centre.add(v.fromBufferAttribute(p,i));
+    centre.divideScalar(loop.length);
+    for(let j=0;j<loop.length;j++) {
+      const k=(j+1)%loop.length,a=loop[j],b=loop[k];
+      v.fromBufferAttribute(p,a).lerp(centre,.16);
+      inner.setXYZ(off+j,v.x,v.y,v.z);
+      dye.setXYZ(off+j,.021,.014,.010);
+      indices.push(b,a,off+j,b,off+j,off+k);
+    }
+    for(let j=1;j<loop.length-1;j++)indices.push(off,off+j+1,off+j);
+    off+=loop.length;
+  }
+}
+
+// The ordinary court clerk shares these buffers. Filter only this
+// companion's indices in the bind pose, before the arms move. In the
+// simplified rigs the alpha channel selects wool, including the cuffs.
+function withoutProps(T,geo,part='body') {
+  const out=new T.BufferGeometry(),{position:p,color}=geo.attributes,indices=[];
+  const remove=i=>{
+    const x=Math.abs(p.getX(i)),y=p.getY(i),z=p.getZ(i);
+    const paper=x<.12&&y>.95&&y<1.3&&z>.19;
+    const hand=x>.36&&y>.86&&y<1.10&&z>.09&&(part==='skin'||color?.itemSize===4&&color.getW(i)===0);
+    return paper||hand;
+  };
   for(const [key,attr] of Object.entries(geo.attributes))out.setAttribute(key,attr);
   const raw=geo.index.array;
   for(let i=0;i<raw.length;i+=3) {
     const a=raw[i],b=raw[i+1],c=raw[i+2];
-    if(!(paper(a)&&paper(b)&&paper(c)))indices.push(a,b,c);
+    if(!(remove(a)&&remove(b)&&remove(c)))indices.push(a,b,c);
   }
+  if(part==='body'&&color?.itemSize===4)lineCuffs(T,out,indices);
   out.setIndex(indices);return out;
 }
 
@@ -166,20 +314,30 @@ export async function makeClerkPerson(ctx) {
   for(const [i,level] of f.lv.entries()) for(const m of level.meshes)m.visible=i===f.level;
   if(f.lv[1]) {
     const body=f.lv[1].meshes[0];
-    body.geometry=withoutPetition(T,body.geometry);
+    body.geometry=withoutProps(T,body.geometry);
+  } else {
+    for(const [i,mesh] of f.lv[0].meshes.entries())
+      mesh.geometry=withoutProps(T,mesh.geometry,i===0?'skin':'kit');
   }
   for(const shadow of f.shadows) shadow.visible=false;
   if(f.lv[2] && f.shadows.length) {
-    const low=f.lv[2].meshes[0],shadow=new T.SkinnedMesh(withoutPetition(T,low.geometry),f.shadows[0].material);
+    const low=f.lv[2].meshes[0],shadow=new T.SkinnedMesh(withoutProps(T,low.geometry,'shadow'),f.shadows[0].material);
     shadow.bind(low.skeleton,low.bindMatrix);
     shadow.renderOrder=1;shadow.frustumCulled=false;
     low.parent.add(shadow);
   }
   const book=tablet(ctx,set),left=new T.Vector3(),right=new T.Vector3();
-  const grip=new T.Vector3(0,.085,0),eye=new T.Vector3(),trail=clerkTrail(ctx),p=trail.here;
+  const eye=new T.Vector3(),trail=clerkTrail(ctx),p=trail.here;
   const frustum=new T.Frustum(),viewProjection=new T.Matrix4(),bounds=new T.Box3();
   f.root.add(book);
   let frozen=null,lastZone;
+  function sleeves(){
+    book.updateMatrixWorld(true);
+    left.set(.187,-.012,-.072).applyMatrix4(book.matrixWorld);
+    right.set(-.180,.062,-.084).applyMatrix4(book.matrixWorld);
+    people.reach(f,'l',left);
+    people.reach(f,'r',right);
+  }
   function update(dt) {
     if(frozen) { cull();return; }
     const speed=trail.advance(dt);
@@ -198,15 +356,14 @@ export async function makeClerkPerson(ctx) {
     people.walkWeights(f,0,Math.min(1,speed/.8));
     people.pose(f,dt,t,.36);
     book.position.set(.012,1.135+.009*sin(f.cyc*4*PI)*f.goS,.317);
-    book.updateMatrixWorld(true);
-    left.set(.134,-.012,0).applyMatrix4(book.matrixWorld);
-    right.set(-.116,.043,-.053).applyMatrix4(book.matrixWorld);
-    people.reach(f,'l',left,1,grip);
-    people.reach(f,'r',right,1,grip);
+    sleeves();
     f.bones.head.getWorldPosition(eye);eye.y+=.105;
     cull();
   }
   function cull() {
+    // Older notes restore the former arm pose after the companion. Fit
+    // the sleeves again without moving the recorded camera or head.
+    if(frozen)sleeves();
     // The skinned meshes bypass Three's static bounds. Check the whole
     // moving figure, tablet and feet together, also on replay camera cuts.
     camera.updateMatrixWorld();
