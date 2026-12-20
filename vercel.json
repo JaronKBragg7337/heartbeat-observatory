@@ -193,6 +193,17 @@
       "permanent": false
     },
     {
+      "source": "/indiana/income-tax",
+      "has": [
+        {
+          "type": "host",
+          "value": "powermap.heartbeatobservatory.com"
+        }
+      ],
+      "destination": "/indiana/income-tax/",
+      "permanent": false
+    },
+    {
       "source": "/powermap",
       "missing": [
         {
@@ -266,16 +277,6 @@
         }
       ],
       "destination": "/powermap/index.html"
-    },
-    {
-      "source": "/indiana/income-tax",
-      "has": [
-        {
-          "type": "host",
-          "value": "powermap.heartbeatobservatory.com"
-        }
-      ],
-      "destination": "/powermap/indiana/income-tax/index.html"
     },
     {
       "source": "/indiana/income-tax/",
