@@ -7,14 +7,27 @@ const passage=n=>/door|^gate$|^stair$|^nstair|^g(up|down|pass)$|^(pantry|buttery
 
 // The leader's footsteps give a way back through corners and narrow stairs.
 // Side positions are preferred wherever there is room for the pair.
-export function clerkTrail({K,cam,regionAt,regH,blocked}) {
+export function clerkTrail({K,cam,regionAt,regH,blocked,people}) {
   const path=[],here={x:0,y:0,h:0,yaw:0,pitch:0};
   let last=null,target=null,clock=0,side=1;
-  function floor(x,y,h) {
+  // The normal walk collision leaves only 57.5 cm between centres.
+  // Sample the cast once per frame, including newly arrived workers.
+  // circles() already excludes the king and this companion.
+  const SPACE=.94;
+  let crowd=[],unplaced=false;
+  function gap(x,y,h) {
+    let best=Infinity;
+    for(const c of crowd)if(Math.abs(c[3]-h)<1.3) {
+      const dx=c[0]-x,dy=c[1]-y;
+      best=Math.min(best,dx*dx+dy*dy);
+    }
+    return Math.sqrt(best);
+  }
+  function floor(x,y,h,limit=SPACE) {
     const region=regionAt(x,y,h,0,.34);
     if(!region)return null;
     const height=regH(region,x,y);
-    if(blocked(x,y,.235,height))return null;
+    if(gap(x,y,height)<limit||blocked(x,y,.235,height))return null;
     return {x,y,h:height,n:region.n};
   }
   function clear(a,b) {
@@ -26,6 +39,50 @@ export function clerkTrail({K,cam,regionAt,regH,blocked}) {
     }
     return Math.abs(p.h-b.h)<.22;
   }
+  // If no direct side is free, try a short bend around the nearest
+  // person blocking the route. Both legs must have ground and clearance.
+  function around(goal,leader) {
+    let best=null,cost=Infinity;
+    for(const [x,y,,h] of crowd) {
+      if(Math.abs(h-here.h)>=1.3||hypot(x-here.x,y-here.y)>3.6)continue;
+      for(let j=0;j<12;j++) {
+        const a=j*PI/6,px=x+1.27*cos(a),py=y+1.27*sin(a);
+        const d=hypot(px-here.x,py-here.y),total=d+hypot(px-goal.x,py-goal.y);
+        if(d<.18||total>=cost||hypot(px-leader.x,py-leader.y)<1)continue;
+        const p=floor(px,py,here.h);
+        if(p&&clear(here,p)&&clear(p,goal)){cost=total;best=p;}
+      }
+    }
+    return best;
+  }
+  // A person can move into the clerk's space even with the king seated.
+  // Take the shortest open way out, never through the other person.
+  function giveWay(lead,dt,old) {
+    let best=null,score=old;
+    for(const r of [Math.max(.02,Math.min(.18,dt*3.9)),.4,.7,1.02,1.32]){
+      for(let i=0;i<16;i++) {
+        const a=i*PI/8,x=here.x+r*cos(a),y=here.y+r*sin(a);
+        if(hypot(x-lead.x,y-lead.y)<.91)continue;
+        const p=floor(x,y,here.h,old);
+        if(!p)continue;
+        const space=gap(x,y,p.h);
+        if(space>score+.0001){best=p;score=space;}
+      }
+      if(best)return best;
+      // Longer steps are reserved for an actor placed directly on him.
+      if(old>=.575)break;
+    }
+    return null;
+  }
+  // A restored king can be just inside the position tolerance of a wall.
+  // Start the radial test at the inner edge of that same map tolerance.
+  function fromLeader(leader,p,initial) {
+    if(clear(leader,p))return true;
+    if(!initial||floor(leader.x,leader.y,leader.h,0))return false;
+    const s=.3/distance(leader,p);
+    const a=floor(leader.x+(p.x-leader.x)*s,leader.y+(p.y-leader.y)*s,leader.h);
+    return !!a&&clear(a,p);
+  }
   function destination(leader,initial) {
     const heading=K.yaw-PI,c=cos(heading),s=sin(heading);
     const offsets=K.mode==='sit'?[[1.85,.65],[-1.85,.65],[1.65,1.1]]:
@@ -36,16 +93,25 @@ export function clerkTrail({K,cam,regionAt,regH,blocked}) {
       if(side*(dx*c+dy*s)<-.65)side*=-1;
       if(dy*c-dx*s>.2)offsets.unshift([1.84,-.22]);
     }
+    let alternative=null;
+    if(initial)for(const radius of [1.65,2.14,2.48])for(let i=0;i<16;i++){
+      const a=i*PI/8;offsets.push([radius*cos(a),radius*sin(a)]);
+    }
     for(const [l,f] of offsets) {
       const x=leader.x+side*l*c-f*s, y=leader.y+side*l*s+f*c;
       const p=floor(x,y,leader.h);
       // The throne itself is solid. Test the clerk's destination beside it
       // without asking him to walk through the seated king's chair.
-      if(!p||passage(p.n)||(K.mode!=='sit'&&!clear(leader,p)))continue;
+      if(!p||passage(p.n)||(K.mode!=='sit'&&!fromLeader(leader,p,initial)))continue;
       if(initial||clear(here,p)) {
         if(l<0)side=-side;
         return p;
       }
+      alternative??=p;
+    }
+    if(alternative){
+      const detour=around(alternative,leader);
+      if(detour)return detour;
     }
     // When the king stops in a doorway wait on the wider landing.
     for(let i=path.length-1;i>=0;i--) {
@@ -56,13 +122,38 @@ export function clerkTrail({K,cam,regionAt,regH,blocked}) {
     return null;
   }
   function advance(dt) {
+    crowd=people?.circles?.()??[];
     const lead={x:K.x,y:K.y,h:K.floor??K.h,n:K.region,still:K.speed<.05};
     const reset=!last||distance(last,lead)>2.6||Math.abs(last.h-lead.h)>1.2;
-    if(reset) {
+    if(reset||unplaced) {
       path.length=0;side=1;
       const spot=destination(lead,true);
-      Object.assign(here,spot??lead,{yaw:K.yaw-PI,pitch:cam.pitch});
+      // At a narrow landing there may be no side position. Look along
+      // the passage before falling back to the previous safe landing.
+      let landing=spot;
+      if(!landing)for(const radius of [1.55,1.22,.98,2.65]) {
+        for(let i=0;i<24&&!landing;i++){
+          const x=lead.x+radius*cos(i*PI/12),y=lead.y+radius*sin(i*PI/12);
+          const p=floor(x,y,lead.h);
+          if(p&&fromLeader(lead,p,true))landing=p;
+        }
+        if(landing)break;
+      }
+      unplaced=!landing;
+      if(landing)Object.assign(here,landing,{yaw:K.yaw-PI,pitch:cam.pitch});
       last=lead;path.push(lead);target=null;clock=0;
+    }
+    if(unplaced)return 0;
+    const space=gap(here.x,here.y,here.h);
+    if(space<SPACE) {
+      target=null;clock=0;
+      const p=giveWay(lead,dt,space);
+      if(p){
+        const d=distance(here,p);Object.assign(here,p);
+        return dt>0?Math.min(4,d/dt):0;
+      }
+      if(space<.85)unplaced=true;
+      return 0;
     }
     if(K.mode!=='free')return 0;
     if(distance(last,lead)>.14) {
@@ -85,7 +176,7 @@ export function clerkTrail({K,cam,regionAt,regH,blocked}) {
         Object.assign(here,next);
         speed=dt>0?step/dt:0;
         desired=atan2(-dx,dy);
-      } else target=null;
+      } else {target=null;clock=0;}
     }
     if(speed<.05) {
       const look=((lead.x-here.x)*sin(cam.yaw)+(here.y-lead.y)*cos(cam.yaw))/Math.max(d,.1);
@@ -97,7 +188,7 @@ export function clerkTrail({K,cam,regionAt,regH,blocked}) {
     here.pitch+= (cam.pitch-here.pitch)*Math.min(1,7*dt);
     return speed;
   }
-  return {here,advance,reset(){last=null;}};
+  return {here,advance,get present(){return !unplaced&&gap(here.x,here.y,here.h)>=.85;},reset(){last=null;}};
 }
 
 // A hinged pair of oak leaves, dark wax, incised notes and a bone stylus.
@@ -377,7 +468,7 @@ export async function makeClerkPerson(ctx) {
     const u=Math.max(0,Math.min(1,((p.x-K.x)*dx+(p.y-K.y)*dy)/(dx*dx+dy*dy+.0001)));
     const clear=hypot(K.x+dx*u-p.x,K.y+dy*u-p.y)>.63;
     // Leave root.visible under the replay viewer's control in clerk-eye mode.
-    f.root.visible=f.blob.visible=clear && frustum.intersectsBox(bounds);
+    f.root.visible=f.blob.visible=!!(frozen||trail.present) && clear && frustum.intersectsBox(bounds);
   }
   function snapshot() {
     return {x:p.x,y:p.y,h:p.h,yaw:p.yaw,pitch:p.pitch,eye:eye.toArray()};
