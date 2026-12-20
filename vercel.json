@@ -268,6 +268,36 @@
       "destination": "/powermap/index.html"
     },
     {
+      "source": "/indiana/income-tax",
+      "has": [
+        {
+          "type": "host",
+          "value": "powermap.heartbeatobservatory.com"
+        }
+      ],
+      "destination": "/powermap/indiana/income-tax/index.html"
+    },
+    {
+      "source": "/indiana/income-tax/",
+      "has": [
+        {
+          "type": "host",
+          "value": "powermap.heartbeatobservatory.com"
+        }
+      ],
+      "destination": "/powermap/indiana/income-tax/index.html"
+    },
+    {
+      "source": "/indiana/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "powermap.heartbeatobservatory.com"
+        }
+      ],
+      "destination": "/powermap/indiana/:path*"
+    },
+    {
       "source": "/tv/:ch(news|shows|movies|comedy|music|aislop|history|science|openquestions|stillunknown|spacenow|aiexplained|earth|animals|lostplaces)",
       "destination": "/tv/index.html?ch=:ch"
     },
