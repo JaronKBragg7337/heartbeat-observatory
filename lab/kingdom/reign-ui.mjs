@@ -42,13 +42,19 @@ function breadNote(s,brief) {
   }
   return lines.join(' ');
 }
+function dated(ms) {
+  const {year,date,clock}=dateAt(ms);
+  return date+', Year '+year+' at '+clock;
+}
+const receiptLine=b=>'Gilbert received '+b.amount+'d on '+dated(b.paidMs)+'.';
 export function report(s,brief=false) {
   if(!s)return '';
   const duration=ms=>ms>=DAY?unit(Math.floor(ms/DAY),'day'):ms>=3600000?unit(Math.floor(ms/3600000),'hour'):
-    ms>=60000?unit(Math.floor(ms/60000),'minute'):'less than a minute';
+    ms>=60000?unit(Math.floor(ms/60000),'minute'):'Less than a minute';
   const elapsed=s.heldMs?'The kingdom advanced one season. Your advisers held it steady after that.'+(brief?'':' Major decisions await you.'):
     duration(s.ms)+(brief?' passed.':' passed in the kingdom.');
   const lines=[elapsed];
+  if(s.receipt&&brief)lines.push(receiptLine(s.receipt));
   if(s.harvest)lines.push(brief?'New harvest · '+unit(s.harvest,'measure')+'.':unit(s.harvest,'measure')+' harvested in that time.');
   if(!brief&&s.received)lines.push(unit(s.received,'measure')+' delivered to the granary.');
   if(s.meals)lines.push('Bread · '+unit(s.meals,'portion')+' eaten.');
@@ -81,7 +87,7 @@ export function jobs(v) {
 function put(id,value) {
   const el=$(id);if(el.textContent!==value)el.textContent=value;
 }
-function mount({W,Q,input,openPanel,getPose,restore}) {
+function mount({W,Q,input,openPanel,getPose,restore,setTreasury}) {
   // Local replays and the explicit animation study never open the device save.
   if(Q.has('study')||Q.has('team')||Q.has('cart')||Q.has('ptest'))return null;
   if(Q.has('replay'))return {view:null,restore(world){this.view=world?farmView(world):null;}};
@@ -95,13 +101,21 @@ function mount({W,Q,input,openPanel,getPose,restore}) {
   const hud=Q.get('hud')!=='0';
   let pose=clock.pose,canSavePose=false,seen=null,lastDraw=-Infinity,notice='',lastRate=0;
   const position=()=>canSavePose?getPose():pose;
+  let shownPayment=null;
+  function syncPayment(){
+    const bill=clock.payment;
+    if(!bill||bill===shownPayment)return false;
+    if(!Q.has('treasury')&&shownPayment?.vault!==bill.vault)(setTreasury??window.KINGDOM?.setTreasury)?.(bill.vault);
+    shownPayment=bill;
+    return true;
+  }
   const api={clock,get view(){return clock.view;},get savedPosition(){return pose;},
     get fast(){return clock.rate>PLAY;},snapshot:()=>clock.snapshot(),frame,ready(){
-      if(pose)restore(pose);canSavePose=true;pose=null;
+      if(pose)restore(pose);canSavePose=true;pose=null;syncPayment();
       if(hud)draw();
     }};
   function sleep(hidden) {
-    clock.visibility(hidden,position());
+    clock.visibility(hidden,position());syncPayment();
     input.keys.clear();input.sx=input.sy=0;
     if(!hidden&&hud)draw();
   }
@@ -114,7 +128,8 @@ function mount({W,Q,input,openPanel,getPose,restore}) {
   });
   function frame() {
     clock.frame(position());
-    if(hud&&(clock.rate!==lastRate || clock.wall-lastDraw>=200 || clock.error!==notice || clock.summary!==seen))draw();
+    const paymentChanged=syncPayment();
+    if(hud&&(paymentChanged || clock.rate!==lastRate || clock.wall-lastDraw>=200 || clock.error!==notice || clock.summary!==seen))draw();
   }
   if(!hud)return api;
   if(!isolated&&!clock.summary&&!clock.error)$('hintWalk').textContent='Tap the date for the daybook · Left thumb to walk · Drag to look';
@@ -137,6 +152,11 @@ function mount({W,Q,input,openPanel,getPose,restore}) {
       </div>
       <button id="tillBell">Wait until 09:00</button>
       <p class="instruction">A day takes 20 minutes, even away. After 90 days your advisers hold steady. Tap the clock to end a wait.</p>
+      <section aria-labelledby="hireTitle">
+        <h3 id="hireTitle"></h3>
+        <p id="hireNote" role="status"></p>
+        <button type="button" id="payGilbert" aria-describedby="hireNote"><b id="payLabel"></b></button>
+      </section>
       <div id="reignAway" hidden><h3>While you were away</h3><p id="reignReport"></p><p id="reignRemedy" hidden>You can return the team on credit under “On the farm”.</p></div>
       <p id="reignSave" role="status"></p>
       <details id="chooseReign"><summary>New reign</summary><p>Keep this reign in the archive and start again on 1 July.</p>
@@ -170,14 +190,15 @@ function mount({W,Q,input,openPanel,getPose,restore}) {
   function choose(order){
     if(clock.order(order,position())){
       if(order==='new') {restore(null);toast.hidden=true;}
-      if(order!=='recall'&&panel.open)close();
+      if(order!=='recall'&&order!=='pay'&&panel.open)close();
     }
-    draw();
+    syncPayment();draw();
   }
   const speeds=panel.querySelectorAll('[data-rate]');
   for(const button of speeds)button.onclick=()=>choose(Number(button.dataset.rate));
   $('tillBell').onclick=()=>choose('morning');
   $('recallCart').onclick=()=>choose('recall');
+  $('payGilbert').onclick=()=>choose('pay');
   $('beginReign').onclick=()=>choose('new');
   let dismiss=0;
   function draw() {
@@ -189,14 +210,15 @@ function mount({W,Q,input,openPanel,getPose,restore}) {
     chip.setAttribute('aria-label',fast?'Return to walking speed':'Time and the clerk’s ledger');
     if(clock.summary!==seen||clock.error!==notice){
       seen=clock.summary;notice=clock.error;
-      const meaningful=seen&&(seen.awayMs>=60000||seen.meals||seen.missed||seen.harvest||seen.received||seen.team||seen.arrivals.length);
+      const inBook=seen&&(seen.awayMs>=60000||seen.meals||seen.missed||seen.harvest||seen.received||seen.team||seen.arrivals.length);
+      const meaningful=inBook||seen?.receipt;
       clearTimeout(dismiss);
       toast.hidden=panel.open||(!notice&&!meaningful);
       if(!toast.hidden)$('hintWalk').classList.add('gone');
       toast.firstElementChild.textContent=notice?'Clerk’s warning':'While you were away · Tap for daybook';
       toast.lastElementChild.textContent=notice||report(seen,true);
       if(!notice)dismiss=setTimeout(()=>{toast.hidden=true;},10000);
-      $('reignAway').hidden=!meaningful;put('reignReport',report(seen));
+      $('reignAway').hidden=!inBook;put('reignReport',report(seen));
     }
     if(!panel.open)return;
     put('reignDay',date+' · Year '+year+' · '+hm);
@@ -204,11 +226,27 @@ function mount({W,Q,input,openPanel,getPose,restore}) {
     put('reignSave',notice||(isolated?'Practice view · no device save':'Saved in this browser on this device'));
     const [h,a,w]=jobs(v);put('reignHugh',h);put('reignAlice',a);put('reignWalter',w);
     const held=v.team[0].holderId==='guard';
+    const b=clock.payment,paid=b?.phase==='paid';
+    if(b){
+      put('hireTitle',paid?'Receipt · Cart hire':'Cart hire · '+b.owed+'d owed');
+      const balance=b.vault+'d in the treasury.';
+      const timing=clock.nextDeparture===v.tickMs?'Martin can leave now.':'Martin can leave on '+dated(clock.nextDeparture)+'.';
+      put('hireNote',paid?receiptLine(b)+' 0d owed. '+balance:
+        b.phase==='carrying'?'Martin is carrying '+b.amount+'d to Gilbert. '+balance:
+        b.phase==='queued'?'Martin will take '+b.amount+'d to Gilbert on '+dated(b.departMs)+'. '+balance:
+        balance+' Paying the miller leaves '+(b.vault-b.owed)+'d. '+timing+(held&&!v.recall?' Return the cart separately.':''));
+      $('payGilbert').hidden=b.phase!=='owed';
+      put('payLabel','Pay Gilbert '+b.amount+'d');
+    }else{
+      put('hireNote','Reload to see the miller’s account.');
+      $('payGilbert').hidden=true;
+    }
     $('recallCart').hidden=!held||!!v.recall;
     $('reignRemedy').hidden=!seen?.bread?.causes.held||!held||!!v.recall||clock.blocked;
-    const debt='The crown still owes the miller 30d for cart hire.';
+    put('reignRemedy','You can return the team'+(paid?'':' on credit')+' under “On the farm”.');
+    const debt=paid||!b?'':' The crown still owes the miller '+b.owed+'d for cart hire.';
     put('teamNote',(v.recall?'The team is on its way back from the crossing.':
-      held?'Return the cart and horses on credit for the next grain run.':'The miller has his team.')+' '+debt);
+      held?'Return the cart and horses'+(paid?'':' on credit')+' for the next grain run.':'The miller has his team.')+debt);
     put('inStore','Granary · '+(v.stored/BUSHEL).toFixed(2)+' bushels');
     const grain=v.stores.reduce((n,l)=>n+(['wheat','rye'].includes(l.crop)?l.units:0),0);
     put('breadStore',number(v.stored)+' measures'+(grain===v.stored?' of bread grain':', '+number(grain)+' for bread')+'. '+number(v.seed)+' held for seed. '+unit(v.consumed/PORTION,'bread portion')+' eaten in all.');

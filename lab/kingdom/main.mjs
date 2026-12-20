@@ -616,7 +616,7 @@ let act = '';
 $('actBtn').addEventListener('click', () => { if (act === 'sit') sitDown(); else if (act === 'stand') standUp(); else if (act === 'coin') stepTreasury(); });
 let demo = 0; const DEMO = [20800, 86400, 40, 2640, 9000];
 function stepTreasury() { if(KINGDOM.living?.clock)return; demo = (demo + 1) % DEMO.length; setTreasury(DEMO[demo]); }
-function setTreasury(p) { p = Math.max(0, Math.round(p)); $('treasury').innerHTML = money(p); if (treasury) treasury.set(p); KINGDOM.pence = p; }
+function setTreasury(p) { p = Math.max(0, Math.round(p)); $('treasury').innerHTML = $('bagPurse').innerHTML = money(p); if (treasury) treasury.set(p); KINGDOM.pence = p; }
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w >= h ? 55 : 82; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 250));
 
@@ -647,7 +647,7 @@ async function start() {
   await envLoad('hall'); scene.environment = env.hall;
   stage('hall');
   const ctx = { THREE, scene, groups, W, DIR, U, tex, glb, glbOnce, readJSON, retryAsset, A, white, renderer, Q, LM_DECODE, merge: mergeGeometries, env };
-  ctx.living=KINGDOM.living=bindReign({W,Q,K,cam,input,openPanel,getPose,restore:restorePosition});
+  ctx.living=KINGDOM.living=bindReign({W,Q,K,cam,input,openPanel,getPose,restore:restorePosition,setTreasury});
   await Promise.all([loadRoom('hall_floor', 'hall_floor'), loadRoom('hall_walls', 'hall_walls'), loadRoom('hall_roof', 'hall_roof'), loadRoom('hall_props', 'hall_props'),
     loadRoom('hall_cloth', 'hall_cloth'), loadRoom('hall_glow', null), makePeople(ctx).then((p) => { people = p; })]);
   makeShafts(); makeDust(); makeSky(); makeHorizon();
