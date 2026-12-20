@@ -1,10 +1,11 @@
 // Solo authority. The checkpoint is a compact event log: the opening rules,
 // survey and dated decisions reproduce the farm without a frame-by-frame log.
 // A hosted authority can supply the same view, orders and clerk snapshots.
-import { createWorld, applyOrder, makeOrder, farmView } from './sim/world.mjs';
+import { createWorld, applyOrder, makeOrder, farmView, supplyFacts } from './sim/world.mjs';
 import { advanceFarm, checkFarm } from './sim/farm.mjs';
 import { openingTickMs } from './sim/crop-dates.mjs';
 import { PORTION } from './sim/grain.mjs';
+import { kitchenTimes } from './sim/provisions.mjs';
 
 export const DAY=86_400_000, SLOT='kingdom.reign.1';
 // One real hour spans three game days. At the end of a season of absence,
@@ -43,15 +44,45 @@ function advance(world,to) {
   if(to===world.state.tickMs)return world;
   return applyOrder(world,makeOrder(world,'time-'+world.revision,'advance',to-world.state.tickMs));
 }
+// Read the supper record before tomorrow replaces it. These notes live only
+// for one absence. A late cart or a later harvest cannot rewrite last night.
+const mealTime=step=>kitchenTimes.find(([,name])=>name===step)[0]*60000;
+const SUPPER=mealTime('supper'),DRAW=mealTime('draw');
+function noteSupper(state,bread) {
+  const f=state.farm,{waiting,tickMs}=f.service;
+  if(!waiting.length)return;
+  // On 1 July the oven fills orders. Household suppers begin the next day.
+  if(tickMs<DAY){
+    bread.opening=waiting.length;
+    bread.sackAtMill=state.lots.some(l=>l.id==='mill-sack'&&l.holderId==='mill'&&l.quantity>0);
+    return;
+  }
+  bread.nights++;
+  for(const id of waiting)bread.people.add(id);
+  const facts=supplyFacts({state});
+  const downstream=facts.grainAtMill+facts.flourAtMill+facts.flourAtOven+facts.loavesWaiting;
+  const draw=tickMs-SUPPER+DRAW;
+  let reason='other';
+  if(downstream+facts.storedBreadGrain<PORTION)reason='grain';
+  else if(downstream<PORTION&&facts.storedBreadGrain>=PORTION){
+    if(!facts.roadOpen)reason='road';
+    else if(f.recall||f.returnedMs>draw)reason='late';
+    else if(facts.teamHeld)reason='held';
+    else if(facts.cartBroken)reason='broken';
+  }
+  bread.causes[reason]=(bread.causes[reason]||0)+waiting.length;
+}
 function tally(state) {
   const f=state.farm;
   return {tick:state.tickMs,harvest:f.harvested,food:f.consumed,missed:f.missed,
-    received:f.received,team:!!f.returnedMs,people:state.people.map(p=>p.id)};
+    received:f.received,team:!!f.returnedMs,people:state.people.map(p=>p.id),
+    bread:{opening:0,nights:0,people:new Set(),causes:{}}};
 }
 function difference(from,to,awayMs) {
   const now=tally(to);
   return {ms:now.tick-from.tick,awayMs,heldMs:Math.max(0,awayMs-AWAY_LIMIT),harvest:now.harvest-from.harvest,
     meals:(now.food-from.food)/PORTION,missed:now.missed-from.missed,
+    bread:{...from.bread,people:from.bread.people.size},
     received:now.received-from.received,team:now.team&&!from.team,
     arrivals:now.people.filter(id=>!from.people.includes(id))};
 }
@@ -89,11 +120,17 @@ export function solo({strips,storage,now=Date.now,uuid=newId}) {
   }
   // A private working copy advances through the very same duty and job
   // boundaries as applyOrder. No pending royal deliveries exist in this slice.
-  function progress(to) {
+  function progress(to,bread) {
     if(to===state.tickMs)return;
     check(stamp(to)&&to>state.tickMs&&!state.jobs.length);
-    advanceFarm(state,to);
-    state.tickMs=to;
+    if(bread){
+      const first=(Math.floor((state.tickMs-SUPPER)/DAY)+1)*DAY+SUPPER;
+      for(let at=first;at<=to;at+=DAY){
+        advanceFarm(state,at);state.tickMs=at;
+        noteSupper(state,bread);
+      }
+    }
+    if(to>state.tickMs){advanceFarm(state,to);state.tickMs=to;}
     view=farmView({state});
   }
   function open() {
@@ -105,7 +142,7 @@ export function solo({strips,storage,now=Date.now,uuid=newId}) {
       progress(record.tick);
       const before=tally(state);
       lastWall=Math.max(now(),record.wall);
-      progress(state.tickMs+awayTime(lastWall-record.wall));
+      progress(state.tickMs+awayTime(lastWall-record.wall),before.bread);
       view=farmView({state});
       if(last!==null)summary=difference(before,state,lastWall-record.wall);
       checkpoint();
@@ -125,11 +162,11 @@ export function solo({strips,storage,now=Date.now,uuid=newId}) {
     let dt=awayTime(elapsed),landed=false;
     if(elapsed<=1500)dt=elapsed*rate;
     else {rate=PLAY;target=null;}
-    const before=elapsed>60000?tally(state):null;
+    const before=away??(elapsed>60000?tally(state):null);
     if(target!==null&&state.tickMs+dt>=target){
       dt=target-state.tickMs;target=null;rate=PLAY;landed=true;
     }
-    try{progress(state.tickMs+dt);}
+    try{progress(state.tickMs+dt,before?.bread);}
     catch{halt('Time stopped before a failed update. Reload to recover the last save.');return;}
     lastWall=wall;
     if(before)summary=difference(before,state,elapsed);
@@ -143,6 +180,7 @@ export function solo({strips,storage,now=Date.now,uuid=newId}) {
     }else{
       hidden=false;frame(pose);
       if(!blocked){summary=difference(away,state,lastWall-away.wall);checkpoint(pose);}
+      away=null;
     }
   }
   function order(action,pose) {

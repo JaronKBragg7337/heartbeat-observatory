@@ -13,17 +13,50 @@ export function dateAt(ms) {
   return {year:1+Math.floor(day/360),date:1+day%30+' '+months[Math.floor(day/30)%12],
     clock:pad(Math.floor(minute/60)%24)+':'+pad(minute%60)};
 }
-export function report(s) {
+const supplyNotes={
+  held:'The guard held the cart, so grain couldn’t reach the mill.',
+  late:'The cart missed the morning grain run.',
+  grain:'There was too little wheat or rye left for bread.',
+  road:'The road was closed to grain deliveries.',
+  broken:'The broken cart couldn’t carry grain to the mill.',
+  other:'Too little bread reached the homes.'
+};
+function breadNote(s,brief) {
+  if(!s.missed)return '';
+  const b=s.bread;
+  if(!b)return unit(s.missed,'bread request')+' unfilled.';
+  const lines=[],short=s.missed-b.opening;
+  if(short){
+    const people=unit(b.people,'person','people'),nights=unit(b.nights,'supper');
+    lines.push(b.people*b.nights===short ?
+      people+' missed bread at '+nights+' ('+unit(short,'portion')+').' :
+      unit(short,'bread portion')+' short across '+nights+'.');
+    const reasons=Object.entries(b.causes).sort((a,b)=>b[1]-a[1]);
+    for(const [why,count] of reasons){
+      lines.push((reasons.length>1?unit(count,'portion')+' · ':'')+supplyNotes[why]);
+      if(brief)break;
+    }
+  }
+  if(b.opening&&(!brief||!short)){
+    lines.push(unit(b.opening,'opening order')+' went unfilled.'+(b.sackAtMill?' A sack of flour stayed at the mill.':''));
+  }
+  return lines.join(' ');
+}
+export function report(s,brief=false) {
   if(!s)return '';
   const duration=ms=>ms>=DAY?unit(Math.floor(ms/DAY),'day'):ms>=3600000?unit(Math.floor(ms/3600000),'hour'):
     ms>=60000?unit(Math.floor(ms/60000),'minute'):'less than a minute';
-  const elapsed=s.heldMs?'The kingdom advanced one season. Your advisers held it steady after that. Major decisions await you. ':
-    duration(s.ms)+' passed in the kingdom. ';
-  const arrivals=s.arrivals.length?unit(s.arrivals.length,'new arrival'):'No newcomers';
-  const work=[s.harvest&&number(s.harvest)+' measures harvested',s.meals&&unit(s.meals,'portion')+' eaten',
-    s.received&&number(s.received)+' measures delivered',s.missed&&unit(s.missed,'bread request')+' unfilled'].filter(Boolean);
-  return elapsed+(work.length?work.join(', ')+'. ':'No harvest or meals yet. ')+
-    (s.team?'The cart and horses returned. ':'')+arrivals+'.';
+  const elapsed=s.heldMs?'The kingdom advanced one season. Your advisers held it steady after that.'+(brief?'':' Major decisions await you.'):
+    duration(s.ms)+(brief?' passed.':' passed in the kingdom.');
+  const lines=[elapsed];
+  if(s.harvest)lines.push(brief?'New harvest · '+unit(s.harvest,'measure')+'.':unit(s.harvest,'measure')+' harvested in that time.');
+  if(!brief&&s.received)lines.push(unit(s.received,'measure')+' delivered to the granary.');
+  if(s.meals)lines.push('Bread · '+unit(s.meals,'portion')+' eaten.');
+  if(s.missed)lines.push(breadNote(s,brief));
+  if(s.team&&(!brief||!s.missed))lines.push('The cart and horses returned.');
+  if(s.arrivals.length)lines.push(unit(s.arrivals.length,'new arrival')+'.');
+  else if(!brief)lines.push('No newcomers.');
+  return lines.join(' ');
 }
 const plot=id=>id.replace('plot-','').replace(/-0?(\d+)$/,' strip $1');
 export function elsewhere(v,id) {
@@ -104,7 +137,7 @@ function mount({W,Q,input,openPanel,getPose,restore}) {
       </div>
       <button id="tillBell">Wait until 09:00</button>
       <p class="instruction">A day takes 20 minutes, even away. After 90 days your advisers hold steady. Tap the clock to end a wait.</p>
-      <div id="reignAway" hidden><h3>While you were away</h3><p id="reignReport"></p></div>
+      <div id="reignAway" hidden><h3>While you were away</h3><p id="reignReport"></p><p id="reignRemedy" hidden>You can return the team on credit under “On the farm”.</p></div>
       <p id="reignSave" role="status"></p>
       <details id="chooseReign"><summary>New reign</summary><p>Keep this reign in the archive and start again on 1 July.</p>
         <button id="beginReign">Start a new reign</button></details>
@@ -156,11 +189,12 @@ function mount({W,Q,input,openPanel,getPose,restore}) {
     chip.setAttribute('aria-label',fast?'Return to walking speed':'Time and the clerk’s ledger');
     if(clock.summary!==seen||clock.error!==notice){
       seen=clock.summary;notice=clock.error;
-      const meaningful=seen&&(seen.awayMs>=60000||seen.meals||seen.harvest||seen.received||seen.team||seen.arrivals.length);
+      const meaningful=seen&&(seen.awayMs>=60000||seen.meals||seen.missed||seen.harvest||seen.received||seen.team||seen.arrivals.length);
       clearTimeout(dismiss);
       toast.hidden=panel.open||(!notice&&!meaningful);
-      toast.firstElementChild.textContent=notice?'Clerk’s warning':'While you were away';
-      toast.lastElementChild.textContent=notice||report(seen);
+      if(!toast.hidden)$('hintWalk').classList.add('gone');
+      toast.firstElementChild.textContent=notice?'Clerk’s warning':'While you were away · Tap for daybook';
+      toast.lastElementChild.textContent=notice||report(seen,true);
       if(!notice)dismiss=setTimeout(()=>{toast.hidden=true;},10000);
       $('reignAway').hidden=!meaningful;put('reignReport',report(seen));
     }
@@ -171,10 +205,13 @@ function mount({W,Q,input,openPanel,getPose,restore}) {
     const [h,a,w]=jobs(v);put('reignHugh',h);put('reignAlice',a);put('reignWalter',w);
     const held=v.team[0].holderId==='guard';
     $('recallCart').hidden=!held||!!v.recall;
-    put('teamNote',v.recall?'On the way back from the crossing.':held?'Return on credit. The miller is owed 30d.':'The miller has his team. The crown still owes 30d.');
+    $('reignRemedy').hidden=!seen?.bread?.causes.held||!held||!!v.recall||clock.blocked;
+    const debt='The crown still owes the miller 30d for cart hire.';
+    put('teamNote',(v.recall?'The team is on its way back from the crossing.':
+      held?'Return the cart and horses on credit for the next grain run.':'The miller has his team.')+' '+debt);
     put('inStore','Granary · '+(v.stored/BUSHEL).toFixed(2)+' bushels');
     const grain=v.stores.reduce((n,l)=>n+(['wheat','rye'].includes(l.crop)?l.units:0),0);
-    put('breadStore',number(v.stored)+' measures'+(grain===v.stored?' of bread grain':', '+number(grain)+' for bread')+'. '+number(v.seed)+' held for seed. '+unit(v.consumed/PORTION,'portion')+' eaten.');
+    put('breadStore',number(v.stored)+' measures'+(grain===v.stored?' of bread grain':', '+number(grain)+' for bread')+'. '+number(v.seed)+' held for seed. '+unit(v.consumed/PORTION,'bread portion')+' eaten in all.');
     for(const b of panel.querySelectorAll('button:not(#reignClose)'))b.disabled=clock.blocked;
   }
   return api;
