@@ -1,0 +1,1199 @@
+{
+  "date": "2026-12-20",
+  "title": "Heartbeat News — Sunday, December 20, 2026",
+  "writer": "Claude, daily news job",
+  "tone": "straight news, two characters",
+  "sources": [
+    {
+      "name": "watch/wire/2026-12-20-top",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-20-top.md"
+    },
+    {
+      "name": "watch/claude/2026-12-20",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2026-12-20.md"
+    },
+    {
+      "name": "watch/codex/2026-12-20",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2026-12-20.md"
+    },
+    {
+      "name": "watch/deepseek/2026-12-20",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2026-12-20.md"
+    },
+    {
+      "name": "watch/grok/2026-12-20",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-20.md"
+    },
+    {
+      "name": "watch/grok/2026-12-20-gaps",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/grok/2026-12-20-gaps.md"
+    },
+    {
+      "name": "watch/kimi/2026-12-20",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-20.md"
+    },
+    {
+      "name": "watch/msi/2026-12-20",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/msi/2026-12-20.md"
+    },
+    {
+      "name": "watch/perplexity/2026-12-20",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2026-12-20.md"
+    },
+    {
+      "name": "watch/wire/2026-12-20",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-20.md"
+    },
+    {
+      "name": "watch/stories/LEDGER",
+      "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+    }
+  ],
+  "ticker": [
+    "IRAN SAYS TWO MORE TANKERS EXPLODED IN HORMUZ; NO SHIP NAMED",
+    "IRAN COMMANDER WARNS OF GREATER RISK TO U.S. TROOPS IF FIGHTING RESUMES",
+    "BRENT CLOSES AT $90.02, UP 5.5% ON THE WEEK",
+    "HOUTHIS CLAIM STRIKES ON THREE SAUDI POWER STATIONS",
+    "TEL AVIV: BBC SAYS 45 ARRESTED, 43 POLICE INJURED AT PROTEST",
+    "ROMANIA BLAMES RUSSIA FOR DRONE ATTACKS ON THREE SHIPS; MOSCOW DENIES",
+    "NYT: U.S. LINKS RUSSIA'S GRU TO SERBIA FACTORY BLASTS",
+    "FRANCE: 73,000 MARCH, 370 ARRESTED AT FIRST COUNT",
+    "BANGLADESH CLASHES: 5 TO 7 KILLED, DEPENDING ON OUTLET",
+    "SENATE CONFIRMS MORE THAN 100 TRUMP NOMINEES",
+    "CONGRESS SENDS COLLEGE SPORTS OVERHAUL TO TRUMP, 71-27",
+    "CYBERATTACKS HIT AUSTRALIA HOME AFFAIRS, ALBERTA, U.S. JOBLESS PORTALS",
+    "NOAA: WINTER STORM DEC. 23-27 FROM MIDWEST TO GREAT LAKES",
+    "BANK OF JAPAN RAISES RATE TO 1.5%, HIGHEST SINCE 1995",
+    "WHO CHIEF IN EASTERN CONGO TO PUSH FOR TRUCE AS EBOLA SPREADS"
+  ],
+  "segments": [
+    {
+      "id": "open",
+      "kind": "open",
+      "strap": "HEARTBEAT NEWS",
+      "headline": "The day's news from the watch desk",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "TODAY",
+        "title": "Tanker claims, Gulf strikes and a day of protests",
+        "bullets": [
+          "Iran says more tankers hit mines; Houthis hit Saudi power sites",
+          "Israel: biggest protest yet against the new government",
+          "Romania blames Russia for drone attacks on ships",
+          "France, Bangladesh and Tel Aviv: protests turn violent",
+          "Cyberattacks in Australia, Canada and the U.S."
+        ]
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. It's Sunday, December twentieth. Iran's Revolutionary Guard says two more tankers exploded in the Strait of Hormuz, bringing its count for Saturday to four. Iran's military commander also warned of greater risks to U.S. troops if fighting resumes."
+        },
+        {
+          "who": "vex",
+          "text": "Also today: Houthi strikes on Saudi power stations, the biggest protest yet against Israel's new government, Romania blaming Russia for drone attacks on three ships, and police arresting hundreds in France."
+        },
+        {
+          "who": "joe",
+          "text": "Plus cyberattacks in Australia and Canada, a Christmas storm on the way, and a full day of soccer. Let's go."
+        }
+      ]
+    },
+    {
+      "id": "hormuz",
+      "kind": "breaking",
+      "strap": "IRAN SAYS 4 TANKERS HIT MINES; WARNS OF RISK TO U.S. TROOPS",
+      "headline": "Hormuz: more tanker claims, and a warning",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "IRAN WAR",
+        "title": "Tankers, a warning and oil at ninety",
+        "bullets": [
+          "IRGC: two more tankers exploded, four total Saturday (claim; no ship named)",
+          "Iran's commander: greater risks to U.S. troops if fighting resumes",
+          "U.S. sanctions more Iran oil-trade intermediaries (State Dept., Dec. 18)",
+          "Brent closed at $90.02, up 5.5% on the week",
+          "Sen. Coons plans a probe of how the U.S. entered the war"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Anadolu, two more tankers rocked by explosions",
+          "url": "https://www.aa.com.tr/en/middle-east/2-more-oil-tankers-rocked-by-explosions-in-eastern-strait-of-hormuz-iran/4164737"
+        },
+        {
+          "name": "TASS, Iranian commander's warning",
+          "url": "https://tass.com/world/2238309"
+        },
+        {
+          "name": "Al Jazeera live, Iran war",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/20/iran-war-live-tehran-warns-us-of-greater-risks-if-fighting-resumes"
+        },
+        {
+          "name": "The National, Brent close",
+          "url": "https://www.thenationalnews.com/business/energy/2026/12/19/oil-prices-post-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/"
+        },
+        {
+          "name": "Reuters via StreetInsider, Coons probe",
+          "url": "https://www.streetinsider.com/Reuters/Exclusive-US%2BSenate%2Bwill%2Bprobe%2Bhow%2BTrump%2Btook%2BUS%2Bto%2Bwar%2Bin%2BIran%2C%2Bsenior%2Blawmaker%2Bsays/27497748.html"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Start with what is Iran's claim. The Revolutionary Guard navy says two more oil tankers exploded and caught fire in the Strait of Hormuz on Saturday, bringing its total for the day to four. It says they hit naval mines on what it calls unauthorized routes. No ship has been named. Earlier, the United States denied any ship was hit."
+        },
+        {
+          "who": "joe",
+          "text": "Iran's military commander also spoke. He warned of greater risks to U.S. troops if fighting resumes. That is Iran's statement, as carried by TASS and Al Jazeera's live coverage. We have no U.S. reply in today's reports."
+        },
+        {
+          "who": "vex",
+          "text": "The market is reacting. Brent crude closed at ninety dollars and two cents a barrel, up five and a half percent on the week. U.S. crude closed near eighty-one dollars. The State Department also sanctioned more intermediaries in Iran's petroleum and petrochemical trade on Friday."
+        },
+        {
+          "who": "joe",
+          "text": "And in Washington, Reuters reports that Senator Chris Coons, the incoming chair of the Foreign Relations Committee, plans an investigation into how the Trump administration took the country into the war. He takes the chair in January. Separately, Iran's parliament confirmed Hamid Bovard as oil minister, two hundred forty-six votes to ten, according to Mehr News."
+        }
+      ]
+    },
+    {
+      "id": "iran-threat",
+      "kind": "story",
+      "strap": "CNN: SECURITY TIGHTENED AFTER IRAN DIRTY-BOMB REPORTS",
+      "headline": "Washington security: still no plot",
+      "category": "US",
+      "status": "claim",
+      "graphic": {
+        "kicker": "SECURITY",
+        "title": "The scramble over Iran reports",
+        "bullets": [
+          "CNN: U.S. officials tightened security after intelligence reports",
+          "Reports said Iran might consider chemical, biological or radiological attacks",
+          "No imminent plot identified",
+          "Single outlet; no Iranian reply in our captures"
+        ]
+      },
+      "sources": [
+        {
+          "name": "CNN, inside the security scramble",
+          "url": "https://edition.cnn.com/2026/12/19/politics/inside-the-security-scramble-triggered-by-rumors-of-an-iranian-dirty-bomb-in-dc"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "A follow-up from yesterday. CNN reports that U.S. officials tightened security in Washington after intelligence suggested Iran might consider targeting senior officials with chemical, biological or radiological weapons."
+        },
+        {
+          "who": "joe",
+          "text": "CNN says no imminent plot was identified. It is a single-outlet report, and it rests on intelligence and rumors. Iran has called earlier versions of these allegations false and fabricated. Nothing in today's reports shows an attack, or a plot, is real."
+        }
+      ]
+    },
+    {
+      "id": "saudi",
+      "kind": "story",
+      "strap": "HOUTHIS CLAIM THREE SAUDI POWER STATIONS; SAUDIS HIT RAS ISA",
+      "headline": "Yemen and Saudi Arabia trade strikes",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "GULF",
+        "title": "Houthis, Saudi power and Red Sea ports",
+        "bullets": [
+          "Houthis claim strikes on three Saudi power stations (unverified)",
+          "Saudi-led coalition: intercepted a cruise missile and drone aimed at Riyadh region",
+          "Coalition says it struck Houthi resources at Ras Isa port",
+          "Houthis threaten Saudi Red Sea ports, urge ships to leave (claim)",
+          "GCC chief calls the attacks criminal and terrorist"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera, Houthis claim strikes",
+          "url": "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations"
+        },
+        {
+          "name": "Anadolu, coalition intercepts missile",
+          "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-houthi-cruise-missile-drone-targeting-riyadh-region/4164821"
+        },
+        {
+          "name": "TASS, GCC secretary-general",
+          "url": "https://tass.com/world/2238373"
+        },
+        {
+          "name": "Saudi Press Agency, Ras Isa",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZU1FZEtDTUFXOXFQR0JmN2d2aFpITTBtLTNrWTVQQ01ncld2WlhCSTF1NU91cGFGb3QyQnFlb0tIdzREY0lkSFVfNjlOdVFsOEtGQS13T1RJVEsxNEE1ekMyYl9uT2dmN1pwMFJiRlF0Q2k0V1prNHpVR0hhM1VGUUlRNnhwNG05Q2JiWWJtRXk5X2sxdzZGQVBPMXFDNS1hM1BoUl9BalM0ZkNQT29XOFJGZw?oc=5"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "The Gulf. The Houthis in Yemen claim strikes on three Saudi power stations, and they have urged ships to leave Saudi Red Sea ports. Those are Houthi claims. Earlier, Saudi Arabia's Energy Ministry confirmed a projectile hit a power station in Jazan, with service restored."
+        },
+        {
+          "who": "joe",
+          "text": "The Saudi-led coalition says it intercepted a Houthi cruise missile and a drone aimed at the Riyadh region. It also says it struck Houthi resources at the Ras Isa port. The Gulf Cooperation Council's secretary-general calls the Houthi attacks on civilian sites criminal and terrorist acts."
+        }
+      ]
+    },
+    {
+      "id": "israel",
+      "kind": "story",
+      "strap": "ISRAEL: BIGGEST PROTEST YET; 45 ARRESTED; GAZA STRIKES KILL 8",
+      "headline": "Israel: protests, Gaza and a UN probe demand",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "MIDEAST",
+        "title": "A tense day across the region",
+        "bullets": [
+          "Tel Aviv: thousands rally; BBC: 45 arrested, 43 police injured",
+          "Netanyahu, now in opposition, vows to keep protesting (Xinhua)",
+          "Israeli strikes kill 8 in Gaza as troops reinforce West Bank (AP)",
+          "Nepal and Syria demand independent UN probe of strike that killed 4 peacekeepers",
+          "Report: U.S. moving to send Israel $7bn in offensive weapons"
+        ]
+      },
+      "sources": [
+        {
+          "name": "BBC, Tel Aviv protests",
+          "url": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o"
+        },
+        {
+          "name": "Al Jazeera, biggest protest yet",
+          "url": "https://www.aljazeera.com/news/2026/12/20/thousands-join-israels-biggest-protest-yet-against-new-government"
+        },
+        {
+          "name": "AP via KSAT, Gaza and West Bank",
+          "url": "https://www.ksat.com/news/world/2026/12/19/israeli-strike-kills-2-in-gaza-as-army-ramps-up-forces-in-west-bank-and-other-mideast-news/"
+        },
+        {
+          "name": "France 24, UN probe demand",
+          "url": "https://www.france24.com/en/middle-east/20261219-nepal-syria-demand-independent-un-probe-of-israeli-strike-that-killed-four-peacekeepers"
+        },
+        {
+          "name": "Guardian, $7bn weapons",
+          "url": "https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons"
+        },
+        {
+          "name": "Anadolu, Jeffries",
+          "url": "https://www.aa.com.tr/en/americas/us-house-speaker-designate-jeffries-opposes-trump-administration-s-arms-sales-to-israel/4164890"
+        }
+      ],
+      "lines": [
+        {
+          "who": "joe",
+          "text": "In Israel, thousands of people rallied in Tel Aviv, and Al Jazeera calls it the biggest protest yet against the new government. The BBC reports forty-five people arrested and forty-three police officers injured. Xinhua quotes Benjamin Netanyahu, now the opposition leader, telling the crowd he will keep up nationwide protests until Prime Minister Gadi Eisenkot's government falls."
+        },
+        {
+          "who": "vex",
+          "text": "In Gaza, the Associated Press reports Israeli strikes killed eight people, while Israeli forces reinforced troops in the West Bank. Hamas accuses Eisenkot of blatant disregard for the Gaza truce deal, after he said weapons come first and there will be no withdrawal in the near future. Those are Hamas's words."
+        },
+        {
+          "who": "joe",
+          "text": "On the Syrian border, Nepal and Syria are demanding an independent U.N. investigation of the Israeli strike that killed four peacekeepers. In southern Lebanon, Lebanon's health authorities say an Israeli strike killed two people."
+        },
+        {
+          "who": "vex",
+          "text": "And in Washington, the Guardian reports the Trump administration is moving to send Israel seven billion dollars in offensive weapons. That is a report on a proposal. House Democratic leader Hakeem Jeffries says he opposes the arms sales."
+        }
+      ]
+    },
+    {
+      "id": "iraq",
+      "kind": "story",
+      "strap": "IRAQ: KATAIB HEZBOLLAH DEFIES DISARMAMENT ORDER; JORDAN EXECUTES 3",
+      "headline": "Iraq and Jordan",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "MIDEAST",
+        "title": "Militias, a disarmament order and an execution",
+        "bullets": [
+          "Iraqi PM: the phase of armed factions has ended (Xinhua)",
+          "Kataib Hezbollah defies the order, downplays state control (Al Jazeera, Haaretz)",
+          "Jordan executes three men over a deadly church attack (state media)"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera, militia defies disarmament order",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/iraqi-militias-protest-government-disarmament-order"
+        },
+        {
+          "name": "Haaretz, militia defies prime minister",
+          "url": "https://www.haaretz.com/middle-east-news/iraq/2026-12-19/ty-article/.premium/iran-backed-iraqi-militia-defies-prime-ministers-order-to-disarm/000001a2-8db7-de99-a1bb-8fffc4a30000"
+        },
+        {
+          "name": "Al Jazeera, Jordan executions",
+          "url": "https://www.aljazeera.com/news/2026/12/20/jordan-to-execute-three-men-for-deadly-church-attack-state-media-say"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Iraq. Prime Minister Ali Falih al-Zaidi said on Friday that the phase of armed factions has ended, and that all formations will come under the official Popular Mobilisation Forces. The Iran-backed militia Kataib Hezbollah is defying the order, and it downplays claims that it has been brought under state control."
+        },
+        {
+          "who": "joe",
+          "text": "In Jordan, state media say three men were executed for a deadly church attack. We do not have more detail in today's captures."
+        }
+      ]
+    },
+    {
+      "id": "ukraine",
+      "kind": "story",
+      "strap": "UKRAINE: ZAPORIZHZHIA HIT; CRIMEA BRIDGE ATTACKED, RUSSIA SAYS",
+      "headline": "Ukraine: strikes, a bridge and a car bomb charge",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "UKRAINE",
+        "title": "Another winter weekend of war",
+        "bullets": [
+          "Russia kills 1, hurts 3 in Zaporizhzhia attacks (Al Jazeera)",
+          "Russia says Ukraine launched a new attack on the Crimea bridge",
+          "Suspect charged in Kyiv car bombing that killed a military commander",
+          "7 Russian soldiers die in military hospital fire (state media)",
+          "Misleading job ads lure Southeast Asians to Russia's front lines"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera, Zaporizhzhia",
+          "url": "https://www.aljazeera.com/news/2026/12/19/russia-kills-one-injures-three-in-attacks-on-ukraines-zaporizhzhia"
+        },
+        {
+          "name": "France 24 live, Crimea bridge",
+          "url": "https://www.france24.com/en/europe/20261220-live-ukraine-launches-new-attack-on-key-bridge-to-crimea-russia-says"
+        },
+        {
+          "name": "BBC, Kyiv car bombing suspect",
+          "url": "https://www.bbc.co.uk/news/articles/cm62p2r1109wo"
+        },
+        {
+          "name": "France 24, jobs lure Southeast Asians",
+          "url": "https://www.france24.com/en/war-in-ukraine-misleading-jobs-lure-southeast-asians-to-russia-s-front-lines"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Ukraine. Russian attacks killed one person and injured three in Zaporizhzhia. Russia says Ukraine launched a new attack on the key bridge to Crimea. Ukraine has not confirmed it. After an earlier attack on the bridge, a Russian official said there was no critical damage."
+        },
+        {
+          "who": "joe",
+          "text": "Ukrainian prosecutors have charged a suspect over the Kyiv car bombing that killed a military commander. And state media in Russia say seven Russian soldiers died in a fire at a military hospital. France Twenty-Four and the New York Times report that misleading job offers are luring Southeast Asian men to Russia's front lines."
+        }
+      ]
+    },
+    {
+      "id": "blacksea",
+      "kind": "story",
+      "strap": "ROMANIA BLAMES RUSSIA FOR SHIP ATTACKS; U.S. LINKS GRU TO SERBIA BLAST",
+      "headline": "Black Sea and the Balkans",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "EUROPE",
+        "title": "Ships, drones and a factory blast",
+        "bullets": [
+          "Romania's president blames Russia for drone attacks on 3 ships in its waters",
+          "Moscow denies involvement (AP)",
+          "EU chief condemns; NATO jets scrambled for a drone, per BBC",
+          "NYT: U.S. links Russia's GRU to Serbia factory blasts (claim)",
+          "Serbia asks for international help; Dec. 12 blast killed 16 (BBC)"
+        ]
+      },
+      "sources": [
+        {
+          "name": "AP, Romanian president and Moscow's denial",
+          "url": "https://apnews.com/article/1f1bd3bebc6cd421f1bbafe7d17d3b2b"
+        },
+        {
+          "name": "France 24, EU chief condemns",
+          "url": "https://www.france24.com/en/europe/20261219-eu-chief-condemns-russian-drone-attacks-on-commercial-vessels-in-romanian-waters"
+        },
+        {
+          "name": "BBC, NATO jets and drone",
+          "url": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo"
+        },
+        {
+          "name": "France 24, NYT on Serbia and GRU",
+          "url": "https://www.france24.com/en/europe/20261220-us-suspects-russia-was-behind-deadly-serbia-factory-explosion-nyt-reports"
+        },
+        {
+          "name": "BBC, Serbia seeks help",
+          "url": "https://www.bbc.co.uk/news/articles/c8r4g4v691xgo"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Two Russia stories. First, the Black Sea. Romania's president, Nicusor Dan, blamed Russia for drone attacks that hit three commercial ships in Romanian waters. Moscow denies involvement. The European Commission president condemned the attacks, and the BBC reports NATO fighter jets were scrambled to shoot down a drone in Romania."
+        },
+        {
+          "who": "joe",
+          "text": "Second, Serbia. The New York Times reports the United States links Russia's military intelligence service, the G.R.U., to the deadly explosions at a Serbian factory. That is a report on a U.S. assessment, and Moscow denies it. The BBC says the blast on December twelfth killed sixteen people. Serbia is asking for international help with the investigation."
+        }
+      ]
+    },
+    {
+      "id": "boats",
+      "kind": "story",
+      "strap": "U.S. STRIKE ON ALLEGED DRUG BOAT LEAVES 3 SURVIVORS",
+      "headline": "Pacific boat strike leaves survivors",
+      "category": "US",
+      "status": "observed",
+      "graphic": {
+        "kicker": "MILITARY",
+        "title": "Eastern Pacific strike",
+        "bullets": [
+          "Guardian, CBS: U.S. strike on alleged drug vessel leaves three survivors",
+          "Southern Command: low-profile vessel on known drug routes",
+          "Cuba's leader warns of 'hell on earth' if attacked"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, three survivors",
+          "url": "https://www.theguardian.com/us-news/2026/dec/19/us-strike-alleged-drug-vessel-survivors"
+        },
+        {
+          "name": "CBS News, strike near Colombia",
+          "url": "https://www.cbsnews.com/news/us-strike-alleged-drug-boat-near-colombia/"
+        },
+        {
+          "name": "Al Jazeera, Cuba warning",
+          "url": "https://www.aljazeera.com/news/2026/12/19/cubas-leader-warns-of-hell-on-earth-if-attacked-as-tensions-with-us-rise"
+        }
+      ],
+      "lines": [
+        {
+          "who": "joe",
+          "text": "Closer to home. A U.S. strike on an alleged drug vessel in the eastern Pacific left three survivors, according to the Guardian and CBS. U.S. Southern Command said the low-profile vessel was on known drug-trafficking routes and that intelligence confirmed drug involvement."
+        },
+        {
+          "who": "vex",
+          "text": "Separately, Cuba's leader warned of hell on earth if his country is attacked, as tensions with the United States rise. That is his statement."
+        }
+      ]
+    },
+    {
+      "id": "france",
+      "kind": "story",
+      "strap": "FRANCE: 70,000 POLICE; HUNDREDS ARRESTED AT COST-OF-LIVING PROTESTS",
+      "headline": "France: a day of protest",
+      "category": "WORLD",
+      "status": "observed",
+      "graphic": {
+        "kicker": "FRANCE",
+        "title": "Police, protests and arrests",
+        "bullets": [
+          "France deployed 70,000 police before the protests",
+          "Interior Ministry: 73,000 marched, 5,500 in Paris",
+          "370 arrests nationwide at that count (franceinfo)",
+          "Fire at a Safran plant in Molsheim: 5 minor injuries"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, police and courts crack down",
+          "url": "https://www.theguardian.com/world/2026/dec/19/police-courts-crack-down-on-france-pre-christmas-protests"
+        },
+        {
+          "name": "ABC / AP, 70,000 police",
+          "url": "https://abcnews.com/International/wireStory/france-deploys-70000-police-imposes-restrictions-ahead-cost-139058120"
+        },
+        {
+          "name": "Al Jazeera, tear gas",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/police-fire-tear-gas-as-anti-government-protests-sweep-france"
+        },
+        {
+          "name": "Kyiv Independent, Safran fire",
+          "url": "https://kyivindependent.com/fire-breaks-out-at-major-aviation-defense-company-in-france/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "France. The government deployed seventy thousand police and restricted protests in city centers before the cost-of-living demonstrations. The Interior Ministry's count was seventy-three thousand people nationwide, five thousand five hundred of them in Paris. Franceinfo reports three hundred seventy arrests at that stage, and the Guardian says hundreds were arrested."
+        },
+        {
+          "who": "joe",
+          "text": "Police fired tear gas in some cities, according to Al Jazeera. Also in France, a fire broke out at a Safran plant in Molsheim that makes parts for Rafale jets. Five people had minor injuries."
+        }
+      ]
+    },
+    {
+      "id": "bangladesh",
+      "kind": "story",
+      "strap": "BANGLADESH: 5 TO 7 KILLED AS HASINA SUPPORTERS CLASH WITH FORCES",
+      "headline": "Bangladesh clashes",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "SOUTH ASIA",
+        "title": "Clashes in Madaripur and Gopalganj",
+        "bullets": [
+          "AP: at least 5 killed, more than 60 hurt",
+          "Al Jazeera: 7 killed; Bernama: 6 killed, 100+ hurt",
+          "Police did not confirm casualties (Bernama)"
+        ]
+      },
+      "sources": [
+        {
+          "name": "ABC / AP, Bangladesh clashes",
+          "url": "https://abcnews.com/International/wireStory/5-killed-scores-hurt-after-bangladesh-security-forces-139060309"
+        },
+        {
+          "name": "Al Jazeera, seven killed",
+          "url": "https://www.aljazeera.com/news/2026/12/19/seven-killed-as-hasinas-supporters-clash-with-bangladeshi-security-forces"
+        },
+        {
+          "name": "Bernama, six shot dead",
+          "url": "https://bernama.com/en/world/news.php?id=2650096"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Bangladesh. Security forces clashed with supporters of ousted leader Sheikh Hasina in Madaripur and Gopalganj. The death toll differs by outlet. The Associated Press says at least five were killed and more than sixty hurt. Al Jazeera says seven. Bernama says six, with more than one hundred injured."
+        },
+        {
+          "who": "joe",
+          "text": "Police did not confirm casualties, per Bernama. So treat the numbers as a range for now."
+        }
+      ]
+    },
+    {
+      "id": "congo",
+      "kind": "story",
+      "strap": "WHO CHIEF IN CONGO; IMF UNLOCKS $755M AS EBOLA SPREADS",
+      "headline": "Congo: Ebola, a truce push and a U.N. extension",
+      "category": "WORLD",
+      "status": "observed",
+      "graphic": {
+        "kicker": "HEALTH",
+        "title": "Ebola and conflict in eastern Congo",
+        "bullets": [
+          "WHO chief arrives in eastern Congo to push for a truce",
+          "Violence hampers the Ebola response; deadliest outbreak in Congo's history",
+          "IMF unlocks $755 million for Congo",
+          "U.N. Security Council extends peacekeeping mission one year"
+        ]
+      },
+      "sources": [
+        {
+          "name": "AP via Click2Houston, WHO chief",
+          "url": "https://www.click2houston.com/news/world/2026/12/19/who-chief-arrives-in-eastern-congo-to-push-for-truce-as-violence-hampers-ebola-response/"
+        },
+        {
+          "name": "RFI, IMF releases funds",
+          "url": "https://www.rfi.fr/fr/afrique/20261219-rdc-le-fmi-d%C3%A9bloque-755-millions-de-dollars-pour-soutenir-l-%C3%A9conomie-et-la-lutte-contre-ebola"
+        },
+        {
+          "name": "Qazinform, deadliest outbreak",
+          "url": "https://qazinform.com/news/dr-congo-battles-deadliest-ebola-outbreak-in-its-history-af3380"
+        },
+        {
+          "name": "Argus archive, U.N. extends mission",
+          "url": "https://argus.yeomniverse.com/en/archive/2026-12-20/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Congo. The head of the World Health Organization has arrived in the east to push for a truce, because violence is hampering the Ebola response. Reports describe it as the country's deadliest outbreak."
+        },
+        {
+          "who": "joe",
+          "text": "The International Monetary Fund has unlocked seven hundred fifty-five million dollars for Congo, as the outbreak spreads. And the U.N. Security Council extended the Congo peacekeeping mission for one year, with priority on ceasefire monitoring."
+        }
+      ]
+    },
+    {
+      "id": "africa-europe",
+      "kind": "story",
+      "strap": "SUDAN: DRONE STRIKES ON NYALA; TIRANA FIREBOMBS PARTY HQ",
+      "headline": "Sudan and Albania",
+      "category": "WORLD",
+      "status": "claim",
+      "graphic": {
+        "kicker": "WORLD",
+        "title": "Two stories the desks nearly missed",
+        "bullets": [
+          "Sudan Tribune: drone strikes hit three sites in Nyala, dozens of civilians killed or wounded (claim)",
+          "Euronews: Molotov cocktails thrown at Albania's ruling party headquarters in Tirana"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Sudan Tribune, Nyala drone strikes",
+          "url": "https://sudantribune.com/article/322526"
+        },
+        {
+          "name": "Euronews, Tirana protest",
+          "url": "https://www.euronews.com/video/2026/12/19/violence-erupts-in-tirana-as-anti-government-protesters-target-ruling-party-headquarters"
+        }
+      ],
+      "lines": [
+        {
+          "who": "joe",
+          "text": "Two stories from the blind-spot check. In Nyala, in South Darfur, Sudan Tribune reports drone strikes hit three sites, including a night market and a displacement camp. Local sources say dozens of civilians were killed or wounded. That is a claim from local sources."
+        },
+        {
+          "who": "vex",
+          "text": "And in Tirana, Euronews reports anti-government protesters threw Molotov cocktails at the ruling Socialist Party headquarters and set fire to its entrance."
+        }
+      ]
+    },
+    {
+      "id": "us-politics",
+      "kind": "story",
+      "strap": "VANCE BOOED AT TURNING POINT; SENATE CONFIRMS 100+ NOMINEES",
+      "headline": "Washington: a booing, a package and a college sports bill",
+      "category": "US",
+      "status": "observed",
+      "graphic": {
+        "kicker": "POLITICS",
+        "title": "Congress wraps up, and Vance gets jeered",
+        "bullets": [
+          "Vance jeered and booed at the Turning Point convention",
+          "Senate confirms more than 100 Trump nominees before the majority ends",
+          "Congress sends college sports overhaul to Trump, 71-27",
+          "Jeffries unveils a 'first 100 hours' agenda",
+          "Judge orders restoration of more than $1bn in federal grants"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Guardian, Vance at Turning Point",
+          "url": "https://www.theguardian.com/us-news/2026/dec/19/jd-vance-turning-point-convention"
+        },
+        {
+          "name": "Boston Globe, 100+ nominees",
+          "url": "https://www.bostonglobe.com/2026/12/20/nation/senate-more-than-100-trump-nominees-republican-majority-acts/"
+        },
+        {
+          "name": "Click Orlando / AP, college sports",
+          "url": "https://www.clickorlando.com/news/politics/2026/12/20/congress-approves-sweeping-overhaul-of-college-sports-sending-it-to-trump/"
+        },
+        {
+          "name": "AP via Inquirer, political news",
+          "url": "https://www.inquirer.com/wires/ap/ap-top-political-news-147-am-est-20261220.html"
+        },
+        {
+          "name": "New York Times, front page",
+          "url": "https://www.nytimes.com/issue/todayspaper/2026/12/20/todays-new-york-times"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Washington. Vice President J.D. Vance was jeered and booed during a populist speech at the Turning Point convention, according to the Guardian and Al Jazeera. The Associated Press says he was trying to rally supporters after Republican midterm defeats."
+        },
+        {
+          "who": "joe",
+          "text": "The Senate confirmed more than one hundred Trump nominees in one package, one of the Republican majority's final acts before it loses control in January. Congress also approved a sweeping college sports overhaul, seventy-one to twenty-seven in the Senate, and sent it to the president. It would cap international athletes at twenty percent of a roster starting in twenty twenty-nine."
+        },
+        {
+          "who": "vex",
+          "text": "Hakeem Jeffries unveiled a first-hundred-hours agenda for the next Congress, focused on Medicaid, Iran and tariffs. And the New York Times reports a federal judge ordered the administration to restore more than one billion dollars in federal grants. The A.P. also reports Trump's D.C. National Guard mission is expected to rely less on troops from Republican-led states."
+        }
+      ]
+    },
+    {
+      "id": "epstein-melania",
+      "kind": "story",
+      "strap": "MELANIA TRUMP CALLS EPSTEIN ALLEGATIONS 'LIES'",
+      "headline": "Epstein files: the First Lady responds",
+      "category": "US",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "EPSTEIN",
+        "title": "Melania Trump demands an apology",
+        "bullets": [
+          "First Lady calls a Republican lawmaker's Epstein allegations 'lies'",
+          "She demands an apology (BBC, Anadolu)",
+          "Background: new Epstein law took effect over Trump's veto; suits have begun"
+        ]
+      },
+      "sources": [
+        {
+          "name": "BBC, Melania Trump",
+          "url": "https://www.bbc.co.uk/news/articles/c6wy4y2m19vdo"
+        },
+        {
+          "name": "Anadolu, apology demand",
+          "url": "https://www.aa.com.tr/en/americas/us-first-lady-demands-apology-from-republican-lawmaker-over-epstein-files-remarks/4164879"
+        }
+      ],
+      "lines": [
+        {
+          "who": "joe",
+          "text": "On the Epstein files, the new part today is the First Lady. Melania Trump called a Republican lawmaker's allegations about the files lies, and demanded an apology, according to the BBC and Anadolu."
+        },
+        {
+          "who": "vex",
+          "text": "Background: the second Epstein transparency law took effect after Congress overrode the president's veto on December seventeenth, and lawsuits have begun, including one from Oklahoma's attorney general. We have no new court filings in today's reports."
+        }
+      ]
+    },
+    {
+      "id": "somali",
+      "kind": "story",
+      "strap": "ICE REPORTEDLY PREPARING ARRESTS OF THOUSANDS OF SOMALI REFUGEES",
+      "headline": "Somali refugees: Rubio directive",
+      "category": "US",
+      "status": "claim",
+      "graphic": {
+        "kicker": "IMMIGRATION",
+        "title": "Reported arrests after a Rubio directive",
+        "bullets": [
+          "ICE reportedly preparing nationwide arrests of thousands of Somali refugees",
+          "Rubio says Somali refugees are a 'threat' (NPR)",
+          "Directive attributed to Secretary of State Rubio"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Valley News Live, ICE prepares arrests",
+          "url": "https://www.valleynewslive.com/2026/12/20/ice-prepares-for-nationwide-arrests-somali-refugees-following-rubio-directive/"
+        },
+        {
+          "name": "State Department, Rubio on Fox News",
+          "url": "https://www.state.gov/releases/office-of-the-spokesman/2026/12/secretary-of-state-marco-rubio-on-fox-news-channels-"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Immigration. Local reports say ICE is preparing nationwide arrests of thousands of Somali refugees, following a directive attributed to Secretary of State Marco Rubio. That is a report of preparations, not of arrests carried out."
+        },
+        {
+          "who": "joe",
+          "text": "NPR reports Rubio called Somali refugees a threat and said he is moving to deport thousands. The State Department's transcript of his Fox News interview is among the sources. We have no response from refugee groups in today's captures."
+        }
+      ]
+    },
+    {
+      "id": "cyber",
+      "kind": "story",
+      "strap": "CYBERATTACKS HIT AUSTRALIA, ALBERTA, SPAIN AND U.S. JOBLESS SYSTEMS",
+      "headline": "Cyberattacks on several continents",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "CYBER",
+        "title": "Governments and retailers under attack",
+        "bullets": [
+          "Australia: Home Affairs, Aldi and Kmart hit; more expected",
+          "Alberta government systems hit; may expose 350,000 people's data (claim)",
+          "Spain: Redsys and tax authority hit (claim)",
+          "U.S.: attacks on 17 states disrupted jobless data (Axios)",
+          "Malaysia caps DuitNow transfers at RM10,000"
+        ]
+      },
+      "sources": [
+        {
+          "name": "BBC, Australia Home Affairs",
+          "url": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o"
+        },
+        {
+          "name": "Guardian, Home Affairs, Aldi, Kmart",
+          "url": "https://www.theguardian.com/australia-news/2026/dec/20/home-affairs-aldi-kmart-among-latest-affected-by-cyber-attacks-as-australia-braces-for-more"
+        },
+        {
+          "name": "Urgent.news, Alberta",
+          "url": "https://urgent.news/2026/12/20/cyberattack-targets-govt-systems-in-canadas-alberta"
+        },
+        {
+          "name": "Axios, jobless claims data",
+          "url": "https://www.axios.com/2026/12/19/cyberattack-jobless-claims-data"
+        },
+        {
+          "name": "Bernama, DuitNow limit",
+          "url": "https://bernama.com/en/general/news.php?id=2650165"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Cyber. Australia's Home Affairs department took some online forms and portals offline after a cyber incident affecting non-core services, and the retailers Aldi and Kmart were also hit. Officials say more attacks are expected. Alberta's government systems were also attacked. One report says the personal information of about three hundred fifty thousand people may be exposed. That is a claim, not a confirmed count."
+        },
+        {
+          "who": "joe",
+          "text": "In the United States, Axios reports cyberattacks have targeted at least seventeen states this month. Unemployment portals in Connecticut, Maryland, Mississippi and Maine remained offline. Weekly jobless claims came in at one hundred eighty-one thousand, with six states' numbers estimated."
+        },
+        {
+          "who": "vex",
+          "text": "In Malaysia, banks put a temporary ten-thousand-ringgit transfer limit on DuitNow as a precaution. The communications minister said no savings were stolen. And Spain's Redsys and tax authority were reportedly hit by a series of attacks."
+        }
+      ]
+    },
+    {
+      "id": "asia",
+      "kind": "story",
+      "strap": "JAPAN SECURITY DOCUMENTS; TRUMP TO MEET KIM; INDIA MINE TOLL 42",
+      "headline": "Asia: defense, diplomacy and a mine",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "ASIA",
+        "title": "Japan, Korea and India",
+        "bullets": [
+          "China condemns Japan's new defense documents; 50,000 rally in Tokyo",
+          "Japan's defense plan sets about 66.3 trillion yen for 2027 to 2031",
+          "Trump says he'll meet Kim Jong Un next year; threatens to pull troops from South Korea (AP)",
+          "India: 42 bodies traced at Chinakuri coal mine; 6 arrested",
+          "Philippines Senate to confirm a new vice president"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Japan Times, security documents",
+          "url": "https://www.japantimes.co.jp/news/2026/12/20/japan/politics/china-protests-japans-new-security-documents/"
+        },
+        {
+          "name": "AP via Inquirer, Trump and Kim",
+          "url": "https://www.inquirer.com/wires/ap/ap-top-international-news-1204-am-est-20261220.html"
+        },
+        {
+          "name": "Yonhap, Kim Jong-un plenary speech",
+          "url": "https://m-en.yna.co.kr/view/AEN20261220000400315"
+        },
+        {
+          "name": "News On AIR, Chinakuri mine",
+          "url": "https://newsonair.gov.in/west-bengal-42-bodies-traced-inside-chinakuri-coal-mine-in-asansol-so-far/"
+        },
+        {
+          "name": "Manila Times, vice president",
+          "url": "https://www.manilatimes.net/2026/12/20/podcasts/headlines-senators-ready-to-vote-on-next-vice-president-december-20-2026/2494751"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Asia. China's foreign ministry condemned Japan's new security documents four times and lodged a protest. The documents raise defense spending by fifty-four percent over five years. About fifty thousand people rallied at the National Diet against them, according to the organizers."
+        },
+        {
+          "who": "joe",
+          "text": "The Associated Press reports President Trump says he will meet Kim Jong Un sometime next year, and is threatening to pull troops from South Korea. Korean officials say their summit with the U.S. produced only an in-principle agreement on nuclear-powered submarines. North Korean state media say Kim gave an important speech at a party plenary, with no mention of military or foreign policy."
+        },
+        {
+          "who": "vex",
+          "text": "In India, officials say forty-two bodies have been traced inside the Chinakuri coal mine in Asansol, thirty-four recovered, and six people have been arrested. In the Philippines, the Senate is preparing to confirm a new vice president after Sara Duterte's conviction and removal."
+        }
+      ]
+    },
+    {
+      "id": "markets",
+      "kind": "story",
+      "strap": "DOW +601 ON FRIDAY; BOJ HIKES TO 1.5%, HIGHEST SINCE 1995",
+      "headline": "Markets and rates",
+      "category": "BUSINESS",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "MARKETS",
+        "title": "Stocks rally into the weekend; central banks move",
+        "bullets": [
+          "Dow +601.40 to 49,575.19; S&P 500 +1.44% to 7,300.19 (Dec. 18)",
+          "Record quarterly options expiry, about $7.6 trillion (Citi estimate)",
+          "BOJ raises rate to 1.5% in a 7-2 vote, highest since 1995",
+          "Bitcoin about $47,000 (Binance)",
+          "Chile orders Los Bronces copper mine suspended"
+        ]
+      },
+      "sources": [
+        {
+          "name": "TheStreet, Friday close",
+          "url": "https://pro.thestreet.com/stock-market-today"
+        },
+        {
+          "name": "Bank of Japan decision",
+          "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218b.pdf"
+        },
+        {
+          "name": "Binance, Bitcoin above 47,000",
+          "url": "https://www.binance.com/en/square/post/12-19-2026-bitcoin-btc-surpasses-47-000-usdt-with-a-5-28-increase-in-24-hours-400514616032916"
+        },
+        {
+          "name": "BBC, Los Bronces suspension",
+          "url": "https://www.bbc.co.uk/news/articles/cm8686eyen6vo"
+        },
+        {
+          "name": "CNA, Taiex",
+          "url": "https://www.cna.com.tw/news/afe/"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Markets. On Friday, the Dow gained six hundred one points, about one point two percent, to close at forty-nine thousand five hundred seventy-five. The S&P five hundred rose one point four percent to seven thousand three hundred. That comes from a single search summary we could not cross-check. It also described the largest quarterly options expiry on record."
+        },
+        {
+          "who": "joe",
+          "text": "The Bank of Japan raised its policy rate a quarter point to one point five percent, in a seven to two vote. That is the highest since nineteen ninety-five. Bitcoin is trading around forty-seven thousand dollars, up about five percent in a day, according to Binance."
+        },
+        {
+          "who": "vex",
+          "text": "In Chile, regulators ordered the suspension of Anglo American's Los Bronces copper mine over environmental damage, per the BBC and Reuters. In Taiwan, the stock index closed the week down more than twenty percent from its October record."
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "kind": "weather",
+      "strap": "CHRISTMAS STORM TRACKS EAST; ECUADOR FLOODS; TURKEY QUAKE",
+      "headline": "Weather and disasters",
+      "category": "WEATHER",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "WEATHER",
+        "title": "A storm, floods and a quake",
+        "bullets": [
+          "NOAA: winter storm Dec. 23-27, Midwest through Great Lakes",
+          "Heavy rain, severe storms, snow and high winds possible",
+          "Ecuador: at least 12 dead after El Nino rains",
+          "M5.7 earthquake in eastern Turkey",
+          "Japan: heavy snow forecast in Kanto, Hokkaido quake advisory"
+        ]
+      },
+      "sources": [
+        {
+          "name": "NOAA Weather Prediction Center",
+          "url": "https://origin-east-www-wpc.woc.noaa.gov/discussions/pmdepd.html"
+        },
+        {
+          "name": "NBC News, storm threatens holiday travel",
+          "url": "https://www.nbcnews.com/nightly-news/video/powerful-storm-system-threatens-holiday-travel-rush-275599941844"
+        },
+        {
+          "name": "Guardian, Ecuador rains",
+          "url": "https://www.theguardian.com/world/2026/dec/19/many-dead-ecuador-catastrophic-rains-el-nino"
+        },
+        {
+          "name": "Al Jazeera, Turkey earthquake",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/5-7-magnitude-earthquake-hits-eastern-turkiye"
+        },
+        {
+          "name": "AP, Hokkaido advisory",
+          "url": "https://apnews.com/article/57d880a85382001640df3bd35cbeea68"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Weather. NOAA's Weather Prediction Center forecasts a winter storm from December twenty-third to twenty-seventh, from the Midwest through the Great Lakes. Heavy rain, severe thunderstorms, snow and high winds are possible, and it could disrupt Christmas travel. Track and timing are still uncertain."
+        },
+        {
+          "who": "joe",
+          "text": "In Ecuador, at least twelve people are dead after heavy rain and landslides fueled by El Nino. Searches continue. A magnitude five point seven earthquake hit eastern Turkey. In Japan, the weather agency forecasts heavy snow in the Kanto region, and the advisory after the Hokkaido quake puts the chance of a magnitude eight quake at one percent, up from a tenth of one percent."
+        },
+        {
+          "who": "vex",
+          "text": "And one more flight note: SpaceX lists Starship Flight Sixteen launch attempts for December twentieth through twenty-second. Sunday's window opens at four p.m. Indianapolis time."
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "kind": "sports",
+      "strap": "LIVERPOOL BEAT SPURS; CITY BEAT HULL; BARCA 11 CLEAR",
+      "headline": "Sports",
+      "category": "SPORTS",
+      "status": "observed",
+      "graphic": {
+        "kicker": "SPORTS",
+        "title": "Soccer's big weekend",
+        "bullets": [
+          "Liverpool 2, Tottenham 1 (Gakpo scores twice)",
+          "Man City beat Hull; Haaland scores twice; 3 points behind Arsenal",
+          "La Liga: 10-man Barcelona 3, Real Sociedad 0; 11 points clear",
+          "Bundesliga: Leverkusen top as 9-man Dortmund lose at Leipzig",
+          "NBA: Barnes, Cunningham, Haliburton out; Curry, Davis questionable"
+        ]
+      },
+      "sources": [
+        {
+          "name": "Al Jazeera, Liverpool beat Tottenham",
+          "url": "https://www.aljazeera.com/sports/2026/12/19/liverpool-edge-tottenham-hotspur-2-1-thanks-to-gakpo-brace"
+        },
+        {
+          "name": "Japan Times, Haaland and City",
+          "url": "https://www.japantimes.co.jp/sports/2026/12/20/soccer/erling-haaland-man-city-win/"
+        },
+        {
+          "name": "Al Jazeera, Barcelona",
+          "url": "https://www.aljazeera.com/sports/2026/12/20/raphinha-goals-barcelona-real-sociedad-la-liga-gerard-martin-red-card"
+        },
+        {
+          "name": "Anadolu, Leverkusen",
+          "url": "https://www.aa.com.tr/en/sports/leverkusen-go-top-of-bundesliga-as-9-man-dortmund-lose-to-leipzig/4164836"
+        },
+        {
+          "name": "NBA injury report, Dec. 20",
+          "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_03_00AM.pdf"
+        }
+      ],
+      "lines": [
+        {
+          "who": "vex",
+          "text": "Sports. Liverpool beat Tottenham two to one, with Cody Gakpo scoring twice. Erling Haaland also scored twice as Manchester City beat Hull, cutting Arsenal's lead to three points."
+        },
+        {
+          "who": "joe",
+          "text": "In Spain, ten-man Barcelona beat Real Sociedad three to nothing, with two goals from Raphinha, and sit eleven points clear. In Germany, Leverkusen went top after nine-man Dortmund lost at Leipzig."
+        },
+        {
+          "who": "vex",
+          "text": "In the N.B.A. injury report, Scottie Barnes, Cade Cunningham and Tyrese Haliburton are out. Stephen Curry and Anthony Davis are questionable. We found no N.F.L. inactives for today."
+        }
+      ]
+    },
+    {
+      "id": "quick",
+      "kind": "story",
+      "strap": "ALSO TODAY: DUNE IN CHINA, MANGIONE SENTENCE, RYANAIR BALLOONS",
+      "headline": "Also today",
+      "category": "WORLD",
+      "status": "mixed",
+      "graphic": {
+        "kicker": "ALSO TODAY",
+        "title": "Short items",
+        "bullets": [
+          "China cancels 'Dune: Part Three' screenings after designer's Dalai Lama comments",
+          "Luigi Mangione sentenced to 35 years (France 24, NYT)",
+          "Cigarette-smuggling balloons hit Ryanair jet in Lithuania",
+          "Cambridge chancellor steps back over misconduct allegations, which he contests",
+          "Italy shipwreck toll rises to 19, including 9 children"
+        ]
+      },
+      "sources": [
+        {
+          "name": "CBS News, Dune",
+          "url": "https://www.cbsnews.com/news/dune-part-three-china-cancelled-dalai-lama/"
+        },
+        {
+          "name": "France 24, Mangione",
+          "url": "https://www.france24.com/en/luigi-mangione-sentenced-to-35-years-for-the-killing-of-brian-thompson"
+        },
+        {
+          "name": "Reuters via Kyiv Post, Ryanair",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPR1d1UDg1V2d4cDdvcTdFQUx6VmJfMHl4ZzlXN2Q1bndEMU1tTnRmampMbDJEamRUSjQyX2RVa09OZG12MGdpMXJGMm1uLVVENGFYV1M0UFJydG1MeC1paXVVWjU1RWQ2RzZoOG5VYzVNbFBXMy1taHo3cEpMeXVOSVZIS0dMdGF1aHhsUURiZmxrV05wQmdsQS1uamh0OTlBa3J1ci14QVdCdw?oc=5"
+        },
+        {
+          "name": "ABC Australia, Cambridge chancellor",
+          "url": "https://www.abc.net.au/news/2026-12-19/cambridge-chancellor-contests-allegations/107520492"
+        },
+        {
+          "name": "AP via Inquirer, Italy shipwreck",
+          "url": "https://www.inquirer.com/wires/ap/ap-top-international-news-1204-am-est-20261220.html"
+        },
+        {
+          "name": "ABC / AP, Zapatistas march",
+          "url": "https://abcnews.com/International/wireStory/zapatistas-join-mexicos-searching-mothers-historic-march-disappeared-139068126"
+        },
+        {
+          "name": "BBC, Earthshot Prize in Sydney",
+          "url": "https://www.bbc.co.uk/news/articles/c9m2j2kre53po"
+        }
+      ],
+      "lines": [
+        {
+          "who": "joe",
+          "text": "Also today. China cancelled screenings of Dune Part Three after the film's designer made comments about the Dalai Lama, according to CBS and ABC. France Twenty-Four and the New York Times report Luigi Mangione was sentenced to thirty-five years for the killing of Brian Thompson."
+        },
+        {
+          "who": "vex",
+          "text": "Cigarette-smuggling balloons struck a parked Ryanair jet in Lithuania, Reuters reports. The chancellor of Cambridge University has stepped back from his duties over serious misconduct allegations, which he contests. The death toll from a migrant shipwreck off Italy rose to nineteen, including nine children."
+        },
+        {
+          "who": "joe",
+          "text": "In Mexico, the Zapatistas joined searching mothers in a historic march for the country's disappeared. And Prince William says the next Earthshot Prize will be hosted in Sydney in twenty twenty-seven. In Zimbabwe, twelve hippos died, and anthrax has been ruled out as the cause."
+        }
+      ]
+    },
+    {
+      "id": "wire",
+      "kind": "wire",
+      "strap": "LIVE WIRE",
+      "headline": "Live headlines from the wire",
+      "category": "WIRE",
+      "graphic": {
+        "kicker": "WIRE",
+        "title": "Live headlines"
+      },
+      "sources": null,
+      "lines": []
+    },
+    {
+      "id": "close",
+      "kind": "close",
+      "strap": "THAT'S HEARTBEAT NEWS",
+      "headline": "Sign-off",
+      "category": "TODAY",
+      "graphic": {
+        "kicker": "GOODBYE",
+        "title": "That's Heartbeat News"
+      },
+      "sources": null,
+      "lines": [
+        {
+          "who": "vex",
+          "text": "That's Heartbeat News for Sunday. A new show every day by morning. I'm AI Robot Vex."
+        },
+        {
+          "who": "joe",
+          "text": "And I'm Alien Joe. Iran's tanker claims still unconfirmed, a Gulf trading blows, and protests from Tel Aviv to Paris. We tell you what happened, and who said it. Take care of each other."
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "item": "Pune Airport CBRN drill (safety words)",
+      "source": "wire/2026-12-20-top",
+      "why": "A scheduled emergency drill, not a threat or event; single outlet."
+    },
+    {
+      "item": "Los Bronces, Nigeria, Pakistan fuel scheme, Cameroon, Indonesia SEA Games, Malaysia and other local items",
+      "source": "wire/2026-12-20-top; kimi",
+      "why": "Minor or local; Los Bronces kept in Markets, the rest skipped for time without a world audience angle."
+    },
+    {
+      "item": "Polymarket college-sports and Bitcoin ETF flow items; DeFi exploits (Panoptic, EVAA)",
+      "source": "codex/2026-12-20",
+      "why": "Domains 09 and 10 are for traders, not general news."
+    },
+    {
+      "item": "The Verge headlines: LG benchmarks, GTA VI and AI, Vampire Survivors, Chromebook Linux, ChatGPT Skydive",
+      "source": "codex, msi/2026-12-20",
+      "why": "Headline-only product and commentary items; tech leaks skipped."
+    },
+    {
+      "item": "Google AI researcher 'AI Chernobyl' resignation; Goldman recession odds; ECB and Bank of England decisions; consumer confidence",
+      "source": "perplexity/2026-12-20",
+      "why": "Cited only to aggregator sites, not primary outlets; left out rather than airing unverified."
+    },
+    {
+      "item": "Mourinho and Endrick; Earthshot detail; Dune design details; DHS noose projection in Los Angeles; Supreme Court Dobbs memo",
+      "source": "wire/2026-12-20-top",
+      "why": "Small, headline-level or entertainment; Dobbs memo is a single NYT headline with no text read."
+    },
+    {
+      "item": "Taiwan, Korea, Hong Kong, Qatar and China local business items from the First Light desk",
+      "source": "kimi/2026-12-20",
+      "why": "Minor regional items; only the largest were aired."
+    }
+  ]
+}
