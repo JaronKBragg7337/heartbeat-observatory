@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<!-- hb:no-phone --><!-- hb:no-editor -->
+<title>The drying yard · The Road · Heartbeat Observatory</title>
+<meta name="description" content="Weeks in the wind, then the kiln. The slowest part of making a chair.">
+<link rel="canonical" href="https://heartbeatobservatory.com/road/drying/">
+<meta property="og:title" content="The Road: The drying yard"><meta property="og:description" content="Weeks in the wind, then the kiln. The slowest part of making a chair."><meta property="og:type" content="website"><meta property="og:url" content="https://heartbeatobservatory.com/road/drying/"><meta property="og:image" content="https://heartbeatobservatory.com/road/assets/og/drying.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c150d">
+<link rel="stylesheet" href="/road/road.css">
+<script type="importmap">{"imports":{"three":"/road/vendor/three/build/three.module.min.js","three/addons/":"/road/vendor/three/jsm/"}}</script>
+<link rel="modulepreload" href="/road/vendor/three/build/three.module.min.js"><link rel="modulepreload" href="/road/js/main.js">
+<style>body{background-image:url(/road/assets/og/drying-first.webp)}</style>
+</head>
+<body data-mode="follow">
+<canvas id="gl"></canvas><canvas id="ids"></canvas>
+<div id="chip" aria-hidden="true"></div>
+<div id="stick" aria-hidden="true"><i id="nub"></i></div>
+<header><a href="/" id="home">Heartbeat Observatory</a><button id="more" aria-label="Menu">Menu</button></header>
+<p id="place" aria-live="polite"></p>
+<p id="hint" role="status"></p>
+<main id="title"><h1>The Road</h1><p>One white oak becomes one chair. Pick a tree and ride with it, from the woods to the store.</p><div class="row"><button id="go">Follow a tree</button><button id="walkin">Walk in</button></div><p class="fine" id="load">Getting the woods ready</p><p class="fine" id="nogo">This one needs a newer browser to show its 3D world.</p></main>
+<div id="act"></div>
+<footer><div id="stops"><i id="dot"></i><button data-z="harvest">Woods</button><button data-z="sawmill">Mill</button><button data-z="drying">Drying</button><button data-z="workshop">Shop</button><button data-z="highway">Highway</button><button data-z="store">Store</button></div>
+<div id="bar"><button id="find" aria-label="Pick a tree"><b id="num"></b><span id="tag"></span></button><div id="say"><b id="stage"></b><span id="note"></span></div><button id="back" hidden>Back to live</button><button id="fast">4×</button><button id="mode">Walk</button></div></footer>
+<section id="card" class="sheet" aria-live="polite"></section>
+<section id="pick" class="sheet"><button class="x" aria-label="Close">×</button><h2>Pick a tree</h2><form id="numform"><input id="numin" inputmode="numeric" autocomplete="off" placeholder="Any number, like 7337" aria-label="Tree number"><button class="go">Ride</button></form><div id="list"></div></section>
+<section id="menu" class="sheet"><button class="x" aria-label="Close">×</button><h2>The Road</h2><button id="sharebtn">Share this tree</button><button id="soundbtn">Sound off</button><button id="idbtn">Show IDs and grid</button><button id="credbtn">Credits</button><a href="/">Heartbeat Observatory home</a></section>
+<section id="credits" class="sheet"><button class="x" aria-label="Close">×</button><h2>Credits</h2><p><b>Heartbeat Observatory LLC</b><br>Fort Wayne, Indiana</p><p><b>Idea</b><br>Jaron K. Bragg</p><p><b>Built by</b><br>Claude Opus 5.6 (Dello)</p><p><b>Sparks</b><br>Claude Opus 5.5 and ChatGPT</p><p><b>What is real and what is not</b><br>The steps, the machines and the rules come from real sources. Tap a thing to see its link. The businesses, the people and their signs are made up. So is the day: weeks of drying are squeezed into a minute, and the screen says so.</p><p><b>Made with</b><br>Three.js, MIT License. Draco decoder by Google, Apache License 2.0. Surface photos and sky from Poly Haven, CC0. Bodies, clothes and hair from MakeHuman, CC0. The trees, machines, buildings, motion and sound are our own.</p><p><a href="/">Heartbeat Observatory home</a></p>
+</section>
+<noscript><p style="padding:40vh 24px;color:#ffe9c2">The Road is a 3D world and needs JavaScript.</p></noscript>
+<script type="module" src="/road/js/main.js"></script>
+</body></html>

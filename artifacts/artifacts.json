@@ -2,6 +2,26 @@
  "about": "Heartbeat Artifacts: things made by Heartbeat Observatory's own tools and AI crew. Newest first. Each entry: id, date, title, tool, image or video, what (plain words), made (how, honestly), honest (what's not there yet), links.",
  "items": [
   {
+   "id": "the-road",
+   "date": "2026-12-21",
+   "title": "The Road: one white oak becomes one chair",
+   "tool": "Claude Opus 5.6 (Dello), Anthropic; idea by Jaron, sparks by Claude Opus 5.5 and ChatGPT",
+   "image": "/artifacts/img/the-road-2026-12-21.jpg",
+   "what": "Jaron pictured a web page where something gets harvested, then rides a truck down the road into the next web page, where it gets made into something, and then into a store where you can pick it up. This is that. Six real web pages joined into one road: the woods, the sawmill, the drying yard, the chair shop, the highway and the store. A new tree starts every 48 seconds, day and night. Pick a number and ride with it, or walk around on your own. Tap a machine or a person to see what they do.",
+   "made": "Built in one evening. The steps come from forestry schools, safety rules, a real Indiana sawmill and chair makers. The drying alone takes over two months in real life, so it's squeezed into about a minute, and the screen says so.",
+   "honest": "Not there yet: the machines are the right size but look too clean and simple up close, nobody changes shifts, and the light is always late afternoon. A chair you buy stays on your own phone. Nobody who works in a mill has checked it yet.",
+   "links": [
+    [
+     "Ride with a tree",
+     "/road/harvest/"
+    ],
+    [
+     "Walk into the store",
+     "/road/store/"
+    ]
+   ]
+  },
+  {
    "id": "where-do-i-fit",
    "date": "2026-12-21",
    "title": "Where do I fit? Every field, from one person to the biggest",
