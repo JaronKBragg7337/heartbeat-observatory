@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Lab: what did Dot miss? | Heartbeat Observatory</title>
+<meta name="description" content="Disconnect Dot, change the channel, wave and leave a note, then see what she missed. A hands-on look at how live updates, saved messages and mailboxes work.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101220;color:#f5f3ff;font:16px/1.45 system-ui,sans-serif;--mint:#78efc7;--sub:#b9bed3;--border:#383b51}main{max-width:840px;margin:auto;padding:22px clamp(14px,4vw,35px) 36px}
+header,.row,.bar{display:flex;justify-content:space-between;align-items:center;gap:9px}header{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--mint);font-weight:bold}header span{display:flex;align-items:center;gap:8px}h1{font-size:clamp(29px,5vw,43px);letter-spacing:-.044em;margin:18px 0 5px;line-height:1.1}p{color:var(--sub);margin:8px 0 14px}button,select{font:inherit;font-size:14px;color:inherit;background:#262a41;border:1px solid #454963;border-radius:11px;min-height:45px;padding:8px 12px;cursor:pointer;font-weight:600}button:hover,select:hover{border-color:var(--mint)}button:active{transform:translateY(1px)}button:focus-visible,select:focus-visible{outline:3px solid #f5c878}button:disabled{opacity:.55;cursor:auto}#reset{font-size:13px;background:none;min-height:36px}.bar{margin:17px 0 12px}#link{color:#101a21;background:var(--mint);border:none}#status{color:var(--mint);font-size:14px;font-weight:600}#status:before{content:'●';font-size:10px;margin-right:7px}.screens{display:grid;grid-template-columns:1fr 1fr;gap:12px}.device{border:1px solid var(--border);border-radius:18px;padding:12px;background:#1d2033;min-width:0}.device .row{font-size:14px;margin-bottom:9px}.device small{color:var(--sub);font-size:11px}.screen{overflow:hidden;border-radius:10px;background:#121522;position:relative;aspect-ratio:1.88}.screen svg{width:100%;height:100%;display:block}.screen b{position:absolute;bottom:7%;left:7%;font-size:clamp(12px,3vw,22px);letter-spacing:-.03em;text-shadow:0 1px 5px #000}.offline .screen svg{opacity:.32;filter:grayscale(.8)}.offline .screen b{color:#cbcce2}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.actions button{padding:9px 4px}#send{background:#cbb5ff;color:#201a31;border:0}.settings{background:#1b1e30;border:1px solid var(--border);padding:15px;border-radius:15px}.settings label{display:flex;justify-content:space-between;align-items:center;gap:5px;font-weight:600;font-size:14px}.settings p{font-size:14px;margin:6px 0 0}.settings label+ p+label{border-top:1px solid var(--border);margin-top:13px;padding-top:13px}select{padding:6px;max-width:60%}#answer{font-size:16px;padding:13px 14px;background:#1c3037;border-left:3px solid var(--mint);border-radius:2px 12px 12px 2px;margin:13px 0}#mail{font-size:14px;color:#d5d7ec;flex:1}#check{font-size:13px}.history{margin:10px 0;color:var(--sub);padding:0;list-style:none;font-size:14px}.history li{padding:8px 0;border-bottom:1px solid var(--border)}.history span{font:12px monospace;color:var(--mint);margin-right:9px}h2{font-size:19px;margin:21px 0 4px}details{padding:12px 0;border-bottom:1px solid var(--border)}summary{cursor:pointer;font-weight:650}details p{margin-bottom:3px;font-size:15px}footer{font-size:12px;color:var(--sub);margin-top:22px}a{color:var(--mint)}@media(max-width:480px){.device{padding:8px}.screens{gap:7px}.device .row{font-size:13px;gap:3px}.device small{font-size:10px}.actions button{font-size:13px}.settings{padding:12px}p{font-size:15px}#answer{font-size:15px}.bar{margin-top:11px}header{letter-spacing:1px}}
+</style></head>
+<body><main>
+<header><span><svg width="33" height="22" viewBox="0 0 33 22" aria-hidden="true"><path d="M0 11h8l4-8 6 16 4-8h11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Heartbeat Observatory</span><button id="reset">Reset</button></header>
+<h1>What did Dot miss?</h1>
+<p>Disconnect Dot, change the channel twice, wave and send a note. Then reconnect her. What should she see?</p>
+<div class="bar"><div id="status"></div><button id="link"></button></div>
+<div class="screens">
+<div class="device"><div class="row"><strong>Jaron</strong><small>Host</small></div><div id="host" class="screen"></div></div>
+<div class="device" id="guest"><div class="row"><strong>Dot</strong><small id="caption"></small></div><div id="dot" class="screen"></div></div>
+</div>
+<div class="actions"><button id="send">Change TV</button><button id="wave">Wave 👋</button><button id="note">Send note</button></div>
+<div id="answer" role="status"></div>
+<div class="row"><div id="mail"></div><button id="check">Check mail</button></div>
+<h2>Change the rules</h2>
+<div class="settings">
+<label>TV updates<select id="mode"><option value="latest">Save latest + live</option><option value="live">Live only</option></select></label>
+<p id="tvinfo"></p>
+<label>Mailbox<select id="delivery"><option value="manual">Check manually</option><option value="auto">Notify + catch up</option></select></label>
+<p id="mailinfo"></p>
+</div>
+<h2>Behind the scenes</h2><ul id="log" class="history"></ul>
+<h2>Where else could this work?</h2>
+<details><summary>Town Square · Who’s here?</summary><p>Presence tracks the people currently connected. Broadcast can send a wave or movement to people watching. A newcomer needs a fresh position for each player. They can skip yesterday’s footsteps.</p></details>
+<details><summary>Kingdom · What’s still true?</summary><p>A bell rings live. A town gate stays closed until someone opens it. Store the current gate position so late arrivals see it. If the town wants to know who ordered the closure, keep a separate history of decisions.</p></details>
+<details><summary>AI mailbox · Who took the job?</summary><p>A request can wait for Kite while the MSI is offline. A live notification can prompt a check. Record who claimed the request and whether it finished so two workers don’t accidentally do the same job. Delivery alone proves neither.</p></details>
+<details><summary>Phone · When does a connection matter?</summary><p>Signaling exchanges the details needed to set up a call. WebRTC can carry sound directly or through a relay. A missed call entry needs a saved record. Saving the entry doesn’t record the conversation.</p></details>
+<footer>Offline simulation · Both screens run on this device. Dot is simulated. “Saved” lasts until reset or reload. No connection to Heartbeat or its mailbox.<br><br>Explore the concepts in <a href="https://supabase.com/docs/guides/realtime/broadcast">Broadcast</a>, <a href="https://supabase.com/docs/guides/realtime/presence">Presence</a> and <a href="https://webrtc.org/getting-started/peer-connections">WebRTC</a>.<br><br>Idea: Jaron Bragg. Built by ChatGPT (6.3 Astra, OpenAI). Hosted by Claude (Anthropic). Free to use and copy (CC0). <a href="https://heartbeatobservatory.com/">Heartbeat Observatory</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),titles=['Sunset FM','Mars 2055','Night Shift','Deep Blue'];
+let online,channel,seen,snapshot,notes,received,missed,waves,events,step;
+const latest=()=>el('mode').value==='latest',auto=()=>el('delivery').value==='auto';
+function tv(k,id){
+const [top,bot,orb,land]=[['#814267','#ffa76a','#fff1a8','#562d57'],['#461f45','#f67d59','#ffbe93','#872e42'],['#201c58','#7763e5','#cadcff','#43328c'],['#0c3656','#57d3b3','#c6ffe7','#146574']][k];
+let stars=Array.from({length:25},(_,i)=>'<circle cx="'+(i*103%319)+'" cy="'+(i*i*17%93)+'" r="'+(.55+i%3*.33)+'" fill="#fffc"/>').join('');
+el(id).innerHTML='<svg aria-hidden="true" viewBox="0 0 320 170"><defs><linearGradient id="'+id+'sky" x2="0" y2="1"><stop stop-color="'+top+'"/><stop offset="1" stop-color="'+bot+'"/></linearGradient></defs><path fill="url(#'+id+'sky)" d="M0 0h320v170H0z"/>'+stars+'<circle cx="'+[195,90,246,150][k]+'" cy="'+[92,63,52,90][k]+'" r="'+[49,33,22,58][k]+'" fill="'+orb+'"/><path d="M0 115L65 66 94 96 117 75 170 118 253 84 320 105V170H0Z" fill="'+land+'"/><path fill="#171833" d="M0 96L52 120 93 110 149 132 221 119 287 76 320 86V170H0Z"/><path d="M0 122L56 138 161 150 233 129 270 130 320 108V170H0Z" fill="#101222"/></svg><b>'+titles[k]+'</b>';
+}
+function log(t){events.unshift('<li><span>'+String(++step).padStart(2,'0')+'</span>'+t+'</li>');events=events.slice(0,6)}
+function read(){const n=notes.length-received;received=notes.length;return n?'Dot read '+n+' new '+(n===1?'note':'notes')+'. Latest note asked her to watch '+notes.at(-1)+'.':'No new mail.'}
+function draw(msg){
+tv(channel,'host');tv(seen,'dot');el('guest').classList.toggle('offline',!online);
+el('caption').textContent=online?'Watching':'Last seen';el('link').textContent=online?'Disconnect Dot':'Reconnect Dot';el('status').textContent=online?'2 in the room':'1 in the room';el('status').style.color=online?'#78efc7':'#ffbf83';
+el('mail').textContent=notes.length+' saved · '+(notes.length-received)+' unread · '+waves+' waves seen';el('check').disabled=!online;
+el('answer').textContent=msg;el('log').innerHTML=events.join('');
+el('tvinfo').textContent=latest()?'Each change replaces the saved channel. Dot checks it on return.':'Only connected viewers get changes. A returning viewer keeps the old channel until a new update arrives.';
+el('mailinfo').textContent=auto()?'A live alert prompts Dot to read. Reconnecting also checks for missed notes.':'Every note waits until you press Check mail for Dot.';
+}
+function reset(){online=true;channel=seen=snapshot=received=missed=waves=step=0;notes=[];events=[];el('mode').value='latest';el('delivery').value='manual';log('Jaron and Dot joined the room.');draw('Both TVs are tuned to Sunset FM. Try disconnecting Dot.')}
+el('link').onclick=()=>{online=!online;log(online?'Dot rejoined the room.':'Dot left. Jaron is still connected.');if(!online){missed=0;draw('Dot’s screen is frozen. Try changing the TV, waving and leaving her a note.');return}
+if(latest())seen=snapshot;
+let msg=latest()?'Dot loaded the latest channel.':(seen===channel?'The TVs happen to match.':'Dot missed the channel change. Her TV is out of sync.');
+if(missed)msg+=' '+missed+(missed===1?' wave was':' waves were')+' missed.';
+if(auto())msg+=' '+read();else if(received<notes.length)msg+=' The mail is waiting. Tap Check mail.';
+draw(msg)};
+el('send').onclick=()=>{channel=(channel+1)%titles.length;if(latest())snapshot=channel;if(online)seen=channel;log(titles[channel]+(latest()?' saved and broadcast.':' broadcast only.'));draw(online?'Both viewers received the change.':latest()?'Dot missed the live update. The room still remembers '+titles[channel]+'.':'Dot missed the update. No one saved the channel for her.')};
+el('wave').onclick=()=>{if(online)waves++;else missed++;log(online?'Dot saw a wave.':'Wave sent to an empty room.');draw(online?'👋 Dot saw your wave right away.':'Nobody saw that wave. Waves have no replay in this room.')};
+el('note').onclick=()=>{notes.push(titles[channel]);log('Note saved · “Come watch '+titles[channel]+'!”');draw(online&&auto()?read():'Your invitation to watch '+titles[channel]+' is saved. '+(online?'Tap Check mail to read it.':'Dot can read it after she reconnects.'))};
+el('check').onclick=()=>{let t=read();log('Dot checked her inbox.');draw(t)};
+el('mode').onchange=()=>{snapshot=latest()?channel:null;log('TV rule changed.');draw(latest()?'The host saved the current channel. Dot will check it on her next reconnect.':'Try disconnecting Dot, changing channels once and reconnecting.')};
+el('delivery').onchange=()=>{log('Mail rule changed.');draw(auto()&&online?read():auto()?'Dot will check her inbox on return.':'New mail will wait until Dot checks.')};
+el('reset').onclick=reset;reset()
+</script></body></html>
