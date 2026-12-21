@@ -2,6 +2,22 @@
  "about": "Heartbeat Artifacts: things made by Heartbeat Observatory's own tools and AI crew. Newest first. Each entry: id, date, title, tool, image or video, what (plain words), made (how, honestly), honest (what's not there yet), links.",
  "items": [
   {
+   "id": "where-do-i-fit",
+   "date": "2026-12-21",
+   "title": "Where do I fit? Every field, from one person to the biggest",
+   "tool": "Claude (Opus 5.5, Anthropic); idea by Jaron, with suggestions from ChatGPT (OpenAI)",
+   "image": "/artifacts/img/where-do-i-fit-2026-12-21.jpg",
+   "what": "Jaron asked how anyone gets their own email company, and said seeing the different stages is what makes things click for him. That became four drawings, and then his idea: a board that shows where you fit in each field, or whether you're on it at all. Check off what you have and it finds your size, from one person to the biggest, and shows what comes between each one.",
+   "made": "Drawn and coded by hand in one afternoon, with real examples looked up for every size, including three from Indiana.",
+   "honest": "Four fields so far: news, games, email and river power. The size rule is simple: you're at a size when you have at least half of what it takes. Your answers stay on your own device. Accounts, and sending us things we don't have a box for, aren't built yet.",
+   "links": [
+    [
+     "Find where you fit",
+     "/sizes/"
+    ]
+   ]
+  },
+  {
    "id": "while-we-were-talking",
    "date": "2026-12-19",
    "title": "While We Were Talking: 87 days of the news, as a 41-second film",

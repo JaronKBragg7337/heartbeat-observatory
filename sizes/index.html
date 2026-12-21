@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where do I fit? | Heartbeat Observatory</title>
+<meta name="description" content="Pick a field. See every size, from one person to the biggest, find where you are, and see what comes next.">
+<style>
+:root{--bg:#f6efe2;--card:#fffaf0;--line:#e2d4bd;--ink:#2b2520;--soft:#6a5d50;--hot:#b8502a;--hot2:#8a3d1e;--go:#2f7d4f}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:620px;margin:0 auto;padding:16px 16px calc(120px + env(safe-area-inset-bottom))}
+a{color:var(--hot2)}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.home{display:inline-block;font-weight:700;font-size:15px;text-decoration:none;padding:10px 0;color:var(--soft)}
+h1{font-size:34px;line-height:1.08;letter-spacing:-.025em;margin:4px 0 6px}.sub{color:var(--soft);margin:0 0 18px}
+h2{font-size:22px;letter-spacing:-.01em;margin:0}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}.top small{color:var(--soft);font-size:14px}
+#find{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:8px 13px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.chip{min-height:44px;border:1.5px solid var(--line);border-radius:22px;background:#fff;padding:6px 14px;font-weight:650;font-size:15.5px;color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-top:1.5px solid var(--line);padding:15px 0 14px}
+.row:first-child{border-top:0}.rh{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px}.rh svg{flex:none}.rh i{margin-left:auto;font-style:normal;color:var(--soft);font-size:24px;line-height:1}
+.track{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;margin:8px 0 6px;position:relative}
+.track:before{content:"";position:absolute;left:12.5%;right:12.5%;bottom:6px;height:3px;background:var(--line)}
+.stop{display:grid;justify-items:center;gap:3px;position:relative;height:52px;align-content:end}.stop span{width:15px;height:15px;border-radius:50%;background:var(--line);border:3px solid var(--card)}
+.stop.done span{background:var(--hot)}.stop.me span{width:19px;height:19px;background:var(--hot);margin-bottom:-2px}
+.at{color:var(--soft);font-size:16px}.at b{color:var(--hot2)}
+.none{color:var(--soft);padding:14px 0 2px}
+.back{min-height:46px;background:none;border:0;padding:8px 0;font-weight:700;color:var(--hot2)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}.three div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 7px;text-align:center;font-weight:700;font-size:15px;line-height:1.22}
+.have h3{font-size:16px;margin:16px 0 2px;color:var(--soft)}.have label{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 0;border-top:1px solid #efe4d0}.have input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--hot)}
+.other{display:flex;gap:8px;margin-top:8px}.other input{flex:1;min-width:0;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:8px 12px}.other button{min-height:46px;border:0;border-radius:12px;background:var(--ink);color:var(--card);font-weight:700;padding:0 16px}
+.mine{list-style:none;padding:0;margin:8px 0 0}.mine li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #efe4d0}.mine button{min-height:44px;min-width:44px;background:none;border:0;color:var(--soft);font-weight:700}
+.note{font-size:14.5px;color:var(--soft);margin:8px 0 0}
+.size{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;position:relative}.size.me{border:3px solid var(--hot)}
+.size>svg{display:block;width:100%}.num{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:800;display:grid;place-items:center}
+.here{position:absolute;left:54px;top:13px;background:var(--hot);color:#fff;font-weight:800;font-size:15px;border-radius:20px;padding:5px 12px}
+.txt{padding:12px 16px 15px}.txt p{margin:5px 0 0}.txt b{color:var(--hot2)}
+.gap{margin:0 0 0 28px;border-left:4px dotted #d8c5a6;padding:12px 0 12px 16px}.gap button{min-height:46px;background:#fff;border:1.5px solid var(--line);border-radius:23px;padding:8px 16px;font-weight:700;text-align:left}
+.gap ol{margin:12px 0 0;padding-left:22px}.gap li{margin:0 0 8px;padding-left:4px}
+.end{background:var(--ink);color:var(--bg);border-radius:18px;padding:15px 17px;font-weight:650;margin:16px 0 12px}.end span{color:#f0b287}
+.src,footer{font-size:13.5px;color:var(--soft);line-height:1.45}footer{margin-top:26px;border-top:1.5px solid var(--line);padding-top:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<main>
+<a class="home" href="/">Heartbeat Observatory</a>
+<section id="board">
+  <h1>Where do I fit?</h1>
+  <p class="sub">Every field has sizes, from one person to the biggest. Find yours, and see what comes next.</p>
+  <div class="box">
+    <div class="top"><h2 id="who">My board</h2><small id="count"></small></div>
+    <input id="find" type="search" placeholder="Look for a field" aria-label="Look for a field" autocomplete="off">
+    <div class="chips" id="chips" role="group" aria-label="Fields on my board"></div>
+    <div id="rows"></div>
+  </div>
+  <p class="note">Your answers stay on this device. Nobody else can see them, including us.</p>
+</section>
+<section id="field" hidden></section>
+<footer>Idea: Jaron Bragg. Built and drawn by Claude (Opus 5.5, Anthropic), with ideas from ChatGPT (OpenAI). Free to use and copy (CC0). A <a href="/">Heartbeat Observatory</a> project.</footer>
+</main>
+<script type="module">
+import { SYMBOLS, FIELDS } from './fields.js';
+const $ = (s, r = document) => r.querySelector(s), KEY = 'hb-sizes-v1';
+document.getElementById('defs').innerHTML = SYMBOLS;
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const icon = (p, c = '#b8502a') => `<svg width="32" height="30" viewBox="0 0 34 30" aria-hidden="true"><g fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`;
+let me = { have: {}, other: {}, off: [] }, open = null;
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.have) me = { have: s.have || {}, other: s.other || {}, off: s.off || [], touched: s.touched }; } catch (e) {}
+const save = () => { me.touched = true; try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {} };
+const has = (f, i) => (me.have[f.id] || []).includes(f.have[i].t);
+const part = (f, s) => { const a = f.have.map((h, i) => [h, i]).filter(([h]) => h.s === s); return [a.filter(([, i]) => has(f, i)).length, a.length]; };
+// You are at a size when you have at least half of what it takes, and of every size before it.
+function sizeOf(f) { let k = 0; for (let s = 1; s <= 4; s++) { const [a, b] = part(f, s); if (a * 2 >= b && a > 0) k = s; else break; } return k; }
+function nextLine(f, k) {
+  if (k === 4) return 'You made it to the biggest.';
+  const [a, b] = part(f, k + 1), need = Math.ceil(b / 2) - a;
+  return need > 0 ? `${need} more to reach size ${k + 1}.` : '';
+}
+function draw() {
+  const q = $('#find').value.trim().toLowerCase();
+  $('#chips').innerHTML = FIELDS.map(f => `<button class="chip" data-f="${f.id}" aria-pressed="${!me.off.includes(f.id)}">${f.name}</button>`).join('');
+  const show = FIELDS.filter(f => q ? (f.name + ' ' + f.sizes.map(s => s.name + s.lines.join(' ')).join(' ')).toLowerCase().includes(q) : !me.off.includes(f.id));
+  $('#count').textContent = FIELDS.filter(f => sizeOf(f)).length + ' of ' + FIELDS.length + ' fields';
+  $('#rows').innerHTML = show.map(f => { const k = sizeOf(f);
+    return `<button class="row" data-open="${f.id}"><span class="rh">${icon(f.icon)}${f.name}<i aria-hidden="true">›</i></span><span class="track" aria-hidden="true">${[1, 2, 3, 4].map(s => `<span class="stop ${s < k ? 'done' : ''} ${s === k ? 'me' : ''}">${s === k ? '<svg width="13" height="32" viewBox="0 0 40 100"><use href="#p"/></svg>' : ''}<span></span></span>`).join('')}</span><span class="at">${k ? `<b>Size ${k}: ${f.sizes[k - 1].name}.</b> ` : '<b>Not on it yet.</b> '}${nextLine(f, k)}</span></button>`;
+  }).join('') || `<p class="none">${q ? 'We don\'t have that field yet.' : 'All fields are turned off. Tap one above to bring it back.'}</p>`;
+}
+function openField(id, push) {
+  const f = FIELDS.find(x => x.id === id); if (!f) return closeField();
+  open = f; const k = sizeOf(f);
+  $('#field').innerHTML = `<button class="back" id="back">‹ My board</button><h1>${f.name}</h1><p class="sub">Every size needs the same three things.</p>
+  <div class="three">${f.pieces.map(p => `<div>${p}</div>`).join('')}</div>
+  <div class="box have"><div class="top"><h2>What I have</h2></div><p class="at" id="now" role="status"></p>
+  ${[1, 2, 3, 4].map(s => `<h3>Size ${s}: ${f.sizes[s - 1].name}</h3>` + f.have.map((h, i) => h.s === s ? `<label><input type="checkbox" data-i="${i}" ${has(f, i) ? 'checked' : ''}><span>${h.t}</span></label>` : '').join('')).join('')}
+  <h3>Something else I have</h3><form class="other" id="other"><input maxlength="80" aria-label="Something else I have" placeholder="A tool, an app, a skill"><button>Add</button></form><ul class="mine" id="mine"></ul>
+  <p class="note">These don't count toward your size yet. Later you'll be able to send them to our team so we can add them.</p></div>
+  ${f.sizes.map((s, n) => `<article class="size" data-n="${n + 1}"><svg viewBox="${s.vb}" aria-hidden="true">${s.scene}</svg><div class="num">${n + 1}</div><div class="here" hidden>You are here</div><div class="txt"><h2>${s.name}</h2>${s.lines.map(l => `<p>${l}</p>`).join('')}</div></article>${n < 3 ? `<div class="gap"><button aria-expanded="false">What's between these two?</button><ol hidden>${f.between[n].map(b => `<li>${b}</li>`).join('')}</ol></div>` : ''}`).join('')}
+  <div class="end">${f.end[0]} <span>${f.end[1]}</span></div><p class="src">Drawings are not exact scale. ${f.src}</p>`;
+  $('#board').hidden = true; $('#field').hidden = false; mark(); mine();
+  if (push) history.pushState({ f: id }, '', '#' + id); scrollTo(0, 0);
+}
+function closeField() { open = null; $('#field').hidden = true; $('#board').hidden = false; draw(); }
+function mark() {
+  const k = sizeOf(open); $('#now').innerHTML = (k ? `<b>You're at size ${k}: ${open.sizes[k - 1].name}.</b> ` : '<b>Not on it yet.</b> ') + nextLine(open, k);
+  document.querySelectorAll('.size').forEach(a => { const y = +a.dataset.n === k; a.classList.toggle('me', y); $('.here', a).hidden = !y; });
+}
+function mine() { $('#mine').innerHTML = (me.other[open.id] || []).map((t, i) => `<li><span>${esc(t)}</span><button data-x="${i}" aria-label="Remove ${esc(t)}">Remove</button></li>`).join(''); }
+$('#find').oninput = draw;
+$('#chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; const id = b.dataset.f; me.off = me.off.includes(id) ? me.off.filter(x => x !== id) : [...me.off, id]; save(); draw(); $(`[data-f="${id}"]`).focus(); };
+$('#rows').onclick = e => { const b = e.target.closest('[data-open]'); if (b) openField(b.dataset.open, true); };
+$('#field').onchange = e => { const i = e.target.dataset.i; if (i == null) return; const t = open.have[i].t, l = new Set(me.have[open.id] || []); e.target.checked ? l.add(t) : l.delete(t); me.have[open.id] = [...l]; save(); mark(); };
+$('#field').onsubmit = e => { e.preventDefault(); const n = $('#other input'), t = n.value.trim(); if (!t) return; (me.other[open.id] ||= []).push(t); n.value = ''; save(); mine(); };
+$('#field').onclick = e => {
+  if (e.target.closest('#back')) { if (history.state && history.state.f) history.back(); else { history.replaceState(null, '', location.pathname); closeField(); } return; }
+  const x = e.target.closest('[data-x]'); if (x) { me.other[open.id].splice(+x.dataset.x, 1); save(); mine(); return; }
+  const g = e.target.closest('.gap button'); if (g) { const o = g.nextElementSibling; o.hidden = !o.hidden; g.setAttribute('aria-expanded', String(!o.hidden)); }
+};
+const route = () => { const id = location.hash.slice(1); id && FIELDS.some(f => f.id === id) ? openField(id) : closeField(); };
+addEventListener('popstate', route); route();
+
+// Jaron's board comes filled in from what the team already knows, when he is signed in and hasn't changed it himself.
+const JARON = { news: ['I put out news on a regular schedule', 'I show where every story came from', 'I have a team, people or AIs'], games: ['I have a game people can play', 'I finished one and put it out', 'I have a team, people or AIs'], email: ['I have my own web name, like yourname.com', 'I can get mail at that name'], river: [] };
+try {
+  if (Object.keys(localStorage).some(k => /^sb-.*-auth-token/.test(k))) {
+    const { getSupabase } = await import('/hb-supabase.js'); const { data } = await (await getSupabase()).rpc('is_admin');
+    if (data === true) { $('#who').textContent = "Jaron's board"; if (!me.touched) { me.have = structuredClone(JARON); me.other.river = ['An idea for a river wheel']; route(); } }
+  }
+} catch (e) {}
+</script>
+</body>
+</html>
