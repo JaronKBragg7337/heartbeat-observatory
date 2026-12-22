@@ -1,0 +1,117 @@
+// Light, surfaces and the building itself.
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+export {THREE};
+export const BASE=new URL('../',import.meta.url).href,A=BASE+'assets/';
+export const v3=(x,y,z,o=new THREE.Vector3())=>o.set(x,z,-y);
+export const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v);};
+const draco=new DRACOLoader();draco.setDecoderPath(BASE+'vendor/draco/');draco.setDecoderConfig({type:'wasm'});
+export const gltf=new GLTFLoader();gltf.setDRACOLoader(draco);
+const tl=new THREE.TextureLoader(),TX=new Map(),WAIT=[];
+export const pictures=()=>Promise.race([Promise.all(WAIT),new Promise(r=>setTimeout(r,9000))]);
+export function tex(name,{srgb=true,wrap=true,aniso=4,path=A+'tex/'+name+'.webp'}={}){
+ if(TX.has(path))return TX.get(path);let ok;WAIT.push(new Promise(r=>ok=r));const t=tl.load(path,ok,undefined,ok);t.flipY=false;t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;if(wrap)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=aniso;TX.set(path,t);return t;}
+// ---- what time is it in Fort Wayne? The sun outside the glass roof is the real one.
+const D2=Math.PI/180;
+export function sunAt(ms){const d=ms/864e5+2440587.5-2451545,g=(357.529+.98560028*d)*D2,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*D2,e=(23.439-3.6e-7*d)*D2,ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L)),H=((18.697374558+24.06570982441908*d)*15-85.139)*D2-ra,la=41.079*D2;const alt=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(H)),az=Math.atan2(-Math.sin(H),Math.tan(dec)*Math.cos(la)-Math.sin(la)*Math.cos(H));return{alt:alt/D2,az};}      // az from north, clockwise
+export const U={time:{value:0},sky:{value:new THREE.Vector3()},sun:{value:new THREE.Vector3()},lamp:{value:new THREE.Vector3()},env:{value:1},night:{value:0},sunDir:{value:new THREE.Vector3(0,1,0)},hor:{value:new THREE.Color()},zen:{value:new THREE.Color()}};
+export function setTime(ms){
+ const{alt,az}=sunAt(ms),day=sm(-7,9,alt),su=sm(-.5,13,alt),low=1-sm(4,22,alt),dusk=sm(-9,-1,alt)*(1-sm(2,14,alt));
+ U.sky.value.set(lerp(.030,.80,day)+dusk*.16,lerp(.042,.92,day)+dusk*.02,lerp(.10,1.10,day));U.sun.value.set(2.5,lerp(2.25,1.6,low),lerp(1.85,.82,low)).multiplyScalar(su);
+ const l=lerp(1.0,.72,day);U.lamp.value.set(1.10*l,.93*l,.73*l);U.night.value=1-day;U.env.value=lerp(.62,.95,day);
+ U.sunDir.value.set(Math.sin(az)*Math.cos(alt*D2),Math.sin(alt*D2),-Math.cos(az)*Math.cos(alt*D2)).normalize();
+ U.hor.value.setRGB(lerp(.030,.72,day)+dusk*.62,lerp(.040,.80,day)+dusk*.20,lerp(.075,.90,day)-dusk*.06);U.zen.value.setRGB(lerp(.004,.14,day),lerp(.007,.30,day),lerp(.022,.62,day));
+ return{alt,day,su};}
+const NM={bark:1,plank:.8,concrete:.35,brick:1,block:.9,roughwood:.8,oak:.25,parquet:.3,asphalt:.8},RO={bark:.95,plank:.75,concrete:.6,brick:.92,oak:.5,parquet:.34,roughwood:.9,block:.92,logend:.8,terrazzo:.20,marble:.16,tiles:.22,carpet:1,asphalt:.9,snow:.85};
+const HEAD='\nvarying vec3 vWP;uniform float uTime;uniform vec3 uSky,uSun,uLamp;uniform float uEnv;';
+// reflections were caught from one spot, 4.2 metres over the fountain; bend them so they land in the right place
+const REF=`
+ #ifdef USE_ENVMAP
+ vec3 hallRef(vec3 V,vec3 N,float ro){vec3 r=reflect(-V,N);r=normalize(mix(r,N,ro*ro));r=inverseTransformDirection(r,viewMatrix);float R=21.5;vec2 p=vWP.xz;float a=dot(r.xz,r.xz)+1e-5,b=dot(p,r.xz),c=dot(p,p)-R*R;float t=c<0.?(-b+sqrt(max(b*b-a*c,0.)))/a:6.;float tz=r.y>0.?(13.5-vWP.y)/max(r.y,1e-4):(0.-vWP.y)/min(r.y,-1e-4);t=min(t,max(tz,0.));vec3 q=vWP+r*t-vec3(0.,4.2,0.);return textureCubeUV(envMap,normalize(q),ro).rgb*envMapIntensity;}
+ #endif`;
+const LMF=`
+ vec3 lt=vec3(texture2D(uLM,vLm).rgb);lt*=lt;vec3 li=uSky*lt.r+uSun*lt.g+uLamp*lt.b*4.;irradiance+=li*PI;
+ #ifdef USE_ENVMAP
+ float liL=dot(li,vec3(.3,.5,.2));radiance+=hallRef(geometryViewDir,geometryNormal,material.roughness)*uEnv*mix(clamp(liL*1.6,0.,1.),1.,.35);
+ #endif`;
+// things on shelves and people: six numbers say how much light comes from each side
+const ACF=`
+ vec3 wn=inverseTransformDirection(geometryNormal,viewMatrix);vec3 w2=wn*wn;vec3 ac=w2.x*(wn.x>0.?uAC[0]:uAC[1])+w2.y*(wn.y>0.?uAC[4]:uAC[5])+w2.z*(wn.z>0.?uAC[3]:uAC[2]);irradiance+=ac*PI;
+ #ifdef USE_ENVMAP
+ vec3 aa=(uAC[0]+uAC[1]+uAC[2]+uAC[3]+uAC[4])*.2;radiance+=hallRef(geometryViewDir,geometryNormal,material.roughness)*uEnv*clamp(dot(aa,vec3(.55)),.12,1.3);
+ #endif`;
+export const cubeUniform=()=>({value:Array.from({length:6},()=>new THREE.Vector3(.4,.36,.3))});
+export function patch(m,{lm=null,ac=null,vc=false,extra=null,key='',vert=null}={}){
+ if(lm)m.defines={...m.defines,USE_UV1:''};
+ m.onBeforeCompile=s=>{
+  Object.assign(s.uniforms,{uTime:U.time,uSky:U.sky,uSun:U.sun,uLamp:U.lamp,uEnv:U.env});if(lm)s.uniforms.uLM={value:lm};if(ac)s.uniforms.uAC=ac;
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform float uTime;'+(lm?'varying vec2 vLm;':'')).replace('#include <project_vertex>',`#include <project_vertex>
+   vec4 wpX=vec4(transformed,1.);
+   #ifdef USE_INSTANCING
+    wpX=instanceMatrix*wpX;
+   #endif
+   vWP=(modelMatrix*wpX).xyz;${lm?'vLm=uv1;':''}`);
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>'+HEAD+(lm?'varying vec2 vLm;uniform sampler2D uLM;':'')+(ac?'uniform vec3 uAC[6];':'')).replace('void main() {',REF+'\nvoid main() {').replace('#include <lights_fragment_maps>',lm?LMF:ac?ACF:'');
+  if(vc)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=vColor.rgb; float fin_=vColor.a; float met_=step(fin_,.4975);').replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(met_>.5?fin_*2.:(fin_-.5)*2.,.05,1.);').replace('#include <metalnessmap_fragment>','float metalnessFactor=met_;');
+  if(vert)vert(s);if(extra)extra(s);
+ };m.customProgramCacheKey=()=>key+(lm?'L':ac?'A':'0')+(vc?'V':'');return m;}
+const GL={glow:[1,.84,.62,2.6],cove:[1,.80,.55,1.9],neonp:[1,.16,.72,2.6],neona:[1,.42,.08,2.6],neonb:[.35,.66,1,2.2],neong:[.25,1,.68,2.0]};
+// the hall floor: a five-pointed star in brass and green, drawn by arithmetic so the lines stay sharp at your feet
+const FLOOR=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',`
+  #include <map_fragment>
+  float brass_=0.;
+  if(vWP.y<.3){vec2 q=vec2(vWP.x,-vWP.z);float pd=-9.,ins=9.,cn=0.;for(int k=0;k<5;k++){float a=(-90.+72.*float(k))*.01745329;float d=dot(q,vec2(cos(a),sin(a)));pd=max(pd,d);float e=-d-4.02;cn+=step(0.,e);ins=min(ins,abs(e));}
+   float w=max(fwidth(q.x),fwidth(q.y))*.7;
+   #define LN(x,h) (1.-smoothstep(h,h+w+.002,abs(x)))
+   float inn=1.-smoothstep(10.52,10.54,pd);float gr=0.;if(pd<10.53)gr=step(.5,cn)*(1.-step(1.5,cn));gr=max(gr,step(10.53,pd)*step(pd,11.05));gr=max(gr,step(20.9,pd)*step(pd,21.45));float dk=step(4.02,pd)*0.+step(cn,.5)*step(pd,10.53);
+   vec3 g3=diffuseColor.rgb;diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.10,.17,.135),g3*vec3(.30,.44,.37),.55),gr);diffuseColor.rgb=mix(diffuseColor.rgb,g3*vec3(.90,.80,.66),dk*.75);
+   brass_=max(LN(ins,.018)*inn,max(LN(pd-10.53,.022),max(LN(pd-11.05,.018),max(LN(pd-20.9,.018),LN(pd-21.45,.018)))));
+   float cl=1e9;for(int k=0;k<5;k++){float a=(-54.+72.*float(k))*.01745329;vec2 d=vec2(cos(a),sin(a));if(dot(q,d)>0.)cl=min(cl,abs(q.x*d.y-q.y*d.x));}brass_=max(brass_,LN(cl,.014)*step(11.05,pd)*step(pd,20.9));}
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.56,.25),brass_);`).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(roughness*(.85+.5*texture2D(map,vMapUv*.13).g*.5),.24,brass_);').replace('#include <metalnessmap_fragment>','float metalnessFactor=brass_;');};
+export const GLASS=[];
+export function material(name,lm=null){
+ const n=name.replace(/\.\d+$/,'');
+ if(GL[n]){const[r,g,b,k]=GL[n];return new THREE.MeshBasicMaterial({color:new THREE.Color(r*k,g*k,b*k),side:2});}
+ if(n==='glass'||n==='roofglass'||n==='glassfloor'){const m=patch(new THREE.MeshStandardMaterial({color:n==='roofglass'?0xbcd2dc:0xa9c4bf,roughness:.04,metalness:0,transparent:true,opacity:n==='glassfloor'?.42:n==='roofglass'?.10:.10,side:2,depthWrite:false}),{ac:{value:Array.from({length:6},()=>new THREE.Vector3(.2,.2,.2))},key:'glass'+n});m.envMapIntensity=n==='roofglass'?.35:1.0;return m;}
+ if(n==='vc')return patch(new THREE.MeshStandardMaterial({vertexColors:true,side:2}),{lm,vc:true,key:'vc'});
+ const m=new THREE.MeshStandardMaterial({map:tex(n,{aniso:n==='terrazzo'?8:4}),roughness:RO[n]??.8,vertexColors:true,side:2});if(NM[n]){m.normalMap=tex(n+'_n',{srgb:false});m.normalScale.setScalar(NM[n]);}
+ if(n==='oak')m.color.setRGB(1.35,1.32,1.26);
+ return patch(m,{lm,key:'tx'+(n==='terrazzo'?'F':''),extra:n==='terrazzo'?FLOOR:null});
+}
+// ---- light at a point, from the baked probes
+export class Probes{
+ constructor(b){const h=new Uint32Array(b,0,2),n=this.n=h[0];this.ns=h[1];this.p=new Float32Array(b,8,n*3);this.v=new Uint8Array(b,8+n*12,n*18);this.g=new Map();for(let i=this.ns;i<n;i++){const k=Math.round(this.p[i*3]/2.2)+','+Math.round(this.p[i*3+1]/2.2)+','+(this.p[i*3+2]>4?1:0);this.g.set(k,i);}}
+ // six colours for probe i, written into an array of vectors
+ mix(list,out){for(const o of out)o.set(0,0,0);for(const[i,w]of list)for(let f=0;f<6;f++){const k=i*18+f*3,a=this.v[k]/255,b=this.v[k+1]/255,c=this.v[k+2]/255;out[f].addScaledVector(U.sky.value,a*a*w).addScaledVector(U.sun.value,b*b*w).addScaledVector(U.lamp.value,c*c*4*w);}return out;}
+ slot(i,out){return this.mix([[i,1]],out);}
+ at(x,y,z,out){const lv=z>4?1:0,gx=x/2.2,gy=y/2.2,ix=Math.floor(gx),iy=Math.floor(gy),l=[];let s=0;for(let a=0;a<2;a++)for(let b=0;b<2;b++){const i=this.g.get((ix+a)+','+(iy+b)+','+lv);if(i===undefined)continue;const w=(a?gx-ix:1-gx+ix)*(b?gy-iy:1-gy+iy)+.02;l.push([i,w]);s+=w;}if(!s)return out;for(const q of l)q[1]/=s;return this.mix(l,out);}
+}
+export class Stage{
+ constructor(canvas,small){
+  const r=this.r=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.02;r.shadowMap.enabled=false;this.small=small;
+  const s=this.s=new THREE.Scene();this.cam=new THREE.PerspectiveCamera(60,1,.07,420);s.fog=null;
+  this.sky=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{h:U.hor,z:U.zen,s:U.sunDir,su:U.sun,n:U.night,t:U.time},vertexShader:'varying vec3 d;void main(){d=(modelMatrix*vec4(position,0.)).xyz;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(d,1.);gl_Position=p.xyww;}',fragmentShader:`varying vec3 d;uniform vec3 h,z,s,su;uniform float n,t;
+   float H(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),f.x),f.y);}float F(vec2 p){float a=0.,w=.5;for(int i=0;i<4;i++){a+=w*N(p);p=p*2.03+7.;w*=.5;}return a;}
+   void main(){vec3 q=normalize(d);float y=max(q.y,0.);vec3 c=mix(h,z,1.-exp(-y*3.2));float sd=max(dot(q,s),0.);c+=su*(pow(sd,900.)*9.+pow(sd,24.)*.05);
+   vec2 p=q.xz/(y+.22)*1.5+t*.004;float cl=smoothstep(.46,.80,F(p))*smoothstep(.02,.25,y);c=mix(c,h*1.12+su*.05,cl*.72);
+   if(n>.4){vec2 g=floor(q.xz/(y+.35)*150.);float st=step(.9965,H(g))*H(g+3.)*(n-.4)*1.5*(1.-cl)*smoothstep(.05,.3,y);c+=st*vec3(.9,.95,1.1);}
+   gl_FragColor=vec4(c,1.);
+   #include <tonemapping_fragment>
+   #include <colorspace_fragment>
+   }`});
+  const dome=this.dome=new THREE.Mesh(new THREE.SphereGeometry(1,32,20),this.sky);dome.frustumCulled=false;dome.renderOrder=-10;s.add(dome);
+  this.parts={};
+ }
+ // three grey light pictures become the three colours of one
+ async light(n){const L=k=>new Promise((ok,no)=>tl.load(A+'core/'+n+'_'+k+'.webp',ok,undefined,no)),t=await Promise.all(['sky','sun','lamp'].map(L));for(const q of t){q.flipY=false;q.colorSpace=THREE.NoColorSpace;q.generateMipmaps=false;q.minFilter=THREE.LinearFilter;}
+  const w=t[0].image.width,rt=new THREE.WebGLRenderTarget(w,w,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,colorSpace:THREE.NoColorSpace});const m=new THREE.ShaderMaterial({uniforms:{a:{value:t[0]},b:{value:t[1]},c:{value:t[2]}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 u;uniform sampler2D a,b,c;void main(){gl_FragColor=vec4(texture2D(a,u).r,texture2D(b,u).r,texture2D(c,u).r,1.);}',depthTest:false,depthWrite:false});
+  const sc=new THREE.Scene(),q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m);q.frustumCulled=false;sc.add(q);const tm=this.r.toneMapping;this.r.toneMapping=0;this.r.setRenderTarget(rt);this.r.render(sc,new THREE.Camera());this.r.setRenderTarget(null);this.r.toneMapping=tm;for(const x of t)x.dispose();m.dispose();rt.texture.flipY=false;return rt.texture;}
+ async part(n){if(this.parts[n])return this.parts[n].ready;const P=this.parts[n]={g:new THREE.Group()};P.ready=(async()=>{const[m,lm]=await Promise.all([gltf.loadAsync(A+'core/'+n+'.glb'),this.light(n)]),M={};m.scene.traverse(o=>{if(!o.isMesh)return;const k=o.material.name.replace(/\.\d+$/,'');o.material=M[k]??=material(k,GL[k]?null:lm);if(/glass/.test(k))o.renderOrder=k==='roofglass'?3:6;o.matrixAutoUpdate=false;o.updateMatrix();});P.g.add(m.scene);this.s.add(P.g);P.ok=true;return P;})();return P.ready;}
+ async data(){const[j,b]=await Promise.all([fetch(A+'core/mall.json').then(r=>r.json()),fetch(A+'core/probes.bin').then(r=>r.arrayBuffer())]);this.probes=new Probes(b);return this.info=j;}
+ // look around once from over the fountain, so stone, brass and glass have something true to reflect
+ reflect(){const g=this.pm??=new THREE.PMREMGenerator(this.r),old=this.env,p=this.s.position.clone();this.s.position.set(0,-4.2,0);this.s.updateMatrixWorld(true);const tm=this.r.toneMapping;this.r.toneMapping=0;this.env=g.fromScene(this.s,0,.1,300);this.r.toneMapping=tm;this.s.position.copy(p);this.s.updateMatrixWorld(true);this.s.environment=this.env.texture;this.s.environmentIntensity=1;old?.dispose();}
+ // trees past the snow, as pictures that always face you
+ trees(){const FS=[14,15,12.5],n=230,g=new THREE.PlaneGeometry(1,1);g.translate(0,.5,0);const ig=new THREE.InstancedBufferGeometry();ig.index=g.index;ig.attributes.position=g.attributes.position;ig.attributes.uv=g.attributes.uv;const a=new Float32Array(n*4),b=new Float32Array(n*2);let q=11;const R=()=>(q=(q*16807)%2147483647)/2147483647;for(let i=0;i<n;i++){const t=R()*6.283,k=Math.floor(R()*3);let r=64+R()*70;const lot=Math.abs(((t-(-18*Math.PI/180)+9.42)%6.283)-3.14)<.75;if(lot)r=88+R()*50;a.set([Math.cos(t)*r,-.3,-Math.sin(t)*r,FS[k]*(.75+R()*.5)],i*4);b.set([k,R()<.5?1:-1],i*2);}ig.setAttribute('a',new THREE.InstancedBufferAttribute(a,4));ig.setAttribute('b',new THREE.InstancedBufferAttribute(b,2));ig.instanceCount=n;
+  const m=new THREE.ShaderMaterial({uniforms:{t:{value:tex('fartrees',{wrap:false})},k:U.sky,l:U.sun},side:2,alphaToCoverage:true,vertexShader:'attribute vec4 a;attribute vec2 b;varying vec2 u;varying float s;void main(){u.x=(clamp(uv.x,.01,.99)*b.y+(b.y<0.?1.:0.)+b.x)/3.;u.y=1.-uv.y;s=.8+.4*fract(a.x*7.31);vec2 d=normalize(cameraPosition.xz-a.xz+1e-4);vec3 p=a.xyz+vec3(d.y,0.,-d.x)*position.x*a.w+vec3(0.,position.y*a.w,0.);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',fragmentShader:'varying vec2 u;varying float s;uniform sampler2D t;uniform vec3 k,l;void main(){vec4 c=texture2D(t,u);float a=c.a*1.9;if(a<.3)discard;gl_FragColor=vec4(c.rgb*s*(k*.30+l*.10+.01),clamp(a,0.,1.));\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'});const o=new THREE.Mesh(ig,m);o.frustumCulled=false;this.s.add(o);}
+}

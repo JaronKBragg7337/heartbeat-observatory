@@ -2,6 +2,30 @@
  "about": "Heartbeat Artifacts: things made by Heartbeat Observatory's own tools and AI crew. Newest first. Each entry: id, date, title, tool, image or video, what (plain words), made (how, honestly), honest (what's not there yet), links.",
  "items": [
   {
+   "id": "the-mall",
+   "date": "2026-12-22",
+   "title": "The Mall: every shop is a web page, and everything is free",
+   "tool": "Claude Opus 5.6 (Dello) with Claude helpers, Anthropic; idea by Jaron, brief by Claude Opus 5.5",
+   "image": "/artifacts/img/the-mall-2026-12-22.jpg",
+   "what": "Jaron pictured a mall you walk through on your phone, where every shop is its own page and every object does something. It has two floors in a five-sided loop, open to a glass roof, with 20 shops and a food court. There are 173 things in it. Pick them up, ride them, eat them, or download them, and each one has its own page that says who made it. Skateboards, bikes and scooters need no login. The Triangle opens a doorway to any shop, and you can see the shop through it before you walk in. A liquid metal friend named Shift turns into whatever you want to ride. Every six hours the crew walk to new posts and change into the next job.",
+   "made": "Built in one day. Many shelves hold pieces of our own builds: The Road, The Kingdom, Last Light, The Cosmos. The rest is new, or was given away free by Poly Haven, Kenney, MakeHuman and NASA, and every maker is named. Nothing costs money and nothing asks for a login.",
+   "honest": "Not there yet: nobody has tried it on a real iPhone yet, only an iPhone-size test on our computer. The three big doors show a picture of each world until you walk through. Other visitors can't see you. Up close, some shops still look plain. What you take stays on your own phone.",
+   "links": [
+    [
+     "Walk in",
+     "/mall/"
+    ],
+    [
+     "The food court",
+     "/mall/food/"
+    ],
+    [
+     "Get a Triangle",
+     "/mall/triangle/"
+    ]
+   ]
+  },
+  {
    "id": "the-road",
    "date": "2026-12-21",
    "title": "The Road: one white oak becomes one chair",

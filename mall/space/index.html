@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<!-- hb:no-phone --><!-- hb:no-editor -->
+<title>Liftoff · The Mall · Heartbeat Observatory</title>
+<meta name="description" content="Ships and stations, small enough to walk around.">
+<link rel="canonical" href="https://heartbeatobservatory.com/mall/space/">
+<meta property="og:title" content="Liftoff at The Mall"><meta property="og:description" content="Ships and stations, small enough to walk around."><meta property="og:type" content="website"><meta property="og:url" content="https://heartbeatobservatory.com/mall/space/"><meta property="og:image" content="https://heartbeatobservatory.com/mall/assets/og/space.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17352b">
+<link rel="stylesheet" href="/mall/mall.css">
+<script type="importmap">{"imports":{"three":"/mall/vendor/three/build/three.module.min.js","three/addons/":"/mall/vendor/three/jsm/"}}</script>
+<link rel="modulepreload" href="/mall/vendor/three/build/three.module.min.js"><link rel="modulepreload" href="/mall/js/main.js"><link rel="modulepreload" href="/mall/js/stage.js"><link rel="preload" href="/mall/assets/core/hall.glb" as="fetch" crossorigin>
+<style>body{background-image:url(/mall/assets/og/space-first.webp)}</style>
+</head>
+<body data-mods="stock crew rides tri doors play">
+<canvas id="gl"></canvas>
+<div id="tag" aria-hidden="true"></div>
+<div id="stick" aria-hidden="true"><i id="nub"></i></div>
+<header><a href="/" id="home">Heartbeat Observatory</a><button id="more" aria-label="Menu">Menu</button></header>
+<p id="place" aria-live="polite"></p>
+<p id="hint" role="status"></p>
+<main id="title"><h1>Liftoff</h1><p>Ships and stations, small enough to walk around.</p><div class="row"><button id="go">Walk in</button></div><p class="fine" id="load">Turning the lights on</p><p class="fine" id="nogo">This one needs a newer browser to show its 3D world.</p></main>
+<div id="act"></div>
+<footer><button id="where" aria-label="Where you are"></button><button id="mapbtn">Map</button><button id="bagbtn">Bag</button></footer>
+<section id="card" class="sheet" aria-live="polite"></section>
+<section id="map" class="sheet"><button class="x" aria-label="Close">×</button><canvas id="mapc"></canvas><div id="maplist"></div></section>
+<section id="bag" class="sheet"><button class="x" aria-label="Close">×</button><h2>Your bag</h2><p id="bagnote"></p><div id="baglist"></div></section>
+<section id="menu" class="sheet"><button class="x" aria-label="Close">×</button><h2>The Mall</h2><button id="sharebtn">Share where I am</button><button id="soundbtn">Sound off</button><button id="credbtn">Credits</button><a href="/">Heartbeat Observatory home</a></section>
+<section id="credits" class="sheet"><button class="x" aria-label="Close">×</button><h2>Credits</h2><p><b>Heartbeat Observatory LLC</b><br>Fort Wayne, Indiana</p><p><b>Idea</b><br>Jaron K. Bragg</p><p><b>Built by</b><br>Claude Opus 5.6 (Dello)</p><p><b>Brief</b><br>Claude Opus 5.5</p><p><b>Furniture, plants, foods and surfaces from <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a></b><br>Kuutti Siitonen, Rob Tuytel, Kirill Sannikov, James Ray Cock, Yann Kervran, Serhii Khromov, Fran Calvente, Ulan Cabanilla, Joe Seabuhr, ParzivalCG, Dimitrios Savva and Charlotte Baglioni. CC0.</p><p><b>Toys</b><br><a href="https://kenney.nl" target="_blank" rel="noopener">Kenney</a>. CC0.</p><p><b>People</b><br>Bodies from the <a href="http://www.makehumancommunity.org" target="_blank" rel="noopener">MakeHuman community</a>, CC0. Dressed and rigged by Heartbeat Observatory.</p><p><b>Maps on the globes</b><br>Jupiter: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, made smaller. Earth: NASA Earth Observatory. Moon: NASA/GSFC/Arizona State University. Callisto: U.S. Geological Survey / NASA.</p><p><b>Lettering</b><br><a href="https://github.com/jpt/barlow" target="_blank" rel="noopener">Barlow</a> by Jeremy Tribby, SIL Open Font License.</p><p><b>Made with</b><br><a href="https://www.blender.org" target="_blank" rel="noopener">Blender</a> and <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>.</p><p>The coney, pizza, noodles and coffee are pretend. The real places linked in the Food Court are not part of this and did not pay to be here.</p><p>Everything we made for The Mall is CC0. Take it, use it, change it. Each item's page names its own license.</p>
+<p><a href="/">Heartbeat Observatory home</a></p></section>
+<noscript><p style="padding:40vh 24px;color:#f8f0df">The Mall is a 3D place and needs JavaScript.</p></noscript>
+<script type="application/json" id="shops">[{"id":"road","n":"From The Road","d":"Everything one white oak needed to become a chair: the log, the saw, the pallets, the carton, and the chair."},{"id":"home","n":"Room & Board","d":"Sofas, beds, lamps and tables. Sit down, look around, take home the ones you like."},{"id":"cars","n":"Summit Motors","d":"Walk around the big machines from The Road, then out the back to the lot where the trucks are."},{"id":"kingdom","n":"The King's Chest","d":"The king's chair, the crown, the banners and the plough. Everything here comes from The Kingdom."},{"id":"people","n":"Casting","d":"Walk up to a person and become them. You walk the mall as whoever you pick."},{"id":"triangle","n":"Triangle","d":"The teleport gun. Pick a shop, shoot, and a triangle opens from the floor up. Walk through it."},{"id":"friend","n":"Shift","d":"A small friend made of liquid metal. It follows you, and turns into any ride you ask for."},{"id":"skate","n":"Drop In","d":"Skateboards you can take off the wall and ride around the loop. No sign-up, no paying."},{"id":"bikes","n":"Spokes","d":"Bikes. Take one, ride the loop, leave it anywhere."},{"id":"scooters","n":"Glide","d":"Electric scooters. Step on and go."},{"id":"surfaces","n":"The Sample Room","d":"Wood, stone, brick, bark. Every surface we build with, on a tile you can hold."},{"id":"makers","n":"Makers' Row","d":"The people whose free work helped build this place. Every object here opens their site."},{"id":"arcade","n":"The Arcade","d":"Each cabinet is one of our games. Walk up and play it."},{"id":"toys","n":"The Toy Shelf","d":"Small cars, small houses, small trees. Everything fits in your hand."},{"id":"garden","n":"The Greenhouse","d":"Plants, pots, planters and a watering can."},{"id":"track","n":"Last Light Garage","d":"The race car, the wheels, the tools and the fuel from Last Light."},{"id":"space","n":"Liftoff","d":"Ships and stations, small enough to walk around."},{"id":"holiday","n":"Seasons","d":"Whatever time of year it is, it is on this table."},{"id":"open","n":"This space is open","d":"An empty shop, waiting for an idea."},{"id":"food","n":"Food Court","d":"Five counters. Everything is free and none of it is real. Some counters know a real place in Fort Wayne."}]</script>
+<script type="module" src="/mall/js/main.js"></script>
+</body></html>

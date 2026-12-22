@@ -1,0 +1,1 @@
+{"yawCenter": 180, "eye": [133, 1.6, 97], "page": "/world3/", "note": "Ashgrove: on the street facing Town Hall. yawCenter in degrees, three.js-style convention (180 = looking toward +z). Own WebGL engine, not three.js. Taken from the live site."}
