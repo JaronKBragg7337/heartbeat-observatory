@@ -6,6 +6,8 @@ const PI=Math.PI,D2=PI/180,WALK=1.25,BODY='buyer',KEY='dello';
 // slot = where it stands on the shelf. to = where it gets carried and set down: x, y, z, turned (degrees)
 const TRIP=[
  {slot:33,id:'white-oak-chair',say:'This chair used to be a tree. I followed it the whole way.',to:[-8.55,-25.85,0,90],then:'Picked it up on one web page. Set it down on another.'},
+ // see = too big to lift, so it just stands there with it. via = the way around the cars
+ {slot:473,id:'summit-semi-tractor',see:true,at:[42.0,-8.2,0],via:[[22,-9.3,0],[24.2,-12.2,0],[31,-12.6,0],[36.5,-11.6,0]],where:'the lot behind Summit Motors',say:'I know this truck. It hauled my chair to the store.'},
  {slot:178,id:'toy-little-house',say:'You could build a whole street of these.'},
  {slot:231,id:'watering-can',say:'The gardener uses one a lot like this.'},
  {slot:307,id:'space-moon-globe',say:'The moon, in both hands. That is new for me.'},
@@ -14,19 +16,19 @@ const TRIP=[
  {slot:254,id:'kingdom-crown',say:'From The Kingdom. I am not trying it on.'},
  {slot:37,id:'road-hard-hat',say:'The sawmill crew wears these. Back where I started.'}];
 export default async function(M){
- const{st,place,me}=M,S=M.info.slots,I=M.items,shop=(x,y,z)=>place.zone(x,y,z)?.name||'the hall';
+ const{st,place,me}=M,S=M.info.slots,I=M.items,shop=(x,y,z)=>place.zone(x,y,z)?.name||stops.find(s=>s.where&&Math.hypot(s.x-x,s.y-y)<1)?.where||'the hall';
  const L=[];let T=0;
  // ---- plan the walk once: where to stand, the way there, and how long each part takes
  const add=(p,d,o)=>{L.push({p,t0:T,d,...o});T+=d;},floor=z=>z>4?UP:0;
- const stops=TRIP.map((q,i)=>{const s=S[q.slot],it=I[q.id],a=(s.h+180)*D2,f=[Math.sin(a),-Math.cos(a)],z=floor(s.z),r=(it.size[1]/2)+(s.on==='floor'?.62:s.on==='counter'?.95:.55);let[x,y]=place.free(s.x+f[0]*r,s.y+f[1]*r,z,.3);const o={...q,i,s,it,x,y,z,h:Math.atan2(s.y-y,s.x-x)};
+ const stops=TRIP.map((q,i)=>{const s=S[q.slot],it=I[q.id],a=(s.h+180)*D2,f=[Math.sin(a),-Math.cos(a)],z=floor(s.z),r=(it.size[1]/2)+(s.on==='floor'?.62:s.on==='counter'?.95:.55);let[x,y]=q.at||place.free(s.x+f[0]*r,s.y+f[1]*r,z,.3);const o={...q,i,s,it,x,y,z,h:Math.atan2(s.y-y,s.x-x)};
   if(q.to){const[tx,ty,tz,th]=q.to,b=th*D2,g=[Math.sin(b),-Math.cos(b)];const[ex,ey]=place.free(tx+g[0]*.85,ty+g[1]*.85,tz,.3);o.end={x:ex,y:ey,z:tz,h:Math.atan2(ty-ey,tx-ex)};}return o;});
- stops.forEach((q,i)=>{const b=stops[(i+stops.length-1)%stops.length],from=b.end||b,way=(a,b)=>new Line(place.route([a.x,a.y,a.z],[b.x,b.y,b.z]));const w=way(from,q);
-  add('walk',w.L/WALK,{q,w,c:'walk'});add('pick',1.5,{q});add('look',7.5,{q});
+ stops.forEach((q,i)=>{const b=stops[(i+stops.length-1)%stops.length],from=b.end||b,way=(a,b)=>{const A=[a.x,a.y,a.z],B=[b.x,b.y,b.z];return new Line(b.via?[...place.route(A,b.via[0]),...b.via.slice(1),B]:a.via?[A,...a.via.slice(1).reverse(),...place.route(a.via[0],B)]:place.route(A,B));};const w=way(from,q);
+  add('walk',w.L/WALK,{q,w,c:'walk'});if(q.see){add('look',10,{q});return;}add('pick',1.5,{q});add('look',7.5,{q});
   if(q.end){const w2=way(q,q.end);add('bring',w2.L/WALK,{q,w:w2,c:'carry'});add('down',1.3,{q});add('after',8,{q});}else{add('back',1.3,{q});add('rest',1.6,{q});}});
  const state=ms=>{const t=(ms/1000)%T;let i=L.length-1;while(i&&L[i].t0>t)i--;const l=L[i],q=l.q,u=t-l.t0,o={l,q,u,t,z:0,c:'stand'};
   if(l.w){const[x,y,z,h]=l.w.at(u*WALK),e=place.onEsc(x,y,z);Object.assign(o,{x,y,z:e?e.h:z,h,c:l.c,s:u*WALK});const end=l.p==='walk'?q:q.end,k=sm(l.d-.5,l.d,u);o.h=h+wrap(end.h-h)*k;}
-  else{const at=l.p==='down'||l.p==='after'?q.end:q;o.x=at.x;o.y=at.y;o.z=at.z;o.h=at.h;o.c=l.p==='pick'?(u>.25?'hold':'stand'):l.p==='look'?'hold':l.p==='down'||l.p==='back'?(u<.9?'hold':'stand'):l.p==='after'?'stand2':'stand';}
-  o.held=l.p==='pick'?sm(.45,1.4,u):l.p==='look'||l.p==='bring'?1:l.p==='down'||l.p==='back'?1-sm(.1,1.05,u):0;
+  else{const at=l.p==='down'||l.p==='after'?q.end:q;o.x=at.x;o.y=at.y;o.z=at.z;o.h=at.h;o.c=l.p==='pick'?(u>.25?'hold':'stand'):l.p==='look'?(q.see?(u<3.6?'point':'stand2'):'hold'):l.p==='down'||l.p==='back'?(u<.9?'hold':'stand'):l.p==='after'?'stand2':'stand';}
+  o.held=l.p==='pick'?sm(.45,1.4,u):l.p==='look'&&!q.see||l.p==='bring'?1:l.p==='down'||l.p==='back'?1-sm(.1,1.05,u):0;
   o.say=l.p==='look'&&u>.4?q.say:l.p==='bring'&&u<1?q.say:(l.p==='down'&&u>.8||l.p==='after'&&u<6.8)?q.then:'';return o;};
  // ---- the name over its head, and what it is saying
  const cv=document.createElement('canvas');cv.width=1024;cv.height=400;const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;tx.generateMipmaps=false;tx.minFilter=THREE.LinearFilter;
