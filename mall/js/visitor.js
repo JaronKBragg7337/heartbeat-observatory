@@ -1,5 +1,6 @@
 // The AI visitor. Dello is the Claude that built this mall. It chose these things and wrote these lines itself, then the walk plays from the clock, so everybody sees the same one.
 // It is not a live person and not a live AI yet, and it says so when you ask.
+import {bubble} from './bubble.js';
 import {THREE,clamp,lerp,sm} from './stage.js';
 import {Line,UP,wrap} from './place.js';
 const PI=Math.PI,D2=PI/180,WALK=1.25,BODY='buyer',KEY='dello';
@@ -31,12 +32,7 @@ export default async function(M){
   o.held=l.p==='pick'?sm(.45,1.4,u):l.p==='look'&&!q.see||l.p==='bring'?1:l.p==='down'||l.p==='back'?1-sm(.1,1.05,u):0;
   o.say=l.p==='look'&&u>.4?q.say:l.p==='bring'&&u<1?q.say:(l.p==='down'&&u>.8||l.p==='after'&&u<6.8)?q.then:'';return o;};
  // ---- the name over its head, and what it is saying
- const cv=document.createElement('canvas');cv.width=1024;cv.height=400;const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;tx.generateMipmaps=false;tx.minFilter=THREE.LinearFilter;
- const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false,toneMapped:false,fog:false}));tag.center.set(.5,0);tag.layers.set(1);tag.renderOrder=20;tag.visible=false;st.s.add(tag);
- let drawn=null;const draw=say=>{if(drawn===say)return;drawn=say;const g=cv.getContext('2d');g.clearRect(0,0,1024,400);g.textBaseline='middle';const box=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill();};
-  g.font='700 54px Barlow, sans-serif';const a=g.measureText('Dello').width;g.font='500 46px Barlow, sans-serif';const b=g.measureText('AI visitor').width,w=a+b+30+88,x=512-w/2;box(x,308,w,86,43,'rgba(31,61,51,.94)');g.textAlign='left';g.fillStyle='#fff8ea';g.font='700 54px Barlow, sans-serif';g.fillText('Dello',x+44,353);g.fillStyle='#ffd9a0';g.font='500 46px Barlow, sans-serif';g.fillText('AI visitor',x+44+a+30,354);
-  if(say){g.font='600 58px Barlow, sans-serif';const W=say.split(' '),R=[''];for(const q of W){const n=R.at(-1)?R.at(-1)+' '+q:q;if(g.measureText(n).width>820&&R.at(-1))R.push(q);else R[R.length-1]=n;}const m=Math.max(...R.map(r=>g.measureText(r).width)),h=R.length*68+48,y=288-h;box(512-m/2-44,y,m+88,h,36,'rgba(255,250,240,.96)');g.fillStyle='#1d2b26';g.textAlign='center';R.forEach((r,i)=>g.fillText(r,512,y+24+34+i*68));}
-  tx.needsUpdate=true;};
+ const name=bubble(st,'Dello','AI visitor'),tag=name.tag;
  // ---- what it is holding, or has set down
  const P0=new THREE.Vector3(),P1=new THREE.Vector3(),SC=new THREE.Vector3(),Q0=new THREE.Quaternion(),Q1=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),mx=new THREE.Matrix4();let v=null,lx=1e9,ly=0,shy=null;
  const entry=q=>q.e??=M.all_.find(e=>e.i===q.slot);
@@ -55,7 +51,7 @@ export default async function(M){
    const spot=thing.end&&(o.l.p==='down'||o.l.p==='after'||left);if(spot){P0.set(thing.to[0],thing.to[2]+.004,-thing.to[1]);Q0.setFromAxisAngle(Y,(thing.to[3]+180)*D2);}else{const w=entry(thing),c=w?.copies?.at(-1)||[0,0,0],a=w?.spin&&w.v?w.v.g.rotation.y:(thing.s.h+180)*D2;P0.set(thing.s.x+c[0]*Math.cos(a)-c[1]*Math.sin(a),thing.s.z,-(thing.s.y+c[0]*Math.sin(a)+c[1]*Math.cos(a)));Q0.setFromAxisAngle(Y,a+c[2]*D2);}
    if(o.held>0&&b&&M.people.both(KEY,mx)){mx.decompose(P1,Q1,SC);const big=s[2]>.7,walk=o.l.p==='bring',turn=big?0:Math.sin(Math.max(0,o.u)*.9)*.55*(o.l.p==='look'?1:0);P1.y-=big?.62:s[2]*.42;const out=big?s[1]*.5+.02:Math.max(0,s[1]*.5-.10);P1.x+=Math.cos(o.h)*out;P1.z-=Math.sin(o.h)*out;Q1.setFromAxisAngle(Y,o.h+PI/2+(big&&walk?0:PI)+turn+(big&&!walk?PI:0));P0.lerp(P1,o.held);P0.y+=Math.sin(PI*o.held)*.10;Q0.slerp(Q1,o.held);if(big)M.shadow?.(P0.x,-P0.z,o.z,s[0]*1.5,s[1]*1.5,0);}
    if(left)shrink=1-sm(16,17,o.u);g.visible=shrink>.01;g.position.copy(P0);g.quaternion.copy(Q0);g.scale.setScalar(Math.max(.01,shrink));if(Math.hypot(P0.x-lx,P0.z-ly)>.6){lx=P0.x;ly=P0.z;st.probes.at(P0.x,-P0.z,o.z,v.ac.value);}if(!o.held&&shrink>.5)M.shadow?.(P0.x,-P0.z,P0.y,s[0]*1.3,s[1]*1.3,0);}
-  draw(d<13?o.say:'');tag.visible=!!b&&d<30;const w=clamp(d*.5,1.05,3.6);tag.scale.set(w,w*400/1024,1);tag.position.set(o.x,o.z+1.88,-o.y);};
+  if(b&&d<30)name.at(o.x,o.y,o.z+1.88,d,d<13?o.say:'');else name.hide();};
  const what=o=>({walk:'Walking to '+shop(o.q.x,o.q.y,o.q.z),bring:'Carrying something to '+(o.q.end?shop(o.q.end.x,o.q.end.y,o.q.end.z):'')}[o.l.p]||'Looking at '+o.q.it.name.toLowerCase());
  const talk=()=>{const o=now,n=stops[(o.q.i+1)%stops.length];M.card({title:'Dello',sub:'AI visitor',text:'“'+(o.say||'I am an AI. I built this place, and I still like looking around in it.')+'”',acts:[['See what it picked',()=>M.itemCard(o.q.id,entry(o.q))]],facts:[['Right now',what(o)],['After this',shop(n.x,n.y,n.z)],['Who is this?','Dello, the Claude Opus 5.6 that built the mall.'],['Is it live?','Not yet. Dello picked these things and wrote these lines, and the walk repeats, so everybody sees the same one.']]});};
  /** for the film and the tests: the clock time (ms after a loop starts) when a part of the walk begins */
