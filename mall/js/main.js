@@ -10,8 +10,10 @@ export const M=window.__mall={THREE,st,cam,phone,SHOPS,mods:[],obs:[],t:0,skew:0
  // Fort Wayne time, in hours
  hour(ms=this.ms()){const p=M.tz??=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',hour:'numeric',minute:'numeric',second:'numeric'});const o={};for(const q of p.formatToParts(new Date(ms)))o[q.type]=+q.value;return o.hour+o.minute/60+(o.second+(ms%1000)/1000)/3600;}};
 // ---- how sharp
-let dpr=Math.min(devicePixelRatio||1,phone?1.8:1.6);
-const size=()=>{const w=innerWidth,h=innerHeight;st.r.setPixelRatio(dpr);st.r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?72:58;cam.updateProjectionMatrix();M.dpr=dpr;for(const m of M.mods)m.size?.(w,h);};addEventListener('resize',size);
+let dpr=Math.min(devicePixelRatio||1,phone?1.8:1.6);const full=dpr;
+// a softer picture is drawn in a corner of the same canvas and stretched. Changing the canvas size mid-visit can freeze the picture in Safari's engine (12/22).
+const soft=()=>{const k=dpr/full,c=st.r.domElement;st.r.setViewport(0,0,innerWidth*k,innerHeight*k);c.style.transformOrigin='0 100%';c.style.transform=k<.999?`scale(${1/k})`:'';M.dpr=dpr;for(const m of M.mods)m.size?.(innerWidth,innerHeight);};
+const size=()=>{const w=innerWidth,h=innerHeight;st.r.setPixelRatio(full);st.r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?72:58;cam.updateProjectionMatrix();soft();};addEventListener('resize',size);
 // ---- you
 const me=M.me={x:0,y:0,z:0,h:0,pitch:-.02,vx:0,vy:0,bob:0,eye:1.6,sit:null,ride:null,look:0,went:0};
 const stick=M.stick={on:false,id:null,x0:0,y0:0,x:0,y:0},keys=M.keys={};
@@ -87,7 +89,7 @@ let got=0;function want(){if(fn%20)return;const f=me.z>3||place.onEsc(me.x,me.y,
  const L=st.parts.low?.g,Upp=st.parts.up?.g;}
 M.fresh=()=>{if(M.lit)st.reflect();};
 // ---- slow phones get a softer picture, but only if that helps
-let acc=0,cnt=0,was=0,rest=3;function perf(dt){if(document.hidden||M.NOPERF||dt>.15)return;if(rest>0){rest-=dt;return;}acc+=dt;if(++cnt<90)return;const a=acc/cnt;acc=cnt=0;if(was&&a>was*.95){if(dpr<M.dpr0)dpr=Math.min(M.dpr0,dpr+.2);was=0;rest=40;size();return;}was=0;if(a<1/45||dpr<=1)return;was=a;dpr=Math.max(1,dpr-.2);size();}M.dpr0=dpr;
+let acc=0,cnt=0,was=0,rest=3;function perf(dt){if(document.hidden||M.NOPERF||dt>.15)return;if(rest>0){rest-=dt;return;}acc+=dt;if(++cnt<90)return;const a=acc/cnt;acc=cnt=0;if(was&&a>was*.95){if(dpr<M.dpr0)dpr=Math.min(M.dpr0,dpr+.2);was=0;rest=40;soft();return;}was=0;if(a<1/45||dpr<=1)return;was=a;dpr=Math.max(1,dpr-.2);soft();}M.dpr0=dpr;M.soften=v=>{dpr=v;soft();};
 function loop(ts){requestAnimationFrame(loop);if(M.pause)return;const dt=prev?Math.min(.1,Math.max(.001,(ts-prev)/1000)):1/60;if(prev)perf((ts-prev)/1000);prev=ts;step(M.dt??dt);st.feed();}
 M.step=step;
 // ---- begin
