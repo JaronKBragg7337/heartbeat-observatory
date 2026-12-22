@@ -3,7 +3,7 @@ import {THREE,U,clamp,lerp,sm} from './stage.js';
 import {UP,wrap} from './place.js';
 const PI=Math.PI,D2=PI/180,W=1.62,H=3.35,Z=new THREE.Vector3(),N=new THREE.Vector3(),PL=new THREE.Plane(),C4=new THREE.Vector4(),Q4=new THREE.Vector4();
 export default async function(M){
- const{st,me,place,cam,el}=M,vc=new THREE.PerspectiveCamera();vc.matrixAutoUpdate=false;let rt=null;
+ const{st,me,place,cam,el}=M,vc=new THREE.PerspectiveCamera();vc.layers.mask=cam.layers.mask;M.doorCam=vc;vc.matrixAutoUpdate=false;let rt=null;
  // the second drawing uses exactly the same programs as the first, so the first shot does not stutter
  const mk=(w,h)=>{rt?.dispose();rt=new THREE.WebGLRenderTarget(w,h,{depthBuffer:true,samples:M.phone?0:2,generateMipmaps:false});rt.isXRRenderTarget=true;rt.texture.colorSpace=THREE.SRGBColorSpace;rt.texture.internalFormat='RGBA8';for(const p of all)p.m.uniforms.t.value=rt.texture;};
  const all=[];const tri=(()=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-W,0,0,W,0,0,0,H,0],3));g.setAttribute('uv',new THREE.Float32BufferAttribute([-1,0,1,0,0,1],2));return g;})();
