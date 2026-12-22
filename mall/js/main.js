@@ -88,13 +88,13 @@ let got=0;function want(){if(fn%20)return;const f=me.z>3||place.onEsc(me.x,me.y,
 M.fresh=()=>{if(M.lit)st.reflect();};
 // ---- slow phones get a softer picture, but only if that helps
 let acc=0,cnt=0,was=0,rest=3;function perf(dt){if(document.hidden||M.NOPERF||dt>.15)return;if(rest>0){rest-=dt;return;}acc+=dt;if(++cnt<90)return;const a=acc/cnt;acc=cnt=0;if(was&&a>was*.95){if(dpr<M.dpr0)dpr=Math.min(M.dpr0,dpr+.2);was=0;rest=40;size();return;}was=0;if(a<1/45||dpr<=1)return;was=a;dpr=Math.max(1,dpr-.2);size();}M.dpr0=dpr;
-function loop(ts){requestAnimationFrame(loop);if(M.pause)return;const dt=prev?Math.min(.1,Math.max(.001,(ts-prev)/1000)):1/60;if(prev)perf((ts-prev)/1000);prev=ts;step(M.dt??dt);}
+function loop(ts){requestAnimationFrame(loop);if(M.pause)return;const dt=prev?Math.min(.1,Math.max(.001,(ts-prev)/1000)):1/60;if(prev)perf((ts-prev)/1000);prev=ts;step(M.dt??dt);st.feed();}
 M.step=step;
 // ---- begin
 async function begin(){size();const z=seam.start();try{const q=location.hash.slice(1);if(/^(lot|trail|main)$/.test(q))sessionDoor='enter-'+q;}catch{}
  const info=await st.data();place=M.place=new Place(info);M.info=info;spawn(z.id);M.light=setTime(M.ms());lastTime=M.ms();
  const f=me.z>3?'up':'low';await Promise.all([st.part('hall'),st.part('roof'),st.part(f)]);M.clock=await buildSigns(st,info,SHOPS);
- step(1/60);st.reflect();M.lit=M.light;await pictures();document.body.classList.add('ready');requestAnimationFrame(loop);
+ step(1/60);st.reflect();M.lit=M.light;await pictures();document.body.classList.add('ready');st.live=true;requestAnimationFrame(loop);
  for(const n of M.MODS){try{const m=await import('./'+n+'.js');const o=await m.default(M);if(o){M.mods.push(o);o.size?.(innerWidth,innerHeight);}}catch(e){console.error('part',n,e);}}M.all=true;}
 M.MODS=(document.body.dataset.mods||'').split(' ').filter(Boolean);
 const open=door=>{if(door&&zoneNow==='hall'&&door!==sessionDoor){sessionDoor=door;spawn('hall');}started=true;document.body.classList.add('open');hint(phone?'Left thumb walks. Right thumb looks. Tap anything.':'W A S D to walk, drag to look, click anything.',6500);M.hud();import('./sound.js').then(s=>s.default(M,$('soundbtn'))).catch(()=>{});};

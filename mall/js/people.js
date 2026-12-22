@@ -68,7 +68,7 @@ async function load(n,o){
  const q=Q().fromArray(M.j.ref.R[M.I.hand_r]);L.grip={};for(const s of['l','r']){const d=V(...M.j.grip[s].point),p=V(...M.j.grip[s].palm),y=V().crossVectors(d,p).normalize();if(s==='l')y.negate();const X=V().crossVectors(y,d);const m=new THREE.Matrix4().makeBasis(X,y,d).setPosition(d.clone().multiplyScalar(.088).addScaledVector(p,.034));L.grip[s]=new THREE.Matrix4().makeRotationFromQuaternion(R[M.I['hand_'+s]].clone().invert()).multiply(m);}
  return L;}
 class Body{
- constructor(L){this.L=L;this.o=clone(L.scene);const m={};this.o.traverse(x=>{if(x.isBone)m[x.name]=x;if(x.isMesh)this.mesh=x;});this.bones=m;this.b=M.j.bones.map(n=>m[n]);this.from=new Float32Array(M.B*4+3);this.fresh=true;this.hm={l:new THREE.Matrix4(),r:new THREE.Matrix4()};}
+ constructor(L){this.L=L;this.o=clone(L.scene);const m={};this.o.traverse(x=>{x.layers.set(1);if(x.isBone)m[x.name]=x;if(x.isMesh)this.mesh=x;});this.bones=m;this.b=M.j.bones.map(n=>m[n]);this.from=new Float32Array(M.B*4+3);this.fresh=true;this.hm={l:new THREE.Matrix4(),r:new THREE.Matrix4()};}
  pose(name,time,dt,q,off){
   if(!M.clip[name])name='stand';const L=this.L,seat=q.seat??M.j.fit.seat,fx=q.fit,id=name+(q.seat!==undefined?'@'+seat.toFixed(2):'')+(fx?'#'+(fx.id??=JSON.stringify(fx)):''),A=L.fits[id]??=fit(L,name,seat,fx),c=A.c,B=M.B;
   if(this.id!==id||this.fresh){this.t0=time;if(this.fresh)this.w=1;else{for(let a=0;a<B;a++)this.b[a].quaternion.toArray(this.from,a*4);this.b[0].position.toArray(this.from,B*4);this.w=0;}this.id=id;this.fresh=false;}
