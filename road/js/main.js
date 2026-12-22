@@ -7,19 +7,20 @@ import {STATIONS,cardFor,noteFor} from './cards.js';
 import {Seam} from '/lab/seam-room/seam.js';
 const $=i=>document.getElementById(i),{T,DK,FIRST}=S,PI=Math.PI,D2=PI/180,Qs=new URLSearchParams(location.search);
 const phone=matchMedia('(pointer:coarse)').matches||innerWidth<700;
-const st=new Stage($('gl')),cam=st.cam,pp=new People(st.s),wrap=a=>{a=(a+PI)%(2*PI);return a<0?a+PI:a-PI;};
+const st=new Stage($('gl'),phone),cam=st.cam,pp=new People(st.s),wrap=a=>{a=(a+PI)%(2*PI);return a<0?a+PI:a-PI;};
 let cast=null,shift=0,rate=1,held=0,mode='follow',fn=0,replay=false,started=false,ids=false,lastT=0,openCard=null;
-const live=()=>(performance.timeOrigin+performance.now())/1000-S.EPOCH,now=()=>held||live()+shift;
+let ft=0,fdt=1/60;      // the moment this picture will be on the glass, so things move by the screen's own beat
+const live=()=>(performance.timeOrigin+(ft||performance.now()))/1000-S.EPOCH,now=()=>held||live()+shift;
 // ---- sizes: sharp when the phone can take it, softer when it can not
-let dpr=Math.min(devicePixelRatio||1,phone?1.8:1.6),slow=0,fast=0;const size=()=>{const w=innerWidth,h=innerHeight;st.r.setPixelRatio(dpr);st.r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?60:50;const lift=w<h?.085:.045;cam.setViewOffset(w,h,0,Math.round(h*lift),w,h);cam.updateProjectionMatrix();const c=$('ids');c.width=w*Math.min(2,devicePixelRatio);c.height=h*Math.min(2,devicePixelRatio);};addEventListener('resize',size);
+let dpr=Math.min(devicePixelRatio||1,phone?1.8:1.6);const size=()=>{const w=innerWidth,h=innerHeight;st.r.setPixelRatio(dpr);st.r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?60:50;const lift=w<h?.085:.045;cam.setViewOffset(w,h,0,Math.round(h*lift),w,h);cam.updateProjectionMatrix();const c=$('ids');c.width=w*Math.min(2,devicePixelRatio);c.height=h*Math.min(2,devicePixelRatio);};addEventListener('resize',size);
 // ---- which tree
 const alive=n=>{const u=now()-n*T;return u>-40&&u<DK+126;};
 const inZone=(id)=>{const t=now(),n0=Math.floor(t/T),z=ZONES.find(z=>z.id===id);let here=null,next=null;for(let n=n0+1;n>n0-16;n--){const u=t-n*T;if(u<-12||u>DK+90)continue;const f=S.focus(n,u);if(!f)continue;if(f.x>=z.x0-(id==='harvest'?999:0)&&f.x<z.x1-8){if(here===null)here=n;}else if(f.x<z.x0)next=n;}return here??next??n0;};  // the newest one in that place, or the next one coming
 // ---- the camera's own eyes for each step: [seconds, where to stand (degrees, 0 = up the road, -90 = the road side), how high, how far]
-const EYE=[[-60,-62,10,1],[1,-58,6,1],[4,-40,13,1.15],[16,-40,8,1],[20,-66,9,1.15],[25,-74,16,1.15],[30,-60,16,.9],[36,-70,22,1.2],[42,-96,20,1.25],[52,-150,20,1.15],[60,-150,20,1.05],[66,-14,22,1.05],[72,-10,20,1],[76,-38,20,1.1],[82,-62,20,1.15],[104,-58,14,1.2],[108,-48,11,1.05],[118,-52,12,1],[125,-30,18,1],[128,10,24,1.1],[134,-50,34,1.25],[141,-128,20,1.1],[147,-122,20,1],[150,-100,24,1],[156,-88,26,1],[162,-80,28,1],[170,-86,30,1],[174,-120,30,1],[181,-150,32,1],[188,-150,24,1.4],[200,-140,20,1.4],[209,-80,14,1],[214,-52,11,1],[226,-58,14,1],[232,-40,20,1],[240,-150,16,1.05],[250,-120,12,1.1],[290,-60,12,1.1],[304,-30,18,1],[314,-105,14,1.15],[322,-146,17,2.2],[340,-138,17,2.2],[348,-92,13,1.2],[352,-140,18,1.1],[361,-60,14,1],[380,-60,18,1],[386,-110,22,1],[391,-60,28,.9],[400,-78,26,1],[412,-70,28,1],[422,-100,24,1],[425,-158,30,1.15],[434,-150,30,1.15],[438,-70,24,1],[447,-80,18,1],[462,-70,14,1],[476,-110,12,1],[486,-60,20,1],[492,-165,16,1.25],[497,179,13,1.35],[500.4,-34,12,1,1],[505,-36,12,1],[508,-52,11,1],[517,-50,10,1],[522.5,160,15,1.25],[536,160,15,1.25],[542,-50,10,1],[DK-20,-52,12,1],[DK-8,-40,13,1],[DK+2.6,178,16,1.15,1],[DK+8,178,18,1.15],[DK+9.4,-140,18,1],[DK+10,-150,18,1],[DK+15,-160,16,1],[DK+25,-150,12,1.1],[DK+31,-120,12,1.1],[DK+37,-70,10,1],[DK+55,-28,10,1.1],[DK+72,-24,12,1.3],[DK+80,20,14,1.3],[DK+85,70,14,1.3],[DK+91,80,16,1.3],[DK+94,-65,14,1.2,1],[DK+100,-65,14,1.15],[DK+130,-60,14,1]];
+const EYE=[[-60,-62,10,1],[1,-58,6,1],[4,-40,13,1.15],[16,-40,8,1],[20,-66,9,1.15],[25,-74,16,1.15],[30,-60,16,.9],[36,-70,22,1.2],[42,-96,20,1.25],[52,-150,20,1.15],[60,-150,20,1.05],[66,-14,22,1.05],[72,-10,20,1],[76,-38,20,1.1],[82,-62,20,1.15],[104,-58,14,1.2],[108,-48,11,1.05],[118,-52,12,1],[125,-30,18,1],[128,10,24,1.1],[134,-50,34,1.25],[141,-128,20,1.1],[147,-122,20,1],[150,-100,24,1],[156,-88,26,1],[162,-80,28,1],[170,-86,30,1],[174,-120,30,1],[181,-150,32,1],[188,-150,24,1.4],[200,-140,20,1.4],[209,-80,14,1],[214,-52,11,1],[226,-58,14,1],[232,-40,20,1],[240,-150,16,1.05],[250,-120,12,1.1],[290,-60,12,1.1],[304,-30,18,1],[314,-105,14,1.15],[322,-146,17,2.2],[340,-138,17,2.2],[348,-92,13,1.2],[352,-140,18,1.1],[361,-60,14,1],[380,-60,18,1],[386,-110,22,1],[391,-60,28,.9],[400,-78,26,1],[412,-70,28,1],[422,-100,24,1],[425,-158,30,1.15],[434,-150,30,1.15],[438,-70,24,1],[447,-80,18,1],[462,-70,14,1],[476,-110,12,1],[486,-60,20,1],[492,-165,16,1.25],[497,179,13,1.35],[500.4,-34,12,1,1],[505,-36,12,1],[508,-52,11,1],[517,-50,10,1],[522.5,160,15,1.25],[536,160,15,1.25],[542,-50,10,1],[DK-20,-52,12,1],[DK-8,-40,13,1],[DK+2.6,178,16,1.15,1],[DK+7.2,60,18,1.1,1],[DK+9.6,50,18,1.1],[DK+12.4,-35,18,1],[DK+15,-110,16,1],[DK+25,-150,12,1.1],[DK+31,-120,12,1.1],[DK+37,-70,10,1],[DK+55,-28,10,1.1],[DK+72,-24,12,1.3],[DK+80,20,14,1.3],[DK+85,70,14,1.3],[DK+91,80,16,1.3],[DK+94,-65,14,1.2,1],[DK+100,-65,14,1.15],[DK+130,-60,14,1]];
 const eye=u=>{let i=0;while(i<EYE.length-2&&u>=EYE[i+1][0])i++;const a=EYE[i],b=EYE[i+1],f=b[4]?0:sm(Math.max(a[0],b[0]-5),b[0],u);eye.cut=a[4]?i:0;return[a[1]*D2+wrap((b[1]-a[1])*D2)*f,lerp(a[2],b[2],f)*D2,lerp(a[3],b[3],f)];};
 const rig={t:new THREE.Vector3(),p:new THREE.Vector3(),az:0,el:0,zoom:1,idle:9,r:8,glide:null,init:false},V=new THREE.Vector3(),W=new THREE.Vector3(),RY=new THREE.Raycaster();
-function wantCam(u,dt,out){const f=S.focus(fn,u);if(!f)return false;const[a,e,m]=eye(u),tall=cam.aspect<.75,wide=tall?1.3:1.05;const el=clamp(e*(tall?.8:1)+rig.el,-.05,1.45),az=a+rig.az+dodge(f,a+rig.az,el,f.r*m*rig.zoom*wide,dt,u);if(eye.cut!==rig.cut){if(rig.cut!==undefined&&eye.cut)rig.init=false;rig.cut=eye.cut;}const r=f.r*m*rig.zoom*wide;rig.r=rig.init?lerp(rig.r,r,Math.min(1,dt*2)):r;out.t.copy(v3(f.x,f.y,f.z));out.p.copy(v3(f.x+Math.cos(az)*Math.cos(el)*rig.r,f.y+Math.sin(az)*Math.cos(el)*rig.r,f.z+Math.sin(el)*rig.r));const g=floor(out.p.x,-out.p.z)+.45;if(out.p.y<g)out.p.y=g;return true;}
+function wantCam(u,dt,out){const f=S.focus(fn,u);if(!f)return false;const[a,e,m]=eye(u),tall=cam.aspect<.75,wide=tall?1.3:1.05;const el=clamp(e*(tall?.8:1)+rig.el,-.05,1.45),az=a+rig.az+dodge(f,a+rig.az,el,f.r*m*rig.zoom*wide,dt,u);if(eye.cut!==rig.cut){if(rig.cut!==undefined&&eye.cut)rig.init=false;rig.cut=eye.cut;}const r=f.r*m*rig.zoom*wide;rig.r=rig.init?lerp(rig.r,r,1-Math.exp(-dt*2)):r;out.t.copy(v3(f.x,f.y,f.z));out.p.copy(v3(f.x+Math.cos(az)*Math.cos(el)*rig.r,f.y+Math.sin(az)*Math.cos(el)*rig.r,f.z+Math.sin(el)*rig.r));const g=floor(out.p.x,-out.p.z)+.45;if(out.p.y<g)out.p.y=g;return true;}
 // look past a trunk instead of at it
 let dz=0,dzTo=0,dzT=0;function dodge(f,az,el,r,dt,u){dzT-=dt;if(dt===0||dzT<0||!rig.init){dzT=.3;const q=[];const X=f.x,Y=f.y;for(const Z of Object.values(st.zones)){for(const t of Z.info?.trees||[])if(t[5]!==3&&Math.abs(t[0]-X)<r+2&&Math.abs(t[1]-Y)<r+2)q.push(t);for(const[a,b,c,d]of Z.info?.solid||[])if(c-a<.75&&d-b<.75&&Math.abs(a-X)<r+2&&Math.abs(b-Y)<r+2)q.push([(a+c)/2,(b+d)/2]);}if(X<110){const n0=Math.floor(now()/T);for(let n=n0;n<n0+7;n++)if(n!==fn){const[x,y]=S.spotOf(n);q.push([x,y]);}}
   const hit=a=>{const ex=Math.cos(a),ey=Math.sin(a);let h=0;for(const t of q){const dx=t[0]-X,dy=t[1]-Y,s=dx*ex+dy*ey;if(s<r*.22||s>r+.6)continue;if(Math.abs(dx*ey-dy*ex)<.42+.12*s)h++;}return h;};let b=dzTo,bh=hit(az+dzTo);if(bh)for(const o of[0,.22,-.22,.42,-.42,.62,-.62,.85,-.85]){const h=hit(az+o);if(h<bh){bh=h;b=o;if(!h)break;}}else if(dzTo&&!hit(az)&&!hit(az+dzTo*.5))b=0;dzTo=b;if(!rig.init)dz=dzTo;}dz=lerp(dz,dzTo,1-Math.exp(-dt*1.8));return dz;}
@@ -79,15 +80,18 @@ function drawIds(){const k=$('ids').width/innerWidth,w=innerWidth,h=innerHeight;
 // ---- the seam: one road, six real addresses
 const seam=Seam.define({zones:ZONES.map(z=>({id:z.id,url:'/road/'+z.id+'/',title:z.name+' · The Road · Heartbeat Observatory',contains:x=>x>=(z.id==='harvest'?-1e9:z.x0)&&x<(z.id==='store'?1e9:z.x1)})),hysteresis:2,fallback:'harvest',onEnter(z,from,how){document.querySelectorAll('#stops button').forEach(b=>b.classList.toggle('on',b.dataset.z===z.id));if(from&&how.how==='walk'){const p=$('place');p.textContent=ZONES.find(q=>q.id===z.id).name;p.classList.remove('on');void p.offsetWidth;p.classList.add('on');}if(how.how==='popstate'){const n=inZone(z.id);toFollow(n);}}});
 // ---- every frame
-const clock=new THREE.Clock();let frameN=0,shT=0;
+let frameN=0,shT=0;
+// follow a moving point with the same lag no matter how uneven the frames are
+const was={t:new THREE.Vector3(),p:new THREE.Vector3()};function chase(y,to,from,L,dt){const e=Math.exp(-L*dt);for(const c of['x','y','z']){const v=(to[c]-from[c])/dt/L;y[c]=to[c]-v+(y[c]-from[c]+v)*e;}}
 function step(){
- const dt=__road.dt??Math.min(.1,clock.getDelta());if(rate>1)shift+=dt*(rate-1);const t=now(),u=t-fn*T;U.time.value=t%1000;
+ const dt=__road.dt??fdt;if(rate>1)shift+=dt*(rate-1);const t=now(),u=t-fn*T;U.time.value=t%1000;
  if(mode==='follow'){
   rig.idle+=dt;if(rig.idle>9&&!pts.size){const k=Math.min(1,dt*.7);rig.az*=1-k;rig.el*=1-k;rig.zoom=lerp(rig.zoom,1,k);}
   if(__road.shot){const s=__road.shot;cam.position.set(s[0],s[2],-s[1]);cam.lookAt(s[3],s[5],-s[4]);rig.t.set(s[3],s[5],-s[4]);rig.r=14;}
-  else if(wantCam(u,dt,want)){if(!rig.init){rig.t.copy(want.t);rig.p.copy(want.p);rig.init=true;}
+  else if(wantCam(u,dt,want)){if(!rig.init){rig.t.copy(want.t);rig.p.copy(want.p);was.t.copy(want.t);was.p.copy(want.p);rig.init=true;}
    if(rig.glide){const g=rig.glide,d=g.p.distanceTo(want.p);g.d??=d;const Z=st.zones[ZONES.find(z=>want.t.x<z.x1)?.id];const dur=clamp(1.5+g.d/150,1.5,8.5);let v=dt/dur;if(!Z?.info&&g.k>.72)v*=.05;g.k=Math.min(1,g.k+v);const e=sm(0,1,g.k),hh=Math.min(46,g.d*.14)*Math.sin(PI*e);rig.p.lerpVectors(g.p,want.p,e);rig.p.y+=hh;rig.t.lerpVectors(g.t,want.t,Math.min(1,e*1.15));if(g.k>=1)rig.glide=null;}
-   else{const jump=rig.t.distanceTo(want.t);if(jump>30){glideTo();}else{const k=1-Math.exp(-dt*(jump>4?9:5.5)*Math.max(1,rate*.7));rig.t.lerp(want.t,k);rig.p.lerp(want.p,k);}}
+   else{const jump=rig.t.distanceTo(want.t);if(jump>30){glideTo();}else if(dt>0){const L=(5.5+3.5*sm(3,14,jump))*Math.max(1,rate*.7);chase(rig.t,want.t,was.t,L,dt);chase(rig.p,want.p,was.p,L,dt);}}
+   was.t.copy(want.t);was.p.copy(want.p);
    cam.position.copy(rig.p);cam.lookAt(rig.t);}
   if(u>DK+118&&!done){done=1;hint(`Chair #${FIRST+fn} is on its way home. Next tree.`);setTimeout(()=>{if(mode==='follow'&&done)toFollow(Math.floor(now()/T)+(((now()%T)+T)%T>14?1:0),replay);},2600);}
  }else{
@@ -100,15 +104,17 @@ function step(){
  cam.getWorldDirection(V);W.copy(mode==='follow'?rig.t:cam.position).addScaledVector(V.setY(0).normalize(),mode==='follow'?Math.min(6,st.shR*.2):st.shR*.62);W.y=ground(W.x,-W.z);const wr=mode==='follow'?clamp(rig.r*2.4,13,46):24;if(Math.abs(wr-st.shR)>st.shR*.22)st.setShadow(wr);st.aim(W);
  cast.obs=[];cast.frame(t,dt,cam.position,fn);shop.draw();
  for(const q of cast.things){if(q.kind!=='machine')continue;if(/truck|semi|flat/.test(q.key)&&q.body)for(const b of q.body)cast.obs.push(b);else cast.obs.push([q.x,q.y,Math.min(1.7,q.r*.62)]);}
- st.lod(cam.position);const every=[phone?2:1,3,4,5][Math.min(3,ease)];st.r.shadowMap.autoUpdate=frameN%every===0;st.r.render(st.s,cam);frameN++;
+ st.lod(cam.position);const every=[1,2,2,3][Math.min(3,ease)];st.r.shadowMap.autoUpdate=__road.forceShadow===undefined?frameN%every===0:!!__road.forceShadow;st.r.render(st.s,cam);frameN++;
  if(frameN%6===0){hud();actCheck();}if(ids||idsWas){drawIds();idsWas=ids;}chip(u);
 }
 let idsWas=false;
 function chip(u){const e=$('chip');if(mode!=='follow'||rig.glide||!started||openCard){e.style.opacity=0;return;}const f=S.focus(fn,u);if(!f){e.style.opacity=0;return;}V.copy(rig.t);V.y+=clamp(rig.r*.16,.45,2.6);V.project(cam);e.style.opacity=1;e.textContent='#'+(FIRST+fn);e.style.transform=`translate(${(V.x+1)/2*innerWidth}px,${(1-V.y)/2*innerHeight}px) translate(-50%,-100%)`;}
-function perf(dt){if(document.hidden||window.NOPERF)return;if(dt>1/38)slow++;else slow=Math.max(0,slow-1);if(slow>50){slow=0;ease++;if(ease>(apple?3:1)&&dpr>1){dpr=Math.max(1,dpr-.25);size();}}}
-// a slow phone first gets shadows redrawn less often, and only then a softer picture
-let ease=0;const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
-let prev=0;function loop(ts){requestAnimationFrame(loop);if(!cast||__road.dt!==undefined)return;if(prev)perf((ts-prev)/1000);prev=ts;step();}
+// A slow phone first gets shadows redrawn less often, and only then a softer picture. If easing off does not help,
+// the phone is just holding a steady 30 (Low Power Mode does that), so put it back and leave it alone for a while.
+let ease=0,acc=0,cnt=0,was0=0,rest=0,wait=20;const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
+function perf(dt){if(document.hidden||window.NOPERF||dt>.15)return;if(rest>0){rest-=dt;return;}acc+=dt;if(++cnt<80)return;const avg=acc/cnt;acc=cnt=0;
+ if(was0&&avg>was0*.95){ease=Math.max(0,ease-1);was0=0;rest=wait;wait*=2;return;}was0=0;if(avg<1/44||ease>=4)return;was0=avg;ease++;if(ease>(apple?3:1)&&dpr>1){dpr=Math.max(1,dpr-.25);size();}}
+let prev=0;function loop(ts){requestAnimationFrame(loop);if(!cast||__road.dt!==undefined)return;ft=ts;if(prev){fdt=Math.min(.1,Math.max(.001,(ts-prev)/1000));perf((ts-prev)/1000);}prev=ts;step();}
 // ---- begin
 async function begin(){
  size();const zone=seam.start();const h=location.hash.match(/^#(\d{1,7})$/);shop.init();

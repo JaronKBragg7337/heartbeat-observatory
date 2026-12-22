@@ -84,10 +84,10 @@ export function groundMat(zone,lm,plain=false){
   float sn=smoothstep(.42,.60,mx.b*.9+(n2-.5)*.35+(n3-.5)*.18); c=mix(c,vec3(.80,.84,.90)*(.92+.12*n3),sn*.95); c*=1.-.35*wet; diffuseColor.rgb*=c;`).replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.96,.34,wet*.8);');}});
 }
 export class Stage{
- constructor(canvas){
+ constructor(canvas,small){
   const r=this.r=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.22;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
   const s=this.s=new THREE.Scene();this.cam=new THREE.PerspectiveCamera(56,1,.08,900);s.fog=new THREE.Fog(0xc9c3bd,60,520);
-  const sun=this.sun=new THREE.DirectionalLight(new THREE.Color(1,.86,.69),4.2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.035;sun.shadow.radius=2.2;s.add(sun,sun.target);this.setShadow(34);
+  const sun=this.sun=new THREE.DirectionalLight(new THREE.Color(1,.86,.69),4.2);sun.castShadow=true;sun.shadow.mapSize.setScalar(small?1024:2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.035;sun.shadow.radius=2.2;s.add(sun,sun.target);this.setShadow(34);
   // the sky
   const sky=tex('sky',{srgb:false,wrap:false});sky.wrapS=THREE.RepeatWrapping;sky.generateMipmaps=false;sky.minFilter=THREE.LinearFilter;const off=(Math.atan2(SUN.z,SUN.x)-.1*Math.PI*2)/(Math.PI*2);
   const sm=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:true,uniforms:{t:{value:sky},o:{value:off},sun:{value:SUN},g:{value:0}},vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',fragmentShader:`varying vec3 d;uniform sampler2D t;uniform float o,g;uniform vec3 sun;
@@ -108,7 +108,7 @@ export class Stage{
   this.forest();this.far();
  }
  setShadow(r){const c=this.sun.shadow.camera;c.left=c.bottom=-r;c.right=c.top=r;c.near=1;c.far=230;c.updateProjectionMatrix();this.shR=r;}
- aim(p){const r=this.shR,t=2*r/2048,s=this.sun,z=SUN,x=new THREE.Vector3(0,1,0).cross(z).normalize(),y=z.clone().cross(x);const a=Math.round(p.dot(x)/t)*t,b=Math.round(p.dot(y)/t)*t,c=p.dot(z);s.target.position.set(0,0,0).addScaledVector(x,a).addScaledVector(y,b).addScaledVector(z,c);s.position.copy(s.target.position).addScaledVector(z,110);}
+ aim(p){const r=this.shR,t=2*r/this.sun.shadow.mapSize.x,s=this.sun,z=SUN,x=new THREE.Vector3(0,1,0).cross(z).normalize(),y=z.clone().cross(x);const a=Math.round(p.dot(x)/t)*t,b=Math.round(p.dot(y)/t)*t,c=p.dot(z);s.target.position.set(0,0,0).addScaledVector(x,a).addScaledVector(y,b).addScaledVector(z,c);s.position.copy(s.target.position).addScaledVector(z,110);}
  // ---- places
  async load(id){
   if(this.zones[id])return this.zones[id].ready;const Z=this.zones[id]={id,g:new THREE.Group(),info:null};Z.ready=(async()=>{

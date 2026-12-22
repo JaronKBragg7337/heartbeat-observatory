@@ -13,9 +13,10 @@ async function load(n){
 const qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),va=new THREE.Vector3(),vb=new THREE.Vector3();
 class Body{
  constructor(L){this.L=L;this.o=clone(L.scene);const m={};this.o.traverse(o=>{if(o.isBone)m[o.name]=o;});this.b=L.tracks.map(t=>m[t.b]);this.bones=m;this.fresh=true;}
- set(clip,time,dist,k,phase){
+ set(clip,time,dist,k,phase,dt=0){
   const L=this.L;let legs=null,c=clip;if(clip==='pushcart'){c=L.cl.push?'push':'walk';legs=L.cl.walk;}
-  const C=L.cl[c]||L.cl.stand,ph=phase!==undefined?phase:(c==='walk'||c==='carry')&&dist!==null?dist/WALK[c]:time/C.secs;if(this.fresh){k=1;this.fresh=false;}
+  const C=L.cl[c]||L.cl.stand,ph=phase!==undefined?phase:(c==='walk'||c==='carry')&&dist!==null?dist/WALK[c]:time/C.secs;if(this.fresh){k=1;this.fresh=false;this.last=clip;this.held=9;}if(clip!==this.last){this.last=clip;this.held=0;}
+  this.held+=dt;if(this.held>.3)k=Math.max(k,Math.min(1,(this.held-.3)/.35));      // blend when the job changes, then stand exactly where the step lands
   const pick=(C,ph)=>{let a,b,f;if(C.loop){const p=((ph%1)+1)%1*C.n;a=Math.floor(p)%C.n;b=(a+1)%C.n;f=p-Math.floor(p);}else{const p=Math.min(1,Math.max(0,ph))*(C.n-1);a=Math.floor(p);b=Math.min(C.n-1,a+1);f=p-a;}return[C.s+a,C.s+b,f];};
   const P=pick(C,legs?.25:ph),Q=legs?pick(legs,dist/WALK.cart):null;
   for(let i=0;i<L.tracks.length;i++){const t=L.tracks[i],B=this.b[i];if(!B)continue;const[a,b,f]=Q&&!t.arm?Q:P;
@@ -30,7 +31,7 @@ export class People{
  show(key,name,q,time,dt){
   let v=this.on.get(key);if(v&&v.name!==name){this.drop(key,v);v=null;}
   if(!v){const L=this.want(name);if(!L)return null;const b=(this.free[name]??=[]).pop()||new Body(L);b.fresh=true;b.o.visible=true;this.s.add(b.o);v={b,name};this.on.set(key,v);}
-  v.seen=true;const o=v.b.o;const jump=Math.hypot(o.position.x-q.x,o.position.z+q.y)>1.5;o.position.set(q.x,q.z,-q.y);o.rotation.y=q.h+Math.PI/2;v.b.set(q.c,time+(q.off||0),q.s??null,jump?1:Math.min(1,dt*9),q.ph);return v.b;}
+  v.seen=true;const o=v.b.o;const jump=Math.hypot(o.position.x-q.x,o.position.z+q.y)>1.5;o.position.set(q.x,q.z,-q.y);o.rotation.y=q.h+Math.PI/2;v.b.set(q.c,time+(q.off||0),q.s??null,jump?1:1-Math.exp(-dt*9),q.ph,dt);return v.b;}
  end(){for(const[k,v]of this.on)if(!v.seen)this.drop(k,v);}
  drop(k,v){v.b.o.visible=false;this.s.remove(v.b.o);this.free[v.name].push(v.b);this.on.delete(k);}
 }

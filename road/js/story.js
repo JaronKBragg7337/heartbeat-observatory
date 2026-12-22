@@ -2,10 +2,21 @@
 import {X0,X1,cy,cz,lane,laneTruck,laneCar,ground,floor as land0,clamp,lerp,sm,win} from './land.js';
 // inside a parked trailer the floor is the trailer's
 export const floor=(x,y)=>(x>612.2&&x<627&&y>28.7&&y<31.5)||(x>960.2&&x<975&&y>30.6&&y<33.4)?1.24:land0(x,y);
-export const T=48,LIFE=700,EPOCH=Date.UTC(2026,11,21,23,30,0)/1000,FIRST=7337;      // a tree is felled every 48 seconds; #7337 came down at 6:30 PM in Fort Wayne on Dec 21, 2026 (launch)
+export const T=48,LIFE=700,EPOCH=Date.UTC(2026,11,21,23,30,0)/1000,FIRST=7337;      // a tree is felled every 48 seconds; #7337 came down at 6:30 PM in Fort Wayne on Dec 21, 2026
 const D2=Math.PI/180,PI=Math.PI,wrap=a=>{a=(a+PI)%(2*PI);return a<0?a+PI:a-PI;},alerp=(a,b,t)=>a+wrap(b-a)*t;
 export const seg=(t,a,b)=>clamp((t-a)/(b-a)),ez=(t,a,b)=>sm(a,b,t);
 // ---------------------------------------------------------------- tracks: a machine driven between poses; the sign of travel decides forward or reverse
+// Hands, forks and machines pass things on. Where two holders do not meet exactly, the thing slides the last bit instead of hopping.
+// joins: the moments it changes hands. len: things tracked by one end (logs) are moved by their middle.
+function soft(raw,joins,len=0,from=-1e9,slow=1){
+ const memo=new Map(),midOf=o=>len?{x:o.x+Math.cos(o.h)*len/2,y:o.y+Math.sin(o.h)*len/2,z:o.z}:o;
+ const gap=(a,j,i)=>{const n=a[0],key=(((n%8)+8)%8)+'|'+a.slice(1).join()+'|'+i;let g=memo.get(key);if(g!==undefined)return g;const m=((n%8)+8)%8,p=raw(m,...a.slice(1),j-1e-3),q=raw(m,...a.slice(1),j+1e-3);g=null;
+  if(p&&q){const P=midOf(p),Q=midOf(q),d=Math.hypot(P.x-Q.x,P.y-Q.y,P.z-Q.z);let h=wrap((p.h||0)-(q.h||0)),pp=p.p||0;if(len&&Math.abs(h)>2.2){h=wrap(h+PI);pp=-pp;}if(d<3.6&&(d>.004||Math.abs(h)>.01))g={x:P.x-Q.x,y:P.y-Q.y,z:P.z-Q.z,h,p:pp-(q.p||0),w:clamp(.28+.36*d+.12*Math.abs(h),.28,1.3)*slow};}
+  memo.set(key,g);return g;};
+ return(...args)=>{const u=args.pop();if(u<from)return null;const o=raw(...args,u);if(!o)return o;const js=joins(...args);let k=null;
+  for(let i=0;i<js.length;i++){if(u<js[i]||u>js[i]+2.1)continue;const g=gap(args,js[i],i);if(!g||u>=js[i]+g.w)continue;const f=1-sm(0,1,(u-js[i])/g.w);k??={x:0,y:0,z:0,h:0,p:0};k.x+=g.x*f;k.y+=g.y*f;k.z+=g.z*f;k.h+=g.h*f;k.p+=g.p*f;}
+  if(!k)return o;const m=midOf(o),h=(o.h||0)+k.h,r={...o,x:m.x+k.x,y:m.y+k.y,z:m.z+k.z};if(o.h!==undefined)r.h=h;if(o.p!==undefined||k.p)r.p=(o.p||0)+k.p;if(len){r.x-=Math.cos(h)*len/2;r.y-=Math.sin(h)*len/2;}return r;};
+}
 export function track(keys){ // [t,x,y,headingDeg,extra?]
  const K=keys.map(k=>({t:k[0],x:k[1],y:k[2],h:k[3]*D2,e:k[4]||0}));
  return t=>{
@@ -76,13 +87,14 @@ const SKID=FELL.map(([x0,y0],i)=>{const[x1,y1]=FELL[(i+1)%8],up=y1>32?1:-1,hi=y0
 const TAIL=SKID.map((f,i)=>{const o=[];let x=FELL[i][0]-9.3,y=FELL[i][1];for(let k=0;k<=220;k++){const p=f(39.8+k*.1),bx=p.x-4.35*Math.cos(p.h),by=p.y-4.35*Math.sin(p.h),d=Math.hypot(x-bx,y-by);if(d>9.3){x=bx+(x-bx)*9.3/d;y=by+(y-by)*9.3/d;}o.push([x,y]);}return o;});
 export function skidder(t){const n=Math.floor((t-36)/T),u=t-n*T,i=((n%8)+8)%8;return{...SKID[i](u),n,grip:1-ez(u,40,41.6)+ez(u,60.6,61.8),low:ez(u,38,40)*(1-ez(u,41.6,43))+ez(u,59.6,60.8)*(1-ez(u,61.8,63))};}
 // where the whole stem is while it is one piece: butt x,y,z + heading butt-to-tip + pitch
-export function stem(n,u){
+function stem0(n,u){
  const[x0,y0]=spotOf(n),i=((n%8)+8)%8,g=ground(x0,y0);
  if(u<20.5)return{x:x0,y:y0,z:g+.34,h:PI,p:PI/2+.004*Math.sin(u*9)*(u>4&&u<20)};
  if(u<40.6){const f=clamp((u-20.5)/3.4),a=f**2.6,b=u>23.9?Math.exp(-(u-23.9)*2.6)*Math.abs(Math.sin((u-23.9)*6))*.045:0;return{x:x0,y:y0,z:g+lerp(.34,.40,a),h:PI,p:lerp(PI/2,-.012,a)+b};}
  if(u<61.4){const s=SKID[i](u),lift=ez(u,41.6,43)*(1-ez(u,59.8,61)),bx=s.x-4.35*Math.cos(s.h),by=s.y-4.35*Math.sin(s.h),k=clamp((u-39.8)*10,0,219),q=TAIL[i][Math.floor(k)],r=TAIL[i][Math.floor(k)+1],tx=lerp(q[0],r[0],k%1),ty=lerp(q[1],r[1],k%1),zb=ground(bx,by)+.40+lift*.75,zt=ground(tx,ty)+.30;return{x:bx,y:by,z:zb,h:Math.atan2(ty-by,tx-bx),p:Math.atan2(zt-zb,9.4)};}
  return{x:67,y:22,z:.40,h:PI,p:-.008};
 }
+export const stem=soft(stem0,()=>[40.6,61.4]);
 // ---- the loader on the landing. Grapple targets: x, y, z of the log's middle, how open
 export const KB=[62,13],SAW=[62,18],ZS=1.13;const bay=d=>62.05,BZ=2.52;
 const KBK=[[56,58,18,3.2,1],[63.2,62.2,22,1.6,1],[64.6,62.2,22,.42,1],[65.6,62.2,22,.42,0],[67.4,61.3,20.4,2.3,0],[69.6,60.4,18,ZS,0],[72.9,60.4,18,ZS,0],[73.5,60.4,18,2.2,1],[74.6,63.6,18,1.9,1],[75.4,63.6,18,ZS,1],[76,63.6,18,ZS,0],[77,63.6,17,3.6,0],[79.3,62.05,5.0,3.6,0],[80.4,62.05,4.28,BZ,0],[81,62.05,4.28,BZ,1],[82,62,7,3.8,1],[84,59.4,17,2.6,1],[84.9,58.8,18,ZS,1],[85.4,58.8,18,ZS,0],[86.6,62,18,ZS,0],[88.7,62,18,ZS,0],[89.2,62,18,2.1,1],[89.9,63.6,18,1.9,1],[90.6,63.6,18,ZS,1],[91.1,63.6,18,ZS,0],[92,63.6,17,3.6,0],[94,62.05,6.2,3.6,0],[95,62.05,5.0,BZ,0],[95.5,62.05,5.0,BZ,1],[96.3,62,7,3.8,1],[98,60.6,17,2.6,1],[98.8,60.4,18,ZS,1],[99.3,60.4,18,ZS,0],[100.2,60.6,17,3.6,0],[102.2,62.05,6.6,3.6,0],[103,62.05,5.72,BZ,0],[103.5,62.05,5.72,BZ,1],[104.4,62,7.5,3.9,1]];
@@ -94,7 +106,7 @@ export const sawArm=t=>{const u=((t-56)%T+T)%T+56;return Math.max(win(u,70.2,71.
 // each of the three logs, from the saw bed on. k: 0 a (butt), 1 b, 2 c. Returns {x,y,z,h,p,bark:0..1 left on,cut:0..4 faces sawn,on?}
 export const KD=[0,16,32];
 const MID=[63.6,60.4,57.2];
-export function log(n,k,u){
+function log0(n,k,u){
  const t=n*T+u;
  if(u<65.6){const s=stem(n,u),d=k*LL;return{x:s.x+Math.cos(s.h)*Math.cos(s.p)*d,y:s.y+Math.sin(s.h)*Math.cos(s.p)*d,z:s.z+Math.sin(s.p)*d,h:s.h,p:s.p,bark:1,cut:0,butt:1,where:u<20.5?'standing':u<40.6?'felled':u<61.4?'skid':'landing'};}
  const c=(x,y,z,h=PI,e={})=>({x:x-Math.cos(h)*LL/2,y:y-Math.sin(h)*LL/2,z,h,p:0,bark:1,cut:0,...e});
@@ -113,10 +125,11 @@ export function log(n,k,u){
  if(m<155.2){const x=lerp(228,244.4,Math.min(1,(m-148.4)/6.4));return c(x,33,1.36,0,{...e,bark:clamp((239.4-(x-LL/2))/LL),mix:1});}
  const cut=m<158.5?0:Math.min(4,Math.floor((m-158.5)/3)+((m-158.5)%3>1.9?1:0));
  if(m<169.7){const cx=carriage(u).x;if(m<156.8){const f=ez(m,155.2,156.6);return c(lerp(244.4,cx,f),lerp(33,34.0,f),lerp(1.36,1.30,f),0,{...e,bark:0});}
-  const adv=m<158.5?0:clamp((m-158.5)/3,0,3.7),stepd=.115+Math.floor(adv)*.034+(adv%1>.68?.034*sm(.68,.95,adv%1):0);return c(cx,32.58+.345-Math.min(stepd,.25)+(adv%1>.63&&adv<3.6?.22:0)+(m<158.4?.3*(1-ez(m,157,158.4)):0),1.30,0,{...e,bark:0,cut,on:'carriage'});}
+  const adv=m<158.5?0:clamp((m-158.5)/3,0,3.7),stepd=.115+Math.floor(adv)*.034+(adv%1>.68?.034*sm(.68,.95,adv%1):0);return c(cx,32.58+.345-Math.min(stepd,.25)+(adv<3?.22*win(adv%1,.60,.70,.90,1):0)+(m<158.4?.3*(1-ez(m,157,158.4)):0),1.30,0,{...e,bark:0,cut,on:'carriage'});}
  if(m<182){const f=seg(m,169.7,181.5),x=lerp(259.6,290.6,f);return m<171?c(259.6,lerp(32.9,32.25,ez(m,169.7,171)),1.22,0,{...e,bark:0,cut:4}):c(lerp(259.6,291.2,seg(m,171,182)),32.25,1.22,0,{...e,bark:0,cut:4,where:'cant'});}
  return null;
 }
+export const log=soft(log0,(n,k)=>[65.6,72.9,[76,91.1,99.3][k],[81,95.5,103.5][k],104.5,126.4,141.6,...[147.6,148.4,155.2,156.8,169.7,171].map(m=>m+KD[k])],LL);
 const place=(f,lx,ly,lz)=>({x:f.x+Math.cos(f.h)*Math.cos(f.p)*lx-Math.sin(f.h)*ly,y:f.y+Math.sin(f.h)*Math.cos(f.p)*lx+Math.cos(f.h)*ly,z:f.z+Math.sin(f.p)*lx+lz});
 export {place};
 const zAt=(x,y)=>ground(x,y)+.03;
@@ -129,7 +142,7 @@ export function carriage(u){const v=((u-155)%16+16)%16+155;if(v<157)return{x:ler
 export const BT=j=>158.5+3*j+1.9;      // when piece j comes off the log: 0 is the slab, 1-3 are boards
 const PACK=[288.6,23.2];
 // board j of log k. Lying along x; returns w = width
-export function board(n,k,j,u){
+function board0(n,k,j,u){
  const m=u-KD[k],t0=BT(j),r=c=>c;if(m<t0-1.9||m>t0+27)return null;
  if(m<t0){const cx=carriage(u).x;return m<t0-.9?null:{x:cx,y:32.50,z:1.30,h:0,rx:PI/2,w:.5,t:j?.027:.09,slab:j===0};}
  if(j===0){const a=ez(m,t0,t0+.8),x=lerp(259.9,269.8,seg(m,t0+.4,t0+6));return x>269.7?null:{x,y:lerp(32.4,30.7,a),z:lerp(1.25,.48,a),h:0,rx:lerp(PI/2,0,a),w:.4,t:.09,slab:true};}
@@ -138,6 +151,7 @@ export function board(n,k,j,u){
  const s=m-t0-10,side=(k*3+j)%4,Y=j===1&&k===0?PACK[1]:[23.2,27,23.4,27.2][side],X=j===1&&k===0?PACK[0]:[288.6,288.6,279.4,279.4][side],ty=(32.25-Y)/.80,pull=seg(s,ty,ty+1.5);
  if(s>ty+1.5)return null;return{x:lerp(284,X,ez(s,ty,ty+1.5)),y:lerp(32.25,Y,clamp(s/ty)),z:lerp(.86,1.0+.3*Math.sin(pull*PI),0)+.35*Math.sin(pull*PI),h:0,rx:0,w:.30,t:.027};
 }
+export const board=soft(board0,(n,k,j)=>[BT(j)+KD[k],BT(j)+KD[k]+10]);
 const FKM=track([[194,288.6,18.8,90,.05],[198,288.6,21.6,90,.02],[199.2,288.6,21.6,90,.02],[200.4,288.6,21.6,90,.35],[203.2,292.2,16.2,180,.5],[205.6,289.5,13.4,-90,1.75],[207,289.5,10.6,-90,1.75],[208.4,289.5,10.6,-90,1.42],[209,289.5,10.6,-90,1.36],[211.6,292.2,15.8,180,.6],[214,288.6,18.8,90,.05],[242,288.6,18.8,90,.05]]);
 export const fkMill=u=>FKM(((u-194)%T+T)%T+194);
 // ---------------------------------------------------------------- the drying yard
@@ -152,7 +166,7 @@ const FKW=track([[377,520.5,14,-90,1.7],[380,520.5,10.6,-90,1.36],[381,520.5,10.
 export const fkShop=u=>FKW(((u-377)%T+T)%T+377);
 // the pack of boards made from (among others) tree n
 const inFork=(f,lift)=>({x:f.x+Math.cos(f.h)*1.6,y:f.y+Math.sin(f.h)*1.6,z:floor(f.x,f.y)+f.e+.12,h:f.h-PI/2});
-export function pack(n,u){
+function pack0(n,u){
  if(u<150)return null;const t=n*T+u,G=(x,y,z,o={})=>({x,y,z,h:0,n:22,dry:0,...o});
  if(u<199.2)return G(...PACK,.10,{n:Math.max(1,Math.round(22*seg(u,150,197))),where:'stack'});
  if(u<209)return{...inFork(fkMill(u)),n:22,dry:0,where:'stack'};
@@ -166,10 +180,11 @@ export function pack(n,u){
  if(u<391){return{...inFork(fkShop(u)),n:22,dry:1,where:'shopin'};}
  if(u<439)return{x:533.2,y:24.2,z:.17,h:PI/2,n:Math.max(1,Math.round(22*(1-seg(u,394,438)))),dry:1,where:'shopin'};return null;
 }
+export const pack=soft(pack0,()=>[199.2,209,232,241.2,303.4,316,349.2,360.6,381,391]);
 // the pieces that become chair n: list of {k:kind,x,y,z,h,rx,sx,sy,sz,fin}
 export const DESK=[941,29];export const SPOT=[925.2,29.4,-105*D2],side=n=>(n&1)*3.1,BENCH=[950.6,38.6,.76];
 const hop=(u,a,b,p,q,up=0)=>{const f=ez(u,a,b);return[lerp(p[0],q[0],f),lerp(p[1],q[1],f),lerp(p[2],q[2],f)+up*Math.sin(f*PI)];};
-export function parts(n,u){
+function parts0(n,u){
  const o=[],B=(x,y,z,l,w,t,h=0,rx=0,dry=1)=>o.push({k:'board',x,y,z,h,rx,sx:l,sy:w,sz:t,dry});
  if(u<393.5||u>462)return o;
  if(u<398.2){const p=hop(u,393.6,395.6,[533.2,24.2,1.15],[534.9,27,.955],.35),s=ez(u,395.6,398);B(p[0]+s*1.2,p[1],p[2],3.0,.30,.027,PI/2*(1-ez(u,393.6,395.6)));return o;}
@@ -179,13 +194,16 @@ export function parts(n,u){
  const seat=(x,y,z,h,c)=>o.push({k:c>.5?'seat':'blank',x,y,z,h,fin:0});
  if(u<424.6){const c=runner1(u);seat(c.x+Math.cos(c.h)*.42,c.y+Math.sin(c.h)*.42,1.05,c.h,0);return o;}
  if(u<434.4){seat(561.2,28,.89,0,seg(u,425,434));return o;}
- if(u<436.8){const c=runner1(u);seat(c.x+Math.cos(c.h)*.42,c.y+Math.sin(c.h)*.42,1.05,c.h,1);return o;}
+ if(u<440.4){const c=runner1(u);seat(c.x+Math.cos(c.h)*.42,c.y+Math.sin(c.h)*.42,1.05,c.h,1);return o;}
  if(u<445){seat(575,27.35,.92,Math.sin(u*2)*.12,1);return o;}
  if(u<447){const c=runner1(u);seat(c.x+Math.cos(c.h)*.42,c.y+Math.sin(c.h)*.42,1.05,c.h,1);return o;}
  const sx=582.4,sy=27.35;o.push({k:'seat',x:sx,y:sy,z:lerp(.80,.75+.455,ez(u,449.5,451.5)),h:-PI/2,fin:0});if(u>449)o.push({k:'legs',x:sx,y:sy,z:.75+.9*(1-ez(u,449,451.4))*0,h:-PI/2,fin:0,grow:ez(u,449,451.4)});if(u>454)o.push({k:'back',x:sx,y:sy,z:.75+.5*(1-ez(u,454,456)),h:-PI/2,fin:0});return o;
 }
+const mid=a=>{const m={x:0,y:0,z:0,h:a[0].h};for(const q of a){m.x+=q.x/a.length;m.y+=q.y/a.length;m.z+=q.z/a.length;}return m;};
+const partsMid=soft((n,u)=>{const a=parts0(n,u);return a.length?mid(u<449?a:a.slice(0,1)):null;},()=>[422,424.6,434.4,440.4,445,447]);
+export function parts(n,u){const a=parts0(n,u);if(u<422||u>=449||!a.length)return a;const s=partsMid(n,u);for(const q of a){q.x=s.x;q.y=s.y;q.z=s.z;q.h=s.h;}return a;}
 // the finished chair, or the box it is in
-export function chair(n,u){
+function chair0(n,u){
  if(u<462)return null;const c=(x,y,z,h,fin,o={})=>({x,y,z,h,fin,...o}),carry=(q,o)=>({x:q.x+Math.cos(q.h)*.50,y:q.y+Math.sin(q.h)*.50,z:floor(q.x,q.y)+.42,h:q.h+PI/2,...o});
  if(u<464.8)return carry(runner2(u),{fin:0,where:'finish'});
  if(u<475.4)return c(591.4,28.2,.46,-PI/2+(u-464.8)*1.2*sm(464.8,466,u),seg(u,466,474),{where:'finish'});
@@ -194,31 +212,43 @@ export function chair(n,u){
  if(u<487)return carry(runner2(u),{fin:1,where:'box'});
  if(u<488.6)return c(603.6,27.9,.85,-PI/2,1,{where:'box',drop:1});
  if(u<492)return{x:603.6,y:27.9,z:.85,h:0,box:1,where:'box'};
- if(u<499.4){const q=runner2(u);return{x:q.x+Math.cos(q.h)*1.15,y:q.y+Math.sin(q.h)*1.15,z:floor(q.x+Math.cos(q.h)*1.15,q.y)+.27,h:q.h,box:1,cart:1,where:'dock'};}
+ if(u<499.4){const q=dockhand(u);return{x:q.x+Math.cos(q.h)*1.15,y:q.y+Math.sin(q.h)*1.15,z:floor(q.x+Math.cos(q.h)*1.15,q.y)+.27,h:q.h,box:1,cart:1,where:'dock'};}
  if(u<DK+3.6){const q=SEMI.at(u);if(!q)return null;const tr=onTrailer(q,5.55,13.8,6);return{...place(tr,-10.8,.0,1.24),h:tr.h,p:tr.p,box:1,where:q.x>960&&u>DK-14?'storedock':q.x>690&&q.x<860?'highway':'haul4'};}
  if(u<DK+12.4){const q=receiver(u);return{x:q.x+Math.cos(q.h)*1.15,y:q.y+Math.sin(q.h)*1.15,z:floor(q.x+Math.cos(q.h)*1.15,q.y+Math.sin(q.h)*1.15)+.27,h:q.h,box:1,cart:1,where:'storedock'};}
  if(u<DK+15)return{x:BENCH[0],y:BENCH[1],z:BENCH[2],h:0,box:1,where:'unbox'};
  if(u<DK+24.6)return c(...BENCH,-PI/2+ez(u,DK+18,DK+23)*2*PI,1,{where:'unbox',lift:1-ez(u,DK+15,DK+17)});
  if(u<DK+37)return carry(seller(u,n),{fin:1,where:'floor'});
  if(u<DK+85)return c(SPOT[0]+side(n),SPOT[1],.066,SPOT[2],1,{where:'floor',tag:1});
- if(u<DK+97.2)return carry(buyer(u,n),{fin:1,where:'home'});
+ if(u<DK+98.4)return carry(buyer(u,n),{fin:1,where:'home'});
  const q=BUYER[((n%2)+2)%2].at(u);if(!q)return null;const p=tractorPose(q,3.4);return{...place(p,-3.55,0,1.13),h:p.h+PI/2,p:0,fin:1,where:'home'};
 }
+export const chair=soft((n,u)=>u<462?{x:582.4,y:27.35,z:.75,h:-PI/2,fin:0}:chair0(n,u),()=>[462,464.8,475.4,477.8,484.6,487,488.6,492,499.4,DK+3.6,DK+12.4,DK+15,DK+24.6,DK+37,DK+85,DK+98.4],0,462);
 // ---------------------------------------------------------------- people on their feet. walk(keys): [t,x,y] stand, [t,x,y,heading,clip]
+// a clip named on a waypoint starts there. 'carry' and 'cart' last until the next waypoint that names something else. A sixth value of 1: the cart waits in front of them.
 function walker(keys,period=T){
- const K=keys.map(k=>({t:k[0],x:k[1],y:k[2],h:k[3]===undefined?null:k[3]*D2,c:k[4]||'stand'})),t0=K[0].t;
- return u=>{const v=((u-t0)%period+period)%period+t0;let i=0;while(i<K.length-1&&v>=K[i+1].t)i++;const a=K[i],b=K[i+1]||{...K[0],t:t0+period},d=Math.hypot(b.x-a.x,b.y-a.y);
-  if(d<.05){return{x:a.x,y:a.y,h:a.h??b.h??0,c:a.c,s:0};}const f=seg(v,a.t,b.t),h=Math.atan2(b.y-a.y,b.x-a.x),D=b.t-a.t,ha=a.h??h,hb=b.h??h,g=v-a.t<.45?alerp(ha,h,(v-a.t)/.45):b.t-v<.45&&b.c!=='pass'?alerp(h,hb,1-(b.t-v)/.45):h;return{x:lerp(a.x,b.x,f),y:lerp(a.y,b.y,f),h:g,c:a.carry||a.c==='carry'||a.c==='cart'?(a.c==='cart'?'push':'carry'):'walk',s:d*f,cart:a.c==='cart'};};
+ const K=keys.map(k=>({t:k[0],x:k[1],y:k[2],h:k[3]===undefined?null:k[3]*D2,c:k[4]||'stand',ex:k[4]!==undefined,near:!!k[5]})),t0=K[0].t,N=K.length;let via='';
+ for(const k of K){if(k.ex)via=k.c==='carry'||k.c==='cart'?k.c:'';k.via=via;}
+ const dir=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y)<.05?null:Math.atan2(b.y-a.y,b.x-a.x);
+ K.forEach((k,i)=>{if(k.h!==null)return;const p=dir(K[(i+N-1)%N],k),q=dir(k,K[(i+1)%N]);k.h=p===null?q??0:q===null?p:alerp(p,q,.5);});      // round a corner instead of snapping
+ return u=>{const v=((u-t0)%period+period)%period+t0;let i=0;while(i<N-1&&v>=K[i+1].t)i++;const a=K[i],b=K[i+1]||{...K[0],t:t0+period},d=Math.hypot(b.x-a.x,b.y-a.y),D=b.t-a.t,cart=a.via==='cart',near=cart||a.near;
+  if(d<.05){const w=Math.min(.7,D);return{x:a.x,y:a.y,h:alerp(a.h,b.h,sm(b.t-w,b.t,v)),c:a.via==='carry'?'hold':a.c,s:0,cart,near};}
+  const f=seg(v,a.t,b.t),h=Math.atan2(b.y-a.y,b.x-a.x),w=Math.min(.55,D/2),g=v-a.t<w?alerp(a.h,h,sm(0,1,(v-a.t)/w)):b.t-v<w?alerp(h,b.h,sm(0,1,1-(b.t-v)/w)):h;return{x:lerp(a.x,b.x,f),y:lerp(a.y,b.y,f),h:g,c:cart?'push':a.via==='carry'?'carry':'walk',s:d*f,cart,near};};
 }
-const runner1=walker([[420,555.2,26.2,90,'stand'],[422,555.2,26.2,90,'carry'],[424.6,561.2,26.35,90,'stand'],[434.4,561.2,26.35,90,'carry'],[436.8,575,26.3,90,'stand'],[437.6,575,25.6],[440,579.5,25.4,90,'stand'],[443.6,575.6,25.6],[445,575,26.3,90,'carry'],[447,582.4,26.2,90,'stand'],[448,582.4,25.4],[463,555.2,24.8,90,'stand']]);
-const runner2=walker([[460.4,582.4,26.2,90,'stand'],[462,582.4,26.2,90,'carry'],[464.8,591.4,27.1,90,'stand'],[466,591.4,25.4],[467.4,594.6,25.2,130,'coffee'],[474,594.6,25.2],[475.4,591.4,27.1,90,'carry'],[477.8,598.2,26.25,90,'stand'],[484.6,598.2,26.25,90,'carry'],[487,603.6,26.6,90,'lift'],[491.6,600.6,30.1,0,'cart'],[497.6,612.2,30.1],[499.6,616.6,30.1,0,'stand'],[500.2,616.6,30.1,180,'cart'],[504,601,30.1],[507.5,583.5,25.2]]);
-const receiver=walker([[DK+1,966,32,180,'stand'],[DK+3.6,966.6,32,180,'cart'],[DK+8.6,952,32],[DK+10,950.6,33],[DK+12.4,950.6,37.1,90,'lift'],[DK+18,952.0,37.2,110,'clip'],[DK+24,952.0,37.2,90,'stand'],[DK+25.5,952.8,36.4],[DK+29,952.6,32.4],[DK+33,956,32,0,'coffee'],[DK+44,956,32]]);
+const ahead=q=>({x:q.x+Math.cos(q.h)*1.15,y:q.y+Math.sin(q.h)*1.15,h:q.h,s:q.s});
+const runner1=walker([[420,555.2,26.2,90,'stand'],[422,555.2,26.2,90,'carry'],[424.6,561.2,26.35,90,'stand'],[434.4,561.2,26.35,90,'carry'],[440.4,575,26.3,90,'stand'],[445,575,26.3,90,'carry'],[447,582.4,26.2,90,'stand'],[448,582.4,25.4],[463,555.2,24.8,90,'stand']]);
+const runner2=walker([[460.4,582.4,26.2,90,'stand'],[462,582.4,26.2,90,'carry'],[464.8,591.4,27.1,90,'stand'],[466,591.4,25.4],[467.4,594.6,25.2,130,'coffee'],[474,594.6,25.2],[475.4,591.4,27.1,90,'carry'],[477.8,598.2,26.25,90,'stand'],[484.6,598.2,26.25,90,'carry'],[487,603.6,26.6,90,'lift'],[492.4,603.6,26.6,90,'stand'],[494,601.6,25.2],[506,584,25.2]]);
+// the dock hand waits by the cart, runs each box into the trailer and is out again before the semi pulls away
+const dockhand=walker([[487.5,600.6,30.1,0,'coffee',1],[491.4,600.6,30.1,0,'lift',1],[493.4,600.6,30.1,0,'cart'],[499,614.6,30.1,0,'lift',1],[500.1,614.6,30.1,180,'cart'],[503.4,607.4,30.1],[509,600.6,30.1,0,'coffee',1]]);
+const receiver=walker([[DK+.6,957.5,32,0,'cart'],[DK+3.4,964.3,32,0,'lift',1],[DK+3.9,964.3,32,180,'cart'],[DK+9.6,948.7,32],[DK+10.4,948.6,33.4],[DK+12.4,950.6,35.7,90,'lift',1],[DK+14,950.6,35.7,90,'cart'],[DK+15.4,952.3,35.2,0,'stand'],[DK+16.8,952,37.2,110,'stand'],[DK+18,952,37.2,110,'clip'],[DK+24,952,37.2,90,'stand'],[DK+25.4,952.3,35.2,0,'cart'],[DK+28.2,948.5,34.0],[DK+29.4,948.9,32],[DK+34,957.5,32,0,'coffee',1],[DK+47.6,957.5,32,0,'stand',1]]);
+// a cart is in front of whoever has it, or standing where it was left
+const cartAt=(w,left)=>{const q=ahead(w(left));return t=>{const p=w(t);return p.near?ahead(p):{...q,s:0};};};
+export const cart1=t=>ahead(dockhand(t)),cart2=cartAt(receiver,DK+15.4-1e-3);
 const sellerW=walker([[DK+20,947.8,37.6],[DK+22,949.6,37.35,60,'point'],[DK+24.6,950.6,37.1,90,'carry'],[DK+26.4,948,34.7],[DK+28,944,34.4],[DK+31,936.4,31.2],[DK+35.6,926,30.2],[DK+37,925.35,29.9,-105,'stand'],[DK+38,926.6,30.6,200,'clip'],[DK+42,926.6,30.6],[DK+47,939.6,31.0,-95,'clip'],[DK+58,939.6,31.0],[DK+66,944.8,34.4]]);
-const buyerW=walker([[DK+44,930.6,16.6],[DK+50,923,22.6],[DK+52,923.2,25],[DK+55.4,925,28.0,95,'point'],[DK+58,925,28.0],[DK+59,925.25,28.95,-105,'sit0'],[DK+60.7,925.25,28.95,-105,'sit1'],[DK+69,925.25,28.95,-105,'sit2'],[DK+70.7,925.25,28.95,-105,'stand'],[DK+71.2,925.25,28.95],[DK+72,926,28.2],[DK+77,939.9,28.85,85,'point'],[DK+79.6,939.9,28.85],[DK+84,926.2,28.4],[DK+85,925.6,28.85,130,'carry'],[DK+88,923.2,25.2],[DK+89.6,923.1,22.4],[DK+95.6,930.2,14.8],[DK+97.2,932.6,14.3,75,'lift'],[DK+99,932.6,14.3]],96);
+const buyerW=[0,1].map(i=>{const I=i*3.1,[ax,ay]=i?[935.0,17.2]:[929.0,17.6],[tx,ty,th]=i?[934.5,13.5,62]:[927.95,14,53];return walker([[DK+44,ax,ay],...(i?[[DK+45.6,933.2,20.2]]:[]),[DK+50,923,22.6],[DK+52,923.2,25],[DK+55.4,925+I,28.0,95,'point'],[DK+58,925+I,28.0,95,'stand'],[DK+59,925.25+I,28.95,-105,'sit0'],[DK+60.7,925.25+I,28.95,-105,'sit1'],[DK+69,925.25+I,28.95,-105,'sit2'],[DK+70.7,925.25+I,28.95,-105,'stand'],[DK+71.2,925.25+I,28.95],[DK+72,926+I,28.2],[DK+77,939.9,28.85,85,'point'],[DK+79.6,939.9,28.85,85,'stand'],[DK+84,926.2+I,28.4],[DK+85,925.6+I,28.85,130,'carry'],[DK+88,923.2,25.2],[DK+89.6,923.1,22.4],...(i?[[DK+94.4,932.6,20.3],[DK+96.4,933.4,16.4]]:[]),[DK+98.4,tx,ty,th,'lift'],[DK+99.9,tx,ty,th,'stand'],...(i?[[DK+100.9,933.6,14.9]]:[[DK+100.8,927.1,15.4]]),[DK+102.3,ax,ay]],96);});
 // every second buyer parks one place further along
 const seller=(u,n=0)=>{const q=sellerW(u);if(n&1)q.x+=side(n)*sm(DK+31,DK+35.6,u)*(1-sm(DK+42,DK+47,u));return q;};
-const buyer=(u,n=0)=>{const q=buyerW(u);if(n&1)q.x+=side(n)*(sm(DK+50,DK+55,u)*(1-sm(DK+72,DK+77,u))+sm(DK+79.6,DK+84,u)*(1-sm(DK+85,DK+88,u)));if(n&1)q.x+=5.8*(1-sm(DK+44,DK+50,u)+sm(DK+89.6,DK+95.6,u));return q;};
-export {runner1,runner2,receiver,seller,buyer};
+const buyer=(u,n=0)=>buyerW[((n%2)+2)%2](u);
+export {runner1,runner2,dockhand,receiver,seller,buyer};
 const feller=n=>{const[x,y]=spotOf(n),[a,b]=spotOf(n+1);return walker([[0,x,y-.80,90,'stand'],[3,x,y-.80,90,'saw'],[16.4,x,y-.80,90,'hammer'],[20.4,x,y-.80,90,'stand'],[21,x+.2,y-1.2],[23,x+3,y-3.4,150,'stand'],[27,x+3,y-3.4],[31.4,x-9.6,y-1.05,90,'saw'],[34.4,x-9.6,y-1.05,90,'stand'],[35,x-9.6,y-1.05],[48,a,b-.80,90,'stand']],1e6);};
 const F_=FELL.map((_,i)=>feller(i));export const fellerAt=t=>{const n=Math.floor(t/T);return{...F_[((n%8)+8)%8](t-n*T),n};};
 export const chainsawOn=t=>{const u=((t%T)+T)%T;return(u>3&&u<16.4)||(u>31.4&&u<34.4);};
@@ -237,11 +267,11 @@ export const STAGES=[
  [-30,'Still standing','harvest','standing'],[0,'The feller looks up','harvest','fell'],[3,'Cutting the notch','harvest','fell'],[9,'The back cut','harvest','fell'],[16.4,'Driving the wedge','harvest','fell'],[20.5,'Timber','harvest','fell'],[27,'Taking the top off','harvest','fell'],[36,'The skidder hooks on','harvest','skid'],[42,'Dragged to the landing','harvest','skid'],[62,'Cut into three logs','harvest','buck'],[74.5,'Loading the truck','harvest','load'],
  [104.5,'On the road to the mill','harvest','haul'],[122,'Off the truck','sawmill','unload'],[142,'On the log deck','sawmill','deck'],[148.4,'Bark comes off','sawmill','debark'],[155.2,'The head saw','sawmill','saw'],[163.4,'A board','sawmill','edge'],[173.4,'Trimmed and graded','sawmill','grade'],[186.6,'Stacked with sticks','sawmill','stack'],[199,'Loaded green','sawmill','stack'],[211,'On the road to dry','sawmill','haul2'],
  [226,'Into the yard','drying','yard'],[241,'Drying in the wind','drying','air'],[302.6,'Into the kiln','drying','kiln'],[319,'In the kiln','drying','kiln'],[347,'Out, dry','drying','kiln'],[360.6,'On the road to the shop','drying','haul3'],
- [377,'Lumber in','workshop','lumber'],[393.5,'Cut to length','workshop','rough'],[402.4,'Ripped and planed','workshop','rough'],[411,'Glued into a seat','workshop','glue'],[424.6,'The seat is carved','workshop','cnc'],[436.8,'Sanded','workshop','sand'],[447,'Put together','workshop','assemble'],[462,'Finish goes on','workshop','finish'],[475.4,'Checked','workshop','inspect'],[484.6,'Boxed and numbered','workshop','box'],[491.6,'Onto the semi','workshop','dock'],[502,'Leaving the shop','workshop','haul4'],
+ [377,'Lumber in','workshop','lumber'],[393.5,'Cut to length','workshop','rough'],[402.4,'Ripped and planed','workshop','rough'],[411,'Glued into a seat','workshop','glue'],[424.6,'The seat is carved','workshop','cnc'],[440.4,'Sanded','workshop','sand'],[447,'Put together','workshop','assemble'],[462,'Finish goes on','workshop','finish'],[475.4,'Checked','workshop','inspect'],[484.6,'Boxed and numbered','workshop','box'],[491.6,'Onto the semi','workshop','dock'],[502,'Leaving the shop','workshop','haul4'],
  [516,'The interstate','highway','scale'],[DK-14,'Backing up to the store','store','dock'],[DK+3,'Off the truck','store','dock'],[DK+13,'Out of the box','store','unbox'],[DK+24.6,'Out to the floor','store','floor'],[DK+37,'On the floor','store','floor'],[DK+59,'Somebody sits down','store','sit'],[DK+70.7,'Sold','store','sold'],[DK+85,'Going home','store','home']];
 export function stage(u){let i=0;while(i<STAGES.length-1&&u>=STAGES[i+1][0])i++;return{i,t:STAGES[i][0],name:STAGES[i][1],zone:STAGES[i][2],key:STAGES[i][3]};}
 // the thing to look at for tree n
-export function focus(n,u){
+function focus0(n,u){
  if(u<20.5){const[x,y]=spotOf(n);return{x,y,z:ground(x,y)+(u<0?3.2:lerp(3.2,1.5,ez(u,1,4))*1+ez(u,16.4,20)*4),r:u<2||u>17?9:3.2};}
  if(u<36){const s=stem(n,u);const f=ez(u,24,29);return{x:s.x-5*f,y:s.y,z:s.z+lerp(4,.6,ez(u,20.5,24)),r:lerp(10,6.5,f)};}
  if(u<62){const s=stem(n,u);return{x:s.x+Math.cos(s.h)*2,y:s.y+Math.sin(s.h)*2,z:s.z+.9,r:7.5};}
@@ -252,4 +282,5 @@ export function focus(n,u){
  const c=chair(n,u);if(c)return{x:c.x,y:c.y,z:c.z+.55,r:c.where==='haul4'||c.where==='highway'?15:c.where==='storedock'&&u<DK+3.6?13:c.where==='home'?(u>DK+99?8:4.4):3};
  return null;
 }
+export const focus=soft(focus0,()=>[20.5,36,62,163.4,186.8,394,398.2,411,422,447,449,454,462,488.6],0,-1e9,1.6);
 export const alive=u=>u<DK+128;
