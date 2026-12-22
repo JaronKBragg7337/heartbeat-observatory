@@ -220,7 +220,9 @@ function chair0(n,u){
  if(u<DK+37)return carry(seller(u,n),{fin:1,where:'floor'});
  if(u<DK+85)return c(SPOT[0]+side(n),SPOT[1],.066,SPOT[2],1,{where:'floor',tag:1});
  if(u<DK+98.4)return carry(buyer(u,n),{fin:1,where:'home'});
- const q=BUYER[((n%2)+2)%2].at(u);if(!q)return null;const p=tractorPose(q,3.4);return{...place(p,-3.55,0,1.13),h:p.h+PI/2,p:0,fin:1,where:'home'};
+ const q=BUYER[((n%2)+2)%2].at(u);if(!q)return null;const p=tractorPose(q,3.4),bed={...place(p,-3.98,0,.878),h:p.h+PI/2,p:0,fin:1,where:'home'};if(u>=DK+100)return bed;
+ // up, over the tailgate, and down onto the bed floor
+ const a=carry(buyer(DK+98.399,n),{}),f=sm(DK+98.7,DK+99.7,u),up=sm(DK+98.4,DK+99.1,u)*(1-sm(DK+99.4,DK+100,u)),z=lerp(a.z,bed.z,f);return{...bed,x:lerp(a.x,bed.x,f),y:lerp(a.y,bed.y,f),z:lerp(z,1.50,up),h:a.h+wrap(bed.h-a.h)*f};
 }
 export const chair=soft((n,u)=>u<462?{x:582.4,y:27.35,z:.75,h:-PI/2,fin:0}:chair0(n,u),()=>[462,464.8,475.4,477.8,484.6,487,488.6,492,499.4,DK+3.6,DK+12.4,DK+15,DK+24.6,DK+37,DK+85,DK+98.4],0,462);
 // ---------------------------------------------------------------- people on their feet. walk(keys): [t,x,y] stand, [t,x,y,heading,clip]
