@@ -12,7 +12,10 @@ let cast=null,shift=0,rate=1,held=0,mode='follow',fn=0,replay=false,started=fals
 let ft=0,fdt=1/60;      // the moment this picture will be on the glass, so things move by the screen's own beat
 const live=()=>(performance.timeOrigin+(ft||performance.now()))/1000-S.EPOCH,now=()=>held||live()+shift;
 // ---- sizes: sharp when the phone can take it, softer when it can not
-let dpr=Math.min(devicePixelRatio||1,phone?1.8:1.6);const size=()=>{const w=innerWidth,h=innerHeight;st.r.setPixelRatio(dpr);st.r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?60:50;const lift=w<h?.085:.045;cam.setViewOffset(w,h,0,Math.round(h*lift),w,h);cam.updateProjectionMatrix();const c=$('ids');c.width=w*Math.min(2,devicePixelRatio);c.height=h*Math.min(2,devicePixelRatio);};addEventListener('resize',size);
+let dpr=Math.min(devicePixelRatio||1,phone?1.8:1.6);const full=dpr;
+// a softer picture is drawn in a corner of the same canvas and stretched: changing the canvas size mid-visit can freeze the picture in Safari's engine (12/22)
+const soft=()=>{const k=dpr/full,c=st.r.domElement;st.r.setViewport(0,0,innerWidth*k,innerHeight*k);c.style.transformOrigin='0 100%';c.style.transform=k<.999?`scale(${1/k})`:'';};
+const size=()=>{const w=innerWidth,h=innerHeight;st.r.setPixelRatio(full);st.r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?60:50;const lift=w<h?.085:.045;cam.setViewOffset(w,h,0,Math.round(h*lift),w,h);cam.updateProjectionMatrix();const c=$('ids');c.width=w*Math.min(2,devicePixelRatio);c.height=h*Math.min(2,devicePixelRatio);soft();};addEventListener('resize',size);
 // ---- which tree
 const alive=n=>{const u=now()-n*T;return u>-40&&u<DK+126;};
 const inZone=(id)=>{const t=now(),n0=Math.floor(t/T),z=ZONES.find(z=>z.id===id);let here=null,next=null;for(let n=n0+1;n>n0-16;n--){const u=t-n*T;if(u<-12||u>DK+90)continue;const f=S.focus(n,u);if(!f)continue;if(f.x>=z.x0-(id==='harvest'?999:0)&&f.x<z.x1-8){if(here===null)here=n;}else if(f.x<z.x0)next=n;}return here??next??n0;};  // the newest one in that place, or the next one coming
@@ -113,7 +116,7 @@ function chip(u){const e=$('chip');if(mode!=='follow'||rig.glide||!started||open
 // the phone is just holding a steady 30 (Low Power Mode does that), so put it back and leave it alone for a while.
 let ease=0,acc=0,cnt=0,was0=0,rest=0,wait=20;const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
 function perf(dt){if(document.hidden||window.NOPERF||dt>.15)return;if(rest>0){rest-=dt;return;}acc+=dt;if(++cnt<80)return;const avg=acc/cnt;acc=cnt=0;
- if(was0&&avg>was0*.95){ease=Math.max(0,ease-1);was0=0;rest=wait;wait*=2;return;}was0=0;if(avg<1/44||ease>=4)return;was0=avg;ease++;if(ease>(apple?3:1)&&dpr>1){dpr=Math.max(1,dpr-.25);size();}}
+ if(was0&&avg>was0*.95){ease=Math.max(0,ease-1);was0=0;rest=wait;wait*=2;return;}was0=0;if(avg<1/44||ease>=4)return;was0=avg;ease++;if(ease>(apple?3:1)&&dpr>1){dpr=Math.max(1,dpr-.25);soft();}}
 let prev=0;function loop(ts){requestAnimationFrame(loop);if(!cast||__road.dt!==undefined)return;ft=ts;if(prev){fdt=Math.min(.1,Math.max(.001,(ts-prev)/1000));perf((ts-prev)/1000);}prev=ts;step();}
 // ---- begin
 async function begin(){
