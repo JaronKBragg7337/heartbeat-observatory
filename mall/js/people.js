@@ -121,7 +121,7 @@ function chrome(m,U,depth=false){
 // ---- who is here
 export class People{
  constructor(scene,o={}){this.s=scene;this.o=o;this.on=new Map();this.free={};moves();}
- want(n){lib[n]??={p:load(n,this.o).then(L=>lib[n].L=L).catch(e=>console.error('person',n,e))};return lib[n].L;}
+ want(n){lib[n]??={p:load(n,this.o).then(L=>lib[n].L=L).catch(e=>{console.error('person',n,e);MP=MP&&M?MP:null;setTimeout(()=>{if(!lib[n]?.L)delete lib[n];},9000);})};return lib[n].L;}
  ready(names){return Promise.all(names.map(n=>{this.want(n);return lib[n].p;}));}
  /** get the melt ready so the first one does not stutter */
  warm(renderer,camera,name){const L=this.want(name);if(!L)return;const b=new Body(L);b.pose('stand',0,0,{},0);b.melt(.5,0,0);this.s.add(b.o);renderer.compile(this.s,camera);this.s.remove(b.o);}

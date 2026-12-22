@@ -1,11 +1,11 @@
 // Everything on a shelf. It loads when you get near it, and you can take it, carry it, set it down, or keep it.
-import {THREE,A,BASE,U,gltf,patch,cubeUniform,clamp,lerp} from './stage.js';
+import {THREE,A,BASE,U,gltf,again,patch,cubeUniform,clamp,lerp} from './stage.js';
 import {UP} from './place.js';
 const D2=Math.PI/180,KEY='mall.mine.v1',V=new THREE.Vector3(),Q=new THREE.Quaternion(),MX=new THREE.Matrix4();
 export default async function(M){
- const{st,me,cam,el}=M,data=await fetch(A+'stock.json').then(r=>r.json()),I=M.items=Object.fromEntries(data.items.map(i=>[i.id,i])),lib=new Map();
+ const{st,me,cam,el}=M,data=await again(()=>fetch(A+'stock.json').then(r=>r.json())),I=M.items=Object.fromEntries(data.items.map(i=>[i.id,i])),lib=new Map();
  // ---- one copy of each model, shared by everything that shows it
- const model=M.model=id=>{let m=lib.get(id);if(m){m.used=M.t;return m;}m={used:M.t,p:null,n:null,users:0};lib.set(id,m);m.p=gltf.loadAsync(A+'shelf/'+(I[id]?.model||id)+'.glb').then(g=>{g.scene.updateMatrixWorld(true);m.n=[];g.scene.traverse(o=>{if(o.isMesh){const t=o.material;for(const k of['map','normalMap'])if(t[k])t[k].anisotropy=4;t.vertexColors=!!o.geometry.attributes.color;m.n.push({geo:o.geometry,mat:t,mx:o.matrixWorld.clone(),name:o.name,node:o});}});const T=new Set();for(const q of m.n)for(const k of['map','normalMap','roughnessMap','metalnessMap','emissiveMap'])if(q.mat[k])T.add(q.mat[k]);return st.soon([...T]).then(()=>m);}).catch(e=>{m.bad=true;console.warn('no model',id);return m;});return m;};
+ const model=M.model=id=>{let m=lib.get(id);if(m){m.used=M.t;return m;}m={used:M.t,p:null,n:null,users:0};lib.set(id,m);m.p=gltf.loadAsync(A+'shelf/'+(I[id]?.model||id)+'.glb').then(g=>{g.scene.updateMatrixWorld(true);m.n=[];g.scene.traverse(o=>{if(o.isMesh){const t=o.material;for(const k of['map','normalMap'])if(t[k])t[k].anisotropy=4;t.vertexColors=!!o.geometry.attributes.color;m.n.push({geo:o.geometry,mat:t,mx:o.matrixWorld.clone(),name:o.name,node:o});}});const T=new Set();for(const q of m.n)for(const k of['map','normalMap','roughnessMap','metalnessMap','emissiveMap'])if(q.mat[k])T.add(q.mat[k]);return st.soon([...T]).then(()=>m);}).catch(e=>{m.bad=true;console.warn('no model',id);setTimeout(()=>lib.get(id)===m&&lib.delete(id),9000);return m;});return m;};
  const mats=M.itemMat=(src,ac)=>{const c=src.clone();c.envMapIntensity=1;return patch(c,{ac,key:'it'});};
  // a thing you can see: one model, n copies side by side
  // some things hang on a wall or lean on a shelf: turn them before they are placed

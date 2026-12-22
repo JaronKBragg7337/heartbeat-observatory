@@ -1,5 +1,5 @@
 // The Mall. This file is the visitor: walking, looking, tapping, the address bar. Everything else plugs into it.
-import {THREE,Stage,U,A,BASE,v3,clamp,lerp,sm,setTime,pictures} from './stage.js';
+import {THREE,Stage,U,A,BASE,again,v3,clamp,lerp,sm,setTime,pictures} from './stage.js';
 import {Place,UP,pd,wrap} from './place.js';
 import {buildSigns,mapPicture} from './signs.js';
 import {Seam} from '/lab/seam-room/seam.js';
@@ -87,8 +87,8 @@ function step(dt){
 let camD=2.9;M.behind=(d,up,side,h,pitch)=>{const c=Math.cos(h),s=Math.sin(h),cp=Math.cos(pitch),sp=Math.sin(pitch);let k=d;for(let i=.4;i<=d+.2;i+=.2){const x=me.x-c*i*cp,y=me.y-s*i*cp,z=me.z+up-sp*i;if(z<me.z+.25||wallAt(x,y,z)||place.blocked(x,y,z)&&i<d){k=Math.max(.7,i-.3);break;}}camD=k<camD?k:lerp(camD,k,.08);cam.position.set(me.x-c*camD*cp+s*side,eyeZ+up-sp*camD,-(me.y-s*camD*cp-c*side));cam.rotation.set(pitch,h-PI/2,0,'YXZ');};
 M.stand=()=>{const q=me.sit;if(!q)return;me.sit=null;for(const r of[.62,.85,1.1])for(const a of[0,.6,-.6,1.2,-1.2,2.2,-2.2,PI]){const X=q.x+Math.cos(q.h+a)*r,Y=q.y+Math.sin(q.h+a)*r,[u,v]=place.free(X,Y,me.z);if(Math.hypot(u-X,v-Y)<.03){me.x=u;me.y=v;return;}}[me.x,me.y]=place.free(q.x+Math.cos(q.h)*.8,q.y+Math.sin(q.h)*.8,me.z);};
 // ---- buttons that fit the moment
-function hud(){const L=[];if(!openSheet&&started)for(const m of M.mods)for(const a of m.acts?.()||[])L.push(a);if(me.sit&&!openSheet)L.push(['Stand up',M.stand,1]);L.sort((a,b)=>(a[2]||5)-(b[2]||5));const top=L.slice(0,3),k=top.map(a=>a[0]).join('|');if(k!==actKey){actKey=k;const h=$('act');h.innerHTML='';for(const a of top){const b=el('button','go '+(a[3]||''),a[0]);b.onclick=()=>{a[1]();actKey='';hud();};h.append(b);}}else[...$('act').children].forEach((b,i)=>{b.onclick=()=>{top[i][1]();actKey='';hud();};});}
-M.hud=()=>{actKey='';hud();};
+function hud(){const L=[];if(!openSheet&&started)for(const m of M.mods)for(const a of m.acts?.()||[])L.push(a);if(me.sit&&!openSheet)L.push(['Stand up',M.stand,1]);L.sort((a,b)=>(a[2]||5)-(b[2]||5));const top=L.slice(0,3),k=top.map(a=>a[0]).join('|');if(k!==actKey){actKey=k;const h=$('act');h.innerHTML='';for(const a of top){const b=el('button','go '+(a[3]||''),a[0]);b.onclick=()=>{a[1]();actKey=null;hud();};h.append(b);}}else[...$('act').children].forEach((b,i)=>{b.onclick=()=>{top[i]?.[1]();actKey=null;hud();};});}
+M.hud=()=>{actKey=null;hud();};
 // ---- the building comes in pieces: what you stand in first
 let got=0;function want(){if(fn%20)return;const f=me.z>3||place.onEsc(me.x,me.y,me.z);if(!st.parts.up&&(f||got>2))st.part('up').then(()=>M.fresh());if(!st.parts.low&&(!f||got>2))st.part('low').then(()=>M.fresh());if(!st.parts.out&&got>1)st.part('out').then(()=>{st.trees();M.fresh();});got+=.25;
  const L=st.parts.low?.g,Upp=st.parts.up?.g;}
@@ -101,12 +101,12 @@ M.step=step;
 async function begin(){size();const z=seam.start();try{const q=location.hash.slice(1);if(/^(lot|trail|main)$/.test(q))sessionDoor='enter-'+q;}catch{}
  const info=await st.data();place=M.place=new Place(info);M.info=info;spawn(z.id);M.light=setTime(M.ms());lastTime=M.ms();
  const f=me.z>3?'up':'low';await Promise.all([st.part('hall'),st.part('roof'),st.part(f)]);M.clock=await buildSigns(st,info,SHOPS);
- step(1/60);st.reflect();M.lit=M.light;await pictures();document.body.classList.add('ready');st.live=true;requestAnimationFrame(loop);
- for(const n of M.MODS){try{const m=await import('./'+n+'.js');const o=await m.default(M);if(o){M.mods.push(o);o.size?.(innerWidth,innerHeight);}}catch(e){console.error('part',n,e);}}M.all=true;}
+ step(1/60);st.reflect();M.lit=M.light;await pictures();document.body.classList.remove('slow','down');document.body.classList.add('ready');window.mallUp?.();st.live=true;requestAnimationFrame(loop);
+ for(const n of M.MODS){try{let i=0;const m=await again(()=>import('./'+n+'.js'+(i++?'?again='+i:'')),4);const o=await m.default(M);if(o){M.mods.push(o);o.size?.(innerWidth,innerHeight);}}catch(e){console.error('part',n,e);}}M.all=true;}
 M.MODS=(document.body.dataset.mods||'').split(' ').filter(Boolean);
 const open=door=>{if(door&&zoneNow==='hall'&&door!==sessionDoor){sessionDoor=door;spawn('hall');}started=true;document.body.classList.add('open');hint(phone?'Left thumb walks, right thumb looks. Walk up to anything and tap it.':'W A S D to walk, drag to look, click anything.',6500);M.hud();import('./sound.js').then(s=>s.default(M,$('soundbtn'))).catch(()=>{});};
 document.querySelectorAll('#title [data-door]').forEach(b=>b.onclick=()=>open(b.dataset.door));$('go')&&($('go').onclick=()=>open());
 $('mapbtn').onclick=showMap;$('more').onclick=()=>show('menu');$('credbtn').onclick=()=>show('credits');$('where').onclick=()=>{const s=SHOPS.find(q=>q.id===seam.current.id);M.card(s?{title:s.n,text:s.d,acts:[['Share this shop',()=>share(s.n)]]}:{title:'The Mall',text:'Five sides, two floors, twenty shops. Every shop has its own address, and everything in it is free.',acts:[['Open the map',showMap],['Share',()=>share('The Mall'),'soft']]});};
 const share=M.share=async(t,u=location.origin+location.pathname)=>{try{if(navigator.share){await navigator.share({title:t,url:u});return;}await navigator.clipboard.writeText(u);hint('Link copied.');}catch{}};$('sharebtn').onclick=()=>share(document.title.split(' · ')[0]);
 document.querySelectorAll('.sheet .x').forEach(b=>b.onclick=close);
-begin().catch(e=>{console.error(e);document.body.classList.add('broke');});
+begin().catch(e=>{console.error(e);window.mallDown?.();});

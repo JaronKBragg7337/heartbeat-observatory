@@ -6,12 +6,16 @@ export {THREE};
 export const BASE=new URL('../',import.meta.url).href,A=BASE+'assets/';
 export const v3=(x,y,z,o=new THREE.Vector3())=>o.set(x,z,-y);
 export const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v);};
+// a phone drops a file now and then. Ask again a few times before giving up, whatever is asking.
+export const again=async(f,n=3,ms=350)=>{for(let i=1;;i++)try{return await f();}catch(e){if(i>=n)throw e;await new Promise(r=>setTimeout(r,ms*2**(i-1)));}};
+{const F=window.fetch.bind(window);window.fetch=(r,o)=>{if((o?.method||r?.method||'GET')!=='GET')return F(r,o);return again(async()=>{const q=await F(r instanceof Request?r.clone():r,o);if(q.status>=500)throw new Error(q.status+' '+q.url);return q;},4);};
+ const P=THREE.Loader.prototype,L=P.loadAsync;P.loadAsync=function(...a){return again(()=>L.apply(this,a));};}
 const draco=new DRACOLoader();draco.setDecoderPath(BASE+'vendor/draco/');draco.setDecoderConfig({type:'wasm'});
 export const gltf=new GLTFLoader();gltf.setDRACOLoader(draco);
 const tl=new THREE.TextureLoader(),TX=new Map(),WAIT=[];
 export const pictures=()=>Promise.race([Promise.all(WAIT),new Promise(r=>setTimeout(r,9000))]);
 export function tex(name,{srgb=true,wrap=true,aniso=4,path=A+'tex/'+name+'.webp'}={}){
- if(TX.has(path))return TX.get(path);let ok;WAIT.push(new Promise(r=>ok=r));const t=tl.load(path,ok,undefined,ok);t.flipY=false;t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;if(wrap)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=aniso;TX.set(path,t);return t;}
+ if(TX.has(path))return TX.get(path);let ok;WAIT.push(new Promise(r=>ok=r));let tries=0;const t=tl.load(path,ok,undefined,function bad(){if(++tries>4)return ok();setTimeout(()=>new THREE.ImageLoader().load(path,i=>{t.image=i;t.needsUpdate=true;ok();},undefined,bad),350*2**tries);});t.flipY=false;t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;if(wrap)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=aniso;TX.set(path,t);return t;}
 // big pictures are unpacked away from the main thread, so walking stays smooth while they arrive
 export async function big(url){try{const b=await(await fetch(url)).blob(),i=await createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'});const t=new THREE.Texture(i);t.flipY=false;t.needsUpdate=true;return t;}catch{const t=await tl.loadAsync(url);t.flipY=false;return t;}}
 // ---- what time is it in Fort Wayne? The sun outside the glass roof is the real one.
@@ -117,7 +121,7 @@ export class Stage{
   const w=t[0].image.width,rt=new THREE.WebGLRenderTarget(w,w,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,colorSpace:THREE.NoColorSpace});const m=new THREE.ShaderMaterial({uniforms:{a:{value:t[0]},b:{value:t[1]},c:{value:t[2]}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 u;uniform sampler2D a,b,c;void main(){gl_FragColor=vec4(texture2D(a,u).r,texture2D(b,u).r,texture2D(c,u).r,1.);}',depthTest:false,depthWrite:false});
   const sc=new THREE.Scene(),q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m);q.frustumCulled=false;sc.add(q);const tm=this.r.toneMapping;this.r.toneMapping=0;this.r.setRenderTarget(rt);this.r.render(sc,new THREE.Camera());this.r.setRenderTarget(null);this.r.toneMapping=tm;for(const x of t)x.dispose();m.dispose();rt.texture.flipY=false;return rt.texture;}
  async part(n){if(this.parts[n])return this.parts[n].ready;const P=this.parts[n]={g:new THREE.Group()};P.ready=(async()=>{const[m,lm]=await Promise.all([gltf.loadAsync(A+'core/'+n+'.glb'),this.light(n)]),M={};m.scene.traverse(o=>{if(!o.isMesh)return;const k=o.material.name.replace(/\.\d+$/,'');o.material=M[k]??=material(k,GL[k]?null:lm);if(/glass/.test(k))o.renderOrder=k==='roofglass'?3:6;o.matrixAutoUpdate=false;o.updateMatrix();});P.g.add(m.scene);if(this.live){const T=new Set();P.g.traverse(o=>{if(o.isMesh)for(const k of['map','normalMap'])if(o.material[k])T.add(o.material[k]);});await this.soon([...T]);await this.ready(P.g);}this.s.add(P.g);P.ok=true;return P;})();return P.ready;}
- async data(){const[j,b]=await Promise.all([fetch(A+'core/mall.json').then(r=>r.json()),fetch(A+'core/probes.bin').then(r=>r.arrayBuffer())]);this.probes=new Probes(b);return this.info=j;}
+ async data(){const[j,b]=await Promise.all([again(()=>fetch(A+'core/mall.json').then(r=>r.json())),again(()=>fetch(A+'core/probes.bin').then(r=>r.arrayBuffer()))]);this.probes=new Probes(b);return this.info=j;}
  // look around once from over the fountain, so stone, brass and glass have something true to reflect
  reflect(){const g=this.pm??=new THREE.PMREMGenerator(this.r),old=this.env,p=this.s.position.clone();this.s.position.set(0,-4.2,0);this.s.updateMatrixWorld(true);const tm=this.r.toneMapping;this.r.toneMapping=0;this.s.environment=null;this.env=g.fromScene(this.s,0,.1,300);this.r.toneMapping=tm;this.s.position.copy(p);this.s.updateMatrixWorld(true);this.s.environment=this.env.texture;this.s.environmentIntensity=1;old?.dispose();}
  // trees past the snow, as pictures that always face you
