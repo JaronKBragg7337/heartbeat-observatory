@@ -47,7 +47,7 @@ export default async function(M){
   const out=o.held>0||placed;const k=out?(q.end&&o.l.p!=='pick'&&o.l.p!=='look'?sm(9,9.6,o.t-(L.find(l=>l.p==='look'&&l.q===q).t0+7.5)):0):1;if(shy&&shy!==e){hide(shy,1);shy=null;}if(e){hide(e,k);shy=k<1?e:null;}
   const thing=out?q:left;if(!near||!thing)drop();else{if(v&&v.id!==thing.id)drop();v??=M.make(thing.id);if(v&&!v.g.parent)st.s.add(v.g);}
   if(!near){tag.visible=false;return;}
-  const b=M.person(KEY,BODY,{...o,skip:d>20},t,dt);if(d<8)M.obs.push([o.x,o.y,.3,o.z]);
+  const b=M.person(KEY,BODY,{...o,skip:d>20},t,dt);if(d<8&&!M.narrow(o.x,o.y,o.z))M.obs.push([o.x,o.y,.3,o.z]);
   if(v&&thing){const s=I[thing.id].size,g=v.g;let shrink=1;
    // where it rests: on its shelf, or on the floor where it was carried to
    const spot=thing.end&&(o.l.p==='down'||o.l.p==='after'||left);if(spot){P0.set(thing.to[0],thing.to[2]+.004,-thing.to[1]);Q0.setFromAxisAngle(Y,(thing.to[3]+180)*D2);}else{const w=entry(thing),c=w?.copies?.at(-1)||[0,0,0],a=w?.spin&&w.v?w.v.g.rotation.y:(thing.s.h+180)*D2;P0.set(thing.s.x+c[0]*Math.cos(a)-c[1]*Math.sin(a),thing.s.z,-(thing.s.y+c[0]*Math.sin(a)+c[1]*Math.cos(a)));Q0.setFromAxisAngle(Y,a+c[2]*D2);}

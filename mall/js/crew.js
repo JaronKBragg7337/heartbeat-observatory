@@ -32,6 +32,8 @@ export default async function(M){
  const cast=info.slots.filter(s=>s.tag==='cast').map((s,i)=>({s,body:[...BODY,'crew_guard','crew_cook'][i%13],x:s.x,y:s.y,z:s.z,h:(s.h+90)*D2}));
  me.body=null;try{me.body=localStorage.getItem('mall.body')||null;}catch{}M.body=()=>me.body||'guest';
  const become=M.become=b=>{me.body=b;try{localStorage.setItem('mall.body',b);}catch{}M.third=true;me.morphT=M.t;M.hint('This is you now. Tap “My eyes” to go back to seeing for yourself.');};
+ // nobody blocks you on an escalator, or where one starts and ends
+ M.narrow=(x,y,z)=>!!place.onEsc(x,y,z)||info.esc.some(e=>Math.min(Math.hypot(x-e.a[0],y-e.a[1]),Math.hypot(x-e.b[0],y-e.b[1]))<2.4);
  const near=[];let list=[];
  const say=o=>{const j=JOB[o.job],mins=Math.max(1,Math.round(o.left/60)),when=mins>90?Math.round(mins/60)+' hours':mins+' minutes',other=POSTS[(POSTS.indexOf(o.job)+1+Math.floor(Math.random()*8))%10];M.card({title:o.name,sub:'Working '+(o.job==='cleaner'?'on keeping the floor clean':'at '+j[0]),text:'“'+j[2]+'”',acts:[...(o.job==='info'?[['Show me the map',()=>document.getElementById('mapbtn').click()]]:[]),...(M.jobActs?.(o.job)||[]),['Turn into something',()=>{M.close();demo.set(o.i,{t:M.ms(),to:'crew_'+other});P.want('crew_'+other);},'soft']],facts:[['Before this',JOB[o.was][0]],['Up next',JOB[o.next][0]],['Changes in',when]]});};
  let n=0;const warm=new Set();
@@ -39,7 +41,7 @@ export default async function(M){
   frame(dt){const t=M.t;P.begin();near.length=0;const L=[];for(let i=0;i<10;i++){const o=crewState(i,M.ms());if(o)L.push({k:'crew'+i,o,crew:1});}for(let i=0;i<N;i++)L.push({k:'shop'+i,o:{...shopper(i,t),body:BODY[(i*5+2)%13]},i});for(const c of cast)L.push({k:'cast'+c.s.x,o:{x:c.x,y:c.y,z:c.z,h:c.h,body:c.body,c:c.body===me.body?'wave':'stand'},cast:c});
    const cx=M.st.cam.position.x,cy=-M.st.cam.position.z;for(const q of L){q.d=Math.hypot(q.o.x-cx,q.o.y-cy)+(Math.abs(q.o.z-me.z)>3?8:0);}L.sort((a,b)=>a.d-b.d);const max=M.phone?11:18;let c=0;for(const q of L){if(q.d>44||c>=max)break;const o=q.o;if(q.cast&&(q.d>15||Math.abs(o.z-me.z)>3))continue;
     if(q.crew){const j=o.job;if(q.d<2.7&&!o.going&&!o.morph&&!['cook','mechanic'].includes(j)){const to=Math.atan2(me.y-o.y,me.x-o.x),st0=(q0[o.i]??={h:o.h,since:t});st0.h+=wrap(to-st0.h)*Math.min(1,dt*4);o.h=st0.h;o.c=t-st0.since<2.3?'wave':'talk';}else delete q0[o.i];}
-    o.tint=TINT[o.i??0];o.skip=q.d>20&&(n+c)%2===1;const b=show(q.k,o.body,o,t,dt);if(!b)continue;c++;q.b=b;near.push(q);if(q.d<8&&!q.cast)M.obs.push([o.x,o.y,.30,o.z]);}
+    o.tint=TINT[o.i??0];o.skip=q.d>20&&(n+c)%2===1;const b=show(q.k,o.body,o,t,dt);if(!b)continue;c++;q.b=b;near.push(q);if(q.d<8&&!q.cast&&!M.narrow(o.x,o.y,o.z))M.obs.push([o.x,o.y,.30,o.z]);}
    M.extraPeople?.(t,dt);
    // you, when you look at yourself
    if(M.selfPose){const s=M.selfPose,b=show('me',M.body(),s,t,dt);if(b){b.o.rotation.order='YXZ';b.o.rotation.z=-(s.lean||0);b.o.rotation.x=-(s.pitch||0);}M.selfPose=null;}else if(M.third&&!me.ride&&!me.sit){const v=Math.hypot(me.vx,me.vy);if(v>.3)me.face=Math.atan2(me.vy,me.vx);show('me',M.body(),{x:me.x,y:me.y,z:me.z,h:me.face??me.h,c:v>.35?(M.holding?.()?'carry':'walk'):M.holding?.()?'hold':'stand',s:me.went},t,dt)?.o.rotation.set(0,(me.face??me.h)+PI/2,0);}
