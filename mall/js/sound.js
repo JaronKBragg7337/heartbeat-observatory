@@ -2,7 +2,7 @@
 export default function(M,button){
  if(M.sfx)return;let on=true;try{on=localStorage.getItem('mall.sound')!=='0';}catch{}
  let C=null,out,room,dry,noise,water,crowd,roll,esc,music,rng=7;const rnd=()=>(rng=(rng*16807)%2147483647)/2147483647;
- const label=()=>{if(button)button.textContent=on?'Sound on':'Sound off';};label();
+ const label=()=>{if(button)button.textContent=on?'Turn the sound off':'Turn the sound on';};label();
  function make(){C=new(window.AudioContext||window.webkitAudioContext)();out=C.createGain();out.gain.value=0;const cp=C.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=4;out.connect(cp).connect(C.destination);
   noise=C.createBuffer(1,C.sampleRate*3,C.sampleRate);const d=noise.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=rnd()*2-1;b=.97*b+.03*w;d[i]=w*.5+b*3;}
   // a big hard room: a long soft echo

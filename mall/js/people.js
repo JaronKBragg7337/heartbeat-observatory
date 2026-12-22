@@ -46,7 +46,7 @@ function fit(L,name,seat,fx){
     t1.copy(w).sub(P);qc.copy(D[0]).invert();t1.applyQuaternion(qc);const near=(1-ease(.10,.24,Math.abs(t1.z)))*(1-ease(.16,.30,t1.y)),miss=side-sx*t1.x;if(miss>0&&near>0){t1.x+=sx*miss*near;w.copy(t1.applyQuaternion(D[0])).add(P);if(pole.lengthSq()<1e-5)pole.set(0,0,-1);}}
    else if(c.hands==='body')w.set(mid.x+(Xr[h].x-midr.x),mid.y+(Xr[h].y-midr.y)*(Xr[h].y>midr.y?1:fa),mid.z+(Xr[h].z-midr.z)*fa+fat*(1-ease(midr.y-.12,midr.y+.05,Xr[h].y)));
    else if(c.hands==='lap')w.set(Xr[h].x-Pr.x+P.x,Xr[h].y-Pr.y+P.y+(b.sb-r.sb)*.8,P.z+(Xr[h].z-Pr.z)*f+fat*.5);
-   else{w.copy(Xr[h]);w.y+=up;if(c.feet==='seat'){w.y+=seat-H0;w.addScaledVector(t1.copy(mid).sub(midr).setY(mid.y-midr.y-(seat-H0)),ease(.84,1.12,Xr[h].y));}if(bars0&&c.hands==='abs'){w.x+=sx*(bars[0]-bars0[0]);w.y+=bars[1]-bars0[1];w.z+=bars[2]-bars0[2];}}
+   else{w.copy(Xr[h]);w.y+=up;if(c.feet==='seat'){w.y+=seat-H0;w.addScaledVector(t1.copy(mid).sub(midr).setY(mid.y-midr.y-(seat-H0)),ease(.84,1.12,Xr[h].y));}if(bars0&&c.hands==='abs'){w.x+=sx*(bars[0]-bars0[0]);w.y+=bars[1]-bars0[1];w.z+=bars[2]-bars0[2];/* elbows hang down and back, not out like wings */pole.normalize().multiplyScalar(.35).add(t2.set(sx*.38,-.80,-.34));}}
    if(pole.lengthSq()<1e-6)pole.set(0,0,-1);bend(X[u],w,b.ua,b.la,pole,K);swing(D[u],b.o[e],want.copy(K).sub(X[u]));swing(D[e],b.o[h],want.copy(w).sub(K));}
   for(let a=0;a<B;a++){W[a].copy(D[a]).multiply(b.R[a]);qa.copy(W[a]);if(M.par[a]>=0)qa.premultiply(qb.copy(W[M.par[a]]).invert());qa.normalize();if(k){const j=((k-1)*B+a)*4;if(qa.x*out.q[j]+qa.y*out.q[j+1]+qa.z*out.q[j+2]+qa.w*out.q[j+3]<0)qa.set(-qa.x,-qa.y,-qa.z,-qa.w);}qa.toArray(out.q,(k*B+a)*4);}
   P.toArray(out.p,k*3);}

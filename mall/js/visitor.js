@@ -57,5 +57,5 @@ export default async function(M){
  /** for the film and the tests: the clock time (ms after a loop starts) when a part of the walk begins */
  M.visitor={state,clock:()=>M.ms(),loop:T,at:(i,p)=>L.find(l=>l.q.i===i&&l.p===p).t0*1000,get now(){return now;},stops,talk};
  return{things(){return near&&now?[{x:now.x,y:now.y,z:now.z+1.05,r:.55,tap:talk}]:[];},
-  acts(){if(!now||!near||me.ride||me.sit||M.holding?.()||Math.abs(now.z-me.z)>2||now.l.w||Math.hypot(now.x-me.x,now.y-me.y)>2.6+(M.third?2.5:0))return[];return[['Talk to Dello',talk,2]];}};
+  acts(){if(!now||!near||me.ride||me.sit||M.holding?.()||Math.abs(now.z-me.z)>2||Math.hypot(now.x-me.x,now.y-me.y)>3.6||!M.ahead(now.x,now.y,.35))return[];return[['Talk to Dello',talk,2]];}};
 }
