@@ -58,7 +58,7 @@ export const clips=()=>Object.keys(M?.clip||{});
 export const fitted=(name,clip)=>{const L=lib[name]?.L;if(!L)return null;const A=fit(L,clip,M.j.fit.seat);return{n:A.n,seconds:A.c.seconds,loop:A.c.loop,bones:M.j.bones,q:[...A.q],p:[...A.p]};};
 const skinMat=t=>new THREE.MeshStandardMaterial({map:t,roughness:.74,metalness:0,alphaTest:.45,side:THREE.DoubleSide});
 async function load(n,o){
- const G=o.loader||new GLTFLoader(),[g,t]=await Promise.all([G.loadAsync(DIR+n+'.glb'),new THREE.TextureLoader().loadAsync(DIR+n+'.webp'),moves()]);t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+ const G=o.loader||new GLTFLoader(),[g,t]=await Promise.all([G.loadAsync(DIR+n+'.glb'),(o.pic?o.pic(DIR+n+'.webp'):new THREE.TextureLoader().loadAsync(DIR+n+'.webp')),moves()]);t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
  let ms=null,mesh=null;g.scene.updateMatrixWorld(true);const bone={};g.scene.traverse(x=>{if(x.userData.sole_l)ms=x.userData;if(x.isBone)bone[x.name]=x;if(x.isMesh)mesh=x;});
  const P=[],R=[];for(const b of M.j.bones){const p=V(),q=Q();bone[b].matrixWorld.decompose(p,q,V());P.push(p);R.push(q);}
  const L={n,scene:g.scene,mat:(o.material||skinMat)(t),fits:{},f:frame(P,R,ms)};mesh.material=L.mat;mesh.castShadow=true;mesh.receiveShadow=true;mesh.boundingSphere=new THREE.Sphere(V(0,.95,0),1.45);

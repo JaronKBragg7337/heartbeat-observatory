@@ -1,5 +1,5 @@
 // Three giant doors, two floors tall. Each one looks into a world of ours. The picture was taken standing in that world, and it is laid out around you so it moves the way a real view does.
-import {THREE,A,U,big,clamp} from './stage.js';
+import {THREE,A,U,big,slim,clamp} from './stage.js';
 import {UP} from './place.js';
 const PI=Math.PI,D2=PI/180,URL_={town:'/engine/hub/',world2:'/world2/',ashgrove:'/world3/'},TEXT={town:'Our first world. A town square you can walk around, with a school, streets and people.',world2:'The second world. Wide open land, water and weather.',ashgrove:'The third world. A small town with houses, roofs and neighbors.'};
 // Town Square's day lasts an hour and World 2's lasts five minutes, the same moment for everybody. So the doors show the time it really is over there. Ashgrove is always daytime.
@@ -25,7 +25,7 @@ export default async function(M){
   const hd=k+PI/2;L.push({d,g,m,hd,x:d.x,y:d.y});
   // upstairs the same opening is a window: a glass rail with a brass top, and you stop there
   const X=d.x-Math.cos(hd)*.55,Y=d.y-Math.sin(hd)*.55;M.place.box([X+Math.cos(hd)*.75,Y+Math.sin(hd)*.75,d.w/2+.5,.8,hd+PI/2,UP,UP+3.6]);const rail=new THREE.Group(),bar=(w,h,t,y,mt)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,t),mt);b.position.y=y;rail.add(b);return b;};bar(d.w+.9,.055,.075,1.08,BR);bar(d.w+.9,.05,.05,.04,BR);const gl=bar(d.w+.9,.96,.014,.56,GLS);gl.renderOrder=6;for(const s of[-1,1])bar(.05,1.08,.06,.54,BR).position.x=s*(d.w/2+.42);rail.position.set(X,UP,-Y);rail.rotation.y=k;st.loose(rail);rail.updateMatrixWorld(true);st.s.add(rail);}
- const pic=(name,then)=>big(A+'doors/'+name+'.webp').then(t=>{t.colorSpace=THREE.NoColorSpace;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return st.soon([t]).then(()=>then(t));}).catch(()=>{});
+ const pic=(name,then)=>big(A+'doors/'+name+(M.phone?'-m':'')+'.webp').then(slim).then(t=>{t.colorSpace=THREE.NoColorSpace;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return st.soon([t]).then(()=>then(t));}).catch(()=>{});
  const load=o=>{if(o.want)return;o.want=1;pic(o.d.id,t=>{o.m.uniforms.t.value=t;if(!DAY[o.d.id])o.ready=1;else pic(o.d.id+'-night',n=>{o.m.uniforms.nt.value=n;o.night=1;}).then(()=>{o.ready=1;});});};
  const go=o=>{if(going)return;going=o;M.hold=true;M.sfx?.('door',1);try{sessionStorage.setItem('mall.back',o.d.id);}catch{}M.toast(o.d.name);veil.style.background='radial-gradient(circle at 50% 48%,#'+o.m.uniforms.mist.value.getHexString(THREE.LinearSRGBColorSpace)+' 0,#17352b 62%,#0c1b16 100%)';veil.classList.add('on');setTimeout(()=>{location.href=URL_[o.d.id];},380);};
  const back=()=>{let id=null;try{id=sessionStorage.getItem('mall.back');sessionStorage.removeItem('mall.back');}catch{}const s=id&&M.info.spots['door-'+id];if(!s)return;const h=s[3]*D2+PI;M.put(s[0]+Math.cos(h)*1.6,s[1]+Math.sin(h)*1.6,0,h);M.snapEye();};

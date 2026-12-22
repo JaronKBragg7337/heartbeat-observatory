@@ -1,11 +1,11 @@
 // Everything on a shelf. It loads when you get near it, and you can take it, carry it, set it down, or keep it.
-import {THREE,A,BASE,U,gltf,again,patch,cubeUniform,clamp,lerp} from './stage.js';
+import {THREE,A,BASE,U,gltf,again,slim,patch,cubeUniform,clamp,lerp} from './stage.js';
 import {UP} from './place.js';
 const D2=Math.PI/180,KEY='mall.mine.v1',V=new THREE.Vector3(),Q=new THREE.Quaternion(),MX=new THREE.Matrix4();
 export default async function(M){
  const{st,me,cam,el}=M,data=await again(()=>fetch(A+'stock.json').then(r=>r.json())),I=M.items=Object.fromEntries(data.items.map(i=>[i.id,i])),lib=new Map();
  // ---- one copy of each model, shared by everything that shows it
- const model=M.model=id=>{let m=lib.get(id);if(m){m.used=M.t;return m;}m={used:M.t,p:null,n:null,users:0};lib.set(id,m);m.p=gltf.loadAsync(A+'shelf/'+(I[id]?.model||id)+'.glb').then(g=>{g.scene.updateMatrixWorld(true);m.n=[];g.scene.traverse(o=>{if(o.isMesh){const t=o.material;for(const k of['map','normalMap'])if(t[k])t[k].anisotropy=4;t.vertexColors=!!o.geometry.attributes.color;m.n.push({geo:o.geometry,mat:t,mx:o.matrixWorld.clone(),name:o.name,node:o});}});const T=new Set();for(const q of m.n)for(const k of['map','normalMap','roughnessMap','metalnessMap','emissiveMap'])if(q.mat[k])T.add(q.mat[k]);return st.soon([...T]).then(()=>m);}).catch(e=>{m.bad=true;console.warn('no model',id);setTimeout(()=>lib.get(id)===m&&lib.delete(id),9000);return m;});return m;};
+ const model=M.model=id=>{let m=lib.get(id);if(m){m.used=M.t;return m;}m={used:M.t,p:null,n:null,users:0};lib.set(id,m);m.p=gltf.loadAsync(A+'shelf/'+(I[id]?.model||id)+'.glb').then(g=>{g.scene.updateMatrixWorld(true);m.n=[];g.scene.traverse(o=>{if(o.isMesh){const t=o.material;for(const k of['map','normalMap'])if(t[k])t[k].anisotropy=4;t.vertexColors=!!o.geometry.attributes.color;m.n.push({geo:o.geometry,mat:t,mx:o.matrixWorld.clone(),name:o.name,node:o});}});const T=new Set();for(const q of m.n)for(const k of['map','normalMap','roughnessMap','metalnessMap','emissiveMap'])if(q.mat[k])T.add(q.mat[k]);m.mb=0;for(const t of T){const i=t.image;m.mb+=(i?.width||0)*(i?.height||0)*4*1.34/1048576;slim(t);}m.T=T;return st.soon([...T]).then(()=>m);}).catch(e=>{m.bad=true;console.warn('no model',id);setTimeout(()=>lib.get(id)===m&&lib.delete(id),9000);return m;});return m;};
  const mats=M.itemMat=(src,ac)=>{const c=src.clone();c.envMapIntensity=1;return patch(c,{ac,key:'it'});};
  // a thing you can see: one model, n copies side by side
  // some things hang on a wall or lean on a shelf: turn them before they are placed
@@ -34,7 +34,8 @@ export default async function(M){
  function scan(){const x=me.x,y=me.y,up=me.z>2.6,L=[];const c=Math.cos(me.h),s=Math.sin(me.h);for(const e of all){still(e);const dx=e.x-x,dy=e.y-y;let d=Math.hypot(dx,dy);e.d=d;const n2=M.alsoNear;if(n2&&(n2[2]>3)===e.up){const k=Math.hypot(e.x-n2[0],e.y-n2[1])+1;if(k<d||e.up!==up){if(e.v)continue;if(k<13&&!e.want){L.push([k,e]);continue;}}}const f=far(e),same=e.up===up;const see=same||d>9&&e.big>1&&d<26;if(e.v){if(d>f+9||!see&&d>14){e.v.free();e.v=null;blobDirty=true;}continue;}if(!see||d>f||e.want)continue;const front=(dx*c+dy*s)/(d+.1);L.push([d-front*5-e.big*2+(same?0:9),e]);}
   L.sort((a,b)=>a[0]-b[0]);for(const[,e]of L){if(busy>=(M.phone?4:6))break;const m=model(e.id);if(m.bad)continue;if(m.n){show(e);continue;}busy++;e.want=1;m.p.then(()=>{busy--;e.want=0;if(!m.bad&&e.d<far(e)+9)show(e);});}
   // let go of models nobody is looking at
-  if(lib.size>(M.phone?70:120)){const o=[...lib].filter(([,m])=>m.n&&m.users===0&&M.t-m.used>20).sort((a,b)=>a[1].used-b[1].used).slice(0,8);for(const[k,m]of o){for(const q of m.n){q.geo.dispose();for(const t of['map','normalMap','roughnessMap','metalnessMap'])q.mat[t]?.dispose();}lib.delete(k);}}}
+  trim();}
+ const ROOM=M.phone?110:420,trim=M.trim=all=>{let sum=0;for(const m of lib.values())sum+=m.mb||0;M.stockMB=sum;if(!all&&sum<ROOM)return;const o=[...lib].filter(([,m])=>m.n&&m.users===0&&(all||M.t-m.used>4)).sort((a,b)=>a[1].used-b[1].used);let n=0;for(const[k,m]of o){if(!all&&(sum<ROOM*.85||++n>8))break;for(const q of m.n)q.geo.dispose();for(const t of m.T||[])t.dispose();sum-=m.mb||0;lib.delete(k);}};
  function show(e){if(e.v||e.gone)return;const v=make(e.id,e.copies,e.pose);if(!v)return;e.v=v;v.g.position.set(e.x,e.z,-e.y);v.g.rotation.y=e.h;if(e.k&&e.k!==1)v.g.scale.setScalar(e.k);const c1=e.copies?.length===1?e.copies[0]:null;if(c1){v.g.children.forEach(o=>{o.position.x+=c1[0];o.position.z-=c1[1];});}if(e.s.on==='hang'||e.s.on==='wall')e.flat=1;st.s.add(v.g);relight(e);blobDirty=true;still(e);M.shown?.(e);}
  M.settled=()=>busy===0&&(scan(),busy===0);
  // wheels touch the ground in four places, so each one gets its own small shadow

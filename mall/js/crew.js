@@ -1,5 +1,5 @@
 // The people. Ten crew who can turn into anybody, some shoppers, and the row of bodies at Casting that you can walk around in.
-import {THREE,A,U,patch,cubeUniform,clamp,lerp,sm} from './stage.js';
+import {THREE,A,U,big,slim,patch,cubeUniform,clamp,lerp,sm} from './stage.js';
 import {Line,UP,wrap,toSide} from './place.js';
 import {People} from './people.js';
 const PI=Math.PI,D2=PI/180;
@@ -11,10 +11,13 @@ const hash=(a,b)=>{let h=(a*374761393+b*668265263)|0;h=Math.imul(h^(h>>>13),1274
 export default async function(M){
  const{st,place,me}=M,info=M.info;
  const skin=(t,ac)=>{const m=patch(new THREE.MeshStandardMaterial({map:t,roughness:.78,metalness:0,alphaTest:.45,side:THREE.DoubleSide,envMapIntensity:.7}),{ac,key:'pp'});m.clone=()=>skin(t,ac);return m;};
- const P=M.people=new People(st.s,{material:t=>skin(t,cubeUniform())});
+ const P=M.people=new People(st.s,{material:t=>skin(t,cubeUniform()),pic:u=>big(u,M.phone?512:0).then(slim)});
+ // on a phone, people across the room wear a small picture; the full one is fetched when you are close enough to tell
+ const FT=new Map(),full=(n,d,base)=>{if(!M.phone)return base;let f=FT.get(n);if(f)f.d=Math.min(f.d,d);else if(d<4.6){f={d,t:null};FT.set(n,f);big(A+'people/'+n+'.webp').then(t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return st.soon([slim(t)]).then(()=>{if(FT.get(n)===f)f.t=t;else t.dispose();});}).catch(()=>FT.delete(n));}return f?.t||base;};
+ let tidy=0;const letGo=()=>{if(M.t-tidy<1.5&&M.t>tidy)return;tidy=M.t;for(const[n,f]of FT){if(f.d>7.5&&f.t){f.t.dispose();FT.delete(n);}else f.d=99;}};
  const post=Object.fromEntries(info.posts.map(p=>[p.n,p]));const lights=new Map();
  // everybody is lit by the spot they stand on
- const show=M.person=(key,body,q,t,dt)=>{const b=P.show(key,body,q,t,dt);if(!b)return null;/* nobody stands between you and the camera while you ride */if(key!=='me'&&key!=='self'){let hide=false;if(M.me.ride||M.third){const c=st.cam.position,vx=M.me.x-c.x,vy=M.me.y+c.z,L=Math.hypot(vx,vy)||1,px=q.x-c.x,py=q.y+c.z,al=(px*vx+py*vy)/L,si=Math.abs(px*vy-py*vx)/L;hide=Math.abs((q.z||0)-M.me.z)<1.5&&al>-.4&&al<L-.45&&si<.62;}b.mesh.visible=!hide;}else if(key==='me')b.mesh.visible=!(M.close_&&!M.shot);let l=lights.get(b);if(!l){const ac=cubeUniform();b.L=Object.assign(Object.create(Object.getPrototypeOf(b.L)),b.L);b.L.mat=skin(b.L.mat.map,ac);b.mesh.material=b.L.mat;b.mm=null;l={ac,x:1e9,y:0,lt:null};lights.set(b,l);}if(Math.hypot(q.x-l.x,q.y-l.y)>.5||l.lt!==M.light){l.x=q.x;l.y=q.y;l.lt=M.light;st.probes.at(q.x,q.y,q.z||0,l.ac.value);}M.shadow?.(q.x,q.y,q.z||0,.78,.62,q.h);return b;};
+ const show=M.person=(key,body,q,t,dt)=>{const b=P.show(key,body,q,t,dt);if(!b)return null;/* nobody stands between you and the camera while you ride */if(key!=='me'&&key!=='self'){let hide=false;if(M.me.ride||M.third){const c=st.cam.position,vx=M.me.x-c.x,vy=M.me.y+c.z,L=Math.hypot(vx,vy)||1,px=q.x-c.x,py=q.y+c.z,al=(px*vx+py*vy)/L,si=Math.abs(px*vy-py*vx)/L;hide=Math.abs((q.z||0)-M.me.z)<1.5&&al>-.4&&al<L-.45&&si<.62;}b.mesh.visible=!hide;}else if(key==='me')b.mesh.visible=!(M.close_&&!M.shot);let l=lights.get(b);if(!l){const ac=cubeUniform();b.L=Object.assign(Object.create(Object.getPrototypeOf(b.L)),b.L);b.L.mat=skin(b.L.mat.map,ac);b.mesh.material=b.L.mat;b.mm=null;l={ac,base:b.L.mat.map,x:1e9,y:0,lt:null};lights.set(b,l);}{const w=full(body,key==='me'||key==='self'?0:Math.hypot(q.x-me.x,q.y-me.y)+Math.abs((q.z||0)-me.z),l.base);if(b.L.mat.map!==w)b.L.mat.map=w;if(b.mm&&b.mm.map!==w)b.mm.map=w;}if(Math.hypot(q.x-l.x,q.y-l.y)>.5||l.lt!==M.light){l.x=q.x;l.y=q.y;l.lt=M.light;st.probes.at(q.x,q.y,q.z||0,l.ac.value);}M.shadow?.(q.x,q.y,q.z||0,.78,.62,q.h);return b;};
  // ---- the shared clock: which six-hour stretch is it?
  let cache=null;const shiftAt=ms=>{const k=Math.floor(ms/3e4);if(cache?.k!==k){const o={};for(const q of new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(ms))o[q.type]=+q.value;const h=M.hour(ms);cache={k,n:Date.UTC(o.year,o.month-1,o.day)/864e5*4+Math.floor(h/6),t0:ms-(h%6)*36e5};}return cache;};
  const postOf=(i,n)=>POSTS[(((i+n*3)%10)+10)%10];M.crewAt=()=>{const s=shiftAt(M.ms());return NAMES.map((n,i)=>[n,postOf(i,s.n)]);};
@@ -41,7 +44,7 @@ export default async function(M){
  const sideStep=new Map(),around=(k,o)=>{if(me.sit||Math.abs(o.z-me.z)>1){sideStep.delete(k);return;}const c=Math.cos(o.h),s=Math.sin(o.h),dx=me.x-o.x,dy=me.y-o.y,a=dx*c+dy*s,b=-dx*s+dy*c;if(Math.hypot(a,b)>3.4){sideStep.delete(k);return;}let q=sideStep.get(k);if(!q)sideStep.set(k,q=b>0?-1:1);const f=Math.exp(-(a*a)/2.6),need=Math.max(0,1.02+q*b)*f;o.x+=-s*q*need;o.y+=c*q*need;};
  let n=0;const warm=new Set();
  return{
-  frame(dt){const t=M.t;P.begin();near.length=0;const L=[];for(let i=0;i<10;i++){const o=crewState(i,M.ms());if(o)L.push({k:'crew'+i,o,crew:1});}for(let i=0;i<N;i++)L.push({k:'shop'+i,o:{...shopper(i,t),body:BODY[(i*5+2)%13]},i});for(const c of cast)L.push({k:'cast'+c.s.x,o:{x:c.x,y:c.y,z:c.z,h:c.h,body:c.body,c:c.body===me.body?'wave':'stand'},cast:c});
+  frame(dt){const t=M.t;letGo();P.begin();near.length=0;const L=[];for(let i=0;i<10;i++){const o=crewState(i,M.ms());if(o)L.push({k:'crew'+i,o,crew:1});}for(let i=0;i<N;i++)L.push({k:'shop'+i,o:{...shopper(i,t),body:BODY[(i*5+2)%13]},i});for(const c of cast)L.push({k:'cast'+c.s.x,o:{x:c.x,y:c.y,z:c.z,h:c.h,body:c.body,c:c.body===me.body?'wave':'stand'},cast:c});
    const cx=M.st.cam.position.x,cy=-M.st.cam.position.z;for(const q of L){q.d=Math.hypot(q.o.x-cx,q.o.y-cy)+(Math.abs(q.o.z-me.z)>3?8:0);}L.sort((a,b)=>a.d-b.d);const max=M.phone?11:18;let c=0;for(const q of L){if(q.d>44||c>=max)break;const o=q.o;if(q.cast&&(q.d>15||Math.abs(o.z-me.z)>3))continue;
     if(q.crew){const j=o.job;if(q.d<2.7&&!o.going&&!o.morph&&!['cook','mechanic'].includes(j)){const to=Math.atan2(me.y-o.y,me.x-o.x),st0=(q0[o.i]??={h:o.h,since:t});st0.h+=wrap(to-st0.h)*Math.min(1,dt*4);o.h=st0.h;o.c=t-st0.since<2.3?'wave':'talk';}else delete q0[o.i];}
     if(o.c==='walk'&&!q.cast)around(q.k,o);o.tint=TINT[o.i??0];o.skip=q.d>20&&(n+c)%2===1;const b=show(q.k,o.body,o,t,dt);if(!b)continue;c++;q.b=b;near.push(q);if(q.d<8&&!q.cast&&!M.narrow(o.x,o.y,o.z))M.obs.push([o.x,o.y,.30,o.z]);}
