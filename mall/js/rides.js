@@ -44,7 +44,7 @@ export default async function(M){
   const v=d>.5?Math.min(8,d*2.4):0;pal.v=lerp(pal.v||0,v,1-Math.exp(-dt*6));if(d>.05){let nx=pal.x+dx/d*pal.v*dt,ny=pal.y+dy/d*pal.v*dt;[pal.x,pal.y]=place.free(nx,ny,pal.z,.2);}pal.z=place.floor(pal.x,pal.y,pal.z);const look=Math.atan2(me.y-pal.y,me.x-pal.x),mh=pal.v>.6?Math.atan2(dy,dx):look;pal.h+=wrap(mh-pal.h)*(1-Math.exp(-dt*7));
   const f=clamp(pal.v/2,0,1);pal.ph=(pal.ph||0)+dt*(2.2+pal.v*1.6);const j=Math.abs(Math.sin(pal.ph*1.7)),hop=j*(.05+.16*f);pal.sq=Math.max(0,pal.sq-dt*2);const s=1+(j-.45)*.16*(.4+f)-pal.sq*.4;const g=pal.b.g;g.position.set(pal.x,pal.z+hop,-pal.y);g.rotation.y=pal.h+PI/2;g.scale.set(1/Math.sqrt(s),s,1/Math.sqrt(s));if((pal.n=(pal.n||0)+1)%6===0)st.probes.at(pal.x,pal.y,pal.z,pal.b.ac.value);M.shadow?.(pal.x,pal.y,pal.z,.42*(1-hop),.42*(1-hop));}
  M.model('friend-shift');
- M.special=(it,e)=>it.shop==='friend'&&/^friend/.test(it.id)?[['Take it with you',()=>{M.close();M.adopt();}]]:[];
+ (M.own??=[]).push(it=>it.shop==='friend'&&/^friend/.test(it.id)?(pal.on?['Turn Shift into something',()=>M.palCard()]:['Bring Shift along',()=>M.adopt()]):null);
  return{
   frame(dt){palFrame(dt);if(parked){st.probes.at(parked.x,parked.y,parked.z,parked.b.ac.value);M.shadow?.(parked.x,parked.y,parked.z,.5,I[parked.id].size[1]*1.1,parked.h+PI/2);if(M.t-parked.at>150&&Math.hypot(parked.x-me.x,parked.y-me.y)>12){parked.b.free();parked=null;}}},
   things(){const o=[];if(pal.on&&pal.b&&!R?.friend)o.push({x:pal.x,y:pal.y,z:pal.z+.25,r:.34,tap:M.palCard});if(parked)o.push({x:parked.x,y:parked.y,z:parked.z+.4,r:.6,tap:()=>again()});return o;},

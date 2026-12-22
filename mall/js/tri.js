@@ -26,6 +26,7 @@ export default async function(M){
  const GUN='triangle-cream';const nav=document.createElement('button');nav.id='tribtn';nav.textContent='Triangle';nav.hidden=!have;document.querySelector('footer').append(nav);
  const get=M.getGun=()=>{have=true;nav.hidden=false;try{localStorage.setItem('mall.gun','1');}catch{}M.hint('The Triangle is yours. Pick a shop to open a doorway.');choose();};
  const sheet=(()=>{const s=el('section','sheet');s.id='trisheet';document.body.append(s);return s;})();
+ (M.own??=[]).push(it=>/^triangle-(cream|midnight)$/.test(it.id)?(have?['Open a doorway',choose]:['Take the Triangle',get]):null);
  function choose(){sheet.innerHTML='';const x=el('button','x','×');x.onclick=M.close;x.setAttribute('aria-label','Close');sheet.append(x,el('h2','','Open a doorway to'));const l=el('div','trilist');for(const s of[...M.SHOPS,{id:'court',n:'The fountain'}]){if(M.seam.current.id===s.id)continue;const b=el('button','',s.n);b.onclick=()=>{pick=s;M.close();M.hint('Aim at the floor and shoot.');M.hud();};l.append(b);}sheet.append(l);M.show('trisheet');}
  nav.onclick=choose;
  const flat=(x,y,z,h)=>{for(const u of[-.8,0,.8])for(const v of[-.35,.35]){const X=x-Math.sin(h)*u+Math.cos(h)*v,Y=y+Math.cos(h)*u+Math.sin(h)*v;if(z>3&&!place.upper(X,Y))return false;const[a,b]=place.free(X,Y,z,.1);if(Math.hypot(a-X,b-Y)>.05)return false;if(place.onEsc(X,Y,z))return false;}return true;};
@@ -60,6 +61,6 @@ export default async function(M){
    if(live&&rt){const p=live,q=p.to;vc.projectionMatrix.copy(cam.projectionMatrix);const d=q.h-p.h;const m=vc.matrixWorld;m.makeTranslation(-p.x,-p.z,p.y).premultiply(new THREE.Matrix4().makeRotationY(d)).premultiply(new THREE.Matrix4().makeTranslation(q.x,q.z,-q.y)).multiply(cam.matrixWorld);vc.matrixWorldInverse.copy(m).invert();vc.position.setFromMatrixPosition(m);
     N.set(Math.cos(q.h),0,-Math.sin(q.h));Z.set(q.x,q.z,-q.y);PL.setFromNormalAndCoplanarPoint(N,Z);PL.applyMatrix4(vc.matrixWorldInverse);C4.set(PL.normal.x,PL.normal.y,PL.normal.z,PL.constant);const P=vc.projectionMatrix,e=P.elements;Q4.set((Math.sign(C4.x)+e[8])/e[0],(Math.sign(C4.y)+e[9])/e[5],-1,(1+e[10])/e[14]);C4.multiplyScalar(2/C4.dot(Q4));e[2]=C4.x;e[6]=C4.y;e[10]=C4.z+1-.003;e[14]=C4.w;vc.projectionMatrixInverse.copy(P).invert();
     const vis=all.map(o=>o.g.visible);for(const o of all)o.g.visible=false;const gv=gun?.g.visible;if(gun)gun.g.visible=false;const mw=st.s.matrixWorldAutoUpdate;vc.matrixWorldAutoUpdate=false;st.r.setRenderTarget(rt);st.r.render(st.s,vc);st.r.setRenderTarget(null);all.forEach((o,i)=>o.g.visible=vis[i]);if(gun)gun.g.visible=gv;}},
-  acts(){const o=[];if(pick&&!me.ride){o.push(['Shoot',shoot,0],['Not now',()=>{pick=null;M.hud();},9,'soft']);return o;}if(have&&!me.ride&&!me.sit&&!M.holding?.()&&false)o.push(['Triangle',choose,8,'soft']);if(!have&&M.near&&/^triangle/.test(M.near.id))o.push(['Take the Triangle',get,0]);return o;},
-  things(){return[];},enter(id){if(id==='triangle'&&!have)M.hint('Ask the keeper for the Triangle. It is free.');}};
+  acts(){const o=[];if(pick&&!me.ride){o.push(['Shoot',shoot,0],['Not now',()=>{pick=null;M.hud();},9,'soft']);return o;}if(have&&!me.ride&&!me.sit&&!M.holding?.()&&false)o.push(['Triangle',choose,8,'soft']);return o;},
+  things(){return[];},enter(id){if(id==='triangle'&&!have)M.hint('Walk up to a Triangle and take it. It is free.');}};
 }

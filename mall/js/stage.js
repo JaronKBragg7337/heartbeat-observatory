@@ -25,7 +25,7 @@ export function setTime(ms){
  U.sunDir.value.set(Math.sin(az)*Math.cos(alt*D2),Math.sin(alt*D2),-Math.cos(az)*Math.cos(alt*D2)).normalize();
  U.hor.value.setRGB(lerp(.030,.72,day)+dusk*.62,lerp(.040,.80,day)+dusk*.20,lerp(.075,.90,day)-dusk*.06);U.zen.value.setRGB(lerp(.004,.14,day),lerp(.007,.30,day),lerp(.022,.62,day));
  return{alt,day,su};}
-const NM={bark:1,plank:.8,concrete:.35,brick:1,block:.9,roughwood:.8,oak:.25,parquet:.3,asphalt:.8},RO={bark:.95,plank:.75,concrete:.6,brick:.92,oak:.5,parquet:.34,roughwood:.9,block:.92,logend:.8,terrazzo:.20,marble:.16,tiles:.22,carpet:1,asphalt:.9,snow:.85};
+const NM={bark:1,plank:.8,concrete:.35,brick:1,block:.9,roughwood:.8,oak:.25,parquet:.3,asphalt:.8},RO={bark:.95,plank:.75,concrete:.6,brick:.92,oak:.5,parquet:.34,roughwood:.9,block:.92,logend:.8,terrazzo:.20,marble:.16,tiles:.22,carpet:1,funcarpet:1,weave:1,asphalt:.9,snow:.85};
 const HEAD='\nvarying vec3 vWP;uniform float uTime;uniform vec3 uSky,uSun,uLamp;uniform float uEnv;';
 // reflections were caught from one spot, 4.2 metres over the fountain; bend them so they land in the right place
 const REF=`
