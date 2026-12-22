@@ -8,9 +8,11 @@ export const sideOf=(x,y)=>{let m=-1e9,b=0;C5.forEach(([c,s],k)=>{const d=x*c+y*
 export const toSide=(k,x,y)=>{const[c,s]=C5[k];return[x*s-y*c,x*c+y*s];};
 export const fromSide=(k,x,y)=>{const[c,s]=C5[k];return[x*s+y*c,-x*c+y*s];};
 export class Place{
- constructor(info){this.i=info;this.cell=new Map();this.dyn=[];info.solid.forEach(q=>{const[x,y,hx,hy,a]=q,c=Math.cos(a),s=Math.sin(a),ex=Math.abs(hx*c)+Math.abs(hy*s)+.5,ey=Math.abs(hx*s)+Math.abs(hy*c)+.5,b=[x,y,hx,hy,c,s,q[5],q[6]];for(let i=Math.floor((x-ex)/3);i<=Math.floor((x+ex)/3);i++)for(let j=Math.floor((y-ey)/3);j<=Math.floor((y+ey)/3);j++){const k=i*1000+j;(this.cell.get(k)||this.cell.set(k,[]).get(k)).push(b);}});
+ constructor(info){this.i=info;this.cell=new Map();this.dyn=[];info.solid.forEach(q=>this.box(q));
   for(const e of info.esc){const dx=e.b[0]-e.a[0],dy=e.b[1]-e.a[1];e.L=Math.hypot(dx,dy);e.d=[dx/e.L,dy/e.L];}
   this.zones=info.zones;this.byId=Object.fromEntries(info.zones.map(z=>[z.id,z]));this.graph();}
+ // one solid thing: middle, half sizes, turn, bottom, top
+ box(q){const[x,y,hx,hy,a]=q,c=Math.cos(a),s=Math.sin(a),ex=Math.abs(hx*c)+Math.abs(hy*s)+.5,ey=Math.abs(hx*s)+Math.abs(hy*c)+.5,b=[x,y,hx,hy,c,s,q[5],q[6]];for(let i=Math.floor((x-ex)/3);i<=Math.floor((x+ex)/3);i++)for(let j=Math.floor((y-ey)/3);j<=Math.floor((y+ey)/3);j++){const k=i*1000+j;(this.cell.get(k)||this.cell.set(k,[]).get(k)).push(b);}}
  onEsc(x,y,z){for(const e of this.i.esc){const px=x-e.a[0],py=y-e.a[1],t=px*e.d[0]+py*e.d[1],s=Math.abs(-px*e.d[1]+py*e.d[0]);if(s>.62||t<-e.flat||t>e.L+e.flat)continue;const h=clamp(t/e.L,0,1)*UP;if(Math.abs(h-z)<1.4)return{e,t,h};}return null;}
  upper(x,y){const r=pd(x,y);if(r>35.4)return false;const k=sideOf(x,y),[u,v]=toSide(k,x,y);if(k===0||k===2||k===3){if(Math.abs(u)<4.3&&v<19)return false;}if((k===1||k===4)&&u>5.9&&u<8.15&&v>11.15)return true;return r>=14.9;}
  floor(x,y,z){const e=this.onEsc(x,y,z);if(e)return e.h;if(z>UP-1.6&&this.upper(x,y))return UP;return pd(x,y)>36.5||sideOf(x,y)===1&&pd(x,y)>34.2?-.05:0;}
@@ -31,6 +33,10 @@ export class Place{
  }
  near(x,y,z){const f=z>3?1:0;let m=0,md=1e9;this.N.forEach((n,i)=>{if((n[2]>3?1:0)!==f)return;const d=Math.hypot(n[0]-x,n[1]-y);if(d<md){md=d;m=i;}});return m;}
  path(a,b){const D=new Float32Array(this.N.length).fill(1e9),P=new Int16Array(this.N.length).fill(-1),done=new Uint8Array(this.N.length);D[a]=0;for(;;){let u=-1,m=1e9;for(let i=0;i<D.length;i++)if(!done[i]&&D[i]<m){m=D[i];u=i;}if(u<0||u===b)break;done[u]=1;for(const[v,d]of this.E[u])if(D[u]+d<D[v]){D[v]=D[u]+d;P[v]=u;}}const r=[];for(let i=b;i>=0;i=P[i])r.unshift(i);return r;}
+ // can you walk straight from here to there?
+ open(a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,ox=-dy/l*.32,oy=dx/l*.32;for(let s=.3;s<l;s+=.45){const x=a[0]+dx*s/l,y=a[1]+dy*s/l;if(Math.abs(this.floor(x,y,a[2])-a[2])>.3)return false;for(const k of[-1,1])if(this.blocked(x+ox*k,y+oy*k,a[2]+.5))return false;}return true;}
+ // the way for the gold line: it starts where you stand and only uses corners you can really see, so it never sends you backward first
+ lead(from,to){const N=this.N,E=this.E,n=N.length,tie=p=>{const L=[];N.forEach((q,i)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(Math.abs(q[2]-p[2])<1&&d<13&&q[3]!=='e'&&this.open(p,q))L.push([i,d]);});return L.length?L:[[this.near(...p),1]];};const L=tie(from);let b=Array.isArray(to)?-1:this.node[to];N.push(from);E.push(L);const back=[];if(b<0){b=N.length;N.push(to);E.push([]);for(const[i,d]of tie(to)){E[i].push([b,d]);back.push(i);}if(Math.abs(to[2]-from[2])<1&&this.open(from,to))E[n].push([b,Math.hypot(to[0]-from[0],to[1]-from[1])]);}const p=this.path(n,b).map(i=>N[i].slice(0,3));for(const i of back)E[i].pop();N.length=E.length=n;return p;}
  route(from,to){const a=Array.isArray(from)?this.near(...from):this.node[from],b=Array.isArray(to)?this.near(...to):this.node[to];const p=this.path(a,b).map(i=>this.N[i].slice(0,3));if(Array.isArray(from))p.unshift(from.slice(0,3));if(Array.isArray(to))p.push(to.slice(0,3));return p;}
 }
 // a line you can ask "where am I after s metres?"

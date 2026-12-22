@@ -19,7 +19,7 @@ export default async function(M){
  const link=(a,b)=>{a.to=b;b.to=a;};
  const here=door(),there=door();link(here,there);let life=0,closing=0;
  // the one that always stands in the Triangle shop, looking down on the court
- const demoS=M.info.slots.find(s=>s.tag==='demo');let demo=null;if(demoS){demo=door(0xffb45a);const out=door(0xffb45a),k=(demoS.h+90)*D2;set(demo,demoS.x,demoS.y,demoS.z,k+PI);const e=M.info.spots['esc4-top']||M.info.spots.food;const f=M.info.spots.food,fh=f[3]*D2+PI;set(out,f[0]+Math.cos(fh)*-.6,f[1]+Math.sin(fh)*-.6,f[2],fh);link(demo,out);demo.k=out.k=1;demo.on=out.on=true;demo.still=out.still=true;demo.name='the balcony';out.name='Triangle';}
+ const demoS=M.info.slots.find(s=>s.tag==='demo');let demo=null;if(demoS){demo=door(0xffb45a);const out=door(0xffb45a),k=(demoS.h+90)*D2;set(demo,demoS.x,demoS.y,demoS.z,k+PI);const e=M.info.spots['esc4-top']||M.info.spots.food;const f=M.info.spots.food,fh=f[3]*D2+PI;set(out,f[0]+Math.cos(fh)*-.6-Math.sin(fh)*5.2,f[1]+Math.sin(fh)*-.6+Math.cos(fh)*5.2,f[2],fh);link(demo,out);demo.k=out.k=1;demo.on=out.on=true;demo.still=out.still=true;demo.name='the balcony';out.name='Triangle';}
  const spotOf=id=>{const s=M.info.spots[id]||M.info.spots.home;const h=s[3]*D2,d=id==='court'?0:.9;if(id==='court')return[0,9.2,0,-PI/2];return[s[0]+Math.cos(h)*d,s[1]+Math.sin(h)*d,s[2],h];};
  // ---- the gun
  let have=false,pick=null,gun=null,flash=0,bolt=null;try{have=localStorage.getItem('mall.gun')==='1';}catch{}

@@ -28,7 +28,7 @@ export default async function(M){
  let n=0,warm=0;return{
   frame(dt){warm+=dt;for(const o of L){const a=ahead(o),dist=Math.hypot(o.x-me.x,o.y-me.y);if(dist<30||warm>1+L.indexOf(o)*1.1)load(o);if(o.ready)o.m.uniforms.on.value=Math.min(1,o.m.uniforms.on.value+dt*1.4);if(!o.pre&&dist<7){o.pre=1;const l=document.createElement('link');l.rel='prefetch';l.href=URL_[o.d.id];document.head.append(l);}
     if(M.started()&&!me.sit&&me.z<1&&side(o)<o.d.w/2&&a<.42&&a>-1)go(o);
-    if(dist<6&&!o.told&&M.started()){o.told=1;M.hint('Keep walking to step into '+o.d.name+'.');}else if(dist>14)o.told=0;}
+    if(dist<(me.z>1?8:6)&&!o.told&&M.started()){o.told=1;M.hint(me.z>1?'The way into '+o.d.name+' is downstairs, right below you.':'Keep walking to step into '+o.d.name+'.');}else if(dist>14)o.told=0;}
    if(going){me.x+=Math.cos(going.hd)*dt*.8;me.y+=Math.sin(going.hd)*dt*.8;}},
   things(){return L.map(o=>({x:o.x,y:o.y,z:2.4,r:2.6,far:26,tap:()=>card(o)}));},
   acts(){return[];}};
