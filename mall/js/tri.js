@@ -40,13 +40,13 @@ export default async function(M){
  const ahead=(p,x,y)=>(p.x-x)*Math.cos(p.h)+(p.y-y)*Math.sin(p.h),across=(p,x,y)=>-(x-p.x)*Math.sin(p.h)+(y-p.y)*Math.cos(p.h);
  let was=null,live=null;
  M.warp=0;
- function through(p){const[x,y,z,d]=T(p,me.x,me.y,me.z);const vx=me.vx,vy=me.vy,c=Math.cos(d),s=Math.sin(d),eye=me.eye,b=me.bob;me.x=x+Math.cos(p.to.h)*.02;me.y=y+Math.sin(p.to.h)*.02;me.z=z;me.h=me.h+d;me.vx=vx*c-vy*s;me.vy=vx*s+vy*c;M.snapEye?.();me.ride?.turn?.(d);p.to.hide=true;for(const m of M.mods)m.warped?.(d);M.sfx?.('through',.7);if(!p.still){life=0;}}
+ function through(p){const[x,y,z,d]=T(p,me.x,me.y,me.z);const vx=me.vx,vy=me.vy,c=Math.cos(d),s=Math.sin(d),eye=me.eye,b=me.bob;const on=Math.max(0,ahead(p.to,x,y))+.02;me.x=x+Math.cos(p.to.h)*on;me.y=y+Math.sin(p.to.h)*on;me.z=z;me.h=me.h+d;me.vx=vx*c-vy*s;me.vy=vx*s+vy*c;M.snapEye?.();me.ride?.turn?.(d);p.to.hide=true;for(const m of M.mods)m.warped?.(d);M.sfx?.('through',.7);if(!p.still){life=0;}}
  return{
   size(w,h){const k=(M.phone?.62:.8)*(M.dpr||1);mk(Math.max(2,Math.round(w*k)),Math.max(2,Math.round(h*k)));},
   before(){was=all.map(p=>p.on&&p.k>.7?ahead(p,me.x,me.y):null);},
   frame(dt){
-   const w0=was;was=null;if(w0)all.some((p,i)=>{if(w0[i]===null||p.hide)return false;const a=ahead(p,me.x,me.y);if(w0[i]>=0.0&&a<.0+.02&&a>-1.2&&Math.abs(across(p,me.x,me.y))<W*.66&&Math.abs(me.z-p.z)<.7){through(p);return true;}return false;});
-   for(const p of all){if(p.hide){const a=ahead(p,me.x,me.y);const cx=cam.position.x,cy=-cam.position.z;if(Math.hypot(cx-p.x,cy-p.y)>1.5&&(ahead(p,cx,cy)>.6||ahead(p,cx,cy)<-.6||true)){p.hide=false;p.flip=true;}}}
+   const w0=was;was=null;if(w0)all.some((p,i)=>{if(w0[i]===null||p.hide)return false;const a=ahead(p,me.x,me.y);if(w0[i]>=0.0&&a<.02+cam.near*1.9&&a>-1.2&&Math.abs(across(p,me.x,me.y))<W*.66&&Math.abs(me.z-p.z)<.7){through(p);return true;}return false;});
+   for(const p of all){if(p.hide){const cx=cam.position.x,cy=-cam.position.z;/* the camera has not moved over yet on the frame you cross, so ask where you are too */if(Math.hypot(me.x-p.x,me.y-p.y)>1.5&&Math.hypot(cx-p.x,cy-p.y)>1.5&&!(ahead(p,me.x,me.y)<0&&ahead(p,cx,cy)>0)){p.hide=false;p.flip=true;}}}
    if(bolt){bolt.t+=dt/.22;ball.visible=true;ball.position.lerpVectors(bolt.a,bolt.b,Math.min(1,bolt.t));if(bolt.t>=1){ball.visible=false;const b=bolt;bolt=null;b.go();}}
    if(here.on){life+=dt;here.k=closing?Math.max(0,here.k-dt*1.8):Math.min(1,here.k+dt/.95);there.k=here.k;const far=Math.min(Math.hypot(me.x-here.x,me.y-here.y)+Math.abs(me.z-here.z)*4,Math.hypot(me.x-there.x,me.y-there.y)+Math.abs(me.z-there.z)*4);if(life>75||far>26||life>12&&far>15)closing=1;if(closing&&here.k<=0){here.on=there.on=false;closing=0;}M.alsoNear=Math.hypot(me.x-here.x,me.y-here.y)<Math.hypot(me.x-there.x,me.y-there.y)+Math.abs(me.z-there.z)*3?[there.x,there.y,there.z,there.h]:[here.x,here.y,here.z,here.h];}else M.alsoNear=null;
    sm_.uniforms.a.value=here.on&&life<2.2?Math.sin(Math.min(1,life/2.2)*PI):0;sparks.visible=sm_.uniforms.a.value>0;
