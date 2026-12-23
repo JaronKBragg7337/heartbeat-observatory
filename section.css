@@ -1,6 +1,7 @@
 :root { --bg:#070a0f; --panel:#0e131b; --line:#1c2530; --text:#e6edf3; --muted:#7d8896;
   --beat:#e23a45; --ok:#3fb950; --amber:#d9a23a; }
 * { box-sizing:border-box; margin:0; padding:0; }
+:where(a) { color:#7aa2d6; }   /* links with no colour of their own were the browser's dark blue on black; :where() never beats a page's own rule */
 body { background:var(--bg); color:var(--text);
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height:100vh; }
 .topnav { display:flex; align-items:center; justify-content:space-between; padding:16px 22px;

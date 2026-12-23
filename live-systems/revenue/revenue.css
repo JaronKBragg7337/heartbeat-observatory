@@ -107,7 +107,8 @@ h2 { margin: 0; font-size: 1.5rem; font-weight: 620; letter-spacing: -.01em; }
 .item-title { font-size: 15px; font-weight: 560; line-height: 1.35; }
 .item-title a { border-bottom: 1px solid transparent; }
 .item-title a:hover, .item-title a:focus-visible { color: var(--cyan-bright); border-bottom-color: var(--line-strong); }
-.amount { font-size: 1.1rem; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--cyan); }
+.item-title { min-width: 0; overflow-wrap: anywhere; }
+.amount { font-size: 1.1rem; font-weight: 650; font-variant-numeric: tabular-nums; max-width: 45%; overflow-wrap: anywhere; text-align: right; color: var(--cyan); }
 .item-meta { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .item-flags { margin: 11px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
 .item-flags li { font-size: 12.5px; color: var(--amber); padding-left: 15px; position: relative; }

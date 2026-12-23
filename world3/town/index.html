@@ -120,6 +120,13 @@
     border-bottom-width:2px; border-radius:4px; background:rgba(255,255,255,.06); font-size:11px; }
   #help table{ width:100%; border-collapse:collapse; } #help td{ padding:2px 6px 2px 0; vertical-align:top; }
   #help .close{ position:absolute; top:10px; right:12px; }
+  /* on a phone the help is one short card about thumbs; the full guide (keys, edit mode, addresses) is one tap away */
+  #help .quick{ display:none; }
+  body.touch #help .quick{ display:block; font-size:15px; line-height:1.5; }
+  body.touch #help .quick p{ margin:0 0 9px; } body.touch #help .quick b{ color:var(--acc); }
+  body.touch #help .quick .btn{ display:inline-block; margin:6px 8px 0 0; padding:12px 16px; font-size:13px; }
+  body.touch #help:not(.all) > :not(.quick):not(.close):not(h2){ display:none; }
+  body.touch #help.all .quick{ display:none; }
   a{ color:var(--acc); }
 
   /* ---------- settings panel ---------- */
@@ -285,6 +292,13 @@
 <div class="panel" id="help">
   <div class="btn close" id="bClose">CLOSE</div>
   <h2>ASHGROVE</h2>
+  <div class="quick">
+    <p>A small town that keeps its own day. Walk in anywhere: every house and shop has rooms inside.</p>
+    <p><b>Left thumb</b> walks. <b>Right side</b> looks around.</p>
+    <p><b>USE</b> opens doors and talks to people.</p>
+    <p><b>TOWN</b> shows who works where and what is running low.</p>
+    <div class="btn" onclick="document.getElementById('bClose').click()">Walk in</div><div class="btn" onclick="document.getElementById('help').classList.add('all')">Full guide</div>
+  </div>
   <div style="opacity:.65">A walkable town. 13 house types, three of each, plus 10 civic buildings — 49 in all, and every one has a solved interior you can walk room to room — and the town's people and their pets walk it alongside you.</div>
 
   <h4>LIVING TOWN</h4>

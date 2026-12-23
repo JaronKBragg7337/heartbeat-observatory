@@ -6,6 +6,11 @@ at the next story break; until then it keeps looping the last show.
 
 > **Deadline (Jaron 10/18): the filmed show must be live by 8 AM, never after noon - the filming pipeline goes fast when late.**
 
+## Open corrections (read before writing; remove a line once it is settled)
+- 12/22 show: the line that an appeals court ruled on Peltola leaned on an AP link that opens to "Page unavailable", and no December ruling could be confirmed (only November coverage). Do not repeat it unless today's captures carry it with a source that opens.
+- 12/22 show: the scientist story's only source (an Axios address) does not exist. The story itself is real; if it continues, cite a source that opens.
+- General: a story carried over from yesterday gets its source re-checked; a link that does not open is not a source.
+
 ## Steps
 1. Today's date in America/Indiana/Indianapolis = `D` (YYYY-MM-DD).
 2. Read the day's captures from the public watch repo: `git clone --depth 5 https://github.com/JaronKBragg7337/watch`

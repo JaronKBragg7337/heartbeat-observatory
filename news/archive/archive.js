@@ -296,7 +296,7 @@ async function renderDay() {
     <p class="sub">What the trading bots read that day: a hint and a trail, never an order.</p>
     ${feed.feed.map((f) => `<article class="it"><div class="it-top">${f.label ? `<span class="lab ${esc(f.label)}">${esc(f.label)}</span>` : ""}${f.lean ? `<span class="cls">lean: ${esc(f.lean)}</span>` : ""}${f.confidence ? `<span class="tm">${esc(f.confidence)} confidence</span>` : ""}</div>
       <p><b>${esc(f.market || "")}</b> — ${esc(f.event || "")}</p>${f.rule_effect ? `<p class="re">${esc(f.rule_effect)}</p>` : ""}
-      <div class="it-src">${f.source ? `<a href="${esc(f.source)}" target="_blank" rel="noopener">${esc(host(f.source))}</a>` : ""}${(f.from || []).map((x) => `<span class="money">${esc(x)}</span>`).join("")}</div></article>`).join("")}</section>` : "";
+      <div class="it-src">${f.source ? (/^https?:\/\//i.test(f.source) ? `<a href="${esc(f.source)}" target="_blank" rel="noopener">${esc(host(f.source))}</a>` : `<span class="money">${esc(f.source)}</span>`) : ""}${(f.from || []).map((x) => `<span class="money">${esc(x)}</span>`).join("")}</div></article>`).join("")}</section>` : "";
 
   const briefHTML = brief && brief.brief.length ? `<section class="brief"><h3>The day's brief <small>written by the organizer from the captures</small></h3>${brief.brief.map((p) => `<p>${esc(p)}</p>`).join("")}</section>` : "";
 
