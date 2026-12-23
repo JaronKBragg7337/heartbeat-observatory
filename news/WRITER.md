@@ -47,6 +47,7 @@ at the next story break; until then it keeps looping the last show.
 3. Write `news/episodes/D.json` in this repo. Copy the shape of the newest file in `news/episodes/` exactly.
 4. Update `news/episodes/index.json`: `latest` = `D`, and add `D` to the front of `episodes`.
 5. Run `node news/tools/check-episode.mjs news/episodes/D.json`. Fix every ERROR. Read the warnings.
+   Then run `node news/tools/fix-sources.mjs news/episodes/D.json <your watch checkout folder> --write` (about 15 s, always exits 0). It puts back source links that were cut short while copying and lists links that do not open; replace or drop a listed one if it is a story's only source. Run check-episode once more after.
 6. Commit only those two files as `news: episode D` and push to `main`. If the push fails, retry up to 4 times
    (2 s, 4 s, 8 s, 16 s); if it still fails, say why in the run output.
 
