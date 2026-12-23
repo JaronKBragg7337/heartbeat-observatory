@@ -23,10 +23,10 @@ export default async function(M){
  const spotOf=id=>{const s=M.info.spots[id]||M.info.spots.home;const h=s[3]*D2,d=id==='court'?0:place.ware.by?.[id]?3.6:.9;if(id==='court')return[0,9.2,0,-PI/2];return[s[0]+Math.cos(h)*d,s[1]+Math.sin(h)*d,s[2],h];};
  // ---- the gun
  let have=false,pick=null,gun=null,flash=0,bolt=null;try{have=localStorage.getItem('mall.gun')==='1';}catch{}
- const GUN='triangle-cream';const nav=document.createElement('button');nav.id='tribtn';nav.textContent='Triangle';nav.hidden=!have;document.querySelector('footer').append(nav);
- const get=M.getGun=()=>{have=true;nav.hidden=false;try{localStorage.setItem('mall.gun','1');}catch{}M.hint('The Triangle is yours. Pick a shop to open a doorway.');choose();};
+ let GUN='triangle-cream';try{const g=localStorage.getItem('mall.gunid');if(/^triangle-(cream|midnight)$/.test(g))GUN=g;}catch{}const nav=document.createElement('button');nav.id='tribtn';nav.textContent='Triangle';nav.hidden=!have;document.querySelector('footer').append(nav);
+ const get=M.getGun=id=>{if(typeof id==='string'&&id!==GUN){GUN=id;gun?.free();gun=null;try{localStorage.setItem('mall.gunid',id);}catch{}}have=true;nav.hidden=false;try{localStorage.setItem('mall.gun','1');}catch{}M.hint('The Triangle is yours. Pick a shop to open a doorway.');choose();};
  const sheet=(()=>{const s=el('section','sheet');s.id='trisheet';document.body.append(s);return s;})();
- (M.own??=[]).push(it=>/^triangle-(cream|midnight)$/.test(it.id)?(have?['Open a doorway',choose]:['Take the Triangle',get]):null);
+ (M.own??=[]).push(it=>/^triangle-(cream|midnight)$/.test(it.id)?(have&&it.id===GUN?['Open a doorway',choose]:have?['Take this one',()=>get(it.id)]:['Take the Triangle',()=>get(it.id)]):null);
  function choose(){sheet.innerHTML='';const x=el('button','x','×');x.onclick=M.close;x.setAttribute('aria-label','Close');sheet.append(x,el('h2','','Open a doorway to'));const l=el('div','trilist');for(const s of[...M.SHOPS,{id:'court',n:'The fountain'}]){if(M.seam.current.id===s.id)continue;const b=el('button','',s.n);b.onclick=()=>{pick=s;mt=0;M.close();M.hint('The doorway will open where the floor glows. Turn to move it.');M.hud();};l.append(b);}const mo=el('p','more','More below');sheet.append(l,mo);M.show('trisheet');const f=()=>{mo.style.opacity=sheet.scrollTop+sheet.clientHeight>sheet.scrollHeight-30?0:1;};sheet.onscroll=f;requestAnimationFrame(f);}
  nav.onclick=choose;
  const flat=(x,y,z,h)=>{for(const u of[-.8,0,.8])for(const v of[-.35,.35]){const X=x-Math.sin(h)*u+Math.cos(h)*v,Y=y+Math.cos(h)*u+Math.sin(h)*v;if(z>3&&!place.upper(X,Y))return false;const[a,b]=place.free(X,Y,z,.1);if(Math.hypot(a-X,b-Y)>.05)return false;if(place.onEsc(X,Y,z))return false;}return true;};

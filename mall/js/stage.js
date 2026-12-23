@@ -25,7 +25,7 @@ export async function big(url,w){try{const i=await unpack(await(await fetch(url)
 // ---- what time is it in Fort Wayne? The sun outside the glass roof is the real one.
 const D2=Math.PI/180;
 export function sunAt(ms){const d=ms/864e5+2440587.5-2451545,g=(357.529+.98560028*d)*D2,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*D2,e=(23.439-3.6e-7*d)*D2,ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L)),H=((18.697374558+24.06570982441908*d)*15-85.139)*D2-ra,la=41.079*D2;const alt=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(H)),az=Math.atan2(-Math.sin(H),Math.tan(dec)*Math.cos(la)-Math.sin(la)*Math.cos(H));return{alt:alt/D2,az};}      // az from north, clockwise
-export const U={time:{value:0},sky:{value:new THREE.Vector3()},sun:{value:new THREE.Vector3()},lamp:{value:new THREE.Vector3()},env:{value:1},night:{value:0},sunDir:{value:new THREE.Vector3(0,1,0)},hor:{value:new THREE.Color()},zen:{value:new THREE.Color()}};
+export const U={time:{value:0},sky:{value:new THREE.Vector3()},sun:{value:new THREE.Vector3()},lamp:{value:new THREE.Vector3()},env:{value:1},night:{value:0},out:{value:0},sunDir:{value:new THREE.Vector3(0,1,0)},hor:{value:new THREE.Color()},zen:{value:new THREE.Color()}};
 export function setTime(ms){
  const{alt,az}=sunAt(ms),day=sm(-7,9,alt),su=sm(-.5,13,alt),low=1-sm(4,22,alt),dusk=sm(-9,-1,alt)*(1-sm(2,14,alt));
  U.sky.value.set(lerp(.030,.80,day)+dusk*.16,lerp(.042,.92,day)+dusk*.02,lerp(.10,1.10,day));U.sun.value.set(2.5,lerp(2.25,1.6,low),lerp(1.85,.82,low)).multiplyScalar(su);
@@ -35,6 +35,9 @@ export function setTime(ms){
  return{alt,day,su};}
 const NM={bark:1,plank:.8,concrete:.35,brick:1,block:.9,roughwood:.8,oak:.25,parquet:.3,asphalt:.8},RO={bark:.95,plank:.75,concrete:.6,brick:.92,oak:.5,parquet:.34,roughwood:.9,block:.92,logend:.8,terrazzo:.20,marble:.16,tiles:.22,carpet:1,funcarpet:1,weave:1,asphalt:.9,snow:.85,sealed:.34};
 const HEAD='\nvarying vec3 vWP;uniform float uTime;uniform vec3 uSky,uSun,uLamp;uniform float uEnv;';
+// outdoors a shiny thing mirrors the sky, the snow and a dark line of trees, not the bright hall
+const OUTREF=`
+ uniform float uOut;vec3 outRef(vec3 V,vec3 N,float ro){vec3 r=inverseTransformDirection(normalize(mix(reflect(-V,N),N,ro*ro)),viewMatrix);float y=r.y,b=.02+ro*.5;vec3 sky=uSky*mix(vec3(1.02,1.02,1.),vec3(.34,.50,.82),smoothstep(0.,.75,y)),gr=uSky*vec3(.66,.67,.72)*mix(1.,.42,smoothstep(0.,-.85,y));float h=.16+.05*sin(r.x*8.+r.z*3.)+.03*sin(r.z*17.);vec3 k=mix(gr,sky,smoothstep(-b,b,y));k=mix(k,uSky*vec3(.09,.12,.12),smoothstep(-b,b,y+.03)*(1.-smoothstep(h-b,h+b,y))*(.92-ro*.6));return k+uLamp*.05;}`;
 // reflections were caught from one spot, 4.2 metres over the fountain; bend them so they land in the right place
 const REF=`
  #ifdef USE_ENVMAP
@@ -50,7 +53,7 @@ const ACF=`
  vec3 wn=inverseTransformDirection(geometryNormal,viewMatrix);vec3 w2=wn*wn;vec3 ac=w2.x*(wn.x>0.?uAC[0]:uAC[1])+w2.y*(wn.y>0.?uAC[4]:uAC[5])+w2.z*(wn.z>0.?uAC[3]:uAC[2]);irradiance+=ac*PI;
  #ifdef USE_ENVMAP
  vec3 aa=(uAC[0]+uAC[1]+uAC[2]+uAC[3]+uAC[4])*.2;vec2 wl=vec2(vWP.x*.30902-vWP.z*.95106,-vWP.x*.95106-vWP.z*.30902);
- if(wl.y>25.&&wl.y<140.&&abs(wl.x)<42.){/* out in the warehouse: the light around the thing itself, and the rows of lamps under the ceiling */
+ if(uOut>.5)radiance+=outRef(geometryViewDir,geometryNormal,material.roughness);else if(wl.y>25.&&wl.y<140.&&abs(wl.x)<42.){/* out in the warehouse: the light around the thing itself, and the rows of lamps under the ceiling */
   float ro=material.roughness;vec3 r=inverseTransformDirection(normalize(mix(reflect(-geometryViewDir,geometryNormal),geometryNormal,ro*ro)),viewMatrix);vec3 q=r*r;vec3 k=q.x*(r.x>0.?uAC[0]:uAC[1])+q.y*(r.y>0.?uAC[4]:uAC[5])+q.z*(r.z>0.?uAC[3]:uAC[2]);k=mix(k,aa,.35)*1.25;
   if(r.y>.04&&wl.y>40.&&wl.y<84.&&vWP.y<7.){float t=(7.7-vWP.y)/r.y;vec2 p=wl+vec2(r.x*.30902-r.z*.95106,-r.x*.95106-r.z*.30902)*t;vec2 g=vec2(abs(fract(p.x/8.+.5)-.5)*8.,abs(fract((p.y-43.3)/7.32+.5)-.5)*7.32);float w=.34+ro*t*.75,e=smoothstep(w+.34,max(.34-w*.4,0.),length(g));k+=uLamp*e*min(7.,2.2/(w*w))*step(abs(p.x),19.)*.55;}
   radiance+=k;
@@ -60,14 +63,14 @@ export const cubeUniform=()=>({value:Array.from({length:6},()=>new THREE.Vector3
 export function patch(m,{lm=null,ac=null,vc=false,extra=null,key='',vert=null}={}){
  if(lm)m.defines={...m.defines,USE_UV1:''};
  m.onBeforeCompile=s=>{
-  Object.assign(s.uniforms,{uTime:U.time,uSky:U.sky,uSun:U.sun,uLamp:U.lamp,uEnv:U.env});if(lm)s.uniforms.uLM={value:lm};if(ac)s.uniforms.uAC=ac;
+  Object.assign(s.uniforms,{uTime:U.time,uSky:U.sky,uSun:U.sun,uLamp:U.lamp,uEnv:U.env});if(lm)s.uniforms.uLM={value:lm};if(ac){s.uniforms.uAC=ac;s.uniforms.uOut=U.out;}
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform float uTime;'+(lm?'varying vec2 vLm;':'')).replace('#include <project_vertex>',`#include <project_vertex>
    vec4 wpX=vec4(transformed,1.);
    #ifdef USE_INSTANCING
     wpX=instanceMatrix*wpX;
    #endif
    vWP=(modelMatrix*wpX).xyz;${lm?'vLm=uv1;':''}`);
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>'+HEAD+(lm?'varying vec2 vLm;uniform sampler2D uLM;':'')+(ac?'uniform vec3 uAC[6];':'')).replace('void main() {',REF+'\nvoid main() {').replace('#include <lights_fragment_maps>',lm?LMF:ac?ACF:'');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>'+HEAD+(lm?'varying vec2 vLm;uniform sampler2D uLM;':'')+(ac?'uniform vec3 uAC[6];'+OUTREF:'')).replace('void main() {',REF+'\nvoid main() {').replace('#include <lights_fragment_maps>',lm?LMF:ac?ACF:'');
   if(vc)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=vColor.rgb; float fin_=vColor.a; float met_=step(fin_,.4975);').replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(met_>.5?fin_*2.:(fin_-.5)*2.,.05,1.);').replace('#include <metalnessmap_fragment>','float metalnessFactor=met_;');
   if(vert)vert(s);if(extra)extra(s);
  };m.customProgramCacheKey=()=>key+(lm?'L':ac?'A':'0')+(vc?'V':'');return m;}
@@ -139,7 +142,7 @@ export class Stage{
  async part(n){if(this.parts[n])return this.parts[n].ready;const P=this.parts[n]={g:new THREE.Group()};P.ready=(async()=>{const[m,lm]=await Promise.all([gltf.loadAsync(A+'core/'+n+'.glb'),this.light(n)]),M={};m.scene.traverse(o=>{if(!o.isMesh)return;const k=o.material.name.replace(/\.\d+$/,'');o.userData.k=k;o.material=M[k]??=material(k,GL[k]?null:lm);if(/glass/.test(k))o.renderOrder=k==='roofglass'?3:6;o.matrixAutoUpdate=false;o.updateMatrix();});P.g.add(m.scene);this.marks(P.g);if(this.live){const T=new Set();P.g.traverse(o=>{if(o.isMesh)for(const k of['map','normalMap'])if(o.material[k])T.add(o.material[k]);});await this.soon([...T]);await this.ready(P.g);}this.s.add(P.g);P.ok=true;return P;})();return P.ready;}
  // let go of a part nobody is near: its shapes, its painted light, and the pictures only it uses
  drop(n){const P=this.parts[n];if(!P?.ok)return;delete this.parts[n];P.g.removeFromParent();const used=new Set(),mine=new Set(),mats=new Set(),each=(g,f)=>g.traverse(o=>{if(o.isMesh)f(o);});for(const q of Object.values(this.parts))each(q.g,o=>{for(const k of['map','normalMap'])if(o.material[k])used.add(o.material[k]);});each(P.g,o=>{o.geometry.dispose();mats.add(o.material);for(const k of['map','normalMap'])if(o.material[k]&&!used.has(o.material[k]))mine.add(o.material[k]);});for(const m of mats)m.dispose();for(const[k,t]of TX)if(mine.has(t)){t.dispose();TX.delete(k);}this.LM[n]?.dispose();delete this.LM[n];}
- async data(){const[j,b]=await Promise.all([again(()=>fetch(A+'core/mall.json').then(r=>r.json())),again(()=>fetch(A+'core/probes.bin').then(r=>r.arrayBuffer()))]);this.probes=new Probes(b);return this.info=j;}
+ async data(){const[j,b,w]=await Promise.all([again(()=>fetch(A+'core/mall.json').then(r=>r.json())),again(()=>fetch(A+'core/probes.bin').then(r=>r.arrayBuffer())),fetch(A+'core/snow.bin').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null)]);if(w){const q=new Int16Array(w,0,1+new Int16Array(w,0,1)[0]*4);let o=q.length*2;j.snow=[];for(let k=1;k<q.length;k+=4){const n=q[k+2]*q[k+3];j.snow.push([q[k],q[k+1],q[k+2],q[k+3],new Uint8Array(w,o,n)]);o+=n;}}this.probes=new Probes(b);return this.info=j;}
  // look around once from over the fountain, so stone, brass and glass have something true to reflect
  reflect(){const g=this.pm??=new THREE.PMREMGenerator(this.r),old=this.env,p=this.s.position.clone();this.s.position.set(0,-4.2,0);this.s.updateMatrixWorld(true);const tm=this.r.toneMapping;this.r.toneMapping=0;this.s.environment=null;this.env=g.fromScene(this.s,0,.1,300);this.r.toneMapping=tm;this.s.position.copy(p);this.s.updateMatrixWorld(true);this.s.environment=this.env.texture;this.s.environmentIntensity=1;old?.dispose();}
  // everything past the doors: grounds, trees, cars, the road, the town (yard.js). It arrives after the building's own outside part
