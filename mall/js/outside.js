@@ -104,6 +104,10 @@ const GCOM=`
  vec3 shine(vec3 V,vec3 N,float mirror){float n_=vn(vW.xz*5.);vec3 r=reflect(-V,N);r.y=abs(r.y);float F=.022+.978*pow(1.-max(dot(N,V),0.),5.);vec3 c=skyAt(r);if(uNight>.1){vec2 rh=normalize(r.xz+1e-5);for(int i=0;i<14;i++){vec3 d=uP[i]-vW;float q=dot(d,d);if(q>2500.)continue;d*=inversesqrt(q);vec2 dh=normalize(d.xz+1e-5);float az=1.-dot(rh,dh),el=r.y-d.y;c+=uLamp*uNight*mix(1.9*exp(-az*260.-el*el*9.),4.2*exp(-az*(3200.+3000.*n_)-el*el*(34.+40.*n_)),mirror)*smoothstep(2500.,300.,q);}}return c*F;}
 `;
 const GV='#ifndef USE_UV1\nattribute vec2 uv1;\n#endif\nvarying vec3 vW,vN;varying vec2 vU,vL;void main(){vU=uv;vL=uv1;vec4 wp=modelMatrix*vec4(position,1.);vW=wp.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*wp;}';
+// the frozen pond at the end of the trail: the same water on the ground you walk on and on the ground beyond it
+const POND=`vec2 t=vec2(P.x*.809017-P.y*.587785,-P.x*.587785-P.y*.809017)-vec2(4.,104.);float e=length(t/vec2(27.,22.5))+(vn(P*.16)-.5)*.16;if(e<1.1){float ic=smoothstep(1.,.975,e),dr=smoothstep(.62,.80,vn(P*vec2(.13,.30))*.62+vn(P*.75)*.38+.30*smoothstep(.84,1.,e));
+   // dark ice, white cracks that run and fork, wind-blown snow lying on it, a lip of shadow under the bank
+   float c1=abs(vn(P*.34+7.)-.5),c2=abs(vn(P*.93+3.)-.5),pw=.010+.0012*dist,ck=smoothstep(pw,0.,c1)*.8+smoothstep(pw*1.5,0.,c2)*.35*smoothstep(.12,.0,c1);vec3 ice=mix(vec3(.045,.085,.105)*(.75+.6*vn(P*.5)),vec3(.40,.43,.48),max(dr,ck*.75));al=mix(al*mix(1.,.62,smoothstep(1.05,1.,e)),ice,ic);N=mix(N,vec3(0.,1.,0.),ic);gl=max(gl,ic*(1.-dr)*.9);mir=ic*.6;}`;
 const FS={
  lot:`
  const float C=-.809017,S=-.587785;
@@ -165,7 +169,7 @@ const FS={
  // plowed snow: clods and hollows, grit in the hollows, cleaner where it was thrown last
  float h31(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
  float v3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h31(i),h31(i+vec3(1.,0.,0.)),f.x),mix(h31(i+vec3(0.,1.,0.)),h31(i+vec3(1.,1.,0.)),f.x),f.y),mix(mix(h31(i+vec3(0.,0.,1.)),h31(i+vec3(1.,0.,1.)),f.x),mix(h31(i+vec3(0.,1.,1.)),h31(i+vec3(1.,1.,1.)),f.x),f.y),f.z);}
- float clod(vec3 p){return abs(v3(p*1.25)-.5)*.95+abs(v3(p*3.1+4.)-.5)*.66+abs(v3(p*7.3+9.)-.5)*.36;}
+ float clod(vec3 p){float a=v3(p*1.7),b=v3(p*4.3+4.),c=v3(p*10.7+9.);return clamp(smoothstep(.22,.72,a)*.34+smoothstep(.2,.8,b)*.24+c*.15-.05,0.,1.);}
  void main(){vec2 q=vec2(vW.x,-vW.z);vec3 V=normalize(cameraPosition-vW),N0=normalize(vN);if(N0.y<0.)N0=-N0;float dist=distance(cameraPosition,vW);vec3 l=lmap();float d=vU.x;vec2 p=q+vW.y*vec2(.6,.35);float n1=v3(vW*2.6),n2=vn(p*8.3+5.),n3=vn(p*27.),n=n1*.5+n2*.32+n3*.18;
   float k=smoothstep(.12,.55,d)*smoothstep(34.,14.,dist),h=.3;vec3 N=snowN(p,N0,.75);if(k>.01){vec3 T=normalize(cross(N0,vec3(.31,.2,.93))),B=cross(N0,T);const float e=.035;h=clod(vW);N=normalize(N-(T*(clod(vW+T*e)-h)+B*(clod(vW+B*e)-h))/e*.20*k);}
   float low=smoothstep(.9,.05,vW.y),dirt=clamp(smoothstep(.80-.62*d,1.22-.62*d,n*.75+(.62-h)*.75*k+.24+.10*low)*d*1.05+d*d*.16,0.,.95);dirt*=mix(1.,.55+.6*n1,k);vec3 al=snowA(p,dirt,n);al*=mix(1.,.72+.50*smoothstep(.12,.55,h),k*.8);
@@ -178,13 +182,14 @@ const FS={
    // along the path: the picture's x runs across, its y runs out
    vec3 ex=normalize(cross(vec3(0.,1.,0.),vec3(0.,0.,-1.)));vec2 T=normalize(vec2(dFdx(vU.x)*dFdy(q.x)-dFdy(vU.x)*dFdx(q.x),dFdx(vU.x)*dFdy(q.y)-dFdy(vU.x)*dFdx(q.y))+1e-6);vec2 ac=vec2(T.y,-T.x);
    float sg=sign(dFdx(q.x)*dFdy(q.y)-dFdy(q.x)*dFdx(q.y));ac*=sg;vec2 nn=(b.x*ac-b.y*vec2(-ac.y,ac.x))*k+(b2.x*ac-b2.y*vec2(-ac.y,ac.x))*w2;N=normalize(N+vec3(nn.x,0.,-nn.y)*1.25);al*=mix(vec3(1.),a.rgb*a.rgb*1.12,k)*mix(vec3(1.),a2.rgb*a2.rgb*1.12,w2);}
-  vec3 c=lit(al,N0,N,l);if(dist<7.)c+=uSun*l.g*glint(q,V)*.8*(1.-dist/7.);gl_FragColor=vec4(haze(c,dist),1.);`,
+  float gl=0.,mir=0.;vec2 P=q;if(s>76.){${POND}}
+  vec3 c=lit(al,N0,N,l);if(gl>.01)c+=shine(V,vec3(0.,1.,0.),mir)*gl;else if(dist<7.)c+=uSun*l.g*glint(q,V)*.8*(1.-dist/7.);gl_FragColor=vec4(haze(c,dist),1.);`,
  // everything past the part you can walk on: open snow, the road past the lot, the frozen pond
  far:`
  void main(){vec2 P=vec2(vW.x,-vW.z);vec3 V=normalize(cameraPosition-vW),N0=vec3(0.,1.,0.);float dist=distance(cameraPosition,vW);vec3 l=vec3(.95,.94,0.);float n1=vn(P*.35),n2=vn(P*1.7),n=n1*.6+n2*.4;vec3 N=snowN(P,N0,.5*smoothstep(90.,20.,dist)),al=snowA(P,0.,n);
   vec2 q=vec2(P.x*-.809017+P.y*-.587785,P.x*.587785+P.y*-.809017);float gl=0.,mir=0.;
   float r=abs(q.y-98.6);if(r<9.){float rd=smoothstep(4.95,4.6,r+(n2-.5)*.7),e=abs(abs(abs(q.y-98.6)-2.)-.8),tr=exp(-pow(e/.32,2.));vec3 as=vec3(.085,.084,.082)*mix(1.3,.38,tr)*(.8+.4*n2);as=mix(as,vec3(.45,.29,.04),ln(r,.10,fwidth(q.y))*step(fract(q.x/9.),.4));al=mix(mix(al,vec3(.17,.165,.16),smoothstep(6.6,5.,r+(n2-.5)*1.4)*.75),as,rd);N=mix(N,N0,rd);gl=rd*(.35+.5*tr);}
-  vec2 t=vec2(P.x*.809017-P.y*.587785,-P.x*.587785-P.y*.809017)-vec2(6.,103.);float e=length(t/vec2(24.,21.))+(vn(P*.16)-.5)*.16;if(e<1.1){float ic=smoothstep(1.,.965,e),dr=smoothstep(.55,.74,vn(P*vec2(.13,.30))*.62+vn(P*.75)*.38+.35*smoothstep(.72,1.,e));vec3 ice=mix(vec3(.10,.135,.165),vec3(.40,.43,.48),dr);al=mix(al*mix(1.,.8,smoothstep(1.08,1.,e)),ice,ic);N=mix(N,N0,ic);gl=max(gl,ic*(1.-dr)*.9);mir=ic*.6;}
+  ${POND}
   vec3 c=lit(al,N0,normalize(N),l);if(gl>.01)c+=shine(V,N0,mir)*gl;gl_FragColor=vec4(haze(c,dist),1.);`};
 /** one of the special grounds. lm = its light picture, or nothing for ground that is never walked on */
 export function ground(kind,lm,lamps,pad){const pic=(n,o)=>({value:tex(n,o)}),u=uni({uLM:{value:lm},uP:{value:lamps},tS:pic('snow_n',{srgb:false}),tA:pic(kind==='apron'?'concrete':'asphalt'),tAn:pic('asphalt_n',{srgb:false})});if(kind==='lot')u.tM=pic('lotmask',{srgb:false,wrap:false});if(kind==='trail'){u.tP=pic('footpath');u.tPn=pic('footpath_n',{srgb:false});}
