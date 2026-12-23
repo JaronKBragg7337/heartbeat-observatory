@@ -1,0 +1,71 @@
+// The Heartbeat News studio, drawn live. Light in the room is painted in ahead of time (Cycles); the anchors are lit as they move.
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { person, pic, mouth, drift } from './people.js';
+// painted light is stored as a fourth root so the dark end stays smooth
+THREE.ShaderChunk.lights_fragment_maps = THREE.ShaderChunk.lights_fragment_maps.replace('vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;', 'vec3 lq = lightMapTexel.rgb * lightMapTexel.rgb; vec3 lightMapIrradiance = lq * lq * lightMapIntensity;');
+const CD = 1 / 60, V3 = (...a) => new THREE.Vector3(...a);
+const SHOT = { wide: [32, [0, 1.55, 6.4], [0, 1.3, -1.5]], two: [50, [-2.6, 1.35, 3.6], [.2, 1.15, -.7]], vex: [85, [-.9, 1.22, 2.4], [-.62, 1.12, -.55]], joe: [85, [.9, 1.2, 2.4], [.62, 1.1, -.6]] };
+const SOFT = [[[-2.2, 3.4, 3.2], 260, 1.4, 1.4, [1, .97, .93]], [[2.4, 3.2, 3.0], 120, 1.6, 1.6, [1, .98, .96]], [[0, 3.9, -2.6], 220, 1, 1, [.93, .96, 1]], [[-3.2, 2.4, -2.0], 90, .6, 1.2, [.92, .95, 1]], [[3.2, 2.4, -2.0], 90, .6, 1.2, [.92, .95, 1]]];
+export async function room(canvas, A, { who = 'joe', low = false, step = () => {} } = {}) {
+  const R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 7.6; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.info.autoReset = false;
+  const S = new THREE.Scene(); S.background = new THREE.Color(0, 0, 0); const cam = new THREE.PerspectiveCamera(20, 16 / 9, .1, 60);
+  const [set, light, vex, mon] = await Promise.all([new GLTFLoader().loadAsync(A + 'set.glb'), pic(A + 'light.webp'), new GLTFLoader().loadAsync(A + 'vex.glb'), pic(A + 'monitor.webp', 1)]); step(.4);
+  light.channel = 1; light.anisotropy = 1;
+  // ---- the wall of screens: soft when the camera is close on someone, like a real lens
+  const wallU = { map: { value: null }, soft: { value: 0 }, gain: { value: 4 * CD } };
+  const wallM = new THREE.ShaderMaterial({ uniforms: wallU, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: `uniform sampler2D map; uniform float soft,gain; varying vec2 v;
+    vec3 T(vec2 p,float l){ return textureLod(map,p,l).rgb; }
+    void main(){ vec3 c; if(soft<.001) c=texture2D(map,v).rgb; else { c=T(v,2.5)*.9; float w=.9; for(int i=0;i<18;i++){ float a=float(i)*2.39996, r=sqrt((float(i)+.7)/18.); c+=T(v+vec2(cos(a),sin(a)*2.333)*r*soft,2.2); w+=1.; } c/=w; }
+      gl_FragColor=vec4(c*gain,1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }` });
+  const lit = [], glow = (r, g, b) => { const m = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace), toneMapped: false }); m.userData.c = m.color.clone(); lit.push(m); return m; }, G = { BlueLED: glow(112, 188, 228), StripRed: glow(232, 78, 98), StripBlue: glow(98, 178, 226), DeskLED: glow(0, 13, 80), LEDWall: wallM, Monitor: new THREE.MeshBasicMaterial({ map: mon, color: new THREE.Color(2.5 * CD, 2.5 * CD, 2.5 * CD) }) };
+  let floor; set.scene.traverse(o => { if (!o.isMesh) return; const n = o.material.name.split('.')[0]; if (n === 'Epoxy') { floor = o; return; } if (G[n]) { o.material = G[n]; return; } const m = o.material; m.lightMap = light; m.lightMapIntensity = Math.PI * 1.0; o.receiveShadow = true; o.castShadow = /Desk|Leather/.test(n) && n !== 'DeskLED'; m.envMapIntensity = 1; if (n === 'Leather') { m.color.setRGB(.050, .044, .042); m.roughness = .42; } if (n === 'BlackGloss') m.roughness = .16; if (n === 'DeskTop') { m.lightMapIntensity *= 3.4; m.roughness = .22; m.envMapIntensity = 1.6; m.emissive.setRGB(.045, .045, .046); } else m.lightMapIntensity *= 1.45; if (n === 'Chrome') { m.roughness = .3; m.envMapIntensity = .4; m.color.setRGB(.5, .51, .53); } m.userData.room = 1; }); S.add(set.scene);
+  // ---- the room as the anchors see it, for the shine on Vex and the light on both faces
+  const E = new THREE.Scene(), bx = (w, h, d, p, m) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); q.position.set(...p); E.add(q); return q; }; E.background = new THREE.Color(.0016, .002, .003);
+  for (const [p, cd, w, h, c] of SOFT) { const L = cd / (w * h) * CD, q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c[0] * L, c[1] * L, c[2] * L), side: 2 })); q.position.set(...p); q.lookAt(0, 1.15, -.6); E.add(q); }
+  bx(7, 3, .05, [0, 1.95, -3.3], new THREE.MeshBasicMaterial({ color: new THREE.Color(.006, .010, .026) })); bx(2.94, .04, .5, [0, .78, .2], new THREE.MeshBasicMaterial({ color: new THREE.Color(.085, .085, .088) })); bx(30, .02, 30, [0, 0, 0], new THREE.MeshBasicMaterial({ color: new THREE.Color(.0015, .002, .004) })); for (const s of [-1, 1]) for (let i = 0; i < 6; i++) bx(.03, 3.6, .03, [s * (4.46 + i * .55), 2.1, -3.44 - i * .15], i % 2 ? G.StripRed : G.StripBlue);
+  const pm = new THREE.PMREMGenerator(R), at = p => { E.position.set(-p[0], -p[1], -p[2]); E.updateMatrixWorld(true); return pm.fromScene(E, 0, .05, 60).texture; }, envJ = at([.62, 1.15, -.55]), envV = at([-.62, 1.1, -.55]), envR = at([0, 1.0, 1.6]); set.scene.traverse(o => { if (o.isMesh && o.material.userData.room) o.material.envMap = envR; }); pm.dispose();
+  // ---- each anchor's own key light, the only ones that throw moving shadows
+  const key = (p, t, cd) => { const l = new THREE.SpotLight(0xfff6ec, cd * CD, 9, .30, .55, 2); l.position.set(...p); l.target.position.set(...t); l.castShadow = true; l.shadow.mapSize.set(low ? 512 : 1024, low ? 512 : 1024); l.shadow.camera.near = 1; l.shadow.camera.far = 6; l.shadow.bias = -.0006; l.shadow.normalBias = .012; l.shadow.radius = 5; S.add(l, l.target); return l; };
+  const kJ = key([2.0, 1.9, 1.8], [.62, 1.15, -.6], 110), kV = key([-2.0, 1.9, 1.8], [-.62, 1.15, -.6], 60);
+  // ---- Vex
+  const VX = new THREE.Group(), VH = new THREE.Group(); VX.position.set(-.62, 0, -.62); VH.position.set(0, 1.125, .01); VX.add(VH); S.add(VX); const vm = {}; vex.scene.updateMatrixWorld(true);
+  const list = []; vex.scene.traverse(o => o.isMesh && list.push(o)); for (const o of list) { const n = o.material.name, g = o.geometry; g.applyMatrix4(o.matrixWorld);
+    const P = g.attributes.position, I = g.index.array, up = [], dn = []; for (let i = 0; i < I.length; i += 3) (P.getY(I[i]) > 1.13 && P.getY(I[i + 1]) > 1.13 && P.getY(I[i + 2]) > 1.13 ? up : dn).push(I[i], I[i + 1], I[i + 2]);
+    const mt = n === 'VX_glow_eyes' ? glow(170, 222, 232) : n === 'VX_glow_mouth' ? glow(140, 214, 228) : n === 'VX_glow_ring' ? glow(118, 178, 216) : Object.assign(o.material, { envMap: envV, envMapIntensity: 1.22 }); vm[n] = mt;
+    for (const [ix, par] of [[up, VH], [dn, VX]]) if (ix.length) { const h = g.clone(); h.setIndex(ix); if (par === VH) h.translate(0, -1.125, -.01); const m = new THREE.Mesh(h, mt); m.name = n; m.castShadow = m.receiveShadow = n === 'VX_body'; par.add(m); if (n === 'VX_glow_mouth') { h.computeBoundingBox(); const c = h.boundingBox.getCenter(V3()); h.translate(-c.x, -c.y, -c.z); m.position.copy(c); vm.lip = m; } if (n === 'VX_glow_eyes') { h.computeBoundingBox(); const c = h.boundingBox.getCenter(V3()); h.translate(-c.x, -c.y, -c.z); m.position.copy(c); vm.eyes = m; } } }
+  // the blue line on the floor of the wall is out of focus in the close shots
+  const haze = new THREE.Mesh(new THREE.PlaneGeometry(7.2, .13), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 v; void main(){ float y=abs(v.y-.5)*2.; float a=smoothstep(.52,.10,y); gl_FragColor=vec4(.42,.72,.89,a*.92); }' })); haze.position.set(0, .425, -3.185); S.add(haze); const hard = []; set.scene.traverse(o => { if (o.isMesh && o.material === G.BlueLED) hard.push(o); });
+  const mouth0 = vm.VX_glow_mouth.color.clone(); step(.6);
+  // ---- Joe
+  const J = {}; async function cast(w) { if (!J[w]) { const p = await person(A, w, envJ); const k = w === 'alien' ? 1.0 : 1.045; p.root.scale.setScalar(k); p.root.position.set(.62, (w === 'alien' ? 1.172 : 1.200) - p.eye[0][1] * k, -.64); S.add(p.root); J[w] = p; } for (const k in J) J[k].root.visible = k === w; return J[w]; } let joe = await cast(who); step(.8);
+  // ---- floor: dark, polished, a little uneven; it mirrors the room only when the camera can see it
+  const RT = new THREE.WebGLRenderTarget(1024, 576, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, samples: low ? 0 : 2 }), mc = new THREE.PerspectiveCamera(), fm = new THREE.Matrix4();
+  floor.material = new THREE.ShaderMaterial({ uniforms: { t: { value: RT.texture }, m: { value: fm } }, vertexShader: 'uniform mat4 m; varying vec4 q; varying vec3 w; void main(){ vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; q=m*p; gl_Position=projectionMatrix*viewMatrix*p; }', fragmentShader: `uniform sampler2D t; varying vec4 q; varying vec3 w;
+    float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); } float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
+    void main(){ vec3 e=normalize(cameraPosition-w); float f=.045+.955*pow(1.-e.y,5.); float r=n(w.xz*.9)*.6+n(w.xz*2.3)*.3+n(w.xz*6.)*.1; float l=mix(.3,4.2,smoothstep(.3,.75,r)); vec2 p=q.xy/q.w*.5+.5; vec3 c=textureLod(t,p,l).rgb*f*1.25;
+      float g=smoothstep(.52,.80,r); vec3 k=vec3(0.); vec2 a=w.xz-vec2(-1.7,2.6), b=w.xz-vec2(1.9,2.5); k+=vec3(1.,.97,.94)*exp(-dot(a,a)*.55)*g*.060; k+=vec3(1.,.98,.96)*exp(-dot(b,b)*.45)*g*.045; c+=k+vec3(.0009,.0011,.0019); c*=smoothstep(14.,5.,length(w.xz));
+      gl_FragColor=vec4(c,1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }` });
+  function mirror() { cam.updateMatrixWorld(); mc.projectionMatrix.copy(cam.projectionMatrix); mc.projectionMatrixInverse.copy(cam.projectionMatrixInverse); const p = cam.position, d = cam.getWorldDirection(V3()); mc.position.set(p.x, -p.y, p.z); mc.up.set(0, -1, 0); mc.lookAt(p.x + d.x, -p.y - d.y, p.z + d.z); mc.updateMatrixWorld(); // looking up from under the floor, then flipped
+    floor.visible = false; const sh = R.shadowMap.autoUpdate; R.shadowMap.autoUpdate = false; const tm = R.toneMapping; R.toneMapping = THREE.NoToneMapping; for (const m of lit) m.color.multiplyScalar(.22); R.setRenderTarget(RT); R.clear(); R.render(S, mc); R.setRenderTarget(null); R.toneMapping = tm; for (const m of lit) m.color.multiplyScalar(1 / .22); R.shadowMap.autoUpdate = sh; floor.visible = true; fm.multiplyMatrices(mc.projectionMatrix, mc.matrixWorldInverse); }
+  // ---- the show
+  let shot = '', nextBlink = 1, bl = 0, vb = 2, last = 0; const look = { j: 0, v: 0 }, walls = {};
+  const Q = { R, S, cam, RT, J, SHOT, VX, VH, get joe() { return joe; }, async cast(w) { joe = await cast(w); }, async wall(n, url) { if (!walls[n]) { walls[n] = await pic(url, 1); walls[n].minFilter = THREE.LinearMipmapLinearFilter; walls[n].anisotropy = 8; R.initTexture(walls[n]); } return walls[n]; }, show(n) { if (walls[n]) wallU.map.value = walls[n]; },
+    size(w, h, d) { R.setPixelRatio(d); R.setSize(w, h, false); cam.aspect = w / h; shot = ''; },
+    frame(t, L, cameraName, talk) { // t = show time, L = the line being spoken (or null), talk = Vex's loudness 0..1
+      const dt = Math.min(.1, Math.max(.001, Math.abs(t - last))); last = t; const C = SHOT[cameraName] || SHOT.two;
+      if (shot !== cameraName) { shot = cameraName; cam.fov = 2 * Math.atan(20.25 / 2 / C[0]) * 180 / Math.PI; if (cam.aspect < 16 / 9) cam.fov = cam.fov * 1; cam.updateProjectionMatrix(); const close = cameraName === 'joe' || cameraName === 'vex'; haze.visible = close; for (const o of hard) o.visible = !close; wallU.soft.value = cameraName === 'joe' || cameraName === 'vex' ? .0062 : cameraName === 'two' ? .0009 : 0; }
+      cam.position.set(...C[1]); cam.lookAt(...C[2]);
+      const jt = L && L.who === 'joe', vt = L && L.who === 'vex', two = cameraName === 'two' || cameraName === 'wide', U = joe.U; const tt = jt ? t - L.start : -9; const live = mouth(U, jt ? L.lips : null, tt, joe === J.alien ? .85 : 1.08);
+      // eyes: a blink every few seconds, quick down, slower up
+      if (t > nextBlink || t < nextBlink - 12) { bl = t; nextBlink = t + 2.2 + 3.4 * Math.abs(Math.sin(t * 12.9898)); } const b = t - bl; U.blink = b < 0 || b > .30 ? 0 : b < .09 ? b / .09 : b < .13 ? 1 : 1 - (b - .13) / .17; const beat = jt ? Math.max(0, Math.sin(tt * 2.1 + Math.sin(tt * .9) * 2)) : 0; U.browup = .42 + (jt ? .34 * beat * beat : .05 * drift(t, 3)); U.browdown = 0; U.smile = Math.max(U.smile, .05);
+      look.j += ((vt && two ? -.30 : 0) - look.j) * Math.min(1, dt * 3.2); look.v += ((jt && two ? .32 : 0) - look.v) * Math.min(1, dt * 3.2);
+      const Bn = joe.bones, br = Math.sin(t * 1.45), a = jt ? 1 : .45; Bn.spine.rotation.set(.006 * br + .010 * drift(t * .7, 9) * a, look.j * .12 + .014 * drift(t * .6, 1), .010 * drift(t * .5, 2)); Bn.neck.rotation.set(.018 * drift(t * 1.3, 4) * a + .03 * beat, look.j * .38 + .022 * drift(t * .9, 5) * a, .014 * drift(t * .8, 6)); Bn.head.rotation.set(.024 * drift(t * 1.9, 7) * a + .045 * beat * a - .030, look.j * .55 + .034 * drift(t * 1.1, 8) * a, .020 * drift(t * .9, 10) * a); Bn.armL.rotation.set(.006 * br, 0, .008 * br); Bn.armR.rotation.set(.006 * br, 0, -.008 * br); joe.apply();
+      VH.rotation.set(.030 * drift(t * 1.4, 11) * (vt ? 1 : .4) + (vt ? .035 * talk : 0), look.v + .05 * drift(t * .8, 12) * (vt ? 1 : .5), .020 * drift(t * .7, 13)); VX.rotation.set(.004 * Math.sin(t * 1.2), .012 * drift(t * .5, 14), 0); const lv = vt ? talk : 0; vm.VX_glow_mouth.color.copy(mouth0).multiplyScalar(.42 + .75 * lv); if (vm.lip) vm.lip.scale.set(1 + .12 * lv, 1 + 1.5 * lv, 1); if (t > vb || t < vb - 12) vb = t + 3.1 + 3 * Math.abs(Math.sin(t * 7.77)); const q = vb - t; vm.eyes.scale.y = q < .16 ? .15 + .85 * Math.abs(q - .08) / .08 : 1;
+      if (two) mirror(); R.info.reset(); R.render(S, cam); } };
+  return Q;
+}

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/news/news.css" />
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"},"scopes":{"/news/drawn/":{"three":"/news/drawn/vendor/three.module.min.js","three/addons/":"/news/drawn/vendor/"}}}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};try{if(localStorage.getItem("hb-internal")==="1")window.va("beforeSend",function(){return null})}catch(e){}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -103,6 +103,10 @@
         <h2>How this show is made</h2>
         <p><b>A new show every day by 8 AM</b> (Fort Wayne / Eastern time); until it's ready, yesterday's keeps looping. Each morning at 3:45 a Claude job reads the day's captures from the <a href="https://github.com/JaronKBragg7337/watch">watch repo</a> (Codex, DeepSeek, Claude, Kimi's First Light desk, Grok's Meridian desk, the MSI's wire feeds and, since 11/5, a Perplexity scout with its own sources) and writes a two-host script. A blind-spot check looks for anything they all missed. The latest wire headlines come from the same Perplexity feed the <a href="/social">Social page</a> uses. The show loops all day and is replaced when the next day's news lands. Bigger news days make a longer show.</p>
         <p><a href="/news/archive/"><b>Every story, every source →</b></a> The archive has every day's captures from every AI since September 18, by day, by topic and by AI, and you can search them.</p>
+        <div id="madeDrawn" hidden>
+          <p>Then the show is drawn, not filmed. Instead of playing a video, your phone or computer gets the voices, the pictures for the studio wall and a small timing file, and draws the studio, <b>AI Robot Vex</b> and <b>Alien Joe</b> itself. Vex is a speech synthesizer (eSpeak) with a robot effect chain. Joe is a Kokoro voice (Onyx), and his mouth follows the start and end of each of his own words. The banners, subtitles, ticker and rundown run on top, in time with the voices. If a device can't draw it, a finished video of the same show plays instead.</p>
+          <p>Both are characters. We made Vex and the studio in Blender. Joe starts from a MakeHuman body, which is free for any use (CC0); his shape, paint, mouth and movement are ours. The voice settings are set in the Voice Studio and used for the next morning's show.</p>
+        </div>
         <div id="madeRendered" hidden>
           <p>Then the show is filmed. On Jaron's PC, Unreal Engine builds the studio, puts <b>AI Robot Vex</b> and <b>Alien Joe</b> at the desk, gives them their voices and renders every shot. Vex is a speech synthesizer (eSpeak) with a robot effect chain. Joe is a Kokoro voice (Onyx), and his face moves to his own words through MetaHuman Animator. Commercials and the wire headlines are filmed too. The finished video is stored on Supabase, and this page adds the banners, subtitles, ticker and rundown on top, in time with the video.</p>
           <p>Vex was modelled in Blender and Joe is a MetaHuman. Both are characters. The voice settings are set in the Voice Studio and used in the next morning's filming.</p>

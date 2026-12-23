@@ -1,6 +1,6 @@
 // Heartbeat News - the director: loads the day's episode, runs the loop, calls the shots, drives the graphics,
 // and hands each line to the voices. Tunes in mid-show like a real channel: where the loop is depends on the clock.
-import { createNewsroom } from "/news/studio3d.js";
+import { drawnPlayer } from "/news/drawn/player.js";   // the show drawn in the browser, behaving like a <video>
 import { VoiceBox, silentLevel, sentences, DEFAULT_SETTINGS } from "/news/voices.js";
 import { createStandby } from "/news/standby.js";
 
@@ -303,6 +303,7 @@ function startItem(i, { jump = false } = {}) {
     clearLater();
     lastSegIndex = it.seg.index;
     on($("ots"), false); on($("namebar"), false); hideL3();
+    on($("titlecard"), false); on($("breaking"), false);   // a jump during the open or a BREAKING slam used to leave that card up
     $("toptagText").textContent = (it.seg.category || "HEARTBEAT NEWS").toUpperCase();
     on($("toptag"), true);
     $("tkSection").textContent = it.seg.kind === "wire" ? "WIRES" : it.seg.kind === "ad" ? "COMMERCIAL" : it.seg.kind === "breaking" ? "BREAKING" : it.seg.kind === "weather" ? "WEATHER" : "TOP STORIES";
@@ -315,7 +316,7 @@ function startItem(i, { jump = false } = {}) {
       if (it.seg.kind === "breaking") later(breakingSlam, 700);
     }
     const l3At = (lead - 0.1) * 1000;
-    later(() => { if (it.seg.kind === "open") showName(it.who); else showL3(it.seg); }, Math.max(300, l3At));
+    later(() => { if (it.seg.kind === "open") showName(cur.it.who); else showL3(it.seg); }, Math.max(300, l3At));   // cur: after a jump the other anchor may already be talking
     markRundown(it.seg.index);
   } else if (it.seg.kind === "open" && it.li === 1) {
     later(() => showName(it.who), 200);
@@ -480,7 +481,7 @@ function setMode(m) {
 function soundOn() {
   if (standby.up) return standby.sound(true);
   const rv = document.getElementById("rv");
-  if (rv) { rv.muted = false; rv.play().catch(() => {}); $("tap").style.display = "none"; return; }   // rendered episode: its own soundtrack
+  if (rv) { if (!rv.muted) { rv.muted = true; return; } rv.muted = false; rv.play().catch(() => {}); $("tap").style.display = "none"; return; }   // rendered episode: its own soundtrack; the button also turns it off again
   voice.unlock();
   setMode("sound");
   // Restart the current line with voice (from the top of the line, not the story).
@@ -500,7 +501,7 @@ $("fsBtn").addEventListener("click", async () => {
   const tv = $("tv");
   const req = tv.requestFullscreen || tv.webkitRequestFullscreen;
   tv.classList.add("max");
-  if (req) { try { await req.call(tv); if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); } catch (e) {} }
+  if (req) { try { await req.call(tv); if (screen.orientation && screen.orientation.lock && !(document.getElementById("rv") || {}).drawn) screen.orientation.lock("landscape").catch(() => {}); } catch (e) {} }
   onResize();
 });
 $("exitMax").addEventListener("click", () => {
@@ -598,7 +599,7 @@ async function driveRendered(r, tl) {
   const tick = () => { requestAnimationFrame(tick); const n = performance.now(); tickTicker(Math.min(0.1, (n - lastT) / 1000)); lastT = n; };
   requestAnimationFrame(tick);
   const loop = () => {
-    const t = v.currentTime;
+    const t = (document.getElementById("rv") || v).currentTime;   // looked up each time: a drawn show can hand over to the video
     let k = -1;
     for (let i = 0; i < renderedTimeline.length; i++) if (renderedTimeline[i].start - 0.6 <= t) k = i; else break;
     if (k < 0) { if (at !== -1) { at = -1; lastSegIndex = -1; } return; }
@@ -635,15 +636,31 @@ async function showSave(r) {
   wireSave(box);
 }
 
+// Before a drawn day starts: can this device draw, and are the day's files there? If not, the finished video plays instead.
+async function canDraw(r) {
+  if (!r.drawn) return;
+  try {
+    const g = document.createElement("canvas").getContext("webgl2"); if (!g) throw new Error("no webgl2");
+    const x = g.getExtension("WEBGL_lose_context"); if (x) x.loseContext();
+    const [d, a] = await timeout(Promise.all([fetch(r.drawn + "day.json"), fetch(r.drawn + "voices.m4a", { method: "HEAD" })]), 9000);
+    if (!d.ok || !a.ok) throw new Error("files " + d.status + " " + a.status);
+  } catch (e) { console.warn("drawn news: playing the video instead,", String(e.message || e)); useVideo(r); }
+}
+function useVideo(r) { r.drawn = null; r.timing = r.video.replace(/\.mp4$/i, ".timing.json"); }   // the video has its own timing file with the same words
+
 function playRendered(r) {
   const scr = $("screen");
   $("gl").style.display = "none";
   // the broadcast graphics stay: driveRendered() plays them in time with the video
-  const v = document.createElement("video");
+  const v = r.drawn ? drawnPlayer(r.drawn) : document.createElement("video");   // r.drawn = the folder with that day's voices, timing and wall pictures
+  if (r.drawn && r.video) v.addEventListener("error", () => {   // the studio could not be drawn after three tries: same show, same moment, as a video
+    if (!v.isConnected) return; console.warn("drawn news: the studio failed, playing the video instead"); v.pause(); v.remove(); delete scr.dataset.shot; useVideo(r); playRendered(r);
+  }, { once: true });
   v.id = "rv"; v.src = r.video; if (r.poster) v.poster = r.poster;
   v.playsInline = true; v.autoplay = true; v.muted = true; v.loop = true; v.preload = "auto";
   v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:0";
   scr.insertBefore(v, scr.firstChild);
+  v.addEventListener("volumechange", () => soundLabel(!v.muted));   // the button used to say "Sound off" while the sound was on
   // a channel, not a clip: join the loop wherever it is right now, the same moment for everyone (Jaron 9/27 - the live
   // show always did this). Coming back to the tab (phone locked, app switched) re-joins live too.
   const live = () => { if (v.duration > 1) { v.currentTime = (Date.now() / 1000) % v.duration; v.play().catch(() => {}); } };
@@ -680,9 +697,10 @@ async function boot() {
       try { const idx = await (await timeout(fetch(RENDERED_INDEX, { cache: "no-cache" }), 4000)).json(); todayIsReady = (idx.episodes || []).some((e) => e.date === showClock().today); } catch (e) {}
       updateNotice();
     }, 10 * 60 * 1000);
+    const drawnDay = !!rendered.drawn; await canDraw(rendered);
     playRendered(rendered);
     showSave(rendered).catch(() => {});
-    $("madeRendered").hidden = false; $("madeLive").hidden = true;
+    $(drawnDay ? "madeDrawn" : "madeRendered").hidden = false; $("madeLive").hidden = true;
     const tl = rendered.timing ? await fetch(rendered.timing, { cache: "no-cache" }).then((x) => x.json()).catch(() => null) : null;
     if (tl && tl.segments) build({ segments: tl.segments }, { asRendered: true }); else build(ep);
     renderRundown(); buildTicker(); tickClock(); setInterval(tickClock, 1000);
@@ -698,7 +716,7 @@ async function boot() {
   if (qp.get("quality") === "desktop") Object.assign(quality, { tier: "desktop", allowShadows: true, allowBloom: true, maxPixelRatio: 2 });
   if (qp.get("bloom") === "1") quality.bloom = true;
   if (quality.tier !== "no-webgl") {
-    try { studio = createNewsroom($("gl"), { quality }); } catch (e) { console.error(e); studio = null; }
+    try { studio = (await import("/news/studio3d.js")).createNewsroom($("gl"), { quality }); } catch (e) { console.error(e); studio = null; }
   }
   if (!studio) $("loadingText").textContent = "3D IS OFF ON THIS DEVICE — CAPTIONS AND SOUND STILL PLAY";
   onResize();

@@ -68,6 +68,27 @@ button { font: inherit; color: inherit; }
 .tv.max .exit-max { display: grid; }
 .exit-max { display: none; position: absolute; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 30; width: 40px; height: 40px; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.55); font-size: 18px; cursor: pointer; }
 
+/* The drawn show, full screen on a phone held upright: 9:16, not a strip in the middle. */
+@media (max-aspect-ratio: 3/4) {
+  .tv.max .screen[data-shot] { --u: 1.9vw !important; width: 100vw; height: 100vh; height: 100dvh; aspect-ratio: auto; --lip: env(safe-area-inset-bottom, 0px); }
+  .tv.max .screen[data-shot] .top-tag { top: calc(max(12px, env(safe-area-inset-top)) + 5px); font-size: 15px; }
+  .tv.max .screen[data-shot] .ticker { height: calc(38px + var(--lip)); padding-bottom: var(--lip); }
+  .tv.max .screen[data-shot] .tk-section { display: none; }
+  .tv.max .screen[data-shot] .bug { right: 14px; bottom: auto; top: calc(max(12px, env(safe-area-inset-top)) + 56px); }
+  .tv.max .screen[data-shot] .l3 { left: 12px; right: 12px; bottom: calc(52px + var(--lip)); flex-direction: column; }
+  .tv.max .screen[data-shot] .l3 .tag { align-self: flex-start; min-width: 0; padding: 4px 12px; font-size: 17px; }
+  .tv.max .screen[data-shot] .l3 .head { white-space: normal; font-size: 25px !important; padding: 7px 12px; }
+  .tv.max .screen[data-shot] .l3 .sub { font-size: 13px; padding: 5px 12px; }
+  .tv.max .screen[data-shot] .namebar { left: 12px; bottom: calc(52px + var(--lip)); }
+  .tv.max .screen[data-shot] .namebar .nm { font-size: 27px; }
+  .tv.max .screen[data-shot] .namebar .ti { font-size: 14px; }
+  .tv.max .screen[data-shot] .cc { top: auto; bottom: calc(188px + var(--lip)); width: calc(100% - 28px); }
+  .tv.max .screen[data-shot] .cc span { font-size: 18px; line-height: 1.5; }
+  .tv.max .screen[data-shot] .ots { right: 14px; top: calc(max(12px, env(safe-area-inset-top)) + 44px); width: 46vw; }
+  .tv.max .screen[data-shot="joe"] .bug, .tv.max .screen[data-shot="vex"] .bug { display: none; }
+  body:has(.tv.max .screen[data-shot]) .hbp-launch { display: none; }   /* our phone button would sit on the banner */
+}
+
 /* ---- loading + tap-for-sound ---- */
 .loading { position: absolute; inset: 0; z-index: 12; display: grid; place-items: center; background: #02040a; transition: opacity 0.6s; }
 .loading.gone { opacity: 0; pointer-events: none; }
@@ -201,6 +222,9 @@ button { font: inherit; color: inherit; }
 .cc { text-align: center; pointer-events: none; }
 .cc span { display: inline; background: rgba(0,0,0,0.78); color: #fff; font-family: var(--sans); font-weight: 600; font-size: max(10px, calc(var(--u) * 1.75)); line-height: 1.5; padding: 0.12em 0.4em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .cc.off { display: none; }
+/* The drawn show says which camera is on: with one person on screen the subtitles sit under the chin, above the lower third. */
+.screen[data-shot="joe"] .cc, .screen[data-shot="vex"] .cc { top: auto; bottom: calc(var(--u) * 14.8); width: 92%; }
+.screen[data-shot="joe"] .cc span, .screen[data-shot="vex"] .cc span { line-height: 1.4; }
 
 /* Ticker. */
 .ticker { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--u) * 5.4); display: flex; background: linear-gradient(180deg, #0f2356, #06112e); border-top: calc(var(--u) * 0.3) solid var(--red); }
