@@ -668,6 +668,12 @@ async function boot(recordedTime) {
   T.Edit.bind(canvas);
   T.Cam.bind(canvas);
   T.Player.reset(T.Town.spawn);
+  /* in through the Mall's Ashgrove door: stand where its picture was taken (mall/assets/doors/ashgrove.json),
+     facing the same way, so what you saw through the door is where you are */
+  if (document.documentElement.classList.contains("from-mall")) {
+    T.Player.teleport(133, 97);
+    T.Player.yaw = Math.PI; T.Player.pitch = 0;
+  }
   document.querySelectorAll("[data-town-count]").forEach((el) => { el.textContent = T.Town.buildingCount; });
   T.Player.bindInput(canvas);
   if (T.mobile) document.body.classList.add("touch");

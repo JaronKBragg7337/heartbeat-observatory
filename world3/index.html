@@ -179,6 +179,9 @@
 </head>
 <body>
 <script>window.WORLD3_SHELL = true;</script>
+<script>/* arriving through a Mall door: start at the spot the door shows (?from=mall to test) */
+try { var r = document.referrer && new URL(document.referrer);
+  if (new URLSearchParams(location.search).get("from") === "mall" || (r && r.origin === location.origin && r.pathname.indexOf("/mall/") === 0)) document.documentElement.classList.add("from-mall"); } catch (e) {}</script>
 <canvas id="gl"></canvas>
 
 <div id="labels"></div>
@@ -479,7 +482,7 @@ if (!window.__HB_CLERK_REPLAY__) try { localStorage.setItem("ashgrove-seen", "1"
 <script defer src="cinema.js?v=2026-11-05-placemap" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="roofs.js?v=2026-12-09-t2" onload="HBLoading.resource()" onerror="HBLoading.resource()"></script>
 <script defer src="eastside.js?v=2026-12-09-roofs2" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
-<script defer src="town/render/main.js?v=2026-12-19-clerk" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
+<script defer src="town/render/main.js?v=2026-12-22-malldoor" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="/shell/shell.js?v=2026-11-05-clean" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="destinations.js?v=2026-11-05-placemap" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
 <script defer src="main.js?v=2026-12-19-clerk" onload="HBLoading.resource()" onerror="HBLoading.error()"></script>
