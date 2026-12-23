@@ -599,7 +599,7 @@ async function driveRendered(r, tl) {
   const tick = () => { requestAnimationFrame(tick); const n = performance.now(); tickTicker(Math.min(0.1, (n - lastT) / 1000)); lastT = n; };
   requestAnimationFrame(tick);
   const loop = () => {
-    const t = v.currentTime;
+    const t = (document.getElementById("rv") || v).currentTime;   // looked up each time: a drawn show can hand over to the video
     let k = -1;
     for (let i = 0; i < renderedTimeline.length; i++) if (renderedTimeline[i].start - 0.6 <= t) k = i; else break;
     if (k < 0) { if (at !== -1) { at = -1; lastSegIndex = -1; } return; }
@@ -636,11 +636,26 @@ async function showSave(r) {
   wireSave(box);
 }
 
+// Before a drawn day starts: can this device draw, and are the day's files there? If not, the finished video plays instead.
+async function canDraw(r) {
+  if (!r.drawn) return;
+  try {
+    const g = document.createElement("canvas").getContext("webgl2"); if (!g) throw new Error("no webgl2");
+    const x = g.getExtension("WEBGL_lose_context"); if (x) x.loseContext();
+    const [d, a] = await timeout(Promise.all([fetch(r.drawn + "day.json"), fetch(r.drawn + "voices.m4a", { method: "HEAD" })]), 9000);
+    if (!d.ok || !a.ok) throw new Error("files " + d.status + " " + a.status);
+  } catch (e) { console.warn("drawn news: playing the video instead,", String(e.message || e)); useVideo(r); }
+}
+function useVideo(r) { r.drawn = null; r.timing = r.video.replace(/\.mp4$/i, ".timing.json"); }   // the video has its own timing file with the same words
+
 function playRendered(r) {
   const scr = $("screen");
   $("gl").style.display = "none";
   // the broadcast graphics stay: driveRendered() plays them in time with the video
   const v = r.drawn ? drawnPlayer(r.drawn) : document.createElement("video");   // r.drawn = the folder with that day's voices, timing and wall pictures
+  if (r.drawn && r.video) v.addEventListener("error", () => {   // the studio could not be drawn after three tries: same show, same moment, as a video
+    if (!v.isConnected) return; console.warn("drawn news: the studio failed, playing the video instead"); v.pause(); v.remove(); useVideo(r); playRendered(r);
+  }, { once: true });
   v.id = "rv"; v.src = r.video; if (r.poster) v.poster = r.poster;
   v.playsInline = true; v.autoplay = true; v.muted = true; v.loop = true; v.preload = "auto";
   v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:0";
@@ -682,6 +697,7 @@ async function boot() {
       try { const idx = await (await timeout(fetch(RENDERED_INDEX, { cache: "no-cache" }), 4000)).json(); todayIsReady = (idx.episodes || []).some((e) => e.date === showClock().today); } catch (e) {}
       updateNotice();
     }, 10 * 60 * 1000);
+    await canDraw(rendered);
     playRendered(rendered);
     showSave(rendered).catch(() => {});
     $("madeRendered").hidden = false; $("madeLive").hidden = true;
