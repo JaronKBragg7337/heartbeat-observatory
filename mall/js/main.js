@@ -83,7 +83,7 @@ function step(dt){
  for(const m of M.mods)m.before?.(dt);
  if(me.ride)me.ride.drive(x,y,dt,me);
  else if(me.sit){if(l>.35)M.stand();else{const q=me.sit;me.x=lerp(me.x,q.x,1-Math.exp(-dt*7));me.y=lerp(me.y,q.y,1-Math.exp(-dt*7));me.vx=me.vy=0;}}
- else{const c=Math.cos(me.h),s=Math.sin(me.h),k=1-Math.exp(-dt*9),e=place.onEsc(me.x,me.y,me.z);let sp=keys.ShiftLeft||l>.96&&stick.on?S.run:S.walk;if(e&&e.t>0&&e.t<e.e.L)sp=1.1;me.vx=lerp(me.vx,(-y*c+x*s)*sp,k);me.vy=lerp(me.vy,(-y*s-x*c)*sp,k);let nx=me.x+me.vx*dt,ny=me.y+me.vy*dt;if(e){nx+=e.e.d[0]*e.e.dir*.62*dt;ny+=e.e.d[1]*e.e.dir*.62*dt;}[nx,ny]=place.free(nx,ny,me.z);nx=clamp(nx,-60,60);ny=clamp(ny,-60,60);const z=place.floor(nx,ny,me.z);if(me.z>UP-1&&z<UP-1.7&&!place.onEsc(nx,ny,me.z)){nx=me.x;ny=me.y;}else me.z=z;me.went+=Math.hypot(nx-me.x,ny-me.y);me.x=nx;me.y=ny;const v=Math.hypot(me.vx,me.vy);me.bob+=v*dt*4.4;}
+ else{const c=Math.cos(me.h),s=Math.sin(me.h),k=1-Math.exp(-dt*9),e=place.onEsc(me.x,me.y,me.z);let sp=keys.ShiftLeft||l>.96&&stick.on?S.run:S.walk;if(e&&e.t>0&&e.t<e.e.L)sp=1.1;me.vx=lerp(me.vx,(-y*c+x*s)*sp,k);me.vy=lerp(me.vy,(-y*s-x*c)*sp,k);let nx=me.x+me.vx*dt,ny=me.y+me.vy*dt;if(e){nx+=e.e.d[0]*e.e.dir*.62*dt;ny+=e.e.d[1]*e.e.dir*.62*dt;}[nx,ny]=place.free(nx,ny,me.z);nx=clamp(nx,-100,100);ny=clamp(ny,-100,100);const z=place.floor(nx,ny,me.z);if(me.z>UP-1&&z<UP-1.7&&!place.onEsc(nx,ny,me.z)){nx=me.x;ny=me.y;}else me.z=z;me.went+=Math.hypot(nx-me.x,ny-me.y);me.x=nx;me.y=ny;const v=Math.hypot(me.vx,me.vy);me.bob+=v*dt*4.4;}
  whichZone();if(!M.hold)seam.update(0,0);
  M.obs.length=0;for(const m of M.mods)m.frame?.(dt);place.dyn=M.obs;
  // the camera
