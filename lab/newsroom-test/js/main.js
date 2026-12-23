@@ -1,0 +1,27 @@
+// Plays the show: the voice file is the clock, everything else follows it.
+import { room } from './room.js';
+const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), A = 'assets/', show = await (await fetch('show.json')).json(), scr = $('screen'), low = Math.min(screen.width, screen.height) < 500;
+const au = new Audio(A + 'voices.m4a'); au.preload = 'auto'; au.loop = false; const uv = $('uv'), words = s => s.split(/\s+/).length;
+const st = await room($('gl'), A, { who: q.get('who') || 'joe', low }); window.st = st; window.show = show;
+const seg = t => { let s = show.segments[0]; for (const g of show.segments) if (g.start <= t + .001) s = g; return s; }, line = t => { let l = null; for (const x of show.lines) if (x.start <= t + .02) l = x; return l; };
+await st.wall(3, A + 'walls/03.webp'); st.show(3);
+function size() { const w = scr.clientWidth, h = scr.clientHeight || w * 9 / 16; scr.style.setProperty('--u', w / 100 + 'px'); st.size(w, h, +q.get('d') || Math.min(devicePixelRatio, low ? 2.5 : 2)); } size(); addEventListener('resize', size);
+// ---- the graphics over the picture, same style file as the news page
+const chunks = t => { const o = []; for (const s of t.match(/[^.!?]+[.!?]+["”’)]*|\S[^.!?]*$/g) || [t]) { const w = s.trim().split(/\s+/); if (w.length <= 14) { o.push(w.join(' ')); continue; } let b = []; w.forEach((x, i) => { b.push(x); const left = w.length - i - 1; if ((b.length >= 12 || (b.length >= 7 && /[,;:]$/.test(x))) && left >= 4) { o.push(b.join(' ')); b = []; } }); if (b.length) o.push(b.join(' ')); } return o; };
+let curSeg = null, curCap = null; const sting = () => { const s = $('stinger'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); setTimeout(() => s.classList.remove('go'), 1300); };
+function over(t) { const g = seg(t), l = line(t); if (g !== curSeg) { if (curSeg) sting(); curSeg = g; $('l3tag').textContent = g.category || 'HBN'; const h = $('l3head'), u = scr.clientWidth / 100; h.textContent = g.strap || g.headline; $('l3sub').textContent = (g.status === 'claim' ? 'REPORTED CLAIM · ' : g.status === 'mixed' ? 'SOME CLAIMS UNCONFIRMED · ' : '') + (g.sources.length ? 'SOURCES: ' + g.sources.join(' · ') : 'HEARTBEAT NEWS'); $('l3').classList.add('on'); let z = 3.1; h.style.fontSize = ''; while (h.scrollWidth > h.clientWidth + 1 && z > 2.1) { z -= .1; h.style.fontSize = (z * u).toFixed(2) + 'px'; } st.show(g.wall); }
+  let c = ''; if (l && t >= l.start && t < l.start + l.dur + .1) { const p = l.cc || (l.cc = chunks(l.text)), tot = p.reduce((a, x) => a + words(x), 0), pos = Math.min(.999, (t - l.start) / l.dur) * tot; let a = 0; for (const x of p) { a += words(x); c = x; if (pos < a) break; } } if (c !== curCap) { curCap = c; $('ccText').textContent = c; $('cc').style.visibility = c ? 'visible' : 'hidden'; } }
+let view = 'live', playing = false, T = +q.get('t') || 0, base = 0, wall0 = 0;
+function clock() { if (!playing) return T; const n = performance.now() / 1000, a = au.currentTime; let e = base + (n - wall0); if (Math.abs(e - a) > .12) { base = a; wall0 = n; e = a; } else base += (a - e) * .02; return e; }      // the sound card's clock moves in steps; this smooths it
+const level = (l, t) => { if (!l || l.who !== 'vex' || !l.levels) return 0; const f = (t - l.start) * show.fps, i = Math.floor(f), a = l.levels[i] || 0, b = l.levels[i + 1] || 0; return a + (b - a) * (f - i); };
+let N = 0, F0 = performance.now(), slow = 0; window.fps = [];
+export function draw(t, force) { const l = line(t); over(t); const talking = l && t < l.start + l.dur ? l : null; if (view === 'live' || force) st.frame(t, talking, l ? l.camera : 'two', level(talking, t)); } window.draw = draw;
+function loop() { requestAnimationFrame(loop); if (q.has('still')) return; T = clock(); if (T >= show.length - .05) { stop(); T = 0; } draw(T); N++; const n = performance.now(); if (n - F0 > 1000) { const f = N * 1000 / (n - F0); if (playing && view === 'live') { fps.push(+f.toFixed(1)); $('fps').textContent = Math.round(f) + ' pictures a second'; } N = 0; F0 = n; } }
+function stop() { playing = false; au.pause(); uv.pause(); document.body.classList.remove('playing'); $('goText').textContent = 'Play with sound'; }
+async function play() { if (playing) { T = clock(); stop(); return; } au.currentTime = T; try { await au.play(); } catch (e) { return; } base = T; wall0 = performance.now() / 1000; playing = true; document.body.classList.add('playing'); if (view === 'unreal') video(); }
+function video() { if (!uv.src) uv.src = A + 'unreal-90s.mp4'; const go = () => { uv.currentTime = clock(); if (playing) uv.play().catch(() => 0); }; if (uv.readyState > 0) go(); else uv.addEventListener('loadedmetadata', go, { once: true }); }
+$('go').onclick = play; $('goText').textContent = 'Play with sound';
+$('pick').addEventListener('change', async e => { if (e.target.name === 'view') { view = e.target.value; document.body.classList.toggle('unreal', view === 'unreal'); view === 'unreal' ? video() : uv.pause(); } else { await st.cast(e.target.value); } });
+setInterval(() => { if (view === 'unreal' && playing && Math.abs(uv.currentTime - clock()) > .15) uv.currentTime = clock(); }, 1000);
+draw(T, 1); loop(); window.ready = 1; for (const g of show.segments) await st.wall(g.wall, A + 'walls/0' + g.wall + '.webp'); st.show(seg(T).wall); window.allready = 1;
+if (q.get('view') === 'unreal') document.querySelector('[value=unreal]').click(); if (q.get('who')) document.querySelector(`[value=${q.get('who')}]`).checked = true;
