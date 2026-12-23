@@ -38,3 +38,5 @@ footer button{min-height:48px;padding:0 15px;border-radius:9px;background:rgba(2
 body:has(#score.on) #hint{top:calc(env(safe-area-inset-top) + 124px)}
 #score.two{left:12px;right:12px;transform:none;justify-content:space-between;background:none;padding:0}#score.two>div{display:flex;align-items:center;gap:10px;background:#102a20ee;border-radius:12px;padding:8px 16px}body:has(#score.two.on) #hint{top:auto;bottom:calc(env(safe-area-inset-bottom) + 160px)}
 @media(max-height:500px){#place{display:none}}   /* phone turned sideways: the bar already says where you are, and the big name covered the things */
+#trisheet .more{position:sticky;bottom:-18px;margin:0 -18px -18px;padding:26px 0 12px;text-align:center;font:700 17px/1 var(--h);background:linear-gradient(transparent,var(--cream) 62%);pointer-events:none;transition:opacity .2s}
+.pic{margin-top:22px}

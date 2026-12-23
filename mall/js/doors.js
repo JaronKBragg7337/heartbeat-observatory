@@ -10,7 +10,8 @@ export default async function(M){
  const vs='varying vec3 p;varying vec2 u;varying vec3 c;void main(){p=position;u=uv;c=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
  const fs=`varying vec3 p;varying vec2 u;varying vec3 c;uniform sampler2D t,nt;uniform float on,tm,open,nk,dk;uniform vec2 S;uniform vec3 mist;uniform vec4 uv0;
  const float R=17.,E=1.7;
- void main(){vec3 d=normalize(p-c);
+ // standing off to one side, the view is drawn from closer to the middle than you are. Otherwise near things bend where the ground meets the round wall
+ void main(){vec3 c0=c;vec3 c=vec3(clamp(c0.x*.30,-.9,.9),c0.y,mix(1.85,c0.z,.55));vec3 d=normalize(p-c);
   // far things sit on a round wall 17 metres away, the ground sits at your feet
   vec2 o=c.xz-vec2(0.,1.85);float a=dot(d.xz,d.xz),b=dot(o,d.xz),q=b*b-a*(dot(o,o)-R*R);float tc=(-b+sqrt(max(q,0.)))/max(a,1e-5);float tg=d.y<-.001?-c.y/d.y:1e6;vec3 h=c+d*min(tc,tg);vec3 w=h-vec3(0.,E,1.85);float yaw=atan(w.x,-w.z),el=w.y/max(length(w.xz),.05);
   vec2 s=vec2(.5+yaw/3.4906585,(el+1.)/(1.4281480+1.));float e=min(min(u.x,1.-u.x)*S.x,(1.-u.y)*S.y);float g=smoothstep(.34,0.,e);
@@ -28,7 +29,7 @@ export default async function(M){
  const pic=(name,then)=>big(A+'doors/'+name+(M.phone?'-m':'')+'.webp').then(slim).then(t=>{t.colorSpace=THREE.NoColorSpace;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return st.soon([t]).then(()=>then(t));}).catch(()=>{});
  const load=o=>{if(o.want)return;o.want=1;pic(o.d.id,t=>{o.m.uniforms.t.value=t;if(!DAY[o.d.id])o.ready=1;else pic(o.d.id+'-night',n=>{o.m.uniforms.nt.value=n;o.night=1;}).then(()=>{o.ready=1;});});};
  const go=o=>{if(going)return;going=o;M.hold=true;M.sfx?.('door',1);try{sessionStorage.setItem('mall.back',o.d.id);}catch{}M.toast(o.d.name);veil.style.background='radial-gradient(circle at 50% 48%,#'+o.m.uniforms.mist.value.getHexString(THREE.LinearSRGBColorSpace)+' 0,#17352b 62%,#0c1b16 100%)';veil.classList.add('on');setTimeout(()=>{location.href=URL_[o.d.id];},380);};
- const back=()=>{let id=null;try{id=sessionStorage.getItem('mall.back');sessionStorage.removeItem('mall.back');}catch{}const s=id&&M.info.spots['door-'+id];if(!s)return;const h=s[3]*D2+PI;M.put(s[0]+Math.cos(h)*1.6,s[1]+Math.sin(h)*1.6,0,h);M.snapEye();};
+ const back=()=>{let id=null;try{id=sessionStorage.getItem('mall.back');sessionStorage.removeItem('mall.back');}catch{}const s=id&&M.info.spots['door-'+id];if(!s)return;const h=s[3]*D2+PI;let X=s[0]+Math.cos(h)*1.6,Y=s[1]+Math.sin(h)*1.6;/* a desk or a table in the way: come out next to it */for(const o of[0,2.4,-2.4,3.4,-3.4]){const x=X-Math.sin(h)*o,y=Y+Math.cos(h)*o,[u,v]=M.place.free(x,y,0);if(Math.hypot(u-x,v-y)<.05&&M.place.open([x,y,0],[x+Math.cos(h)*7,y+Math.sin(h)*7,0],.35)){X=x;Y=y;break;}}M.put(X,Y,0,h);M.snapEye();};
  if(M.seam.current.id==='hall')back();addEventListener('pageshow',e=>{if(e.persisted){going=null;M.hold=false;veil.classList.remove('on');back();}});
  const ahead=o=>(o.x-me.x)*Math.cos(o.hd)+(o.y-me.y)*Math.sin(o.hd),side=o=>Math.abs(-(me.x-o.x)*Math.sin(o.hd)+(me.y-o.y)*Math.cos(o.hd));
  const card=o=>M.card({title:o.d.name,sub:'World door',text:TEXT[o.d.id]+(DAY[o.d.id]?' '+over(o.d.id):'')+' Walk through the door to go. Your browser opens that world as its own page, and Back brings you to this door again.',acts:[['Walk me to the door',()=>M.guide('door-'+o.d.id,o.d.name)],['Go now',()=>{M.close();go(o);},'soft']]});
