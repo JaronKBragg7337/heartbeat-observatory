@@ -1,11 +1,12 @@
 // The Heartbeat News studio, drawn live. Light in the room is painted in ahead of time (Cycles); the anchors are lit as they move.
-import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { person, pic, mouth, drift } from './people.js';
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { person, pic, mouth, mouthTrack, drift } from './people.js';
 // painted light is stored as a fourth root so the dark end stays smooth
 THREE.ShaderChunk.lights_fragment_maps = THREE.ShaderChunk.lights_fragment_maps.replace('vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;', 'vec3 lq = lightMapTexel.rgb * lightMapTexel.rgb; vec3 lightMapIrradiance = lq * lq * lightMapIntensity;');
 const CD = 1 / 60, V3 = (...a) => new THREE.Vector3(...a);
 const SHOT = { wide: [32, [0, 1.55, 6.4], [0, 1.3, -1.5]], two: [50, [-2.6, 1.35, 3.6], [.2, 1.15, -.7]], vex: [85, [-.9, 1.22, 2.4], [-.62, 1.12, -.55]], joe: [85, [.9, 1.2, 2.4], [.62, 1.1, -.6]] };
 const SOFT = [[[-2.2, 3.4, 3.2], 260, 1.4, 1.4, [1, .97, .93]], [[2.4, 3.2, 3.0], 120, 1.6, 1.6, [1, .98, .96]], [[0, 3.9, -2.6], 220, 1, 1, [.93, .96, 1]], [[-3.2, 2.4, -2.0], 90, .6, 1.2, [.92, .95, 1]], [[3.2, 2.4, -2.0], 90, .6, 1.2, [.92, .95, 1]]];
-export async function room(canvas, A, { who = 'joe', low = false, step = () => {} } = {}) {
+export async function room(canvas, A, { who = 'joe', low = false, step = () => {}, day = null } = {}) {
+  let track = null; if (day && day.mouth) try { track = mouthTrack(day.mouth, day.lines); } catch (e) { console.warn('mouth', e); }      // no mouth in the day's file, or a broken one: the old way
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 7.6; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.info.autoReset = false;
   const S = new THREE.Scene(); S.background = new THREE.Color(0, 0, 0); const cam = new THREE.PerspectiveCamera(20, 16 / 9, .1, 60);
   const [set, light, vex, mon] = await Promise.all([new GLTFLoader().loadAsync(A + 'set.glb'), pic(A + 'light.webp'), new GLTFLoader().loadAsync(A + 'vex.glb'), pic(A + 'monitor.webp', 1)]); step(.4);
@@ -39,7 +40,7 @@ export async function room(canvas, A, { who = 'joe', low = false, step = () => {
   const haze = new THREE.Mesh(new THREE.PlaneGeometry(7.2, .13), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 v; void main(){ float y=abs(v.y-.5)*2.; float a=smoothstep(.52,.10,y); gl_FragColor=vec4(.42,.72,.89,a*.92); }' })); haze.position.set(0, .425, -3.185); S.add(haze); const hard = []; set.scene.traverse(o => { if (o.isMesh && o.material === G.BlueLED) hard.push(o); });
   const mouth0 = vm.VX_glow_mouth.color.clone(); step(.6);
   // ---- Joe
-  const J = {}; async function cast(w) { if (!J[w]) { const p = await person(A, w, envJ); const k = w === 'alien' ? 1.0 : 1.045; p.root.scale.setScalar(k); p.root.position.set(.62, (w === 'alien' ? 1.172 : 1.200) - p.eye[0][1] * k, -.64); S.add(p.root); J[w] = p; } for (const k in J) J[k].root.visible = k === w; return J[w]; } let joe = await cast(who); step(.8);
+  const J = {}; async function cast(w) { if (!J[w]) { const p = await person(A, w, envJ, !!track); const k = w === 'alien' ? 1.0 : 1.045; p.root.scale.setScalar(k); p.root.position.set(.62, (w === 'alien' ? 1.172 : 1.200) - p.eye[0][1] * k, -.64); S.add(p.root); J[w] = p; } for (const k in J) J[k].root.visible = k === w; return J[w]; } let joe = await cast(who); step(.8);
   // ---- floor: dark, polished, a little uneven; it mirrors the room only when the camera can see it
   const RT = new THREE.WebGLRenderTarget(1024, 576, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, samples: low ? 0 : 2 }), mc = new THREE.PerspectiveCamera(), fm = new THREE.Matrix4();
   floor.material = new THREE.ShaderMaterial({ uniforms: { t: { value: RT.texture }, m: { value: fm } }, vertexShader: 'uniform mat4 m; varying vec4 q; varying vec3 w; void main(){ vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; q=m*p; gl_Position=projectionMatrix*viewMatrix*p; }', fragmentShader: `uniform sampler2D t; varying vec4 q; varying vec3 w;
@@ -54,13 +55,13 @@ export async function room(canvas, A, { who = 'joe', low = false, step = () => {
     floor.visible = false; const sh = R.shadowMap.autoUpdate; R.shadowMap.autoUpdate = false; const tm = R.toneMapping; R.toneMapping = THREE.NoToneMapping; for (const m of lit) m.color.multiplyScalar(.22); R.setRenderTarget(RT); R.clear(); R.render(S, mc); R.setRenderTarget(null); R.toneMapping = tm; for (const m of lit) m.color.multiplyScalar(1 / .22); R.shadowMap.autoUpdate = sh; floor.visible = true; fm.multiplyMatrices(mc.projectionMatrix, mc.matrixWorldInverse); }
   // ---- the show
   let shot = '', nextBlink = 1, bl = 0, vb = 2, last = 0; const look = { j: 0, v: 0 }, walls = {};
-  const Q = { R, S, cam, RT, J, SHOT, VX, VH, get joe() { return joe; }, async cast(w) { joe = await cast(w); }, async wall(n, url) { if (!walls[n]) { walls[n] = await pic(url, 1); walls[n].minFilter = THREE.LinearMipmapLinearFilter; walls[n].anisotropy = 8; R.initTexture(walls[n]); } return walls[n]; }, show(n) { if (walls[n]) wallU.map.value = walls[n]; },
+  const Q = { lead: 0, R, S, cam, RT, J, SHOT, VX, VH, get joe() { return joe; }, async cast(w) { joe = await cast(w); }, async wall(n, url) { if (!walls[n]) { walls[n] = await pic(url, 1); walls[n].minFilter = THREE.LinearMipmapLinearFilter; walls[n].anisotropy = 8; R.initTexture(walls[n]); } return walls[n]; }, show(n) { if (walls[n]) wallU.map.value = walls[n]; },
     size(w, h, d) { R.setPixelRatio(d); R.setSize(w, h, false); cam.aspect = w / h; shot = ''; },
     frame(t, L, cameraName, talk) { // t = show time, L = the line being spoken (or null), talk = Vex's loudness 0..1
       const dt = Math.min(.1, Math.max(.001, Math.abs(t - last))); last = t; const C = SHOT[cameraName] || SHOT.two;
       if (shot !== cameraName) { shot = cameraName; cam.fov = 2 * Math.atan(20.25 / 2 / C[0]) * 180 / Math.PI; if (cam.aspect < 16 / 9) cam.fov = cam.fov * 1; cam.updateProjectionMatrix(); const close = cameraName === 'joe' || cameraName === 'vex'; haze.visible = close; for (const o of hard) o.visible = !close; wallU.soft.value = cameraName === 'joe' || cameraName === 'vex' ? .0062 : cameraName === 'two' ? .0009 : 0; }
       cam.position.set(...C[1]); cam.lookAt(...C[2]);
-      const jt = L && L.who === 'joe', vt = L && L.who === 'vex', two = cameraName === 'two' || cameraName === 'wide', U = joe.U; const tt = jt ? t - L.start : -9; const live = mouth(U, jt ? L.lips : null, tt, joe === J.alien ? .85 : 1.08);
+      const jt = L && L.who === 'joe', vt = L && L.who === 'vex', two = cameraName === 'two' || cameraName === 'wide', U = joe.U; const tt = jt ? t - L.start : -9; const live = track ? track(U, t + Q.lead) : mouth(U, jt ? L.lips : null, tt, joe === J.alien ? .85 : 1.08);
       // eyes: a blink every few seconds, quick down, slower up
       if (t > nextBlink || t < nextBlink - 12) { bl = t; nextBlink = t + 2.2 + 3.4 * Math.abs(Math.sin(t * 12.9898)); } const b = t - bl; U.blink = b < 0 || b > .30 ? 0 : b < .09 ? b / .09 : b < .13 ? 1 : 1 - (b - .13) / .17; const beat = jt ? Math.max(0, Math.sin(tt * 2.1 + Math.sin(tt * .9) * 2)) : 0; U.browup = .42 + (jt ? .34 * beat * beat : .05 * drift(t, 3)); U.browdown = 0; U.smile = Math.max(U.smile, .05);
       look.j += ((vt && two ? -.30 : 0) - look.j) * Math.min(1, dt * 3.2); look.v += ((jt && two ? .32 : 0) - look.v) * Math.min(1, dt * 3.2);

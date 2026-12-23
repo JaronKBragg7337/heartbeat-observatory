@@ -14,16 +14,19 @@ export function drawnPlayer(folder, src = {}) {
   let day = null, T = 0, going = false, ended = false, muted = true, seeking = false, base = 0, wall0 = 0, sound = false, hold = false, ready = 0;
   // ---- the clock. The sound card's clock moves in steps, so it is smoothed; while the voices are loading it stands still.
   const len = () => day ? day.length : NaN, mark = t => { T = base = t; wall0 = now(); };
+  // days with "mouth" in them: the newest thing the sound card said in the last second is the closest to what is heard, and nothing is believed until it has moved once
+  let reads = [], lastA = -1, lastN = 0; const fresh = () => { reads = []; lastA = au.currentTime; lastN = now(); };
+  function heard(n, t) { const a = au.currentTime; if (!day || !day.mouth) return a; if (a !== lastA) { lastA = a; lastN = n; if (!reads.length) { base = a; wall0 = n; } reads.push(a - n, n); while (reads[1] < n - 1) reads.splice(0, 2); } else if (n - lastN > .35) { reads = []; return a; } if (!reads.length) return t; let b = -1e9; for (let i = 0; i < reads.length; i += 2) if (reads[i] > b) b = reads[i]; return b + n; }
   function time() {
     if (!going || hold) return T; const n = now(); let t = base + n - wall0;
-    if (sound) { if (au.seeking) return T; const a = au.currentTime; if (Math.abs(t - a) > .12) { base = a; wall0 = n; t = a; } else base += (a - t) * .02; }
+    if (sound) { if (au.seeking) return T; const a = heard(n, t); if (Math.abs(t - a) > .12) { base = a; wall0 = n; t = a; } else base += (a - t) * .02; }
     if (day && t >= day.length - .02) return end(); return T = t;
   }
   function end() { if (el.loop) { say('seeking'); mark(0); if (sound) voices(0); say('seeked'); return 0; } T = day.length; going = false; ended = true; au.pause(); say('timeupdate'); say('pause'); say('ended'); return T; }
   // ---- the voices. An iPhone lets sound start only inside a tap, so play() is called first and the jump to the right moment second.
   function put(t) { auAt = t; if (au.readyState > 0) { if (Math.abs(au.currentTime - t) > .02) au.currentTime = t; } }
   au.addEventListener('loadedmetadata', () => put(auAt));
-  const flowing = () => { if (!hold || !sound || au.seeking || au.paused || au.readyState < 3 || Math.abs(au.currentTime - auAt) > 1.5) return; hold = false; mark(au.currentTime); say('playing'); };
+  const flowing = () => { if (!hold || !sound || au.seeking || au.paused || au.readyState < 3 || Math.abs(au.currentTime - auAt) > 1.5) return; hold = false; mark(au.currentTime); fresh(); say('playing'); };
   for (const n of ['playing', 'seeked', 'canplay', 'timeupdate']) au.addEventListener(n, flowing);
   au.addEventListener('waiting', () => { if (sound && going && !hold && !au.seeking) { T = time(); hold = true; auAt = T; say('waiting'); } });
   au.addEventListener('pause', () => { if (sound && going && !hold && au.paused && !au.ended && !document.hidden) { T = au.currentTime; going = false; say('pause'); } });      // the lock screen's or headphones' pause button
@@ -82,15 +85,16 @@ export function drawnPlayer(folder, src = {}) {
   let seen = true; if (window.IntersectionObserver) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; }).observe(el);      // scrolled away (reading the rundown): the voices go on, the drawing rests
   function loop() {
     requestAnimationFrame(loop); if (!st || !day || still) return; if (!seen || document.hidden) { mark0 = 0; return; } const [a, b] = shape(); if (a !== W || b !== H) { if (touch) { if (!building) build(); if (!st) return; } else resize(a, b); }
+    { const n = now(); if (going && lastF) beat += (Math.min(.12, n - lastF) - beat) * .05; lastF = n; st.lead = Math.min(.09, .034 + beat / 2); }      // a picture reaches the eye a moment after it is drawn, so the mouth is drawn that much ahead
     const t = time(), was = t + ' ' + W + ' ' + H; if (!going && was === last) return; if (!draw(t)) { if (!up) return; } else last = was;      // paused: one picture is enough
     if (!up) { up = true; ready = 2; cv.style.opacity = 1; for (const x of old.splice(0)) x(); au.preload = 'metadata'; say('drawn'); }
     const n = performance.now(); if (!mark0) { mark0 = n; frames = 0; } frames++; if (n - mark0 > 1000) { const f = frames * 1000 / (n - mark0); mark0 = n; frames = 0; el.fps.push(Math.round(f)); if (el.fps.length > 120) el.fps.shift(); slow = f < 22 && going ? slow + 1 : 0; if (slow >= 4 && !soft && !src.size) { soft = 1; slow = 0; } }      // a tired phone gets a softer picture instead of a jerky one
   }
-  let up = false; const old = [];      // up: this studio has put a picture on the screen
+  let lastF = 0, beat = .033; let up = false; const old = [];      // up: this studio has put a picture on the screen
   async function build() {
     if (building) return; building = true; const c = document.createElement('canvas'), [a, b] = shape(); c.style.cssText = 'opacity:0;object-fit:cover'; c.setAttribute('aria-label', 'The Heartbeat News studio, drawn live');
     try {
-      const { room } = await import(ROOM); await dayP; el.append(c); const s = await room(c, ASSETS, { who: src.who || 'alien', low });
+      const { room } = await import(ROOM); await dayP; el.append(c); const s = await room(c, ASSETS, { who: src.who || 'alien', low, day });
       if (st) { const s0 = st, c0 = cv; old.push(() => { c0.remove(); s0.R.dispose(); s0.R.forceContextLoss(); }); }
       cv = c; hung.clear(); shown = null; st = el.st = s; resize(a, b); up = false; last = ''; lastWant = -9; mark0 = 0; want(time());
       c.addEventListener('webglcontextlost', e => { e.preventDefault(); if (cv !== c) return; st = el.st = null; ready = 1; up = false; c.remove(); try { s.R.dispose(); } catch (x) {} setTimeout(build, document.hidden ? 1500 : 200); });      // phones take the 3D away when the app is in the back: put the studio up again
@@ -98,7 +102,7 @@ export function drawnPlayer(folder, src = {}) {
     } catch (e) { console.warn('drawn news', e); c.remove(); building = false; if (++tries < 3) setTimeout(build, 1500 * tries); else say('error'); }
   }
   const dayP = fetch(folder + 'day.json').then(r => { if (!r.ok) throw new Error('day ' + r.status); return r.json(); }).then(d => { day = d; ready = Math.max(ready, 1); say('durationchange'); say('loadedmetadata'); say('loadeddata'); say('canplay'); say('canplaythrough'); if (T >= d.length) mark(0); return d; });
-  dayP.catch(() => say('error')); build(); loop(); el.dayReady = dayP; el.shoot = async t => { while (!st || !day) await new Promise(f => setTimeout(f, 50)); mark(t); want(t); while (!draw(t)) { await new Promise(f => setTimeout(f, 20)); want(t); } cv.style.opacity = 1; return cv; }; el.drawAt = draw; el.look = () => ({ pic: shown ? +shown.key.split('#')[0] : -1, shot: el.shot, held: [...hung.keys()], size: W + 'x' + H, sound, hold, voice: +au.currentTime.toFixed(2), drawn: ready }); Object.defineProperty(el, 'day', { get: () => day });
+  dayP.catch(() => say('error')); build(); loop(); el.dayReady = dayP; el.shoot = async t => { while (!st || !day) await new Promise(f => setTimeout(f, 50)); st.lead = .02; mark(t); want(t); while (!draw(t)) { await new Promise(f => setTimeout(f, 20)); want(t); } cv.style.opacity = 1; return cv; }; el.drawAt = draw; el.look = () => ({ pic: shown ? +shown.key.split('#')[0] : -1, shot: el.shot, held: [...hung.keys()], size: W + 'x' + H, sound, hold, voice: +au.currentTime.toFixed(2), drawn: ready }); Object.defineProperty(el, 'day', { get: () => day });
   document.addEventListener('visibilitychange', () => { if (document.hidden && touch && sound && going) { T = au.currentTime; au.pause(); } else if (!document.hidden && sound && going && au.paused) setTimeout(() => { if (sound && going && au.paused) voices(T).catch(() => 0); }, 50); });      // a phone put away goes quiet, like a video does
   return el;
 }

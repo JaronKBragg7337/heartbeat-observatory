@@ -8,7 +8,7 @@ export function soften(m, tint) {
   m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', T0.replaceAll('TINT', `vec3(${tint.join(',')})`)).replace('#include <opaque_fragment>', '#ifdef USE_COLOR\n outgoingLight *= vColor;\n#endif\n#include <opaque_fragment>'); }; return m;
 }
 const T0 = THREE.ShaderChunk.lights_physical_pars_fragment.replace('float dotNL = saturate( dot( geometryNormal, directLight.direction ) );\n\tvec3 irradiance = dotNL * directLight.color;', 'float dl = dot( geometryNormal, directLight.direction ); float dotNL = saturate( dl );\n\tvec3 irradiance = mix( vec3( dotNL ), saturate( ( vec3( dl ) + TINT ) / ( 1. + TINT ) ), .85 ) * directLight.color;');
-export async function person(A, who, env) {
+export async function person(A, who, env, bite) {
   const buf = await unpack(A + who + '.dat'), n = new DataView(buf).getUint32(0, true), M = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), B = 4 + n, at = (K, [o, c]) => { const b = K.BYTES_PER_ELEMENT; return (B + o) % b ? new K(buf.slice(B + o, B + o + c * b)) : new K(buf, B + o, c); };
   const [skin, relief, cloth, shade] = await Promise.all([pic(A + who + '_skin.webp', 1), pic(A + who + '_relief.webp'), pic(A + 'shirt_relief.webp'), pic(A + 'shirt_shade.webp', 1)]);
   const names = ['spine', 'neck', 'head', 'armL', 'armR'], par = [-1, 0, 1, 0, 0], bones = names.map(n => { const b = new THREE.Bone(); b.name = n; return b; }); M.bones.forEach((p, i) => { const q = par[i] < 0 ? [0, 0, 0] : M.bones[par[i]]; bones[i].position.set(p[0] - q[0], p[1] - q[1], p[2] - q[2]); if (par[i] >= 0) bones[par[i]].add(bones[i]); });
@@ -17,7 +17,7 @@ export async function person(A, who, env) {
     skin: soften(new THREE.MeshPhysicalMaterial({ map: skin, normalMap: relief, normalScale: new THREE.Vector2(.55, .55), roughness: alien ? .40 : .47, specularIntensity: .75, clearcoat: alien ? .22 : .10, clearcoatRoughness: .38 }), alien ? [.16, .28, .30] : [.20, .24, .30]),
     eyes: new THREE.MeshPhysicalMaterial({ color: 0x050507, roughness: .22, clearcoat: .5, clearcoatRoughness: .12 }), teeth: new THREE.MeshStandardMaterial({ color: alien ? 0x96a2a1 : 0xb8ad9f, roughness: .38 }), tongue: new THREE.MeshStandardMaterial({ color: alien ? 0x33263d : 0x4d1f24, roughness: .55 }),
     shirt: new THREE.MeshStandardMaterial({ color: alien ? 0x2a2d36 : 0x3c3c43, map: shade, normalMap: cloth, normalScale: new THREE.Vector2(1.1, 1.1), roughness: .86 }) };
-  let lips = null; const morphs = [], units = ['open', 'part', 'smile', 'wide', 'purse', 'out', 'press', 'low', 'evert', 'up', 'blink', 'browup', 'browdown', 'tip'];
+  let lips = null; const morphs = [], units = ['open', 'part', 'smile', 'wide', 'purse', 'out', 'press', 'low', 'evert', 'up', 'blink', 'browup', 'browdown', 'tip', 'bite'];
   for (const [k, p] of Object.entries(M.parts)) {
     const g = new THREE.BufferGeometry(), q = at(Uint16Array, p.pos), P = new Float32Array(q.length); for (let i = 0; i < q.length; i++) P[i] = p.lo[i % 3] + q[i] / 65535 * (p.hi[i % 3] - p.lo[i % 3]) - ((k === 'teeth' || k === 'tongue') && i % 3 === 2 ? .0045 : 0);
     if (k === 'teeth') continue;                       // he has his own, made below to fit his lips
@@ -28,6 +28,7 @@ export async function person(A, who, env) {
     g.setAttribute('skinIndex', T(g, si, 0, 4)); g.setAttribute('skinWeight', T(g, sw, 0, 4, true)); g.setIndex(T(g, at(p.big ? Uint32Array : Uint16Array, p.idx), 0, 1));
     const m = new THREE.SkinnedMesh(g, mats[k]); m.name = k; const mk = Object.keys(p.morph || {});
     if (mk.length) { g.morphTargetsRelative = true; g.morphAttributes.position = []; g.morphAttributes.normal = []; for (const u of mk) { const [s, d, dn] = p.morph[u], D = at(Int8Array, d), F = new Float32Array(D.length); for (let i = 0; i < F.length; i++) F[i] = D[i] / 127 * s; g.morphAttributes.position.push(T(g, F, 0, 3)); g.morphAttributes.normal.push(T(g, at(Int8Array, dn), 0, 3, true)); } if (k === 'tongue') { const F = new Float32Array(P.length), z1 = p.hi[2], z0 = p.lo[2]; for (let i = 0; i < p.n; i++) { const f = Math.max(0, (P[i * 3 + 2] - z0) / (z1 - z0) - .35) / .65; F[i * 3 + 1] = .0125 * f * f; F[i * 3 + 2] = .003 * f; } mk.push('tip'); g.morphAttributes.position.push(T(g, F, 0, 3)); g.morphAttributes.normal.push(T(g, new Float32Array(P.length), 0, 3)); }          // the tip of the tongue goes up for L, T, D, N
+if (k === 'skin' && bite) { const D = g.morphAttributes.position[mk.indexOf('open')].array, F = new Float32Array(P.length); for (let i = 0; i < p.n; i++) { const d = D[i * 3 + 1]; if (d > -.008) continue; const w = Math.min(1, -d / .026) * Math.exp(-(((P[i * 3 + 1] - p.lip + .0045) / .0078) ** 2) - (P[i * 3] / .021) ** 2) * (P[i * 3 + 2] > lips.z0 - .03 ? 1 : 0); F[i * 3 + 1] = .0014 * w; F[i * 3 + 2] = -.0062 * w; } mk.push('bite'); g.morphAttributes.position.push(T(g, F, 0, 3)); g.morphAttributes.normal.push(T(g, new Float32Array(P.length), 0, 3)); }          // f and v: the lower lip goes up and back to the teeth
 m.updateMorphTargets(); m.userData.units = mk; morphs.push(m); }
     m.bind(sk, new THREE.Matrix4()); m.castShadow = k === 'skin' || k === 'shirt'; m.receiveShadow = k !== 'eyes'; m.frustumCulled = false; if (env) { mats[k].envMap = env; mats[k].envMapIntensity = k === 'eyes' ? .9 : k === 'teeth' || k === 'tongue' ? .5 : 1; } root.add(m);
   }
@@ -61,6 +62,14 @@ export function mouth(U, keys, t, gain = 1) {      // blends the sounds just bef
   if (keys && keys.length && t > keys[0][0] - .12) { let lo = 0, hi = keys.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (keys[m][0] <= t) lo = m; else hi = m - 1; }
     for (let i = Math.max(0, lo - 3); i < Math.min(keys.length, lo + 5); i++) { const a = keys[i][0], b = i + 1 < keys.length ? keys[i + 1][0] : a + .12, k = keys[i][1]; const s = k === 'M' || k === 'F' ? .042 : .058, w = overlap(a - .025, Math.max(b - .025, a + .02), t, s) * (k === 'M' ? 1.7 : 1); tot += w; for (const u in V[k]) M[u] += V[k][u] * w; } }
   const quiet = Math.max(0, 1 - tot); tot = Math.max(tot, 1); for (const u in M) U[u] = M[u] / tot * gain; U.press += .42 * quiet; U.smile += .06 * quiet;          /* lips meet when he isn't talking */ return tot;
+}
+// ---- the mouth made from the sound itself (day.json has "mouth": 50 a second, one byte for each part of the face; pipeline/drawn/mouth.py)
+export function mouthTrack(m, lines) {
+  const s = atob(m.data), B = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) B[i] = s.charCodeAt(i); if (B.length !== m.n * m.ch.length) throw new Error('mouth data');
+  const L = lines.filter(l => l.mo).map(l => [l.mo[2] - m.pre, l.mo[0], l.mo[1]]), C = m.ch.map(([k, top], i) => [k, top / 255, B.subarray(i * m.n, i * m.n + m.n)]);      // from (seconds of the show), first picture, how many
+  return (U, t) => { let talk = 0; for (const k of ['open', 'part', 'smile', 'wide', 'purse', 'out', 'press', 'low', 'evert', 'up', 'tip', 'bite']) U[k] = 0;
+    for (const [from, a, n] of L) { const f = (t - from) * m.fps; if (f <= 0 || f >= n - 1) continue; const i = Math.floor(f), u = f - i; for (const [k, z, b] of C) { const v = (b[a + i] + (b[a + i + 1] - b[a + i]) * u) * z; if (k === 'talk') talk = Math.max(talk, v); else U[k] += v; } }
+    U.press += .42 * (1 - talk); U.smile += .06 * (1 - talk); return talk; };
 }
 const erf = x => { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + .47047 * x); return s * (1 - (.3480242 * t - .0958798 * t * t + .7478556 * t * t * t) * Math.exp(-x * x)); }, overlap = (a, b, t, s) => .5 * (erf((b - t) / (s * 1.4142)) - erf((a - t) / (s * 1.4142)));
 // ---- small movement that never repeats exactly
