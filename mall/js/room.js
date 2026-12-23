@@ -1,0 +1,4 @@
+// "See it in your room": the iPhone needs its own kind of file for that. It makes one here, from the same file you can download.
+import {gltf,BASE} from './stage.js';
+export async function room(id,file){const[{USDZExporter},g]=await Promise.all([import('three/addons/exporters/USDZExporter.js'),gltf.loadAsync(file||BASE+'get/'+id+'.glb')]);g.scene.updateMatrixWorld(true);const x=new USDZExporter(),b=await(x.parseAsync?x.parseAsync(g.scene,{quickLookCompatible:true,maxTextureSize:1024}):x.parse(g.scene,{quickLookCompatible:true,maxTextureSize:1024}));g.scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const k in o.material)o.material[k]?.isTexture&&o.material[k].dispose();}});return URL.createObjectURL(new Blob([b],{type:'model/vnd.usdz+zip'}));}
+export const can=document.createElement('a').relList?.supports?.('ar');
