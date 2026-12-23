@@ -1,0 +1,23 @@
+// Draws one finished picture of the show with its words on it, for video files (build/film.mjs). Any shape; made for 1080x1920.
+// The words come from the page itself: captions are cut and timed the way show.js does it.
+import { drawnPlayer } from './player.js';
+export async function film(day, o) {
+  const src = await (await fetch('./show.js')).text(), fn = src.match(/function captionChunks\(text\) \{[\s\S]*?\n\}/)[0], wd = src.match(/(?:const words = .*|function words\(.*)/)[0], { cut, words } = new Function('sentences', `${fn}\n${wd}\nreturn { cut: captionChunks, words };`)((await import('/news/voices.js')).sentences);
+  const W = o.w, H = o.h, v = drawnPlayer(day, { still: 1, size: [Math.round(W * 1.25 / 2) * 2, Math.round(H * 1.25 / 2) * 2], who: o.who || 'alien' }); document.body.append(v); v.style.width = W / 4 + 'px'; v.style.height = H / 4 + 'px';
+  const d = await v.dayReady, c = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = c.getContext('2d'), logo = new Image(), u = W / 1080; x.imageSmoothingQuality = 'high';
+  await Promise.all(['800 40px "Barlow Condensed"', '700 40px "Barlow Condensed"', '600 40px Barlow'].map(f => document.fonts.load(f))).catch(() => 0);
+  const seg = Object.fromEntries(d.segments.map(s => [s.id, s])), font = (w, s, f = '"Barlow Condensed"') => { x.font = `${w} ${Math.round(s * u)}px ${f}, "Arial Narrow", Arial, sans-serif`; };
+  const wrap = (t, max) => { const out = []; let l = ''; for (const w of t.split(' ')) { const n = l ? l + ' ' + w : w; if (x.measureText(n).width > max && l) { out.push(l); l = w; } else l = n; } if (l) out.push(l); return out; };
+  const when = new Date(d.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase(), ease = k => 1 - (1 - Math.min(1, Math.max(0, k))) ** 3, box = (a, b, w, h, f) => { x.fillStyle = f; x.fillRect(a * u, b * u, w * u, h * u); };
+  function words_on(t) {
+    const VH = H / u; let k = -1; for (let i = 0; i < d.lines.length; i++) if (d.lines[i].start - .125 <= t) k = i; const l = d.lines[k] || d.lines[0], s = seg[l.seg], first = d.lines.find(q => q.seg === l.seg).start, open = s.kind === 'open', red = s.kind === 'breaking'; x.textBaseline = 'middle'; x.textAlign = 'left';
+    const g = x.createLinearGradient(0, H * .62, 0, H); g.addColorStop(0, 'rgba(3,6,14,0)'); g.addColorStop(.5, 'rgba(3,6,14,.55)'); g.addColorStop(1, 'rgba(3,6,14,.85)'); x.fillStyle = g; x.fillRect(0, H * .62, W, H * .38);
+    font(800, 44); const a = x.measureText('HEARTBEAT NEWS').width / u; box(48, 120, a + 48, 74, '#d7192b'); x.fillStyle = '#fff'; x.fillText('HEARTBEAT NEWS', 72 * u, 159 * u); font(700, 34); x.fillStyle = 'rgba(255,255,255,.86)'; x.fillText(when, 50 * u, 226 * u);
+    const inn = ease((t - first + .1) / .5), bottom = VH - 330;      // the last 330 is kept clear: apps put their own buttons and words there
+    if (!open) { font(800, 66); const L = wrap((s.strap || s.headline || '').toUpperCase(), 930 * u).slice(0, 3), h = L.length * 74 + 34, y = bottom - h; x.save(); x.globalAlpha = inn; x.translate((1 - inn) * -90 * u, 0); font(800, 40); const n = red ? 'BREAKING NEWS' : (s.category || 'NEWS').toUpperCase(), nw = x.measureText(n).width / u; box(48, y - 62, nw + 44, 62, red ? '#d7192b' : '#1f4fd8'); x.fillStyle = '#fff'; x.fillText(n, 70 * u, (y - 30) * u); box(48, y, 984, h, '#f6f8fc'); x.fillStyle = '#0b1736'; font(800, 66); L.forEach((q, i) => x.fillText(q, 70 * u, (y + 57 + i * 74) * u)); x.restore(); }
+    else if (t > l.start && t < l.start + 5) { const n = l.who === 'joe' ? 'ALIEN JOE' : 'AI ROBOT VEX', y = bottom - 90; font(800, 60); box(48, y, x.measureText(n).width / u + 52, 90, '#f6f8fc'); box(48, y, 10, 90, '#d7192b'); x.fillStyle = '#0b1736'; x.fillText(n, 78 * u, (y + 47) * u); }
+    const line = s.lines[l.li], since = t - l.start; if (line && since >= 0 && since <= l.dur + .15) { const P = l.cc || (l.cc = cut(line.text)), all = P.reduce((q, r) => q + words(r), 0), pos = Math.min(.999, since / Math.max(.1, l.dur)) * all; let q = 0, i = 0; for (; i < P.length - 1; i++) { q += words(P[i]); if (pos < q) break; }
+      font(600, 50, 'Barlow'); x.textAlign = 'center'; const C = wrap(P[i], 900 * u), y0 = (open ? bottom - 150 : bottom - 74 * 2 - 34 - 62 - 92) - (C.length - 1) * 70; C.forEach((r, n) => { const w = x.measureText(r).width / u + 36, y = y0 + n * 70; box(540 - w / 2, y - 35, w, 70, 'rgba(5,8,16,.82)'); x.fillStyle = '#fff'; x.fillText(r, W / 2, (y + 2) * u); }); }
+  }
+  return async (t, q = .93) => { x.drawImage(await v.shoot(t), 0, 0, W, H); words_on(t); return c.toDataURL('image/jpeg', q).split(',')[1]; };
+}

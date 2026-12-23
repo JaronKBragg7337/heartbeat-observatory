@@ -5,7 +5,8 @@ const au = new Audio(A + 'voices.m4a'); au.preload = 'auto'; au.loop = false; co
 const st = await room($('gl'), A, { who: q.get('who') || 'alien', low }); window.st = st; window.show = show;
 const seg = t => { let s = show.segments[0]; for (const g of show.segments) if (g.start <= t + .001) s = g; return s; }, line = t => { let l = null; for (const x of show.lines) if (x.start <= t + .02) l = x; return l; };
 await st.wall(3, A + 'walls/03.webp'); st.show(3);
-function size() { const w = scr.clientWidth, h = scr.clientHeight || w * 9 / 16; scr.style.setProperty('--u', w / 100 + 'px'); st.size(w, h, +q.get('d') || Math.min(devicePixelRatio, low ? 2.5 : 2)); } size(); addEventListener('resize', size);
+// The picture is always 16:9, so its size is picked once and the page stretches it. Setting it again on a turn left it black in WebKit.
+let sized = 0; function size() { const w = scr.clientWidth, h = scr.clientHeight || w * 9 / 16, d = +q.get('d'); scr.style.setProperty('--u', w / 100 + 'px'); if (sized) return; sized = 1; low && !d ? st.size(1120, 630, 1) : st.size(w, h, d || Math.min(devicePixelRatio, 2)); } size(); addEventListener('resize', size);
 // ---- the graphics over the picture, same style file as the news page
 const chunks = t => { const o = []; for (const s of t.match(/[^.!?]+[.!?]+["”’)]*|\S[^.!?]*$/g) || [t]) { const w = s.trim().split(/\s+/); if (w.length <= 14) { o.push(w.join(' ')); continue; } let b = []; w.forEach((x, i) => { b.push(x); const left = w.length - i - 1; if ((b.length >= 12 || (b.length >= 7 && /[,;:]$/.test(x))) && left >= 4) { o.push(b.join(' ')); b = []; } }); if (b.length) o.push(b.join(' ')); } return o; };
 let curSeg = null, curCap = null; const sting = () => { const s = $('stinger'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); setTimeout(() => s.classList.remove('go'), 1300); };

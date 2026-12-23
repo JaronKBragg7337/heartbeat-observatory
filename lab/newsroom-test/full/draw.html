@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Newsroom: one picture at a time</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+<script type="importmap">{"imports":{"three":"/mall/vendor/three/build/three.module.min.js","three/addons/":"/mall/vendor/three/jsm/"}}</script>
+<style>body{margin:0;background:#07080b}#box{position:relative;width:960px;height:540px}canvas,img{position:absolute;inset:0;width:100%;height:100%}</style></head><body><div id="box"></div>
+<script type="module">
+// For making pictures and video files (build/film.mjs, build/compare.mjs): draws any moment on request, no clock.  ?day=<folder>&w=960&h=540
+import { drawnPlayer } from './player.js'; const q = new URLSearchParams(location.search), w = +q.get('w') || 960, h = +q.get('h') || 540;
+if (q.get('blank')) await new Promise(() => 0);      // film.mjs brings its own
+const v = drawnPlayer(q.get('day') || 'day/2026-12-22/', { still: 1, size: [w * 1.5, h * 1.5], who: q.get('who') || 'alien' }); document.getElementById('box').append(v); window.v = v;
+const o = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = o.getContext('2d'); x.imageSmoothingQuality = 'high';
+window.shoot = async (t, type = 'image/png', q = .94, warm = 40) => { for (let i = warm; i > 0; i--) if (v.st && v.day) v.drawAt(Math.max(0, t - i / 30)); const c = await v.shoot(t); x.drawImage(c, 0, 0, w, h); return o.toDataURL(type, q); };
+await v.dayReady; await v.shoot(0); window.ready = 1;
+</script></body></html>
