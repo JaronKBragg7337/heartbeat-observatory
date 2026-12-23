@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f1ea">
+<title>That page isn’t here · Heartbeat Observatory</title>
+<link rel="stylesheet" href="/observatory.css">
+<style>
+.lost{width:min(620px,100% - 40px);margin:0 auto;padding:22px 0 60px}
+.lost .top{display:inline-flex;min-height:44px;align-items:center;font-weight:700;text-decoration:none}
+.lost h1{margin:26px 0 10px;font:400 clamp(38px,10.5vw,58px)/1.04 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.lost p{margin:0 0 18px;font-size:18px;line-height:1.5;color:var(--ink-soft)}
+.lost .ask{overflow-wrap:anywhere;color:var(--ink)}
+.lost ul{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line-strong)}
+.lost li a{display:flex;min-height:64px;padding:10px 2px;align-items:center;gap:14px;border-bottom:1px solid var(--line);text-decoration:none}
+.lost li b{flex:0 0 118px;font-size:19px;color:var(--accent)}
+.lost li span{font-size:16px;line-height:1.35;color:var(--ink-soft)}
+.lost li a:hover b,.lost li a:focus-visible b{text-decoration:underline}
+</style>
+</head>
+<body>
+<main class="lost">
+<a class="top" href="/">Heartbeat Observatory</a>
+<h1>That page isn’t here.</h1>
+<p>It may have moved, or the address has a small mistake in it.<span class="ask" id="ask"></span></p>
+<ul id="doors">
+<li><a href="/mall/"><b>The Mall</b><span>Walk around and take home what you like</span></a></li>
+<li><a href="/games/"><b>Games</b><span>Everything you can play here</span></a></li>
+<li><a href="/homes/"><b>Homes</b><span>Houses you can walk through</span></a></li>
+<li><a href="/news/"><b>News</b><span>Today’s show</span></a></li>
+<li><a href="/tv/"><b>TV</b><span>Channels that are always on</span></a></li>
+<li><a href="/"><b>Front page</b><span>Start from the beginning</span></a></li>
+</ul>
+</main>
+<script>
+var p=decodeURIComponent(location.pathname.replace(/%(?![0-9a-f]{2})/gi,'%25'));
+if(p.length<90)document.getElementById('ask').textContent=' You asked for '+p;
+// put the part of the site they were heading for first
+var part='/'+p.split('/')[1]+'/',a=document.querySelector('#doors a[href="'+(/^\/[a-z0-9-]+\/$/.test(part)?part:'/')+'"]');
+if(a&&part!=='//'){var l=a.parentNode;l.parentNode.prepend(l);}
+</script>
+</body>
+</html>
