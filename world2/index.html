@@ -71,6 +71,10 @@
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
   <body>
+    <script>/* arriving through a Mall door: no welcome card (?from=mall to test) */
+    try { var r = document.referrer && new URL(document.referrer);
+      if (new URLSearchParams(location.search).get("from") === "mall" || (r && r.origin === location.origin && r.pathname.indexOf("/mall/") === 0)) document.documentElement.classList.add("from-mall"); } catch (e) {}</script>
+    <style>html.from-mall #overlay, html.from-mall #loadingWorld .load-title, html.from-mall #loadingWorld small { display:none !important; }</style>
     <div id="loadingWorld" role="status" aria-live="polite"><div class="load-card">
       <div class="load-title">World 2 <span>&middot; the city</span></div>
       <div class="load-bar" aria-hidden="true"><i id="loadBar"></i></div>
@@ -127,7 +131,7 @@
 
 
     <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js" } }</script>
-    <script type="module" src="/world2/main.js?v=2026-11-11-phase3"></script>
+    <script type="module" src="/world2/main.js?v=2026-12-22-malldoor"></script>
   <script defer src="/hb-editor.js"></script>
   </body>
 </html>

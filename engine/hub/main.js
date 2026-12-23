@@ -526,7 +526,12 @@ actionButton.disabled = true;
 renderAppearanceControls();
 buildTown();
 loadTownArtKit();
-initWorld();
+// Through a Mall door: press Enter for them. Waits for identity (it resets presence for guests), 6s at most.
+const identityReady = initWorld();
+if (document.documentElement.classList.contains("from-mall")) {
+  Promise.race([identityReady, new Promise((done) => setTimeout(done, 6000))])
+    .catch(() => {}).then(() => enterButton.click());
+}
 
 // ---- dev handle (doctrine Part 9.4) --------------------------------------
 // Read-only inspection surface so "I think the material is wrong" becomes a

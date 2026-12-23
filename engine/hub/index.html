@@ -148,6 +148,10 @@
       </div>
     </section>
 
+    <script>/* arriving through a Mall door: no welcome card (?from=mall to test) */
+    try { var r = document.referrer && new URL(document.referrer);
+      if (new URLSearchParams(location.search).get("from") === "mall" || (r && r.origin === location.origin && r.pathname.indexOf("/mall/") === 0)) document.documentElement.classList.add("from-mall"); } catch (e) {}</script>
+    <style>html.from-mall #overlay { display:none !important; }</style>
     <div id="overlay">
       <div class="panel">
         <h1>Heartbeat Observatory Town</h1>
@@ -187,7 +191,7 @@
     <script type="importmap">
       {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js"}}
     </script>
-    <script type="module" src="/engine/hub/main.js?v=2026-11-05-route"></script>
+    <script type="module" src="/engine/hub/main.js?v=2026-12-22-malldoor"></script>
   <script defer src="/bubble.js"></script>
   <div id="buildPanel" class="hidden" aria-label="Build mode">
     <div class="build-row" id="buildPalette">

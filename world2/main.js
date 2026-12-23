@@ -2208,6 +2208,7 @@ async function boot() {
   progress(1, "Ready");
   animate();
   resolveIdentity();   // loads the database client AFTER the city is on screen
+  if (document.documentElement.classList.contains("from-mall") && !PREVIEW) enterButton.click();   // through a Mall door; sound starts on the first tap
 }
 boot().catch((e) => {
   try { console.error("[W2] boot failed", e); window.__w2Progress && window.__w2Progress(-1, "The city failed to load: " + (e && e.message || e)); } catch (e2) {}
