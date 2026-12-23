@@ -72,7 +72,8 @@ const ui = {
 // ---------------------------------------------------------------- renderer
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  // keep the finished frame: some phone browsers show an empty sky when it is thrown away early
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: matchMedia('(pointer: coarse)').matches });
 } catch (e) {
   ui.loading.querySelector('p').textContent = 'This browser cannot show 3D right now. Try Safari or Chrome.';
   throw e;

@@ -62,8 +62,13 @@
   .pp { background: #070a0e; border: 2px solid var(--line); border-radius: 12px; padding: 4px 4px 6px; color: var(--text); font: 600 13px Barlow, sans-serif; cursor: pointer; }
   .pp img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 4px; background: #9a9ca0; }
   .pp.on { border-color: var(--pink); }
-  @media (max-width: 560px) { .title { position: fixed; left: 12px; top: calc(56px + env(safe-area-inset-top)); font-size: 16px; } .who { top: calc(96px + env(safe-area-inset-top)); } }
   .who { position: fixed; right: 12px; top: calc(56px + env(safe-area-inset-top)); z-index: 5; font-size: 13px; color: var(--muted); text-align: right; text-shadow: 0 1px 4px #000; pointer-events: none; }
+  /* Phone: the loft's name and note get their own dark strip under the buttons, big enough to read over a bright wall. */
+  @media (max-width: 560px) {
+    .title { position: fixed; left: 12px; top: calc(56px + env(safe-area-inset-top)); max-width: calc(100vw - 24px); font-size: 18px; padding: 8px 12px 9px; border-radius: 12px; background: var(--glass); border: 1px solid var(--line); }
+    .title small { font-size: 13px; line-height: 1.35; color: var(--text); margin-top: 3px; }
+    .who { top: calc(126px + env(safe-area-inset-top)); }
+  }
 </style>
 <script type="importmap">
 { "imports": { "three": "/vendor/three-0.182.0/build/three.module.js",
@@ -94,6 +99,7 @@
 <button class="pill sitbtn" id="sitBtn" hidden>🛋 Sit</button>
 <div id="stick"><i></i></div>
 <div class="hint" id="hint">Drag to look · WASD / left side of the screen to walk · stairs go up to the balcony</div>
+<script>if (matchMedia("(hover: none) and (pointer: coarse)").matches) document.getElementById("hint").textContent = "Drag on the right to look · hold and slide on the left to walk · stairs go up to the balcony";</script>
 <div id="load"><b>HEARTBEAT HOMES</b><div class="bar"><i id="loadBar"></i></div><p id="loadMsg">Loading the loft...</p><p>Without signing in, you can explore the model loft and watch TV. Sign in to get your own loft and invite friends, or use a friend's invite link to visit theirs.</p></div>
 <div class="sheet" id="meSheet">
   <h3>Who are you in the loft?</h3>
