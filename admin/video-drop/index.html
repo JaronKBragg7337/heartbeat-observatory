@@ -8,7 +8,8 @@
 <link rel="stylesheet" href="/section.css" />
 <style>
   /* 10/25 (Jaron): send test videos from the phone to the MSI, like Key Drop. Files go to a private bucket (admins only);
-     the MSI pulls them down within a few minutes, buzzes the phone, and removes the cloud copy. MSI side: AI-Shared/tools/video_drop.py. */
+     the MSI pulls them down within a few minutes, buzzes the phone, and removes the cloud copy. MSI side: AI-Shared/tools/video_drop.py.
+     12/23: Supabase Free caps one upload at 50 MB, so a bigger file is sliced into parts here and joined back on the MSI. */
   .lede { color: var(--muted); line-height: 1.6; max-width: 60ch; margin: 10px auto 0; }
   .box { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 16px; margin: 16px 0; }
   .box h3 { font-size: 1.05rem; margin-bottom: 6px; }
@@ -85,26 +86,83 @@
     $("note").value = b.textContent;
   });
 
+  // Files over 45 MB go up as <day>/<drop-id>/part-0001, part-0002, ... (slice() reads nothing into memory up front).
+  const PART = 45 * 1048576, TRIES = 4;
+  const TYPES = { mp4: "video/mp4", mov: "video/quicktime", m4v: "video/x-m4v", webm: "video/webm", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", heic: "image/heic" };
+  const started = new Map(); // parts already sent, so pressing Send again carries on instead of starting over
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  const rand = () => Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+  const today = () => new Date().toISOString().slice(0, 10);
+
+  async function sendInParts(f, note, label, msg) {
+    const key = f.name + "|" + f.size + "|" + f.lastModified;
+    const job = started.get(key) || { path: today() + "/" + rand(), done: 0 };
+    started.set(key, job);
+    const count = Math.ceil(f.size / PART), sizes = [];
+    const type = f.type || TYPES[(f.name.split(".").pop() || "").toLowerCase()] || "application/octet-stream";
+    for (let i = 0; i < count; i++) sizes.push(Math.min(PART, f.size - i * PART));
+    for (let i = job.done; i < count; i++) {
+      const name = job.path + "/part-" + String(i + 1).padStart(4, "0");
+      const what = label + "part " + (i + 1) + " of " + count;
+      for (let t = 1; ; t++) {
+        msg.className = "msg wait";
+        msg.textContent = "Sending " + what + " (" + mb(f.size) + " in all)" + (t > 1 ? ", try " + t + " of " + TRIES : "") + "... keep this page open.";
+        let error;
+        try {
+          // read just this one part, then send it (a slice sent straight from the file came out broken in WebKit testing)
+          const piece = new Blob([await f.slice(i * PART, i * PART + sizes[i]).arrayBuffer()], { type });
+          ({ error } = await supabase.storage.from("video-drops").upload(name, piece, { contentType: type }));
+        }
+        catch (e) { error = e; }
+        // "already exists" = an earlier try did arrive and only the answer got lost
+        if (!error || /already exists|duplicate/i.test(error.message)) break;
+        if (t >= TRIES) return "Didn't send " + what + " of " + f.name + ": " + error.message + ". Press Send again to carry on from here.";
+        await pause(3000 * t);
+      }
+      job.done = i + 1;
+    }
+    for (let t = 1; ; t++) {
+      let error;
+      try {
+        const have = await supabase.from("video_drops").select("id").eq("path", job.path).limit(1);
+        if (!have.error && have.data.length) break;
+        ({ error } = await supabase.from("video_drops").insert({ path: job.path, file_name: f.name, note, size_bytes: f.size, parts: count, part_sizes: sizes }));
+      } catch (e) { error = e; }
+      if (!error) break;
+      if (t >= TRIES) return "Sent the file but couldn't log it: " + error.message + ". Press Send again.";
+      await pause(3000 * t);
+    }
+    started.delete(key);
+    return null;
+  }
+
   $("send").addEventListener("click", async () => {
     const fs = [...$("file").files], msg = $("msg"), note = $("note").value.trim() || null;
     if (!fs.length) { msg.className = "msg bad"; msg.textContent = "Pick a video or photo first."; return; }
     const big = fs.find((f) => f.size > 1073741824);
     if (big) { msg.className = "msg bad"; msg.textContent = big.name + " is over 1 GB. Record in 1080p or trim it."; return; }
     $("send").disabled = true;
-    let sent = 0;
+    let sent = 0, awake = null;
+    try { awake = await navigator.wakeLock?.request("screen"); } catch (e) {} // keep the phone screen on while sending
+    const stop = (text) => { msg.className = "msg bad"; msg.textContent = text; $("send").disabled = false; awake?.release(); };
     for (const f of fs) {
+      if (f.size > PART) {
+        const why = await sendInParts(f, note, fs.length > 1 ? "file " + (sent + 1) + " of " + fs.length + ", " : "", msg);
+        if (why) return stop(why);
+        sent++; continue;
+      }
       msg.className = "msg wait"; msg.textContent = "Sending " + (sent + 1) + " of " + fs.length + " (" + mb(f.size) + ")... keep this page open.";
       const ext = (f.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
       const path = new Date().toISOString().slice(0, 10) + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
       const up = await supabase.storage.from("video-drops").upload(path, f, { contentType: f.type || undefined });
-      if (up.error) { msg.className = "msg bad"; msg.textContent = "Didn't send " + f.name + ": " + up.error.message; $("send").disabled = false; return; }
+      if (up.error) return stop("Didn't send " + f.name + ": " + up.error.message);
       const { error } = await supabase.from("video_drops").insert({ path, file_name: f.name, note, size_bytes: f.size });
-      if (error) { msg.className = "msg bad"; msg.textContent = "Sent the file but couldn't log it: " + error.message; $("send").disabled = false; return; }
+      if (error) return stop("Sent the file but couldn't log it: " + error.message);
       sent++;
     }
     msg.className = "msg ok"; msg.textContent = "Sent " + sent + ". The MSI picks them up within a few minutes and buzzes your phone.";
     $("file").value = ""; $("files").innerHTML = ""; $("pickLbl").firstChild.textContent = "Tap to choose";
-    $("send").disabled = false; load();
+    $("send").disabled = false; awake?.release(); load();
   });
 
   async function load() {
