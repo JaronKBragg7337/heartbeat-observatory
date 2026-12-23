@@ -20,3 +20,5 @@ const first=it.kind==='person'?A+'people/'+it.body+'.glb':A+'shelf/'+it.id+'.glb
 const ar=$('ar');if(ar&&!document.createElement('a').relList?.supports?.('ar'))ar.remove();else if(ar)ar.onclick=e=>{e.preventDefault();const l=document.createElement('a');l.rel='ar';l.href=ar.href;l.append(document.createElement('img'));l.click();};
 $('share').onclick=async()=>{const u=location.origin+location.pathname;try{if(navigator.share)await navigator.share({title:it.name,url:u});else{await navigator.clipboard.writeText(u);$('share').textContent='Link copied';}}catch{}};
 window.__look={r,s,cam,o,it};
+// things without a ready-made iPhone file: the phone makes it when you ask
+{const k=$('mk');if(k&&document.createElement('a').relList?.supports?.('ar')){k.hidden=false;k.onclick=async()=>{k.textContent='Getting it ready…';k.disabled=true;try{const u=await(await import('./room.js')).room(it.id);const a=document.createElement('a');a.rel='ar';a.href=u;a.className='go';a.append(document.createElement('img'),'Open it in your room');a.firstChild.style.display='none';k.replaceWith(a);}catch{k.textContent='Try again';k.disabled=false;}};}}

@@ -33,7 +33,7 @@ export function setTime(ms){
  U.sunDir.value.set(Math.sin(az)*Math.cos(alt*D2),Math.sin(alt*D2),-Math.cos(az)*Math.cos(alt*D2)).normalize();
  U.hor.value.setRGB(lerp(.030,.72,day)+dusk*.62,lerp(.040,.80,day)+dusk*.20,lerp(.075,.90,day)-dusk*.06);U.zen.value.setRGB(lerp(.004,.14,day),lerp(.007,.30,day),lerp(.022,.62,day));
  return{alt,day,su};}
-const NM={bark:1,plank:.8,concrete:.35,brick:1,block:.9,roughwood:.8,oak:.25,parquet:.3,asphalt:.8},RO={bark:.95,plank:.75,concrete:.6,brick:.92,oak:.5,parquet:.34,roughwood:.9,block:.92,logend:.8,terrazzo:.20,marble:.16,tiles:.22,carpet:1,funcarpet:1,weave:1,asphalt:.9,snow:.85};
+const NM={bark:1,plank:.8,concrete:.35,brick:1,block:.9,roughwood:.8,oak:.25,parquet:.3,asphalt:.8},RO={bark:.95,plank:.75,concrete:.6,brick:.92,oak:.5,parquet:.34,roughwood:.9,block:.92,logend:.8,terrazzo:.20,marble:.16,tiles:.22,carpet:1,funcarpet:1,weave:1,asphalt:.9,snow:.85,sealed:.34};
 const HEAD='\nvarying vec3 vWP;uniform float uTime;uniform vec3 uSky,uSun,uLamp;uniform float uEnv;';
 // reflections were caught from one spot, 4.2 metres over the fountain; bend them so they land in the right place
 const REF=`
@@ -49,7 +49,12 @@ const LMF=`
 const ACF=`
  vec3 wn=inverseTransformDirection(geometryNormal,viewMatrix);vec3 w2=wn*wn;vec3 ac=w2.x*(wn.x>0.?uAC[0]:uAC[1])+w2.y*(wn.y>0.?uAC[4]:uAC[5])+w2.z*(wn.z>0.?uAC[3]:uAC[2]);irradiance+=ac*PI;
  #ifdef USE_ENVMAP
- vec3 aa=(uAC[0]+uAC[1]+uAC[2]+uAC[3]+uAC[4])*.2;radiance+=hallRef(geometryViewDir,geometryNormal,material.roughness)*uEnv*clamp(dot(aa,vec3(.55)),.12,1.3);
+ vec3 aa=(uAC[0]+uAC[1]+uAC[2]+uAC[3]+uAC[4])*.2;vec2 wl=vec2(vWP.x*.30902-vWP.z*.95106,-vWP.x*.95106-vWP.z*.30902);
+ if(wl.y>25.&&wl.y<140.&&abs(wl.x)<42.){/* out in the warehouse: the light around the thing itself, and the rows of lamps under the ceiling */
+  float ro=material.roughness;vec3 r=inverseTransformDirection(normalize(mix(reflect(-geometryViewDir,geometryNormal),geometryNormal,ro*ro)),viewMatrix);vec3 q=r*r;vec3 k=q.x*(r.x>0.?uAC[0]:uAC[1])+q.y*(r.y>0.?uAC[4]:uAC[5])+q.z*(r.z>0.?uAC[3]:uAC[2]);k=mix(k,aa,.35)*1.25;
+  if(r.y>.04&&wl.y>40.&&wl.y<84.&&vWP.y<7.){float t=(7.7-vWP.y)/r.y;vec2 p=wl+vec2(r.x*.30902-r.z*.95106,-r.x*.95106-r.z*.30902)*t;vec2 g=vec2(abs(fract(p.x/8.+.5)-.5)*8.,abs(fract((p.y-43.3)/7.32+.5)-.5)*7.32);float w=.34+ro*t*.75,e=smoothstep(w+.34,max(.34-w*.4,0.),length(g));k+=uLamp*e*min(7.,2.2/(w*w))*step(abs(p.x),19.)*.55;}
+  radiance+=k;
+ }else radiance+=hallRef(geometryViewDir,geometryNormal,material.roughness)*uEnv*clamp(dot(aa,vec3(.55)),.12,1.3);
  #endif`;
 export const cubeUniform=()=>({value:Array.from({length:6},()=>new THREE.Vector3(.4,.36,.3))});
 export function patch(m,{lm=null,ac=null,vc=false,extra=null,key='',vert=null}={}){
@@ -105,7 +110,7 @@ export class Stage{
    float H(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),f.x),f.y);}float F(vec2 p){float a=0.,w=.5;for(int i=0;i<4;i++){a+=w*N(p);p=p*2.03+7.;w*=.5;}return a;}
    void main(){vec3 q=normalize(d);float y=max(q.y,0.);vec3 c=mix(h,z,1.-exp(-y*3.2));float sd=max(dot(q,s),0.);c+=su*(pow(sd,900.)*9.+pow(sd,24.)*.05);
    vec2 p=q.xz/(y+.22)*1.5+t*.004;float cl=smoothstep(.46,.80,F(p))*smoothstep(.02,.25,y);c=mix(c,h*1.12+su*.05,cl*.72);
-   if(n>.4){vec2 m=q.xz/(y+.35);float px=max(length(fwidth(m))*.62,2e-5),k=(n-.4)*(1.-cl)*smoothstep(.03,.22,y);for(int l=0;l<3;l++){float sc=l==0?16.:l==1?44.:95.;vec2 u=m*sc+float(l)*17.3,i=floor(u),f=u-i-.5;float e=H(i);if(e>(l==0?.72:.66)){vec2 o=(vec2(H(i+1.7),H(i+9.2))-.5)*.72;float mg=l==0?mix(.8,2.6,pow(H(i+3.1),3.)):l==1?.5:.2;float r=length(f-o)/sc,w=px*(l==0?1.25:1.);float b=exp(-r*r/(w*w));if(l==0)b+=.05*exp(-r/(w*2.6));b*=1.-(l==0?.25:.12)*sin(t*(2.+e*5.)+e*90.);c+=k*mg*b*mix(vec3(1.,.86,.68),vec3(.78,.88,1.15),H(i+5.5));}}}
+   if(n>.4){vec2 m=q.xz/(y+.35);float px=max(length(fwidth(m))*.62,2e-5),k=(n-.4)*(1.-cl)*smoothstep(.03,.22,y);for(int l=0;l<3;l++){float sc=l==0?11.:l==1?23.:41.;vec2 u=m*sc+float(l)*17.3,i=floor(u),f=u-i-.5;float e=H(i);if(e>(l==0?.82:.80)){vec2 o=(vec2(H(i+1.7),H(i+9.2))-.5)*.72;float mg=l==0?mix(.7,2.6,pow(H(i+3.1),4.)):(l==1?.42:.16)*mix(.35,1.,H(i+6.3));float r=length(f-o)/sc,w=px*(l==0?1.25:1.);float b=exp(-r*r/(w*w));if(l==0)b+=.05*exp(-r/(w*2.6));b*=1.-(l==0?.25:.12)*sin(t*(2.+e*5.)+e*90.);c+=k*mg*b*mix(vec3(1.,.86,.68),vec3(.78,.88,1.15),H(i+5.5));}}}
    gl_FragColor=vec4(c,1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>

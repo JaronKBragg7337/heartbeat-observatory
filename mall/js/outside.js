@@ -10,6 +10,10 @@ export const LIGHT=`
  vec3 haze(vec3 c,float d){float h=1.-exp(-max(d-26.,0.)*.0072);return mix(c,uHor*.97,h*.94);}
  vec3 skyAt(vec3 r){float y=r.y;vec3 s=mix(uHor,uZen,1.-exp(-max(y,0.)*3.2));vec3 g=(uSky*.62+uSun*.52)*.30;vec3 w=mix(uHor*.55,g,.35);s=mix(w,s,smoothstep(.0,.10,y));return mix(g,s,smoothstep(-.05,.02,y));}
 `;
+// needles and leaves are cut out softly. The page keeps its first picture behind the canvas, so a half-covered dot must still count as solid, or that picture shines through as gold dots and pale rims
+export const CUT={alphaToCoverage:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.ZeroFactor,blendSrcAlpha:THREE.OneFactor,blendDstAlpha:THREE.OneFactor};
+// what the sky gives to leaves: after dark a little of the town's light is in it, or green turns navy
+const LEAF='vec3 leafSky(){float l=dot(uSky,vec3(.25,.60,.15));return mix(uSky,vec3(1.02,1.,.86)*l*(1.12+.8*uNight),.40+.40*uNight);}';
 const TAIL='\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
 const INST=`
  #ifdef USE_INSTANCING
@@ -19,15 +23,15 @@ const INST=`
  #endif
  vec4 wp=im*vec4(position,1.);vW=wp.xyz;vN=normalize(mat3(im)*normal);gl_Position=projectionMatrix*viewMatrix*wp;`;
 // ---- spruces, bare trees, bushes: one picture, needles cut out at the edge
-export function plantMat(){return new THREE.ShaderMaterial({uniforms:uni({t:{value:tex('plants',{wrap:false,aniso:4})}}),vertexColors:true,side:2,alphaToCoverage:true,
+export function plantMat(){return new THREE.ShaderMaterial({uniforms:uni({t:{value:tex('plants',{wrap:false,aniso:4})}}),vertexColors:true,side:2,...CUT,
  vertexShader:'attribute vec4 iA;varying vec2 u;varying vec3 vW,vN;varying vec4 vC,vA;varying vec2 vO;void main(){u=uv;vC=color;vA=iA;vO=position.xz;'+INST+'}',
- fragmentShader:'varying vec2 u;varying vec3 vW,vN;varying vec4 vC,vA;varying vec2 vO;uniform sampler2D t;'+LIGHT+`
+ fragmentShader:'varying vec2 u;varying vec3 vW,vN;varying vec4 vC,vA;varying vec2 vO;uniform sampler2D t;'+LIGHT+LEAF+`
  void main(){vec2 q=u;bool bough=u.x<.5&&u.y<.5,bark=u.x>.5,back=!gl_FrontFacing;vec3 V=normalize(cameraPosition-vW);vec4 c=texture2D(t,q);float a=1.;if(bough&&back&&vC.b>.5){vec4 un=texture2D(t,q+vec2(.5,0.));/* from below: needles with daylight and snow showing between them */c.rgb=mix(un.rgb*1.5,c.rgb,.42);c.a=un.a*(1.-.55*smoothstep(.52,.30,vn(q*vec2(120.,150.))));}
   if(!bark){vec2 g=q*1024.;float lod=max(0.,.5*log2(max(dot(dFdx(g),dFdx(g)),dot(dFdy(g),dFdy(g)))));a=c.a*(1.+lod*(bough?.22:.30));a=(a-.5)/max(fwidth(a),.0001)+.5;if(a<.05)discard;a=min(a,1.);}
   vec3 N=normalize(vN);float ao=vC.r;vec3 al=c.rgb;if(!bark&&!bough)ao*=.72;
   if(bark){float s=smoothstep(.30,.62,N.y+.35*(vn(vW.xz*9.)-.5))*vC.g*vA.x;al=mix(al*.85,vec3(.62,.66,.74),s);}
   float up=N.y*.5+.5,nl=dot(N,SD);if(bough&&back){ao=ao*.80+.12;up=.45;nl=nl*.35+.16;}
-  vec3 li=uSky*(1.+.6*uNight)*ao*mix(.42,1.,up)+uSun*vA.y*max(nl*.72+(bark?.0:.22),0.)*mix(.55,1.,ao)+(uSky*.16+uSun*.14)*(1.-up)*ao;li+=uLamp*uNight*vA.z*(.35+.65*up)*ao;
+  float sn=bark?0.:smoothstep(.16,.34,min(c.r,c.g));vec3 li=(bark?uSky*(1.+.6*uNight):mix(leafSky()*(1.+.35*uNight),mix(uSky,vec3(dot(uSky,vec3(.3,.59,.11))),.35*uNight)*(1.+1.0*uNight),sn))*ao*mix(.42,1.,up)+uSun*vA.y*max(nl*.72+(bark?.0:.22),0.)*mix(.55,1.,ao)+(uSky*.16+uSun*.14)*(1.-up)*ao;li+=uLamp*uNight*vA.z*(.35+.65*up)*ao;
   gl_FragColor=vec4(haze(al*li,distance(cameraPosition,vW)),a);`+TAIL+'}'});}
 // ---- cars: one picture for four kinds. See-through part of the picture says where the paint colour goes.
 export function carMat(){return new THREE.ShaderMaterial({uniforms:uni({t:{value:tex('cars',{wrap:false,aniso:8})}}),vertexColors:true,side:2,
@@ -45,12 +49,34 @@ export function carMat(){return new THREE.ShaderMaterial({uniforms:uni({t:{value
   gl_FragColor=vec4(haze(col,distance(cameraPosition,vW)),1.);`+TAIL+'}'});}
 // ---- many copies of one shape. L: [x,y,z,heading,scale,[colour],[snow,sun,lamp,chance],[lamp place]]
 export function many(geo,mat,L){const g=new THREE.InstancedBufferGeometry();g.index=geo.index;for(const k in geo.attributes)g.setAttribute(k,geo.attributes[k]);const n=L.length,m=new THREE.InstancedMesh(g,mat,n),M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),C=new Float32Array(n*3),W=new Float32Array(n*4),P=new Float32Array(n*3);
- L.forEach((q,i)=>{const s=q[4]||1;M4.compose(new THREE.Vector3(q[0],q[2],-q[1]),Q.setFromAxisAngle(Y,q[3]||0),new THREE.Vector3(s,s,s));m.setMatrixAt(i,M4);C.set(q[5]||[1,1,1],i*3);W.set(q[6]||[1,1,0,(i*.618)%1],i*4);const l=q[7]||[q[0]+3,q[1]+3,q[2]+8];P.set([l[0],l[2],-l[1]],i*3);});
+ L.forEach((q,i)=>{const s=q[4]||1,k=Array.isArray(s)?s:[s,s,s];M4.compose(new THREE.Vector3(q[0],q[2],-q[1]),Q.setFromAxisAngle(Y,q[3]||0),new THREE.Vector3(...k));m.setMatrixAt(i,M4);C.set(q[5]||[1,1,1],i*3);W.set(q[6]||[1,1,0,(i*.618)%1],i*4);const l=q[7]||[q[0]+3,q[1]+3,q[2]+8];P.set([l[0],l[2],-l[1]],i*3);});
  g.setAttribute('iC',new THREE.InstancedBufferAttribute(C,3));g.setAttribute('iA',new THREE.InstancedBufferAttribute(W,4));g.setAttribute('iL',new THREE.InstancedBufferAttribute(P,3));g.instanceCount=Infinity;geo.computeBoundingSphere();g.boundingSphere=geo.boundingSphere;m.computeBoundingSphere();return m;}
 /** the same things in two makes: the full one near you, a light one further off. call .near(x,z) with where the camera is; a third number makes the circle smaller */
 export function pair(full,light,mat,L,R=17){const a=many(full,mat,L),b=many(light,mat,L),n=L.length,src=[a.instanceMatrix.array.slice(),...['iC','iA','iL'].map(k=>a.geometry.attributes[k].array.slice())],size=[16,3,4,3],on=new Uint8Array(n).fill(2),sets=[a,b].map(m=>[m.instanceMatrix,...['iC','iA','iL'].map(k=>m.geometry.attributes[k])]);
  const near=(x,z,most=R)=>{let ch=false;for(let i=0;i<n;i++){const d=Math.hypot(src[0][i*16+12]-x,src[0][i*16+14]-z),v=d<(on[i]===1?Math.min(R+2.5,most+1):Math.min(R,most))?1:0;if(v!==on[i]){on[i]=v;ch=true;}}if(!ch)return;const c=[0,0];for(let i=0;i<n;i++){const w=on[i]?0:1,k=c[w]++;for(let q=0;q<4;q++)sets[w][q].array.set(src[q].subarray(i*size[q],(i+1)*size[q]),k*size[q]);}[a,b].forEach((m,w)=>{m.count=c[w];m.visible=c[w]>0;for(const t of sets[w])t.needsUpdate=true;});};
  return{a,b,near,src:src[0],n};}
+// ---- clipped hedges: one long body with two thin layers of leaves over it, and snow lying on top. The leaves and the lumps follow the place in the world, so pieces join without a seam and nothing repeats in step
+const HP=[[-.90,0,-1,-.05],[-1,.28,-1,.02],[-.97,.66,-1,.10],[-.86,.92,-.72,.70],[-.52,1.03,-.18,1],[0,1.05,0,1],[.52,1.03,.18,1],[.86,.92,.72,.70],[.97,.66,1,.10],[1,.28,1,.02],[.90,0,1,-.05]];
+function hedgeShape(seg,prof,shells){const P=[],N=[],C=[],I=[],rings=[[-1,2],[-1,1]];for(let i=0;i<=seg;i++)rings.push([i/seg*2-1,0]);rings.push([1,1],[1,2]);const n=prof.length;let arc=[0];for(let j=1;j<n;j++)arc.push(arc[j-1]+Math.hypot((prof[j][0]-prof[j-1][0])*.45,(prof[j][1]-prof[j-1][1])*.9));
+ for(let k=0;k<shells;k++){const b=P.length/3;for(const[x,cap]of rings)prof.forEach((q,j)=>{P.push(x*.5,q[1],-q[0]);N.push(0,q[3],-q[2]);C.push(k,cap,arc[j]);});for(let i=0;i<rings.length-1;i++)for(let j=0;j<n-1;j++){const o=b+i*n+j;I.push(o,o+n,o+1,o+1,o+n,o+n+1);}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('hk',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);return g;}
+export const hedges=()=>[hedgeShape(5,HP,3),hedgeShape(2,[0,2,3,5,7,8,10].map(i=>HP[i]),1)];
+/** iC = metres along the hedge where this piece starts, and whether its left and right ends are open ends */
+export function hedgeMat(){return new THREE.ShaderMaterial({uniforms:uni({t:{value:tex('hedge',{aniso:4})}}),side:0,...CUT,
+ vertexShader:'attribute vec4 iA;attribute vec3 iC,iL,hk;varying vec3 vW,vN,vL,vK;varying vec4 vA;varying vec2 vU;'+LIGHT+`
+ void main(){vL=iL;vec3 S=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz)),q=position*S,n=normal;float al=clamp(position.x+.5,0.,1.);vA=vec4(1.,mix(iA.x,iA.y,al),mix(iA.z,iA.w,al),0.);if(hk.y<.5)q.x*=1.+.03/S.x;float e=sign(position.x),end=e<0.?iC.y:iC.z,cap=hk.y*end;
+  if(cap>0.){float f=cap>1.5?0.:.80;q.x+=e*(cap>1.5?.13:.10);q.yz=vec2(S.y*.46,0.)+(q.yz-vec2(S.y*.46,0.))*f;n=normalize(mix(n,vec3(e,.12,0.),cap>1.5?1.:.62));}
+  n=normalize(n);mat3 R=mat3(instanceMatrix[0].xyz/S.x,instanceMatrix[1].xyz/S.y,instanceMatrix[2].xyz/S.z);vN=R*n;vU=vec2(iC.x+q.x+S.x*.5,cap>0.?hk.z+(1.-(cap>1.5?0.:.8))*.4:hk.z);
+  vec4 w=modelMatrix*instanceMatrix*vec4(q/S,1.);float hi=q.y/S.y,l=(vn(w.xz*1.1+3.)-.5)*.13+(vn(vec2(vU.x*2.9,hk.z*3.1))-.5)*.085;w.xyz+=vN*(l*smoothstep(.0,.25,hi)+hk.x*.021);w.y+=smoothstep(.5,1.,hi)*(vn(w.xz*2.3)-.5)*.07;vW=w.xyz;vK=vec3(hk.x,q.y,cap);gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:'varying vec3 vW,vN,vL,vK;varying vec4 vA;varying vec2 vU;uniform sampler2D t;'+LIGHT+LEAF+`
+ void main(){vec3 N=normalize(vN);vec2 q=vK.z>.5?vec2(dot(vW.xz,normalize(vec2(-N.z,N.x)+1e-4)),vK.y):vU;q/=.62;vec4 a=texture2D(t,q),b=texture2D(t,q.yx*.87+vec2(.37,.61));float m=clamp((vn(vU*1.55+vA.w*0.)-.5)*3.2+.5+(b.a-a.a)*.8,0.,1.);vec4 c=mix(a,b,smoothstep(.35,.65,m));float h=c.a;
+  float sn=N.y*.92+(vn(vW.xz*4.3)-.5)*.55+(vn(vW.xz*15.)-.5)*.26+(h-.6)*.34;sn=smoothstep(.40,.56,sn)*vA.x;float lo=vK.y;
+  float al=1.;if(vK.x>.5){float th=vK.x>1.5?.80:.60;al=max(clamp((h-th)/max(fwidth(h),.02)+.5,0.,1.),sn*(.35+.65*step(.5,sn)));if(al<.08)discard;}
+  float ao=mix(.42,1.,h)*mix(.40,1.,smoothstep(-.02,.42,lo))*(vK.x<.5?.80:1.);ao=mix(ao,1.,sn*.85);
+  vec3 col=c.rgb*mix(vec3(.92,1.,.90),vec3(1.10,1.02,.86),vn(vW.xz*.8+vW.y));float sp=vn(vW.xz*42.);vec3 snow=vec3(.62,.66,.74)*(.90+.14*vn(vW.xz*7.)+.06*sp);col=mix(col,snow,sn);
+  float up=N.y*.5+.5,nl=dot(N,SD);vec3 sky=mix(leafSky()*(1.+.9*uNight),uSky*(1.+.35*uNight),sn),Ld=normalize(vL);
+  vec3 li=sky*ao*mix(.42,1.,up)+uSun*vA.y*max(nl*.80+.12,0.)*mix(.5,1.,ao)+(uSky*.16+uSun*.14)*(1.-up)*ao+uLamp*uNight*vA.z*(.30+.80*max(dot(N,Ld),0.))*ao;
+  gl_FragColor=vec4(haze(col*li,distance(cameraPosition,vW)),al);`+TAIL+'}'});}
 export async function shapes(){const g=await gltf.loadAsync(A+'core/yard.glb'),o={};g.scene.traverse(m=>{if(m.isMesh)o[m.name]=m.geometry;});return o;}
 
 // ---- the ground: asphalt, slush and snow in one, seen from above in the lot's own terms (x = right as you walk out, y = outward)
@@ -98,7 +124,7 @@ const FS={
   float blue=0.;{vec2 c=vec2(q.x>0.?q.x-6.3:-6.3-q.x,q.y-55.75);if(abs(c.x)<1.&&abs(c.y)<1.){vec2 b=abs(c);blue=smoothstep(.78,.77,max(b.x,b.y));pt=max(pt,chair(vec2(q.x>0.?c.y:-c.y,c.x)*.92,w.x)*blue);}}
   float worn=smoothstep(.16,.46,n*.62+g*1.5+.14*(1.-m.g));al=mix(al,vec3(.012,.055,.20)*(.7+.6*g*3.),blue*worn*.8);al=mix(al,vec3(.50,.50,.47)*(.72+.5*n),pt*worn*.86);
   // the edge of the snow, broken up, with grey slush in front of it
-  float sn=smoothstep(.43,.60,m.r+(n-.5)*.52),sl=smoothstep(.24,.50,m.r+(n-.5)*.60)*(1.-sn);float wet=clamp(m.g*1.15+sl*.6-.12*n1,0.,1.),pud=smoothstep(.58,.86,m.g+(n1-.5)*.55)*(1.-sn)*(1.-sl);
+  float sn=smoothstep(.43,.60,m.r+(n-.5)*.52),sl=smoothstep(.24,.50,m.r+(n-.5)*.60)*(1.-sn);float wet=clamp(m.g*1.15+sl*.6-.12*n1,0.,1.),pud=smoothstep(.48,1.02,m.g+(n1-.5)*.62+(n-.5)*.16)*(1.-sn)*(1.-sl);
   al*=mix(1.,.46,wet*(1.-pt*.4));al=mix(al,vec3(.13,.125,.12)*(.7+.7*n2),sl*.85);
   vec3 an=texture2D(tAn,P/2.5).xyz*2.-1.;vec3 N=normalize(vec3(an.x,3.2,-an.y)*vec3(1.-pud,1.,1.-pud));N=mix(N,snowN(q,N0,.55),max(sn,sl*.8));N=normalize(N);
   al=mix(al,snowA(q,.62*smoothstep(.95,.5,m.r+(n1-.5)*.4),n),sn);
@@ -111,7 +137,7 @@ const FS={
   float y=q.y-51.55+(vn(vec2(q.x*.16,4.))-.5)*.5,e=min(abs(abs(y)-1.95-.78),abs(abs(y)-1.95+.78)),tr=exp(-pow(e/.24,2.)),mid=smoothstep(3.2,2.6,abs(y));float salt=clamp(.42+.35*mid*(1.-tr)+.3*(n1-.5),0.,1.);vec3 al=vec3(1.,.985,.96)*(g*.62+.012)*(.55+1.75*salt*salt)+salt*salt*.03;
   float pt=ln(q.y-51.55,.05,w.y)*step(fract(q.x/6.+.72),.44)*step(2.6,abs(q.x))*step(abs(q.x),60.);vec3 pc=vec3(.55,.34,.035);if(abs(q.x)<2.3&&abs(q.y-51.6)<3.5){float k=ln(fract(q.x/.72+.5)*.72-.36,.19,w.x);pc=mix(pc,vec3(.52,.52,.50),k);pt=k;}
   float worn=smoothstep(.16,.46,n*.62+g*1.5+.06);al=mix(al,pc*(.72+.5*n),pt*worn*.86);
-  float edge=abs(q.y-51.56),cross=smoothstep(3.6,2.4,abs(q.x));float sn=smoothstep(.45,.62,smoothstep(3.0,4.1,edge)*(1.-.85*cross)+(n-.5)*.7-.04),sl=smoothstep(.20,.5,smoothstep(2.3,4.,edge)+(n-.5)*.7)*(1.-sn);float wet=clamp(.25+.65*tr*n1*1.6+sl*.5+.3*smoothstep(.5,.7,n1),0.,1.),pud=smoothstep(.62,.80,n1)*(1.-sn)*(1.-sl);
+  float edge=abs(q.y-51.56),cross=smoothstep(3.6,2.4,abs(q.x));float sn=smoothstep(.45,.62,smoothstep(3.0,4.1,edge)*(1.-.85*cross)+(n-.5)*.7-.04),sl=smoothstep(.20,.5,smoothstep(2.3,4.,edge)+(n-.5)*.7)*(1.-sn);float wet=clamp(.25+.65*tr*n1*1.6+sl*.5+.3*smoothstep(.5,.7,n1),0.,1.),pud=smoothstep(.54,.90,n1+(n-.5)*.10)*(1.-sn)*(1.-sl);
   al*=mix(1.,.46,wet*(1.-pt*.4));al=mix(al,vec3(.13,.125,.12)*(.7+.7*n2),sl*.85);vec3 an=texture2D(tAn,q/2.5).xyz*2.-1.;vec3 N=normalize(vec3(an.x,3.2,-an.y)*vec3(1.-pud,1.,1.-pud));N=normalize(mix(N,snowN(q,N0,.55),max(sn,sl*.8)));al=mix(al,snowA(q,.45*n1,n),sn);
   vec3 c=lit(al,N0,N,l);vec3 Nw=normalize(mix(N,N0,.45+.55*pud));float gl=(1.-sn)*(wet*.30+pud*.70);if(gl>.02)c+=shine(V,Nw,pud)*gl*mix(.6,1.,l.r);gl_FragColor=vec4(haze(c,dist),1.);`,
  apron:`
@@ -123,7 +149,7 @@ const FS={
   jt=max(jt,ln(q.y-11.42,.007,w.y));
   #endif
   // traffic keeps the middle wet and bare; dried salt beside it, thin snow in the corners
-  float way=smoothstep(3.6,1.2,abs(q.x)+(n1-.5)*2.2),wet=clamp(way*smoothstep(.30,.75,n1*.75+n2*.25)+.35*smoothstep(.62,.8,n1)+smoothstep(4.4,3.2,q.y)*0.,0.,1.),pud=smoothstep(.66,.80,n1*.7+n2*.3)*way,salt=(1.-wet)*smoothstep(.42,.75,n)*.55;
+  float way=smoothstep(3.6,1.2,abs(q.x)+(n1-.5)*2.2),wet=clamp(way*smoothstep(.30,.75,n1*.75+n2*.25)+.35*smoothstep(.62,.8,n1)+smoothstep(4.4,3.2,q.y)*0.,0.,1.),pud=smoothstep(.58,.90,n1*.7+n2*.3)*way,salt=(1.-wet)*smoothstep(.42,.75,n)*.55;
   float far_=smoothstep(4.6,7.4,abs(q.x)+(n-.5)*3.)*smoothstep(1.6,4.,q.y);
   #ifdef WALK
   if(q.y>9.02){float k=q.y<14.?q.y-10.35:q.y-20.7;far_=q.y<14.?smoothstep(.1,1.,k+(n-.5)*.9)*.82:smoothstep(-.2,-.95,k+(n-.5)*.9)*.8;wet*=.8;}
