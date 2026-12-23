@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><!-- hb:no-phone --><!-- hb:no-analytics --><title>Courtroom speed test | Heartbeat Observatory</title>
+<script type="importmap">{"imports":{"three":"/mall/vendor/three/build/three.module.min.js","three/addons/":"/mall/vendor/three/jsm/"}}</script>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#e9e2d4;color:#2a2622;font:17px/1.4 -apple-system,system-ui,sans-serif;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#p{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));background:#fffaf0f2;border-radius:16px;padding:14px 18px;box-shadow:0 6px 30px #0003}h1{font-size:19px;margin:0 0 4px}p{margin:0}b{font-size:26px;letter-spacing:.02em}small{color:#6b6257}</style></head><body><canvas id="c"></canvas>
+<div id="p"><h1>Courtroom speed test</h1><p id="t">Bringing in 28 stand-in people…</p></div>
+<script type="module">
+import * as THREE from 'three';import {People} from '/mall/js/people.js';
+const T=document.getElementById('t'),R=new THREE.WebGLRenderer({canvas:c,antialias:true,powerPreference:'high-performance'});R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;
+const S=new THREE.Scene();S.background=new THREE.Color(0xe9e2d4);const cam=new THREE.PerspectiveCamera(62,1,.1,60);S.add(new THREE.HemisphereLight(0xfff6e4,0x8a6f50,1.7));const L=new THREE.DirectionalLight(0xfff0d6,2.2);L.position.set(-6,9,2);L.castShadow=true;L.shadow.mapSize.set(1024,1024);Object.assign(L.shadow.camera,{left:-9,right:9,top:9,bottom:-9,far:26});S.add(L);cam.layers.enable(1);L.layers.enable(1);L.shadow.camera.layers.enable(1);S.children.forEach(o=>o.layers.enable(1));
+const oak=new THREE.MeshStandardMaterial({color:0xa9763f,roughness:.55}),dark=new THREE.MeshStandardMaterial({color:0x6d4526,roughness:.5}),wall=new THREE.MeshStandardMaterial({color:0xece2cf,roughness:.95}),floor=new THREE.MeshStandardMaterial({color:0xb9a88b,roughness:.8});
+// x east, y north, z up (the people file's axes)
+const box=(x,y,z,w,d,h,m)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,z+h/2,-y);b.castShadow=b.receiveShadow=true;S.add(b);return b;};
+box(0,0,-.1,16,20,.1,floor);box(0,9.6,0,16,.2,6,wall);box(-7.9,0,0,.2,20,6,wall);box(7.9,0,0,.2,20,6,wall);
+box(0,7.3,0,4.6,.5,1.5,oak);box(0,8.4,0,4.6,2,.7,dark);box(3.2,6.4,0,1.5,.12,.95,oak);box(-3,5.6,0,1.8,.8,.75,oak);
+for(const r of[0,1])box(6+r*.95,3.2,0,.9,6,.18+r*.2,dark);box(5.35,3.2,0,.1,6.2,.95,oak);
+box(-1.9,.4,0,2.2,.9,.75,oak);box(2.1,.4,0,2.2,.9,.75,oak);box(-4.4,-2.2,0,6.6,.08,.9,oak);box(4.4,-2.2,0,6.6,.08,.9,oak);
+for(let i=0;i<4;i++)for(const s of[-1,1]){box(s*4.2,-3.6-i*1.15,.38,5.4,.45,.06,oak);box(s*4.2,-3.85-i*1.15,.1,5.4,.06,.85,oak);}
+const N=['clerk','buyer','elder','feller','grader','guest','joiner','maker','operator','sawyer','seller','shopper','trucker','crew_info','crew_guard','crew_seller','crew_cashier','crew_cook','crew_gardener','crew_mechanic','crew_cleaner','crew_keeper_triangle','crew_keeper_shift','crew_pit'];
+const who=[],W=-Math.PI/2;const seat=(n,x,y,z,h,s=.45)=>who.push({n,q:{x,y,z,h,c:'sit',seat:s}});
+seat(14,0,8.2,.7,W);seat(13,3.2,6.9,.3,W);seat(0,-3,6.2,0,W);
+for(let r=0;r<2;r++)for(let i=0;i<6;i++)seat(1+r*6+i,6.05+r*.95,.75+i*.95,.18+r*.2,Math.PI);
+seat(15,-2.4,-.25,0,-W);seat(11,-1.4,-.25,0,-W);seat(16,2.6,-.25,0,-W);
+for(let i=0;i<8;i++)seat(12+i,(i%2?1:-1)*(2.4+(i>>1)%2*1.9),-3.55-(i>>2)*1.15,0,-W);
+who.push({n:20,q:{x:-6.8,y:4.5,z:0,h:0,c:'guard'}},{n:23,q:{x:-1,y:3.4,z:0,h:1.2,c:'talk'}});
+const P=new People(S);const fit=pr=>{const w=innerWidth,h=innerHeight;R.setPixelRatio(pr);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+await P.ready([...new Set(who.map(w=>N[w.n%N.length]))]);
+// stands in for the finer faces and hair of the real cast: the same body drawn again just inside itself
+const extra=[];const more=k=>{for(const v of P.on.values()){const m=v.b.mesh;while(extra.filter(e=>e.o===m).length<k){const e=m.clone();e.o=m;e.skeleton=m.skeleton;e.bindMatrix.copy(m.bindMatrix);e.castShadow=false;e.layers.set(1);m.parent.add(e);extra.push(e);}}};
+const D=Math.min(devicePixelRatio||1,3),stages=[['1',0,Math.min(D,2)],['2',2,Math.min(D,2)],['3',2,D]],out=[];let k=-1,t0=0,f=0,last=0,time=0,worst=0;const next=()=>{k++;if(k<stages.length){fit(stages[k][2]);if(stages[k][1])more(stages[k][1]);t0=0;f=0;worst=0;}};
+fit(stages[0][2]);let warm=0;window.info=()=>({people:P.on.size,calls:R.info.render.calls,tris:R.info.render.triangles,out,k});
+R.setAnimationLoop(ms=>{const dt=Math.min(.1,(ms-last)/1000||.016);last=ms;time+=dt;P.begin();who.forEach((w,i)=>P.show('p'+i,N[w.n%N.length],w.q,time,dt));P.end();
+ const a=time*.16,up=k===1?(1-Math.cos(time*.7))*.5:0;cam.position.set(Math.sin(a)*2.5-1.2,1.35+up*9,3.2+up*.5);cam.lookAt(1.2+Math.sin(a*2)*3,1.2-up*1.2,-4+up*2);R.render(S,cam);
+ if(k<0){if(++warm>40)next();return;}if(k>=stages.length)return;
+ if(!t0){if(++f>12){t0=ms;f=0;}return;}f++;worst=Math.max(worst,dt);const s=(ms-t0)/1000;T.textContent=`Test ${k+1} of 3…`;
+ if(s>7){out.push(Math.round(f/s));next();if(k>=stages.length){T.innerHTML=`Done. Your numbers: <b>${out.join(' · ')}</b><br><small>Pictures a second, with 28 people. Higher is smoother, 60 is the most. Low Power Mode holds it at 30.</small>`;}}});
+</script></body></html>
