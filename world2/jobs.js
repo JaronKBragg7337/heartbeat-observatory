@@ -11,7 +11,7 @@
 //   usher   - walk each guest to the seat on their ticket in the Grand Palace
 // You WALK (stick or keys). Tapping only uses things: a machine, a stack of papers, a seat.
 
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 
 const CSS = `
 #w2jBtn{position:relative;padding:4px 10px;border-radius:999px;background:var(--panel-bg,rgba(10,14,18,.88));border:1px solid var(--panel-border,rgba(120,150,170,.25));font:700 11.5px system-ui,sans-serif;color:#e8eef4;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;gap:6px}

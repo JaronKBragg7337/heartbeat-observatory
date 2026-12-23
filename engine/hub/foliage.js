@@ -12,8 +12,8 @@
 //
 // Cards use alphaTest rather than transparency so they write depth, sort
 // correctly against each other, and cast cut-out shadows instead of squares.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
-import { mergeGeometries } from "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/utils/BufferGeometryUtils.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
+import { mergeGeometries } from "/vendor/three-0.182.0/examples/jsm/utils/BufferGeometryUtils.js";
 
 // Mirrors tree_spots in tools/blender/generate_heartbeat_town_realism.py.
 // Heights follow the same 4.6 + (idx % 5) * 0.26 rule the generator used, so the

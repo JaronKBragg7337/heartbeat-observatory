@@ -9,7 +9,7 @@
 // The building kit works in a LOCAL frame per lot: x along the frontage, y up, z into the lot (front face at z=0 faces
 // the street). quad() checks winding against the intended normal, so faces can be listed in any cyclic order.
 
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 
 // ---------------------------------------------------------------------------------------------------------------
 // layout

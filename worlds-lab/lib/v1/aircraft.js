@@ -2,7 +2,7 @@
 // The helicopter sits on its pad with rotors idling; board it and it flies a real
 // scripted tour (take off, circuit, land) — phone and desktop identical.
 // LIB FREEZE LAW: v1 files are frozen once worlds ship on them. Improvements go in lib/v2/.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 import { stripeTexture, textTexture } from "./textures.js";
 
 const M = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.2 }, extra));

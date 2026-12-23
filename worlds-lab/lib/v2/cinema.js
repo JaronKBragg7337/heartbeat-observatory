@@ -12,7 +12,7 @@
 // NASA footage (public domain, courtesy NASA).
 // State language: if a reel can't load, the screen says so plainly and moves on —
 // and if nothing loads, the theater shows a clear unavailable state.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 import { marqueeTexture, posterTexture, textTexture, curtainTexture, carpetTexture, brickTexture } from "../v1/textures.js";
 import { buildRoomShell } from "../v1/buildings.js";
 

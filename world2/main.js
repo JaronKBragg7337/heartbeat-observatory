@@ -9,7 +9,7 @@
 //   - groundHeight(x, z) exists from day one: movement already follows the ground, so the
 //     Phase 2 terrain only has to raise the amplitude, not rewire movement.
 
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 // The remake (2026-11-05): the city lives in ./city.js (bumped together with BUILD and ?v=). Supabase and the
 // people loaders are imported LAZILY, after the city is on screen - the old static imports were most of the
 // 40-second blank first load the 10/28 tester hit.
@@ -20,8 +20,8 @@ import { buildCrowd, createCitySound, makeFigures } from "./life.js?v=2026-11-11
 import { createShops, SHOP_ROOM } from "./shops.js?v=2026-11-11-phase3";   // Phase 3: the shop-interior kit (one shop at a time, built on entry)
 import { createJobs } from "./jobs.js?v=2026-11-11-phase3";                // Phase 3: jobs + the play-money ledger
 const SUPA_ESM = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const GLTF_ESM = "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/loaders/GLTFLoader.js";
-const SKEL_ESM = "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/utils/SkeletonUtils.js";
+const GLTF_ESM = "/vendor/three-0.182.0/examples/jsm/loaders/GLTFLoader.js";
+const SKEL_ESM = "/vendor/three-0.182.0/examples/jsm/utils/SkeletonUtils.js";
 
 const BUILD = "2026-11-11-phase3";
 const QS = new URLSearchParams(location.search);

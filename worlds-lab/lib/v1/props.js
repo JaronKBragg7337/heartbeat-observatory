@@ -2,7 +2,7 @@
 // Every prop returns a THREE.Group. group.userData.footprint = {w,d} marks solid props;
 // place() drops a prop on the terrain and registers its collider with the kit.
 // LIB FREEZE LAW: v1 files are frozen once worlds ship on them. Improvements go in lib/v2/.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 import { textTexture, stripeTexture, mulberry32 } from "./textures.js";
 
 const M = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.85, metalness: 0.05 }, extra));

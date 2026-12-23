@@ -2,7 +2,7 @@
 // All three run continuously (an alive park) and are boardable through the kit's
 // ride system. Phone + desktop identical: walk close, tap/press E, ride, hop off.
 // LIB FREEZE LAW: v1 files are frozen once worlds ship on them. Improvements go in lib/v2/.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 import { stripeTexture, textTexture } from "./textures.js";
 
 const M = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.75, metalness: 0.12 }, extra));

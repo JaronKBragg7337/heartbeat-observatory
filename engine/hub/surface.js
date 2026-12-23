@@ -28,7 +28,7 @@
 // would be wrong. Instead the frame is rebuilt analytically from the projection
 // axis (which is axis-aligned and therefore exactly known) and rotated into view
 // space. This is both correct and cheaper than the derivative path.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 
 const TEX_BASE = "/engine/hub/assets/textures/";
 

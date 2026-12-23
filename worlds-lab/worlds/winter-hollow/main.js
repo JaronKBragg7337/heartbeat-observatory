@@ -2,7 +2,7 @@
 // Snowfield terrain, snowy pines, cabins, torches, snowmen, a frozen pond.
 // Laws: BUILD below matches ?v= in this folder's index.html, same commit.
 // Boot call sits at the very END of the file (TDZ law). Lib v1 is frozen.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 import { createWorld } from "../../lib/v1/kit.js";
 import { snowfield, dirtPath } from "../../lib/v1/layouts.js";
 import { place, tree, rock, snowman, torch, signPost, bigSign, bench, crateStack, fenceSegment } from "../../lib/v1/props.js";

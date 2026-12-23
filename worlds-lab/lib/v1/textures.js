@@ -2,7 +2,7 @@
 // Procedural canvas textures — every texture is drawn in code at runtime.
 // Zero downloaded art, zero licensing questions, tiny payload (nothing to host).
 // LIB FREEZE LAW: v1 files are frozen once worlds ship on them. Improvements go in lib/v2/.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 
 export const LIB_BUILD = "worlds-lab-v1";
 

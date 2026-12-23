@@ -3,7 +3,7 @@
 // preview of the world's hero object, and a plaque that describes the current state.
 // Plug-in ready for the day it's built.
 // LIB FREEZE LAW: v1 files are frozen once worlds ship on them. Improvements go in lib/v2/.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 import { textTexture, stoneTexture, hazardTexture } from "./textures.js";
 
 const M = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.85, metalness: 0.05 }, extra));

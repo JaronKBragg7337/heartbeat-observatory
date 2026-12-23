@@ -6,7 +6,7 @@
 // and if nothing loads, the theater shows a clear unavailable state.
 // Sources verified live on 2026-06-11 (see worlds-lab/CREDITS.md for the paper trail).
 // LIB FREEZE LAW: v1 files are frozen once worlds ship on them. Improvements go in lib/v2/.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 import { marqueeTexture, posterTexture, textTexture, curtainTexture, carpetTexture, brickTexture } from "./textures.js";
 import { buildRoomShell } from "./buildings.js";
 

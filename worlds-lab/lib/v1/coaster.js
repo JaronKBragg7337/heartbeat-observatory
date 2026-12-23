@@ -4,7 +4,7 @@
 // pillars, runs a 4-cart train with an energy-based speed profile (fast in the
 // valleys, slow over the crests), and returns a ride for the kit's ride system.
 // LIB FREEZE LAW: v1 files are frozen once worlds ship on them. Improvements go in lib/v2/.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 import { textTexture, hazardTexture } from "./textures.js";
 
 const M = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.7, metalness: 0.2 }, extra));

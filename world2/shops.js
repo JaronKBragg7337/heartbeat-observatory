@@ -11,7 +11,7 @@
 //
 // Local frame of a shop: the door wall is z = 0, the shop runs back to -z, +x is your right as you walk in.
 
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 
 export const SHOP_ROOM = { x: 620, z: 1400 };   // where the one shop interior stands: beyond the camera's range from the city and the three halls
 const H = 3.4, BACK = 3.6;                      // ceiling height, back-room depth

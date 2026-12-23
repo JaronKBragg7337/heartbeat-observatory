@@ -2,7 +2,7 @@
 // The rocket is a real ride: countdown, rumble, climb to the edge of the sky,
 // a quiet float among the stars, then a parachute-easy descent home.
 // LIB FREEZE LAW: v1 files are frozen once worlds ship on them. Improvements go in lib/v2/.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 import { metalTexture, hazardTexture, textTexture } from "./textures.js";
 
 const M = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.25 }, extra));

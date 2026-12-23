@@ -3,7 +3,7 @@
 // that says plainly nothing is behind the gate yet. Plug-in ready.
 // Laws: BUILD below matches ?v= in this folder's index.html, same commit.
 // Boot call sits at the very END of the file (TDZ law). Lib v1 is frozen.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 import { createWorld } from "../../lib/v1/kit.js";
 import { rollingHills } from "../../lib/v1/layouts.js";
 import { comingSoonWorld } from "../../lib/v1/comingsoon.js";

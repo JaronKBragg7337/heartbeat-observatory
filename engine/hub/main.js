@@ -1,8 +1,8 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
-import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/loaders/GLTFLoader.js";
-import { DRACOLoader } from "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/loaders/DRACOLoader.js";
-import { clone as cloneSkinned } from "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/utils/SkeletonUtils.js";
-import { mergeGeometries } from "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/utils/BufferGeometryUtils.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
+import { GLTFLoader } from "/vendor/three-0.182.0/examples/jsm/loaders/GLTFLoader.js";
+import { DRACOLoader } from "/vendor/three-0.182.0/examples/jsm/loaders/DRACOLoader.js";
+import { clone as cloneSkinned } from "/vendor/three-0.182.0/examples/jsm/utils/SkeletonUtils.js";
+import { mergeGeometries } from "/vendor/three-0.182.0/examples/jsm/utils/BufferGeometryUtils.js";
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 // Aliased: main.js already has its own loadSurfaces(), which queries the
 // Supabase "surfaces" table for door status and is unrelated to materials.
@@ -4295,7 +4295,7 @@ function styleTownArtMaterial(material) {
 function loadTownArtKit() {
   if (!USE_BLENDER_TOWN_ART) { buildFallbackStreetFurniture(); return; }
   const draco = new DRACOLoader();
-  draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/libs/draco/");
+  draco.setDecoderPath("/vendor/three-0.182.0/examples/jsm/libs/draco/");
   draco.preload();
   const loader = new GLTFLoader();
   loader.setDRACOLoader(draco);

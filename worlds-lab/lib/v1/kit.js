@@ -13,7 +13,7 @@
 //   - Phone + computer parity: every feature works by touch AND keyboard/mouse.
 //   - Honesty: lab worlds are solo previews; the HUD chip says so plainly.
 // LIB FREEZE LAW: v1 files are frozen once worlds ship on them. Improvements go in lib/v2/.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 
 export const KIT_BUILD = "worlds-lab-kit-v1";
 

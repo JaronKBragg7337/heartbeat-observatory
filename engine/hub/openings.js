@@ -18,8 +18,8 @@
 // COST
 // Everything merges into three geometries (frame / stone / glass), so the whole
 // town's windows are 3 draw calls regardless of count.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
-import { mergeGeometries } from "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/utils/BufferGeometryUtils.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
+import { mergeGeometries } from "/vendor/three-0.182.0/examples/jsm/utils/BufferGeometryUtils.js";
 
 // Section sizes in metres — joinery, not decoration.
 const FRAME_SECTION = 0.055;  // stile/rail width

@@ -330,7 +330,7 @@ export async function createStage({ canvas, quality = 'auto', onProgress = () =>
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(58, 1, 0.12, 700);
   const texLoader = new THREE.TextureLoader(), gltfLoader = new GLTFLoader();
-  gltfLoader.setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/libs/draco/'));
+  gltfLoader.setDRACOLoader(new DRACOLoader().setDecoderPath('/vendor/three-0.182.0/examples/jsm/libs/draco/'));
   // a phone on a weak signal drops a file now and then: every file gets three tries before the game gives up
   const texLoad = texLoader.loadAsync.bind(texLoader), gltfLoad = gltfLoader.loadAsync.bind(gltfLoader);
   const again = (fn, tries = 3) => fn().catch((e) => (tries > 1 ? new Promise((r) => setTimeout(r, 600)).then(() => again(fn, tries - 1)) : Promise.reject(e)));

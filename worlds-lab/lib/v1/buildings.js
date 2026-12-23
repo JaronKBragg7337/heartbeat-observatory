@@ -4,7 +4,7 @@
 // door/prompt system — act can be a page, an external link, an interior, or a ride.
 // Rotation is quarter-turn only (0 / 90 / 180 / 270) so AABB colliders stay honest.
 // LIB FREEZE LAW: v1 files are frozen once worlds ship on them. Improvements go in lib/v2/.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 import { brickTexture, plankTexture, shingleTexture, stoneTexture, facadeMaps, textTexture, metalTexture, curtainTexture, carpetTexture } from "./textures.js";
 
 const M = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.85, metalness: 0.04 }, extra));

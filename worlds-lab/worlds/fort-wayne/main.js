@@ -8,7 +8,7 @@
 // the heroes are stylized true-to-shape, and signs say what's interpreted.
 // Laws: BUILD below matches ?v= in this folder's index.html, same commit.
 // Boot calls sit at the very END of the file (TDZ law). Lib v1 is frozen.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 import { createWorld, labChrome } from "../../lib/v1/kit.js";
 import { place, streetLamp, signPost, statue, bench, tree } from "../../lib/v1/props.js";
 import { textTexture } from "../../lib/v1/textures.js";

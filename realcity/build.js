@@ -431,7 +431,7 @@ export function buildTile(T, city, opts) {
 }
 
 // ------------------------------------------------------------------------------------------------ shared instanced geometry
-import { mergeGeometries } from "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/utils/BufferGeometryUtils.js";
+import { mergeGeometries } from "/vendor/three-0.182.0/examples/jsm/utils/BufferGeometryUtils.js";
 const LAMP = (() => {
   const pole = mergeGeometries([new THREE.CylinderGeometry(0.07, 0.11, 4.6, 6).translate(0, 2.3, 0), new THREE.CylinderGeometry(0.18, 0.22, 0.5, 8).translate(0, 0.25, 0), new THREE.BoxGeometry(0.06, 0.06, 1.1).translate(0, 4.55, 0.5)]);
   const head = new THREE.CylinderGeometry(0.12, 0.28, 0.35, 8).translate(0, 4.4, 1.0);

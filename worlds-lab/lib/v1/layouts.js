@@ -3,7 +3,7 @@
 // height function to createWorld and then add the matching ground mesh.
 // Plus layout helpers: ring plazas, street grids, boardwalks, paths.
 // LIB FREEZE LAW: v1 files are frozen once worlds ship on them. Improvements go in lib/v2/.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js";
+import * as THREE from "/vendor/three-0.182.0/build/three.module.js";
 import { grassTexture, sandTexture, snowTexture, waterTexture, asphaltTexture, paverTexture, plankTexture, mulberry32 } from "./textures.js";
 
 const M = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.95, metalness: 0 }, extra));
