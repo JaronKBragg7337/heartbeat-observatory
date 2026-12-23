@@ -43,6 +43,16 @@
     }
   } catch (e) {}
 
+  /* A way back to the Mall, only for someone who just came out of it (2026-12-23, Dello). The button lives in /mall/back.js. */
+  try {
+    var from = document.referrer && new URL(document.referrer);
+    if (from && from.origin === location.origin && /^\/mall(\/|$)/.test(from.pathname) && !/^\/mall(\/|$)/.test(location.pathname)) {
+      var back = document.createElement("script");
+      back.src = "/mall/back.js";
+      document.head.appendChild(back);
+    }
+  } catch (e) { /* no button then */ }
+
   /* 2. The site editor, for the signed-in admin only. */
   try {
     if (!localStorage.getItem("sb-ygjpnvrwhkrowkrskftk-auth-token")) return;
