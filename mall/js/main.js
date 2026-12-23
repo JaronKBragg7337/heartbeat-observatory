@@ -112,7 +112,7 @@ function loop(ts){requestAnimationFrame(loop);if(M.pause)return;const dt=prev?Ma
 M.step=step;
 // ---- when the phone takes its graphics memory back: wait, paint the light again, carry on from the same spot
 let gone=0,busy=false;const lights=async()=>{if(busy)return;busy=true;try{M.trim?.(true);for(let i=0;i<4;i++){await st.relight();if(!st.dark())break;await new Promise(r=>setTimeout(r,400*2**i));}}catch(e){console.error('light',e);}busy=false;M.pause=false;prev=0;if(started)hint('The lights are back on.',1600);};
-st.r.domElement.addEventListener('webglcontextlost',()=>{gone=Date.now();M.pause=true;});
+st.r.domElement.addEventListener('webglcontextlost',()=>{gone=Date.now();M.pause=true;if(started)hint('One moment. Turning the lights back on…',15000);});
 st.r.domElement.addEventListener('webglcontextrestored',()=>{gone=0;lights();});
 setInterval(()=>{if(document.hidden){if(gone)gone=Date.now();return;}if(gone&&Date.now()-gone>5000&&Date.now()-(+sessionStorage.getItem('mall.re')||0)>6e4){sessionStorage.setItem('mall.re',Date.now());location.reload();}},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{if(!gone&&!busy&&st.live&&st.dark())lights();},500);});

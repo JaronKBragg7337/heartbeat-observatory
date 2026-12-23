@@ -47,7 +47,7 @@ export default async function(M){
    o.still=Math.hypot(p.vx,p.vy)<.03&&Math.abs(p.x)<.10?(o.still||0)+dt:0;if(o.still>2){p.vx=(Math.random()<.5?-1:1)*.4;o.still=0;}
    puck.position.set(p.x,0,-p.y);me_.position.set(a.x,0,-a.y);op.position.set(b.x,0,-b.y);};
   o.down=e=>{o.drag=e.pointerId;return o.move(e);};o.move=e=>{if(o.drag!==e.pointerId&&e.pointerType!=='mouse')return true;const q=onTable(t,e);if(q){o.a.tx=q[0]+(M.phone?.10:0);o.a.ty=q[1];}return true;};o.up=()=>{o.drag=null;return true;};o.end=()=>{G.removeFromParent();for(const c of v?.g.children||[])c.visible=true;};
-  o.people=(T,dt)=>{const[x,y]=t.w(t.L/2+.42,clamp(o.b.y*.5,-.3,.3));M.person('hockey',o.body,{x,y,z:0,h:t.h+PI,c:'type',scale:1},T,dt);};
+  o.people=(T,dt)=>{o.py=lerp(o.py??0,clamp(o.b.y-.07,-.36,.28),1-Math.exp(-dt*7));const[x,y]=t.w(t.L/2+.17-(t.L*.40-o.b.x)*.2,o.py);const b=M.person('hockey',o.body,{x,y,z:0,h:t.h+PI,c:'type',scale:1},T,dt);if(b){b.o.rotation.order='YXZ';b.o.rotation.x=.2;}};
   o.acts=()=>[...(o.over?[['Play again',()=>{o.over=0;o.s=[0,0];face();reset(0);},1]]:[]),['Walk away',leave,2,'soft']];H=o;play(o);M.hint(M.phone?'Slide your finger on the table. First to 7.':'Move the mouse over the table. First to 7.',5000);}
  // ---- pool
  const PT=table('pool',2.54,1.27,.785);
