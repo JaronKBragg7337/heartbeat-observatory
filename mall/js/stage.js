@@ -105,7 +105,7 @@ export class Stage{
    float H(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),f.x),f.y);}float F(vec2 p){float a=0.,w=.5;for(int i=0;i<4;i++){a+=w*N(p);p=p*2.03+7.;w*=.5;}return a;}
    void main(){vec3 q=normalize(d);float y=max(q.y,0.);vec3 c=mix(h,z,1.-exp(-y*3.2));float sd=max(dot(q,s),0.);c+=su*(pow(sd,900.)*9.+pow(sd,24.)*.05);
    vec2 p=q.xz/(y+.22)*1.5+t*.004;float cl=smoothstep(.46,.80,F(p))*smoothstep(.02,.25,y);c=mix(c,h*1.12+su*.05,cl*.72);
-   if(n>.4){vec2 g=floor(q.xz/(y+.35)*150.);float st=step(.9965,H(g))*H(g+3.)*(n-.4)*1.5*(1.-cl)*smoothstep(.05,.3,y);c+=st*vec3(.9,.95,1.1);}
+   if(n>.4){vec2 m=q.xz/(y+.35);float px=max(length(fwidth(m))*.62,2e-5),k=(n-.4)*(1.-cl)*smoothstep(.03,.22,y);for(int l=0;l<3;l++){float sc=l==0?16.:l==1?44.:95.;vec2 u=m*sc+float(l)*17.3,i=floor(u),f=u-i-.5;float e=H(i);if(e>(l==0?.72:.66)){vec2 o=(vec2(H(i+1.7),H(i+9.2))-.5)*.72;float mg=l==0?mix(.8,2.6,pow(H(i+3.1),3.)):l==1?.5:.2;float r=length(f-o)/sc,w=px*(l==0?1.25:1.);float b=exp(-r*r/(w*w));if(l==0)b+=.05*exp(-r/(w*2.6));b*=1.-(l==0?.25:.12)*sin(t*(2.+e*5.)+e*90.);c+=k*mg*b*mix(vec3(1.,.86,.68),vec3(.78,.88,1.15),H(i+5.5));}}}
    gl_FragColor=vec4(c,1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
