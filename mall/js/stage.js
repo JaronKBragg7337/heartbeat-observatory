@@ -9,7 +9,7 @@ export const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm
 // a phone drops a file now and then. Ask again a few times before giving up, whatever is asking.
 export const again=async(f,n=3,ms=350)=>{for(let i=1;;i++)try{return await f();}catch(e){if(i>=n)throw e;await new Promise(r=>setTimeout(r,ms*2**(i-1)));}};
 {const F=window.fetch.bind(window);window.fetch=(r,o)=>{if((o?.method||r?.method||'GET')!=='GET')return F(r,o);return again(async()=>{const q=await F(r instanceof Request?r.clone():r,o);if(q.status>=500)throw new Error(q.status+' '+q.url);return q;},4);};
- const P=THREE.Loader.prototype,L=P.loadAsync;P.loadAsync=function(...a){return again(()=>L.apply(this,a));};}
+ const P=THREE.Loader.prototype,L=P.loadAsync;P.loadAsync=function(...a){return again(()=>L.apply(this,a),2);};}
 const draco=new DRACOLoader();draco.setDecoderPath(BASE+'vendor/draco/');draco.setDecoderConfig({type:'wasm'});
 export const gltf=new GLTFLoader();gltf.setDRACOLoader(draco);
 // A phone gives a page very little room. Once a picture is on the graphics chip its unpacked copy goes away; only the small packed one stays, in case the phone wipes the chip.
