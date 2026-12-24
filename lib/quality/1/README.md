@@ -20,7 +20,8 @@ const pic = steady(R, (w, h) => { cam.aspect = w / h; cam.updateProjectionMatrix
 quality({ still: true, set: q => pic.set(q.dpr), ... });
 ```
 Lighter happens at once, drawn in a corner and stretched. Sharper than the page opened with waits for the next visit and is tested then. Picking a sharper one
-in the menu still happens at once. To check a page: take real screenshots in WebKit, not copies of the canvas (`defender/build/frozen.mjs`).
+in the menu changes everything except the sharpness at once, and a note (kind `reopen`) offers to open the page again for the rest (12/24, 5 PM: it used to grow the canvas,
+which blanked the screen in Safari's engine). To check a page: take real screenshots in WebKit, not copies of the canvas (`defender/build/frozen.mjs`).
 
 Before something big loads: `q.hush(3)`. Grow it: add a rung to the end of `LADDER`, or a line to `KNOBS`. After any change: `node try.mjs`.
 
