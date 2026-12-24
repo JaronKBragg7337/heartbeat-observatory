@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><base href="/lab/the-defender-3d/"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<!-- hb:no-phone --><!-- hb:no-editor --><meta name="robots" content="noindex">
+<title>The Defender | Heartbeat Observatory</title>
+<meta name="description" content="Walk into the courthouse, sit down next to your client, and try the case. A free courtroom game you play on your phone.">
+<meta name="theme-color" content="#2b231c">
+<link rel="stylesheet" href="./defender.css">
+<script type="importmap">{"imports":{"three":"/mall/vendor/three/build/three.module.min.js","three/addons/":"/mall/vendor/three/jsm/"}}</script>
+<link rel="modulepreload" href="/mall/vendor/three/build/three.module.min.js"><link rel="modulepreload" href="./js/main.js"><link rel="modulepreload" href="./js/play.js"><link rel="modulepreload" href="./js/case1.js">
+</head><body>
+<canvas id="gl"></canvas><div id="tag" aria-hidden="true"></div><div id="stick" aria-hidden="true"><i id="nub"></i></div>
+<header><button id="menubtn">Menu</button><p id="goal" role="status"></p><button id="view">From above</button></header>
+<p id="votes"></p><p id="toast" role="status"></p>
+<div id="low"><div id="act"></div><div id="cap" aria-live="polite"><p id="capwho"></p><p id="caprole"></p><p id="captext"></p></div><div id="pick" class="panel"></div><div id="bar"><button id="filebtn">Case file</button><button id="object">Object</button></div></div>
+<div id="holdbar"><h2 id="holdname"></h2><p id="holdtext"></p><button id="holddone" class="go">Put it back</button></div>
+<div id="sheet" class="panel"></div>
+<main id="title" class="on"><p class="early">Early version</p><h1>The Defender</h1><p class="what">The light on Canal Street</p><p class="say">Eli says he wasn't there. A neighbor says she saw him. You have one day to find out what she really saw.</p>
+<div class="who"><button data-you="a" class="on">I'm her</button><button data-you="b">I'm him</button></div>
+<div class="row"><button id="goon" class="go" hidden>Go on where I left off</button><button id="begin" class="go">Start the night before</button><button id="court" class="go soft">Go straight to the courthouse</button></div>
+<p id="load">Opening the courthouse</p><p id="nogo">This game needs a newer browser to show its 3D courtroom.</p>
+<p class="small"><button id="sound">Sound on</button><button id="credits">Credits</button><a href="/">Heartbeat Observatory</a></p><p class="fine">A made-up story, not legal advice.</p></main>
+<div id="lost"><p>Your phone took the picture back to save memory.</p><button class="go" onclick="location.reload()">Bring it back</button></div>
+<script type="module" src="./js/main.js"></script>
+</body></html>

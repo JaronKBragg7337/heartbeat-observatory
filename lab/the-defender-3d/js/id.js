@@ -1,0 +1,1 @@
+export const lineId = (who, t) => { let h = 5381, g = 52711; for (const c of who + '|' + t) { const n = c.charCodeAt(0); h = (h * 33 ^ n) >>> 0; g = (g * 31 + n) >>> 0; } return h.toString(36) + g.toString(36).slice(0, 4); };
