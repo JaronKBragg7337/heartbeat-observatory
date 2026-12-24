@@ -1,13 +1,13 @@
 // The Defender. You walk in, you sit down, and you try the case. This file: the picture, your body, your eyes and your thumbs. The trial itself is in play.js.
 import './net.js';
-import { quality } from './quality.js'; import * as THREE from 'three';
+import { quality, steady } from './quality.js'; import * as THREE from 'three';
 import { ui, $, el, file } from './ui.js'; import * as Talk from './talk.js'; import { Cast, wrap, clamp } from './actors.js'; import { start } from './play.js';
 const Q = new URLSearchParams(location.search), phone = matchMedia('(pointer:coarse)').matches || innerWidth < 760, cv = $('gl'), D2 = Math.PI / 180;
 let R; try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); } catch { document.body.classList.add('nogl'); throw new Error('no 3D here'); }
 R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1;
 const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, .07, 400); S.background = new THREE.Color(0xe7dcc8);
-const W0 = {}; let dpr = Math.min(devicePixelRatio || 1, 2), qual = null;
-const size = () => { const w = innerWidth, h = innerHeight; R.setPixelRatio(dpr); R.setSize(w, h, false); cam.aspect = w / h; }; addEventListener('resize', size); size(); qual = W0.qual = quality({ key: 'hb.q2', set: q => { dpr = q.dpr; size(); }, place: () => W0.w?.play?.x.phase || 'start', onnote: n => tell(n) });
+const W0 = {}; let qual = null;
+const pic = steady(R, (w, h) => { cam.aspect = w / h; }); qual = W0.qual = quality({ key: 'hb.q2', still: true, set: q => pic.set(q.dpr), place: () => W0.w?.play?.x.phase || 'start', onnote: n => tell(n) });
 // a short note from the picture itself: it closed last time, or it's running slow
 function tell(n) { const b = $('qnote'); b.textContent = ''; b.append(el('p', '', n.text)); const r = el('div'), bye = () => { b.classList.remove('on'); clearTimeout(tell.t); }; n.acts.forEach(([l, f]) => { const q = el('button', '', l); q.onclick = () => { f(); bye(); }; r.append(q); }); b.append(r); b.classList.add('on'); tell.t = setTimeout(bye, 25000); }
 export const W = { qual: W0.qual, THREE, S, cam, R, phone, t: 0, paused: false, view: 'seat', mode: 'title', me: { x: 0, y: -29, z: -.96, h: Math.PI / 2, pitch: 0, eye: 1.62, bob: 0, sit: null, path: null, vx: 0, vy: 0 }, focus: null, near: [], near0: [], voice: 'b', cast: null, house: null, canal: null, fast: +(Q.get('fast') || 0), bot: null, Q };
