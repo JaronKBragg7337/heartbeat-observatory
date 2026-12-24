@@ -1,5 +1,5 @@
 // Brings everything in: the building, the street, the people, the light. If a part is missing, plain boxes stand in.
-import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { rich } from './rich.js'; import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { People } from './people.js'; import * as Talk from './talk.js'; import * as stand from './standin.js'; import * as C from './case1.js';
 const A = new URL('../a/', import.meta.url).href;
 export async function loadAll(W, say) {
@@ -13,7 +13,7 @@ export async function loadAll(W, say) {
   // one clock for both places: 0 = the evening before, .5 = first light, 1 = trial morning
   const hour = k => k <= .5 ? 21 + k * 19 : 30.5 + (k * 2 - 1) * 2.2; if (!H.standin) { const sd = H.setDay; H.setDay = k => sd(k <= 1 ? Math.max(1.02, hour(k) % 24) : k); }
   // the light on people, taken from the painted light where they stand. One soft light and one sun follow whoever you look at
-  const hm = new THREE.HemisphereLight(0xfff6e4, 0x8a6f50, 1.7), sun = new THREE.DirectionalLight(0xfff0d6, 2.2), at = new THREE.Vector3(), dir = new THREE.Vector3(-.5, .7, .3), want = { sky: [1, .95, .85], gr: [.5, .4, .3], c: [1, .95, .85], p: 1.6, h: 2 }; S.add(hm, sun, sun.target); let n = 0, first = 1; const N0 = new THREE.Color(0x0d1424), D0 = new THREE.Color(0xf0c9a0), D1 = new THREE.Color(0xbfd3e2);
+  const hm = new THREE.HemisphereLight(0xfff6e4, 0x8a6f50, 1.7), sun = new THREE.DirectionalLight(0xfff0d6, 2.2), at = new THREE.Vector3(), dir = new THREE.Vector3(-.5, .7, .3), want = { sky: [1, .95, .85], gr: [.5, .4, .3], c: [1, .95, .85], p: 1.6, h: 2 }; S.add(hm, sun, sun.target); W.softlight = hm; W.rich = rich(W, sun); W.rich.set(W.qual.now); let n = 0, first = 1; const N0 = new THREE.Color(0x0d1424), D0 = new THREE.Color(0xf0c9a0), D1 = new THREE.Color(0xbfd3e2);
   W.day = (k, dark) => { if (!H.standin || cn) return; S.background = k < .5 ? N0.clone().lerp(D0, k * 2) : D0.clone().lerp(D1, k * 2 - 1); if (dark) S.background.multiplyScalar(.45); }; W.day(1); if (!H.standin || cn) S.background = null;
   W.snapLight = () => { first = 1; n = 0; }; const to = (o, a, k) => { o.r += (a[0] - o.r) * k; o.g += (a[1] - o.g) * k; o.b += (a[2] - o.b) * k; };
   W.sky = () => { const me = W.me, on = cn?.root.visible, far = on ? Math.min(1, Math.max(0, (me.x + 46) / 14)) : 1; if (cn) { cn.front(H.standin ? false : H.parts.front?.visible !== false); if (H.sky) H.sky.visible = !on; if (on) { cn.stand?.(Object.values(W.cast.all).filter(q => !q.off && q.x < -14 && q.id !== 'you').map(q => [q.x, q.y, q.z])); cn.lights.hemi.intensity = Math.PI * (1 - far); cn.lights.sun.intensity = Math.PI * .9 * (1 - far); } }

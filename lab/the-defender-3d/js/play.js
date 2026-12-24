@@ -1,5 +1,5 @@
 // The Light on Canal Street, from the evening before to the sealed envelope. Who walks where, who says what, and what you can do about it.
-import { panel as pictures } from './quality.js'; import * as C from './case1.js'; import { Trial, score } from './trial.js'; import { ui, $, el, file, juror } from './ui.js'; import * as Talk from './talk.js'; import { wrap, clamp } from './actors.js';
+import { panel as pictures } from '/lib/quality/1/quality.js'; import * as C from './case1.js'; import { Trial, score } from './trial.js'; import { ui, $, el, file, juror } from './ui.js'; import * as Talk from './talk.js'; import { wrap, clamp } from './actors.js';
 const { fx } = Talk, N = Math.PI / 2, SAVE = 'defender.c1'; let W, t, x, K, A;
 // ---- places in the courtroom (plan.json).  [x, y, floor, facing, seat height]
 const S = { judge: [0, 8.35, .6, -N, .48], witness: [3.4, 7.55, .3, -1.85, .46], clerk: [-3.4, 7.75, .15, -N, .46], reporter: [1.35, 5.75, 0, 1, .46], you: [-1.45, .5, 0, N, .46], client: [-3.15, .5, 0, N, .46], partner: [-2.3, .5, 0, N, .46], prosecutor: [1.6, .5, 0, N, .46], helper: [2.6, .5, 0, N, .46] };
