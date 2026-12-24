@@ -1,4 +1,5 @@
 // The Defender. You walk in, you sit down, and you try the case. This file: the picture, your body, your eyes and your thumbs. The trial itself is in play.js.
+import './net.js';
 import { quality } from './quality.js'; import * as THREE from 'three';
 import { ui, $, el, file } from './ui.js'; import * as Talk from './talk.js'; import { Cast, wrap, clamp } from './actors.js'; import { start } from './play.js';
 const Q = new URLSearchParams(location.search), phone = matchMedia('(pointer:coarse)').matches || innerWidth < 760, cv = $('gl'), D2 = Math.PI / 180;

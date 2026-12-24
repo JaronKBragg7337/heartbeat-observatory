@@ -1,0 +1,3 @@
+// A dropped connection is normal on a phone. Every file of ours gets three more tries before the game goes on without it.
+const real = window.fetch.bind(window), rest = ms => new Promise(r => setTimeout(r, ms));
+window.fetch = async (u, o) => { const s = typeof u === 'string' ? u : u.url, mine = (!o || !o.method || o.method === 'GET') && new URL(s, location.href).origin === location.origin; for (let i = 0; ; i++) { try { const r = await real(typeof u === 'string' ? u : u.clone(), o); if (!mine || i > 2 || r.status < 500) return r; } catch (e) { if (!mine || i > 2 || e.name === 'AbortError') throw e; } await rest([350, 1200, 3000][i]); } };
