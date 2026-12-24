@@ -94,6 +94,13 @@ function material(L,o){
  varying float vMat,vAO;uniform float uOpen;
  float pick9(float a[9],int i){for(int k=0;k<9;k++)if(k==i)return a[k];return a[0];}
  const float RG[9]=float[9](${ROUGH.map(x=>x.toFixed(3)).join()}),MT[9]=float[9](${METAL.map(x=>x.toFixed(3)).join()});`)
+   .replace('#include <alphatest_fragment>',`
+#ifdef ALPHA_TO_COVERAGE
+ if(int(vMat+.5)==4){float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));diffuseColor.a=clamp(smoothstep(.12,.80,diffuseColor.a)+(n-.5)*.24,0.,1.);if(diffuseColor.a<.13)discard;}else{
+ diffuseColor.a=smoothstep(alphaTest,alphaTest+fwidth(diffuseColor.a),diffuseColor.a);if(diffuseColor.a==0.)discard;}
+#else
+ if(diffuseColor.a<alphaTest)discard;
+#endif`)
    .replace('#include <roughnessmap_fragment>','int mk=int(vMat+.5);float roughnessFactor=RG[mk];').replace('#include <metalnessmap_fragment>','float metalnessFactor=MT[mk];')
    .replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
  if(mk==4)normal=normalize(mix(normal,normalize(vNormal),1.));`)
@@ -101,7 +108,7 @@ function material(L,o){
  if(mk==5){reflectedLight.directSpecular*=.35;reflectedLight.indirectSpecular*=.5;}
  vec3 aoC=mk==0?pow(vec3(max(ao,.02)),vec3(.72,1.05,1.12)):vec3(ao);reflectedLight.indirectDiffuse*=aoC;reflectedLight.indirectSpecular*=ao*ao;reflectedLight.directDiffuse*=mix(vec3(1.),aoC,mk==2||mk==3?1.:.45);reflectedLight.directSpecular*=mk==2||mk==3?ao:mix(.35,1.,ao);
  if(mk==0){float ndv=clamp(dot(normal,normalize(vViewPosition)),0.,1.);vec3 lit=clamp((reflectedLight.indirectDiffuse+reflectedLight.directDiffuse)/max(diffuseColor.rgb,vec3(.02))*1.7,0.,1.);reflectedLight.indirectDiffuse+=diffuseColor.rgb*lit*vec3(.10,.028,.014)*pow(1.-ndv,2.)*ao*2.;}`);};
- m.customProgramCacheKey=()=>'person'+K;return m;}
+ m.customProgramCacheKey=()=>'person2'+K;return m;}
 // ---- a person on stage
 const FACE={open:0,wide:1,purse:2,press:3,bite:4,smile:5,frown:6,blink:7,browUp:8,browDown:9,flat_l:10,flat_r:11,point_r:12},RATE=[26,24,24,30,30,9,8,60,10,10,7,7,7],SH={spine_02:.05,spine_03:.14,neck_01:.50,head:1.},CH=['spine_02','spine_03','neck_01','head'];
 class Body{

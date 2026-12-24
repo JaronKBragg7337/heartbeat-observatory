@@ -58,6 +58,15 @@ function patch(m, U, o = {}) {
   if (o.glass) { const g = m.onBeforeCompile; m.onBeforeCompile = s => { g(s); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'float fr_=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.5);diffuseColor.a=clamp(.09+fr_*.55,0.,1.);\n#include <opaque_fragment>'); }; }
   m.customProgramCacheKey = () => 'house' + JSON.stringify(o); return m;
 }
+// West of x=-30 the ground belongs to Canal Street (js/canal.js): cut ours off there, so two grounds never lie on top of each other. Finds nothing to do in a model that already ends there.
+function cutWest(G, X = -30) {
+  G.updateMatrixWorld(true); const v = new THREE.Vector3();
+  G.traverse(o => { const g = o.geometry; if (!o.isMesh || !g.index) return; const P = g.attributes.position, n = P.count, wx = new Float32Array(n), low = new Uint8Array(n); let any = false; for (let i = 0; i < n; i++) { v.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld); wx[i] = v.x; low[i] = v.y < -.5 ? 1 : 0; if (low[i] && v.x < X - .01) any = true; } if (!any) return;
+    const I = g.index.array, out = [], add = [], seen = new Map(), mid = (a, b) => { const k = a < b ? a + '_' + b : b + '_' + a; if (!seen.has(k)) { seen.set(k, n + add.length); add.push([a, b, (X - wx[a]) / (wx[b] - wx[a])]); } return seen.get(k); };
+    for (let i = 0; i < I.length; i += 3) { const T = [I[i], I[i + 1], I[i + 2]]; if (!T.every(a => low[a]) || T.every(a => wx[a] >= X - .01)) { out.push(...T); continue; } const Q = []; for (let k = 0; k < 3; k++) { const a = T[k], b = T[(k + 1) % 3], A = wx[a] >= X, B = wx[b] >= X; if (A) Q.push(a); if (A !== B) Q.push(mid(a, b)); } for (let k = 1; k + 1 < Q.length; k++) out.push(Q[0], Q[k], Q[k + 1]); }
+    for (const k in g.attributes) { const q = g.attributes[k], s = q.itemSize, r = new q.array.constructor((n + add.length) * s); r.set(q.array.subarray(0, n * s)); add.forEach(([a, b, t], j) => { for (let c = 0; c < s; c++) r[(n + j) * s + c] = q.array[a * s + c] + (q.array[b * s + c] - q.array[a * s + c]) * t; }); g.setAttribute(k, new THREE.BufferAttribute(r, s, q.normalized)); }
+    g.setIndex(out); g.computeBoundingBox(); g.computeBoundingSphere(); });
+}
 // doors: hinge side is in the shape itself. how far they turn (radians, seen from above, left is plus), how near you must be
 const DOORS = {
   front: { at: [0, -22.1], w: .95, leaf: { door_front_l: 1.5, door_front_r: -1.5 }, near: 2.3 }, public: { at: [0, -9.6], w: .95, leaf: { door_public_l: -1.52, door_public_r: 1.52 }, near: 2.3 },
@@ -107,7 +116,7 @@ export async function loadHouse(scene, { renderer, onPart, sky = true } = {}) {
   }
   async function part(g, label) {
     uni(g).uTint.value = dot([128, 128, 128, 255]); const [f, ev] = await Promise.all([again(() => gl.loadAsync(A + g + '.glb'), 4), env(g), light(g).catch(() => flat(g)), again(() => pics.loadAsync(A + 'l_' + g + '_tint.webp')).then(t => { t.flipY = false; t.colorSpace = THREE.NoColorSpace; uni(g).uTint.value = t; }).catch(() => 0)]), M = {}, G = new THREE.Group(); G.name = 'house_' + g;
-    const N = [...f.scene.children]; for (const o of N) { node[o.name] = o; G.add(o); }
+    const N = [...f.scene.children]; for (const o of N) { node[o.name] = o; G.add(o); } if (g === 'front') cutWest(G);
     G.traverse(o => { if (!o.isMesh) return; let r = o; while (r.parent !== G) r = r.parent; const n = o.material.name.replace(/\.\d+$/, ''), clip = /_up$|_top$|clock|case_screen|door_(public|front|jury)/.test(r.name), q = /^(door|fan)_front/.test(r.name) ? 'door' : g, k = n + clip + q; o.material = M[k] ??= material(n, q, clip, ev); o.userData.house = n; if (n === 'glass') o.renderOrder = 5; if (n === 'view') o.renderOrder = -5; o.castShadow = o.receiveShadow = false; });
     for (const o of N) if (/^door_(public|jury)/.test(o.name)) loose.add(o);
     parts[g] = G; G.updateMatrixWorld(true); sees(); light_(); if (g === 'court') { const e = node.exhibit_screen, q = e?.isMesh ? e : e?.children[0]; if (q) { const a = q.geometry.attributes.uv; for (let i = 0; i < a.count; i++) a.setY(i, 1 - a.getY(i)); a.needsUpdate = true; scr.m = q; scr.off = q.material; if (scr.want) api.screen(scr.want); } }
