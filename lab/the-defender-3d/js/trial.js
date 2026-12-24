@@ -62,6 +62,10 @@ export class Trial {
     put(head, C.ROOM.start[0], 'lead'); let g = tally(), ballot = 0; const first = votes[0];
     // the lines you closed with are the first thing on the table: whoever cares most about each one brings it up
     { const took = {}; for (const f of (this.picks || []).filter(f => this.rec[f] && CARE[f]?.some(j => jury.includes(j))).sort((a, b) => F[a].w - F[b].w).slice(0, 2)) { const j = jury.filter(k => CARE[f].includes(k) && !took[k]).sort((a, b) => (this.sure(a) - this.need(a)) - (this.sure(b) - this.need(b)))[0]; if (!j) continue; took[j] = 1; const L = C.SAYS[f] || [F[f].t], sp = SP(j, f); put(j, sp || L[0], 'point', { f, guilty: false, yours: true }); said[f] = 1; said[f + j] = 1; for (const k of jury) if (k !== j) this.memo[k][f] = Math.min(1.25, (this.memo[k][f] || .7) + .08); } }
+    // nearly everybody agrees already: the least sure one says out loud what still bothers them, and somebody who heard the answer gives it
+    if (first.g.length <= 2) for (const q of Object.keys(this.rec).filter(f => f[0] === 'g' && C.SAYS[f]).sort((a, b) => F[b].w - F[a].w)) {
+      const k = jury.filter(j => CARE[q].includes(j)).sort((a, b) => (this.need(a) - this.sure(a)) - (this.need(b) - this.sure(b)))[0], A = Object.keys(this.rec).filter(f => (F[f].cuts?.[q] || 0) >= .35 && !said[f]).sort((a, b) => F[b].cuts[q] - F[a].cuts[q]).map(f => [f, jury.find(j => j !== k && CARE[f].includes(j))]).find(p => p[1]);
+      if (!k || !A) continue; const [f, j] = A; put(k, C.SAYS[q][0], 'point', { f: q, guilty: true, doubt: true }); put(j, SP(j, f) || C.SAYS[f][0], 'point', { f, guilty: false }); put(k, once('turn', C.ROOM.turn), 'turn', { moved: [k], to: false }); said[q] = said[f] = said[f + j] = 1; used[k] = used[j] = 1; break; }
     for (; ballot < 4; ballot++) {
       const spoke = {}, n = ballot ? 4 : 6; let side = g >= 6; for (let i = 0; i < n; i++) {
         const G = jury.filter(vote), pool = (side ? G : jury.filter(j => !G.includes(j))).filter(j => !spoke[j]), any = pool.length ? pool : jury.filter(j => !spoke[j]); side = !side; if (!any.length) break;

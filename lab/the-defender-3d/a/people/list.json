@@ -19,19 +19,19 @@
 "tris": 15847,
 "moving": 2832,
 "shape_kb": 141.8,
-"picture_kb": 152.9,
+"picture_kb": 152.7,
 "sheet": 1024,
 "q": 90
 },
 {
 "id": "partner",
 "name": "Ines Duarte",
-"tall": 1.6148,
-"points": 9943,
-"tris": 15847,
-"moving": 2731,
-"shape_kb": 145.6,
-"picture_kb": 105.9,
+"tall": 1.617,
+"points": 9948,
+"tris": 15849,
+"moving": 2704,
+"shape_kb": 145.9,
+"picture_kb": 103.8,
 "sheet": 1024,
 "q": 90
 },
@@ -43,7 +43,7 @@
 "tris": 15848,
 "moving": 2384,
 "shape_kb": 135.9,
-"picture_kb": 117.3,
+"picture_kb": 115.7,
 "sheet": 1024,
 "q": 90
 },
@@ -91,7 +91,7 @@
 "tris": 15849,
 "moving": 2992,
 "shape_kb": 143.9,
-"picture_kb": 264.4,
+"picture_kb": 264.5,
 "sheet": 1408,
 "q": 90
 },
@@ -103,7 +103,7 @@
 "tris": 15849,
 "moving": 2709,
 "shape_kb": 144.1,
-"picture_kb": 94.7,
+"picture_kb": 94.4,
 "sheet": 1024,
 "q": 90
 },
@@ -127,7 +127,7 @@
 "tris": 15849,
 "moving": 2515,
 "shape_kb": 136.0,
-"picture_kb": 216.9,
+"picture_kb": 216.2,
 "sheet": 1024,
 "q": 90
 },
@@ -151,7 +151,7 @@
 "tris": 15849,
 "moving": 3031,
 "shape_kb": 146.4,
-"picture_kb": 118.4,
+"picture_kb": 117.7,
 "sheet": 1024,
 "q": 90
 },
@@ -187,7 +187,7 @@
 "tris": 15848,
 "moving": 3238,
 "shape_kb": 147.9,
-"picture_kb": 164.4,
+"picture_kb": 164.9,
 "sheet": 1024,
 "q": 90
 },
@@ -294,8 +294,8 @@
 "points": 5387,
 "tris": 8053,
 "moving": 1257,
-"shape_kb": 79.9,
-"picture_kb": 77.3,
+"shape_kb": 80.0,
+"picture_kb": 76.1,
 "sheet": 768,
 "q": 90
 },
@@ -319,7 +319,7 @@
 "tris": 8248,
 "moving": 1277,
 "shape_kb": 81.8,
-"picture_kb": 77.8,
+"picture_kb": 77.4,
 "sheet": 768,
 "q": 90
 },
@@ -355,7 +355,7 @@
 "tris": 7963,
 "moving": 1244,
 "shape_kb": 77.8,
-"picture_kb": 91.6,
+"picture_kb": 92.4,
 "sheet": 768,
 "q": 90
 },
@@ -391,7 +391,7 @@
 "tris": 8164,
 "moving": 1270,
 "shape_kb": 83.7,
-"picture_kb": 66.2,
+"picture_kb": 66.0,
 "sheet": 768,
 "q": 90
 },
@@ -402,8 +402,8 @@
 "points": 4993,
 "tris": 8164,
 "moving": 1292,
-"shape_kb": 79.1,
-"picture_kb": 69.4,
+"shape_kb": 79.2,
+"picture_kb": 69.2,
 "sheet": 768,
 "q": 90
 },
