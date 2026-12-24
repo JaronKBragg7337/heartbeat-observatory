@@ -41,7 +41,7 @@ export function quality({ key = 'hb.quality', set, uses = ['dpr'], ladder = LADD
   addEventListener('pagehide', shut); addEventListener('pageshow', open); addEventListener('visibilitychange', () => document.hidden ? shut() : (open(), fresh(1.2)));
 
   // measuring: frames are added up in blocks of about a second and a half
-  let sum = 0, n = 0, list = [], skip = 1.5, bad = 0, good = 0, avg = 1 / 60, held = 0, test = null, beat = 0, cpu = 0, gpu = 0, t0 = 0, turn = 0, asked = 0, clock = 0, told = false, down = 0; const ran = {}; const fresh = (s = .6) => { sum = n = 0; list = []; skip = Math.max(skip, s); };
+  let sum = 0, n = 0, list = [], skip = 4, bad = 0, good = 0, avg = 1 / 60, held = 0, test = null, beat = 0, cpu = 0, gpu = 0, t0 = 0, turn = 0, asked = 0, clock = 0, told = false, down = 0; const ran = {}; const fresh = (s = .6) => { sum = n = 0; list = []; skip = Math.max(skip, s); };
   const use = i => { at = fit(i); fresh(); set(full(at)); }; use(at);
   const settle = () => { if (pick == null) put('.at', at); };
   const note = (kind, text, acts) => onnote && setTimeout(() => onnote({ kind, text, acts }), 0);
@@ -68,7 +68,7 @@ export function quality({ key = 'hb.quality', set, uses = ['dpr'], ladder = LADD
       if (skip > 0) { skip -= dt; return; } sum += dt; n++; list.push(dt); if (sum < BLOCK || n < 8) return; avg = sum / n; list.sort((x, y) => x - y); const keep = Math.max(1, Math.floor(n * .8)); let a = 0; for (let i = 0; i < keep; i++) a += list[i] / keep; sum = n = 0; list = []; // a few long hitches (something loading) are not a slow phone: the slowest fifth doesn't count
       if (test) { // did the change help?
         // (a rung that ran fine before is only too hot now; one that never did isn't tried again for a few days)
-        if (test.up) { if (a > Math.max(test.a * 1.12, QUICK)) { cap = test.from; if (ran[at]) { capT = clock; down++; } else put('.lid', { at: cap, till: now() + DAY * 3 }); use(cap); } test = null; settle(); return; }
+        if (test.up) { if (avg > Math.max(test.a * 1.06, QUICK)) { if (++test.n < 2) return; cap = test.from; if (ran[at]) { capT = clock; down++; } else put('.lid', { at: cap, till: now() + DAY * 3 }); use(cap); } test = null; settle(); return; }
         if (a < test.a * .92) { test = null; cap = at; capT = clock; down++; bad = a > SLOW ? 1 : 0; settle(); return; }
         if (test.n < 2 && at > 0) { test.n++; use(at - 1); return; }
         held = test.a; at = test.from; test = null; bad = 0; use(at); settle(); return; } // it changed nothing, so the picture was never the reason (a phone saving its battery draws 30 a second on purpose): put it back
@@ -79,7 +79,7 @@ export function quality({ key = 'hb.quality', set, uses = ['dpr'], ladder = LADD
         if (at > 0) { test = { a, from: at, n: 1 }; use(at - 1); } return; }
       bad = 0; ran[at] = 1; if (pick != null) return; if (cap < top && capT && clock - capT > (clock < 90 || down < 2 ? 25 : 180)) { const l = get('.lid'); cap = l && now() < l.till ? fit(l.at) : top; capT = 0; } // it may only have been hot
       const grow = at < top ? (bare(at + 1).dpr || 1) ** 2 / (bare(at).dpr || 1) ** 2 : 1; if (at >= cap || !(a < QUICK || (held && known && Math.max(cpu, gpu * grow) / 1000 < held * .5))) { good = 0; return; }
-      if (++good * BLOCK > 12) { good = 0; test = { up: true, a, from: at }; use(at + 1); }
+      if (++good * BLOCK > 12) { good = 0; test = { up: true, a, from: at, n: 0 }; use(at + 1); }
     },
   };
   if (crashed) note('crash', pick == null ? 'This page closed by itself last time, so the picture is a step simpler now.' : 'This page closed by itself last time. Your picture setting may be too much for this device, so it starts lower.', [['Keep it simpler', () => { if (pick != null) { pick = at; put('.pick', at); } }], ['Put it back', () => { if (pick != null) use(pick); else { cap = top; use(falls.at(-1).at); settle(); } }]]);
