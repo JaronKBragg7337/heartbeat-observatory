@@ -3,11 +3,11 @@
 "id": "judge",
 "name": "Hon. Marian Ellery",
 "tall": 1.6721,
-"points": 9061,
-"tris": 15848,
+"points": 9051,
+"tris": 15847,
 "moving": 2384,
-"shape_kb": 127.8,
-"picture_kb": 153.8,
+"shape_kb": 127.6,
+"picture_kb": 155.2,
 "sheet": 1024,
 "q": 90
 },
@@ -30,8 +30,8 @@
 "points": 9943,
 "tris": 15847,
 "moving": 2731,
-"shape_kb": 145.7,
-"picture_kb": 106.4,
+"shape_kb": 145.6,
+"picture_kb": 107.6,
 "sheet": 1024,
 "q": 90
 },
@@ -51,11 +51,11 @@
 "id": "clerk",
 "name": "Abel Foss",
 "tall": 1.7318,
-"points": 9370,
-"tris": 15947,
-"moving": 2342,
-"shape_kb": 134.5,
-"picture_kb": 150.0,
+"points": 9368,
+"tris": 15948,
+"moving": 2345,
+"shape_kb": 134.4,
+"picture_kb": 146.2,
 "sheet": 1024,
 "q": 90
 },
@@ -126,8 +126,8 @@
 "points": 9073,
 "tris": 15849,
 "moving": 2515,
-"shape_kb": 136.1,
-"picture_kb": 217.9,
+"shape_kb": 136.0,
+"picture_kb": 216.7,
 "sheet": 1024,
 "q": 90
 },
@@ -211,7 +211,7 @@
 "tris": 7965,
 "moving": 1218,
 "shape_kb": 75.6,
-"picture_kb": 84.5,
+"picture_kb": 84.4,
 "sheet": 768,
 "q": 90
 },
@@ -259,7 +259,7 @@
 "tris": 8685,
 "moving": 1685,
 "shape_kb": 91.2,
-"picture_kb": 110.1,
+"picture_kb": 110.2,
 "sheet": 768,
 "q": 90
 },
@@ -271,7 +271,7 @@
 "tris": 8948,
 "moving": 1275,
 "shape_kb": 84.8,
-"picture_kb": 85.6,
+"picture_kb": 85.5,
 "sheet": 768,
 "q": 90
 },
@@ -343,7 +343,7 @@
 "tris": 8948,
 "moving": 1216,
 "shape_kb": 88.9,
-"picture_kb": 113.1,
+"picture_kb": 113.2,
 "sheet": 768,
 "q": 90
 },
@@ -355,7 +355,7 @@
 "tris": 7964,
 "moving": 1220,
 "shape_kb": 77.5,
-"picture_kb": 90.4,
+"picture_kb": 90.5,
 "sheet": 768,
 "q": 90
 },
@@ -379,7 +379,7 @@
 "tris": 7965,
 "moving": 1213,
 "shape_kb": 75.8,
-"picture_kb": 96.7,
+"picture_kb": 96.6,
 "sheet": 768,
 "q": 90
 },
@@ -403,8 +403,20 @@
 "tris": 8164,
 "moving": 1292,
 "shape_kb": 79.2,
-"picture_kb": 69.1,
+"picture_kb": 69.2,
 "sheet": 768,
+"q": 90
+},
+{
+"id": "grant_j",
+"name": "Grant Harlow, shop jacket",
+"tall": 1.8325,
+"points": 9560,
+"tris": 15847,
+"moving": 2429,
+"shape_kb": 133.4,
+"picture_kb": 107.0,
+"sheet": 1024,
 "q": 90
 }
 ]

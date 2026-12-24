@@ -7,7 +7,7 @@ export class Cast {
   drop(id) { delete this.all[id]; }
   get(id) { return this.all[id]; }
   head(id) { const a = this.all[id]; return a && [a.x, a.y, a.z + a.eye()]; }
-  update(dt, me, hide) { this.t += dt; const P = this.P; P.begin(); for (const id in this.all) { const a = this.all[id]; a.step(dt, me); if (a.off || hide === id || (a.vis && !a.vis())) continue; const q = a.q(); P.show(id, a.look, q, this.t, dt); P.face?.(id, a.face(dt)); const h = a.headTurn(dt, me); P.head?.(id, h); } P.end(); }
+  update(dt, me, hide) { this.t += dt; const P = this.P; P.begin(); for (const id in this.all) { const a = this.all[id]; a.step(dt, me); if (a.off || hide === id || (a.vis && !a.vis()) || (a.shy && hide === 'you' && !a.sit && Math.hypot(a.x - me.x, a.y - me.y) < .8 && Math.abs(a.z - me.z) < 1.5)) continue; const q = a.q(); P.show(id, a.look, q, this.t, dt); P.face?.(id, a.face(dt)); const h = a.headTurn(dt, me); P.head?.(id, h); } P.end(); }
 }
 class Actor {
   constructor(c, id) { Object.assign(this, { cast: c, id, look: id, x: 0, y: 0, z: 0, h: 0, sit: 0, c: null, went: 0, tall: 1.66, ph: Math.random() * 20, mood: {}, m: {}, blink: 1 + Math.random() * 4, ty: 0, tp: 0, hy: 0, hp: 0, speed: 1.35 }); }

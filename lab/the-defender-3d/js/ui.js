@@ -16,7 +16,7 @@ ui.many = (items, o) => new Promise(ok => { const h = $('sheet'), on = new Set()
 ui.sheet = (title, fill, o = {}) => { const h = $('sheet'); h.innerHTML = ''; const top = el('div', 'top'); top.append(el('h2', '', title)); if (!o.fixed) { const x = el('button', 'x', 'Close'); x.onclick = () => ui.shut(); top.append(x); } h.append(top); const b = el('div', 'inner'); h.append(b); fill(b); h.classList.add('on'); b.scrollTop = 0; document.body.classList.add('sheeted'); if (!ui.open) ui.onOpen?.(); ui.open = o.name || 'sheet'; };
 ui.shut = () => { if (!ui.open) return; $('sheet').classList.remove('on'); document.body.classList.remove('sheeted'); ui.open = null; ui.onClose?.(); };
 let tt = 0; ui.toast = (s, ms = 4200) => { const t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), ms); };
-ui.goal = s => { const g = $('goal'); g.textContent = s || ''; g.classList.toggle('on', !!s); };
+ui.goal = (s, at) => { const g = $('goal'); g.textContent = s || ''; g.classList.toggle('on', !!s); ui.goalAt = s && at || null; };
 /** buttons for what is near you */
 let last = ''; ui.acts = L => { const k = L.map(a => a[0]).join('|'); if (k === last) return; last = k; const a = $('act'); a.innerHTML = ''; for (const [t, f, c] of L) { const b = el('button', 'do ' + (c || ''), t); b.onclick = () => { fx.tap(); f(); }; a.append(b); } a.classList.toggle('on', L.length > 0); };
 // ---- the case file

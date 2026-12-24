@@ -78,7 +78,7 @@ async function load(n,o){
  L.grip={};for(const s of['l','r']){const d=V(...M.j.grip[s].point),p=V(...M.j.grip[s].palm),y=V().crossVectors(d,p).normalize();if(s==='l')y.negate();const X=V().crossVectors(y,d);L.grip[s]=new THREE.Matrix4().makeBasis(X,y,d).setPosition(d.clone().multiplyScalar(.088).addScaledVector(p,.034));}
  return L;}
 // ---- one material for skin, eyes, teeth, hair, cloth and metal, so a person is one draw call
-const ROUGH=[.56,.16,.24,.38,.60,.88,.55,.34,.36],METAL=[0,0,0,0,0,0,0,.85,0];
+const ROUGH=[.56,.16,.24,.38,.60,.88,.55,.34,.36],METAL=[0,0,0,0,0,0,0,.30,0];
 function material(L,o){
  const m=new THREE.MeshStandardMaterial({map:L.tex,roughness:1,metalness:0,alphaTest:.42,alphaToCoverage:o.smooth!==false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.ZeroFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor/* smooth hair edges must not make the canvas itself see-through */,side:THREE.DoubleSide,shadowSide:THREE.FrontSide}),K=L.h.morph.length,U=m.userData.U={uMt:{value:L.T1},uMn:{value:L.T2},uF:{value:new Float32Array(K)},uE:{value:L.eyes},uLook:{value:new THREE.Vector4()},uNm:{value:L.nm},uOpen:{value:0}};
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
@@ -98,6 +98,7 @@ function material(L,o){
    .replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
  if(mk==4)normal=normalize(mix(normal,normalize(vNormal),1.));`)
    .replace('#include <aomap_fragment>',`float ao=mk==2?mix(.10,.62,uOpen)*(.55+.45*vAO):mk==3?.12+.25*uOpen:vAO;if(mk==1)ao=.80;
+ if(mk==5){reflectedLight.directSpecular*=.35;reflectedLight.indirectSpecular*=.5;}
  vec3 aoC=mk==0?pow(vec3(max(ao,.02)),vec3(.72,1.05,1.12)):vec3(ao);reflectedLight.indirectDiffuse*=aoC;reflectedLight.indirectSpecular*=ao*ao;reflectedLight.directDiffuse*=mix(vec3(1.),aoC,mk==2||mk==3?1.:.45);reflectedLight.directSpecular*=mk==2||mk==3?ao:mix(.35,1.,ao);
  if(mk==0){float ndv=clamp(dot(normal,normalize(vViewPosition)),0.,1.);vec3 lit=clamp((reflectedLight.indirectDiffuse+reflectedLight.directDiffuse)/max(diffuseColor.rgb,vec3(.02))*1.7,0.,1.);reflectedLight.indirectDiffuse+=diffuseColor.rgb*lit*vec3(.10,.028,.014)*pow(1.-ndv,2.)*ao*2.;}`);};
  m.customProgramCacheKey=()=>'person'+K;return m;}
