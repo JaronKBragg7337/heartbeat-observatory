@@ -52,9 +52,12 @@ function fit(L,name,seat){
 export const clips=()=>Object.keys(M?.clip||{});
 // ---- one body from its small packed file (gzip; our own layout, see people/NOTES.md)
 async function unzip(b){if(new Uint8Array(b,0,2)[0]!==31)return b;if(typeof DecompressionStream!=='undefined')return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();const{gunzipSync}=await import('three/addons/libs/fflate.module.js');const u=gunzipSync(new Uint8Array(b));return u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength);}
+// the body knows how many bytes its picture has: a body and a picture from two different builds (half an update, an old cache) are fetched again, never shown together
+async function pair(n,o){for(let k=0;;k++){const get=async e=>{const r=await fetch(DIR+n+e,k?{cache:'reload'}:{});if(!r.ok)throw Error(n+e+' '+r.status);return r.arrayBuffer();},[raw,pic]=await Promise.all([get('.glb').then(unzip),get('.webp')]),hl=new DataView(raw).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,4,hl)));
+ if(h.pic&&h.pic!==pic.byteLength&&k<6){await new Promise(r=>setTimeout(r,300+400*k));continue;}
+ if(o.pic)return[raw,hl,h,await o.pic(DIR+n+'.webp')];const u=URL.createObjectURL(new Blob([pic],{type:'image/webp'}));try{return[raw,hl,h,await new THREE.TextureLoader().loadAsync(u)];}finally{URL.revokeObjectURL(u);}}}
 async function load(n,o){
- const[raw,tex]=await Promise.all([fetch(DIR+n+'.glb').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer();}).then(unzip),(o.pic?o.pic(DIR+n+'.webp'):new THREE.TextureLoader().loadAsync(DIR+n+'.webp')),moves()]);
- tex.flipY=false;tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=o.anisotropy||4;tex.needsUpdate=true;const hl=new DataView(raw).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,4,hl))),B=new Uint8Array(raw,4+hl),N=h.n,nm=h.nm;
+ const[[raw,hl,h,tex]]=await Promise.all([pair(n,o),moves()]);tex.flipY=false;tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=o.anisotropy||4;tex.needsUpdate=true;const B=new Uint8Array(raw,4+hl),N=h.n,nm=h.nm;
  const get=(k,cnt,delta=true)=>{const[at,w,bits]=h.s[k],o=new Int32Array(cnt*w);for(let c=0;c<w;c++){let v=0;for(let i=0;i<cnt;i++){let x=B[at+c*cnt+i];if(bits===16)x|=B[at+(w+c)*cnt+i]<<8;if(delta){v+=x&1?-((x+1)>>1):x>>1;x=v;}o[i*w+c]=x;}}return o;};
  const p=get('p',N),pos=new Float32Array(N*3);for(let i=0;i<N*3;i++)pos[i]=h.lo[i%3]+p[i]*h.sc;
  const oc=get('n',N),nor=new Float32Array(N*3);for(let i=0;i<N;i++){let x=oc[i*2]/127,y=oc[i*2+1]/127;const z=1-Math.abs(x)-Math.abs(y);if(z<0){const a=x;x=(1-Math.abs(y))*(a>=0?1:-1);y=(1-Math.abs(a))*(y>=0?1:-1);}const l=1/Math.hypot(x,y,z);nor[i*3]=x*l;nor[i*3+1]=y*l;nor[i*3+2]=z*l;}
