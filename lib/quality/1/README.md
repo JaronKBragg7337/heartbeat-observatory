@@ -27,3 +27,5 @@ Before something big loads: `q.hush(3)`. Grow it: add a rung to the end of `LADD
 
 On the site: `https://heartbeatobservatory.com/lib/quality/1/quality.js`. Folder `1` only ever gets fixes that can't break a page already using it.
 Anything bigger goes in a new folder `2`, and pages move over one at a time.
+
+**`most: 3`** (12/24): the highest step Automatic may climb to by itself. A person can still pick any step. For pages that have run phones out of memory (the mall).
