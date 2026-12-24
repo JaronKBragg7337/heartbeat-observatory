@@ -2,14 +2,14 @@
 // The light is baked in layers (sky, sun, the lamp by the shop, all other lamps, the room, the shop), so any of them can go out by itself.
 import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 const HERE=new URL('../a/canal/',import.meta.url).href,clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v);};
-const LAY={canal:['sky','sun','A','B'],near:['sky','sun','A','B'],town:['sky','sun','B'],room:['sky','A','B','R'],shop:['sky','A','B','S']},ROUGH={brick:.93,ashlar:.86,asphalt:.80,walk:.80,floor:.42,paper:.9,art:.62,pane:.5,cal_shop:.7,cal_room:.7},NRM={brick:1.1,ashlar:.8,asphalt:.9,walk:.5,floor:.35};
+const LAY={canal:['sky','sun','A','B'],near:['sky','sun','A','B'],town:['sky','sun','B'],room:['sky','A','B','R'],shop:['sky','A','B','S'],back:['sky','sun','B']},ROUGH={brick:.93,ashlar:.86,asphalt:.80,walk:.80,floor:.42,paper:.9,art:.62,pane:.5,cal_shop:.7,cal_room:.7,grass:.95,more:.7},NRM={brick:1.1,ashlar:.8,asphalt:.9,walk:.5,floor:.35};
 // colour of each light, with everything at full
 const CA=[1.62,1.17,.66],CB=[1.42,1.02,.58],CR=[1.75,1.08,.52],CS=[1.30,1.02,.66];
 // the day: hour, sky light, sun light, horizon, zenith, how much the street lamps are on
 // Night is a clear, moonlit one: dark, but you can read the brick, the curb and a parked car on a phone.
 const DAY=[[0,[.200,.252,.372],[0,0,0],[.040,.050,.080],[.0050,.0085,.0215],1],[5,[.203,.255,.375],[0,0,0],[.046,.054,.086],[.006,.0095,.025],1],[6,[.19,.205,.28],[0,0,0],[.30,.19,.15],[.016,.030,.075],1],[6.5,[.23,.225,.27],[.10,.045,.018],[.80,.46,.27],[.050,.090,.20],.2],[7,[.40,.40,.44],[1.10,.60,.30],[1.0,.72,.48],[.10,.19,.38],0],[8,[.58,.64,.74],[2.35,1.72,1.10],[.86,.84,.80],[.15,.31,.60],0],[10,[.72,.80,.92],[2.9,2.5,1.95],[.74,.84,.93],[.15,.34,.68],0],[15,[.72,.79,.90],[2.6,2.1,1.5],[.78,.84,.90],[.15,.33,.66],0],[17,[.30,.29,.34],[.5,.24,.10],[.85,.45,.25],[.06,.11,.24],.6],[18,[.20,.215,.30],[0,0,0],[.22,.13,.12],[.012,.022,.060],1],[20,[.203,.255,.375],[0,0,0],[.046,.052,.082],[.0060,.0092,.024],1],[24,[.200,.252,.372],[0,0,0],[.040,.050,.080],[.0050,.0085,.0215],1]];
 // my ground against the courthouse's where they meet at x=-30: [hour, near walk, road, far walk, lawn], made by canal/build/seam.mjs and seamtable.py
-const SEAM=[[21,[.069,.086,.146],[.069,.079,.117],[.12,.117,.138],[.396,.332,.244]],[21.95,[.063,.079,.134],[.063,.072,.107],[.108,.107,.125],[.354,.301,.222]],[22.9,[.056,.071,.121],[.056,.066,.097],[.095,.096,.113],[.311,.269,.201]],[23.85,[.049,.064,.108],[.049,.059,.086],[.082,.085,.101],[.268,.238,.179]],[24.8,[.049,.064,.108],[.049,.058,.086],[.082,.085,.1],[.266,.237,.177]],[25.75,[.049,.064,.109],[.049,.059,.087],[.082,.085,.101],[.269,.239,.179]],[26.7,[.05,.065,.11],[.05,.06,.088],[.084,.086,.102],[.272,.242,.181]],[27.65,[.051,.066,.111],[.051,.06,.089],[.085,.088,.104],[.277,.245,.182]],[28.6,[.051,.067,.113],[.051,.061,.09],[.086,.089,.105],[.28,.248,.184]],[28.98,[.052,.067,.113],[.052,.061,.09],[.087,.089,.106],[.282,.249,.186]],[29.36,[.052,.069,.119],[.052,.063,.095],[.088,.095,.115],[.284,.261,.19]],[29.55,[.052,.07,.122],[.052,.065,.098],[.089,.098,.12],[.285,.269,.191]],[29.74,[.108,.143,.226],[.107,.132,.182],[.198,.214,.232],[.639,.596,.359]],[29.93,[.184,.245,.373],[.183,.227,.303],[.347,.381,.395],[1.126,1.062,.596]],[30.12,[.298,.394,.569],[.282,.347,.437],[.499,.556,.566],[1.513,1.466,.767]],[30.31,[.504,.652,.855],[.421,.507,.587],[.654,.739,.742],[1.795,1.789,.874]],[30.5,[.891,1.109,1.268],[.609,.714,.754],[.812,.931,.928],[2.034,2.077,.963]],[30.632,[.781,1.011,1.199],[.494,.612,.693],[.654,.791,.852],[1.552,1.707,.871]],[30.775,[.706,.94,1.146],[.427,.547,.649],[.561,.702,.796],[1.295,1.484,.807]],[30.896,[.663,.897,1.112],[.391,.511,.623],[.511,.652,.762],[1.165,1.364,.77]],[31.05,[.661,.883,1.088],[.384,.497,.608],[.502,.634,.742],[1.133,1.317,.755]],[31.325,[.774,.944,1.083],[.447,.534,.618],[.599,.694,.756],[1.34,1.439,.792]],[31.6,[.854,.984,1.081],[.494,.56,.628],[.669,.736,.766],[1.492,1.523,.824]],[31.875,[.914,1.013,1.082],[.53,.582,.638],[.722,.766,.775],[1.609,1.587,.853]],[32.15,[1.008,1.088,1.132],[.588,.629,.676],[.8,.827,.817],[1.787,1.719,.919]],[32.425,[1.128,1.19,1.207],[.652,.683,.719],[.895,.908,.875],[1.997,1.885,.983]],[32.7,[1.211,1.258,1.254],[.696,.718,.745],[.961,.962,.914],[2.143,1.996,1.022]]];
+const SEAM=[[21,[.069,.086,.147],[.069,.08,.118],[.112,.113,.138],[.115,.113,.154]],[21.95,[.062,.079,.134],[.063,.073,.108],[.1,.103,.126],[.103,.103,.14]],[22.9,[.056,.071,.122],[.056,.066,.098],[.088,.092,.114],[.09,.092,.127]],[23.85,[.049,.064,.109],[.049,.059,.088],[.076,.082,.101],[.078,.081,.113]],[24.8,[.049,.064,.109],[.049,.059,.087],[.076,.082,.101],[.077,.081,.112]],[25.75,[.049,.064,.109],[.049,.059,.088],[.077,.082,.102],[.078,.082,.113]],[26.7,[.05,.065,.111],[.05,.06,.089],[.078,.083,.103],[.079,.083,.115]],[27.65,[.05,.066,.112],[.051,.061,.09],[.079,.084,.104],[.08,.084,.116]],[28.6,[.051,.067,.114],[.051,.061,.091],[.08,.086,.106],[.082,.085,.117]],[28.98,[.051,.067,.114],[.052,.062,.091],[.081,.086,.106],[.082,.085,.118]],[29.36,[.052,.069,.12],[.052,.064,.096],[.082,.091,.115],[.083,.09,.123]],[29.55,[.052,.07,.123],[.052,.065,.099],[.083,.094,.12],[.084,.092,.125]],[29.74,[.107,.142,.227],[.107,.132,.184],[.183,.205,.232],[.189,.206,.237]],[29.93,[.182,.244,.374],[.183,.228,.306],[.321,.364,.394],[.335,.367,.4]],[30.12,[.297,.394,.572],[.282,.349,.442],[.473,.539,.568],[.487,.539,.541]],[30.31,[.503,.653,.864],[.423,.512,.595],[.644,.735,.754],[.645,.72,.656]],[30.5,[.898,1.12,1.286],[.616,.723,.765],[.832,.953,.955],[.809,.913,.761]],[30.632,[.788,1.023,1.217],[.498,.619,.702],[.687,.825,.884],[.635,.763,.691]],[30.775,[.715,.953,1.165],[.43,.553,.657],[.599,.741,.832],[.538,.671,.644]],[30.896,[.672,.911,1.131],[.394,.517,.631],[.551,.693,.8],[.488,.621,.616]],[31.05,[.67,.897,1.106],[.387,.502,.615],[.544,.677,.782],[.476,.601,.603]],[31.325,[.783,.957,1.1],[.45,.538,.625],[.651,.746,.8],[.563,.654,.627]],[31.6,[.864,.997,1.098],[.496,.565,.634],[.729,.793,.813],[.627,.691,.649]],[31.875,[.924,1.026,1.098],[.533,.586,.644],[.789,.828,.824],[.676,.718,.669]],[32.15,[1.019,1.102,1.149],[.591,.634,.682],[.875,.895,.87],[.749,.776,.719]],[32.425,[1.141,1.205,1.224],[.655,.688,.725],[.979,.983,.934],[.836,.85,.766]],[32.7,[1.225,1.273,1.271],[.699,.723,.752],[1.051,1.042,.976],[.896,.898,.795]]];
 const VS=`varying vec3 vP,vN;varying vec2 vU,vL;varying vec4 vC;attribute vec2 uv1;
 #ifdef VC
 attribute vec4 color;
@@ -33,13 +33,26 @@ const FS=`varying vec3 vP,vN;varying vec2 vU,vL;varying vec4 vC;uniform sampler2
 uniform vec3 uSg[4];uniform float uSk,uSw;
 #endif
 ${COMMON}
-void main(){vec3 V=normalize(uCam-vP),N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 G=N;vec4 lt=texture2D(uLM,vL);lt*=lt;float ro=uRo,met=0.;vec3 alb=vC.rgb;
+void main(){vec3 V=normalize(uCam-vP),N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 G=N;float ro=uRo,met=0.;vec3 alb=vC.rgb;
+#ifdef NOLM
+// far or thin things: no painted light, just open sky, the sun and a little of the street lamps
+#ifdef FLORA
+vec4 lt=vec4(.52,.34,.010,0.);
+#else
+vec4 lt=vec4(.46+.44*N.y,max(dot(N,uSunD),0.)*.8,.008,0.);
+#endif
+#else
+vec4 lt=texture2D(uLM,vL);lt*=lt;
+#endif
 #ifdef MAP
 vec4 t=texture2D(map,vU);
 #ifdef SEAM
 float sm=uSk*smoothstep(-48.,-32.,vP.x)*step(.9,G.y);t.rgb=mix(t.rgb,texture2D(map,vU,5.).rgb,.62*sm);
 #endif
 alb*=t.rgb;
+#ifdef FLORA
+vec2 fx=dFdx(vU)*1024.,fy=dFdy(vU)*1024.;alb*=mix(vec3(.50,.47,.45),vec3(.9),step(t.r*1.05,t.g));float al=clamp(t.a*(1.+.22*max(0.,.5*log2(max(max(dot(fx,fx),dot(fy,fy)),1.)))),0.,1.);if(al<.02)discard;
+#endif
 #else
 met=step(vC.a,.4975);ro=clamp(met>.5?vC.a*2.:(vC.a-.5)*2.,.05,1.);
 #endif
@@ -79,7 +92,11 @@ vec3 F0=mix(vec3(.04),alb,met),r=reflect(-V,N);float nv=max(dot(N,V),0.);
 F0=vec3(.05);ro=.06;alb*=uDim;
 #endif
 vec3 F=F0+(max(vec3(1.-ro),F0)-F0)*pow(1.-nv,5.);vec3 c=alb*E*(1.-met);
-#ifdef INDOOR
+#ifdef LAND
+c*=.72+.56*vn(vP.xz*.045+3.);
+#endif
+#if defined(FLORA)||defined(LAND)
+#elif defined(INDOOR)
 vec3 rr=mix(uIn*vec3(.35,.28,.22),uIn*1.2,smoothstep(-.4,.7,r.y));c+=F*(E*.55+rr*.45)*mix(1.,.55,ro);
 #else
 float vis=clamp(dot(E,vec3(.4))/max(dot(uSkyL,vec3(.25))+.004,.0001),.12,1.);c+=F*outref(vP,normalize(mix(r,N,ro*ro)),ro)*vis;
@@ -95,7 +112,14 @@ for(int i=0;i<4;i++){vec3 l=uLB[i].xyz-vP;float d=length(l);l/=d;c+=F*uCB*uB*uLB
 #ifdef SEAM
 if(vP.y<-.945&&vP.x<-29.9){vec3 g=vP.z<31.56?uSg[0]:vP.z<40.98?uSg[1]:vP.z<43.38?uSg[2]:uSg[3];c*=mix(vec3(1.),g,uSk*smoothstep(uSw,-31.,vP.x));}
 #endif
+#ifdef FAR
+// air: the farther a thing is, the more it takes the colour of the sky behind it
+{float fd=length(uCam-vP);c=mix(c,skyc(normalize(vec3(-V.x,.03,-V.z))),1.-exp(-max(fd-30.,0.)*.0021));}
+#endif
 c+=(h21(gl_FragCoord.xy+fract(uTime)*61.)-.5)*.0022;gl_FragColor=vec4(max(c,0.),1.);
+#ifdef FLORA
+gl_FragColor.a=al;
+#endif
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`;
@@ -163,18 +187,19 @@ export async function loadCanal(scene,{renderer=null,lights=true,base=HERE,onPar
  await Promise.all(todo.map(async([n,rt])=>{const all=Promise.all(LAY[n].map(w=>again(()=>one(n,w)).catch(()=>null))),got=await Promise.race([all,new Promise(r=>setTimeout(r,25000,0))]),use=T=>put(n,rt,T.map((t,i)=>t||flat(LAY[n][i])));if(got&&got.every(Boolean))return use(got);console.warn('Canal Street: light pictures late or missing for',n,'- a plain light until they come');
   late.push((async()=>{let T=got||await all;for(let i=0;i<8&&!T.every(Boolean);i++){await new Promise(r=>setTimeout(r,5000));T=await Promise.all(T.map((t,j)=>t||one(n,LAY[n][j]).catch(()=>null)));}if(T.some(Boolean))use(T);})());}));
  // ---- surfaces
- const TX={};for(const n of['brick','ashlar','asphalt','walk','floor','paper'])TX[n]=tex(n);TX.art=TX.pane=TX.lit=tex('art',true,false);TX.cal_shop=tex('cal_shop',true,false);TX.cal_room=tex('cal_room',true,false);const TN={};for(const n in NRM)TN[n]=tex(n+'_n',false);
+ const TX={};for(const n of['brick','ashlar','asphalt','walk','floor','paper','grass'])TX[n]=tex(n);TX.more=TX.flora=TX.ghost=tex('more',true,false);TX.art=TX.pane=TX.lit=tex('art',true,false);TX.cal_shop=tex('cal_shop',true,false);TX.cal_room=tex('cal_room',true,false);const TN={};for(const n in NRM)TN[n]=tex(n+'_n',false);
  const seam={k:{value:0},w:{value:-36.5},g:{value:[0,1,2,3].map(()=>new THREE.Vector3(1,1,1))}};
  const MATS={},glowU={A:{value:new THREE.Color()},B:{value:new THREE.Color()},R:{value:new THREE.Color()},S:{value:new THREE.Color()}};
  const make=(part,m)=>{const key=part+m;if(MATS[key])return MATS[key];const ind=part==='room'||part==='shop',L=LAY[part],D={PART:part==='canal'||part==='near'?0:1,LA:'b'};let M;
   if(m.startsWith('glow'))M=new THREE.ShaderMaterial({uniforms:{...u,uOn:glowU[m[4]],uIn:part==='room'?inR:inS},defines:ind?{INDOOR:1,VC:1}:{VC:1},vertexShader:VS,fragmentShader:BOWL,side:THREE.DoubleSide});
+  else if(m==='ghost')M=new THREE.ShaderMaterial({uniforms:{map:{value:TX.more}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D map;varying vec2 vU;void main(){gl_FragColor=vec4(texture2D(map,vU).rgb*vec3(.75,1.7,2.),1.);}',transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendSrc:THREE.DstColorFactor,blendDst:THREE.OneFactor});      // old paint on brick: it only makes the lit wall lighter
   else if(m==='lit')M=new THREE.MeshBasicMaterial({map:TX.art}),M.color=litC.value;
   else if(m==='glass'){M=new THREE.ShaderMaterial({uniforms:{...u,uIn:part==='room'?inR:inS},defines:ind?{INDOOR:1}:{},vertexShader:VS,fragmentShader:GLASS,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor});}
-  else{if(TX[m])D.MAP=1;if(TN[m])D.NM=1;if(m!=='cal_shop'&&m!=='cal_room')D.VC=1;if(ind)D.INDOOR=1;if(m==='pane')D.PANE=1;if(m==='asphalt'||m==='walk'){D.GROUND=1;if(m==='asphalt')D.ROAD=1;}if(part==='town'&&(m==='walk'||m==='asphalt'||m==='vc'))D.SEAM=1;
+  else{if(TX[m])D.MAP=1;if(TN[m])D.NM=1;if(m!=='cal_shop'&&m!=='cal_room')D.VC=1;if(ind)D.INDOOR=1;if(m==='pane')D.PANE=1;if(m==='asphalt'||m==='walk'){D.GROUND=1;if(m==='asphalt')D.ROAD=1;}if(part==='town'&&(m==='walk'||m==='asphalt'||m==='vc'||m==='grass'))D.SEAM=1;if(part==='back')D.FAR=1;if(m==='flora')D.FLORA=1;if(m==='land')D.LAND=1;if(m==='flora'||m==='land'||m==='vn')D.NOLM=1;
    const c=i=>{const w=L[i];return w?col[w]:col.none;};
-   M=new THREE.ShaderMaterial({uniforms:{...u,uLM:{value:LM[part].texture},...(D.SEAM?{uSk:seam.k,uSg:seam.g,uSw:seam.w}:{}),uL0:c(0),uL1:c(1),uL2:c(2),uL3:c(3),map:{value:TX[m]||null},nmap:{value:TN[m]||null},uRo:{value:ROUGH[m]??.6},uNk:{value:NRM[m]??0},uDim:dim,uIn:part==='room'?inR:inS},defines:D,vertexShader:VS,fragmentShader:'uniform float uAK;uniform vec3 uIn;'+FS,side:THREE.DoubleSide});}
+   M=new THREE.ShaderMaterial({uniforms:{...u,uLM:{value:LM[part].texture},...(D.SEAM?{uSk:seam.k,uSg:seam.g,uSw:seam.w}:{}),uL0:c(0),uL1:c(1),uL2:c(2),uL3:c(3),map:{value:TX[m]||null},nmap:{value:TN[m]||null},uRo:{value:ROUGH[m]??.6},uNk:{value:NRM[m]??0},uDim:dim,uIn:part==='room'?inR:inS},defines:D,vertexShader:VS,fragmentShader:'uniform float uAK;uniform vec3 uIn;'+FS,side:THREE.DoubleSide,...(m==='flora'?{transparent:true,depthWrite:false}:{})});}
   M.name=key;return MATS[key]=M;};
- const N={},part={};parts.forEach((n,i)=>{const g=glb[i],grp=new THREE.Group();grp.name='canal_'+n;part[n]=grp;for(const c of[...g.children]){grp.add(c);N[c.name]=c;c.traverse(o=>{if(o.isMesh){o.material=make(n,o.material.name.split('.')[0]);o.layers.enable(0);if(o.material.transparent)o.renderOrder=4;}});}root.add(grp);});
+ const N={},part={};parts.forEach((n,i)=>{const g=glb[i],grp=new THREE.Group();grp.name='canal_'+n;part[n]=grp;for(const c of[...g.children]){grp.add(c);N[c.name]=c;c.traverse(o=>{if(o.isMesh){o.material=make(n,o.material.name.split('.')[0]);o.layers.enable(0);if(o.material.transparent)o.renderOrder=/^back/.test(o.material.name)?-2:4;}});}root.add(grp);});
  // ---- sky, stars
  const sky=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),new THREE.ShaderMaterial({uniforms:{...u,uStars:{value:1}},vertexShader:'varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position=vec4(p.xy,p.w*.999999,p.w);}',fragmentShader:SKY,side:THREE.BackSide,depthWrite:false}));sky.frustumCulled=false;sky.renderOrder=3;sky.name='canal_sky';root.add(sky);
  sky.onBeforeRender=(R,s,cam)=>{if(wait.length){const w=wait.splice(0);for(const[n,rt,T]of w)mix4(R,n,rt,T);}};
@@ -224,4 +249,4 @@ export async function loadCanal(scene,{renderer=null,lights=true,base=HERE,onPar
  for(const k in spots)if(!spots[k].light)spots[k].light=q=>lightAt(spots[k].x,spots[k].y,(spots[k].stand?.[2]??spots[k].z)+1.3,q);
  st.Sw=0;setDay(21);lamps(-63,-20);scene.add(root);
  return{root,sky,nodes:N,parts:part,spots,ground,blocked,setLamp,setDay,update,lightAt,stand,lights:{A:LA,B:LB,R:LR,S:LS,hemi:HE,sun:SU,coat:SP},doors,uniforms:u,state:st,
-  show(on){root.visible=!!on;},setRoom(k){st.R=k;paint();},setShop(k){st.auto=false;st.Sw=k;paint();},autoShop(){st.auto=true;},lockDoor(n,b=true){if(doors[n])doors[n].lock=b;},openDoor(n,a=1){if(doors[n]){doors[n].a=a;const o=N[doors[n].n];if(o)o.rotation.y=doors[n].sg*a*1.62;}},wet(k){u.uWet.value=k;},front(on){if(N.south)N.south.visible=!on;seam.k.value=on?1:0;},seam};}
+  show(on){root.visible=!!on;const land=on==='land';for(const p in part)if(p!=='back')part[p].visible=!land;SH.visible=!land;},setRoom(k){st.R=k;paint();},setShop(k){st.auto=false;st.Sw=k;paint();},autoShop(){st.auto=true;},lockDoor(n,b=true){if(doors[n])doors[n].lock=b;},openDoor(n,a=1){if(doors[n]){doors[n].a=a;const o=N[doors[n].n];if(o)o.rotation.y=doors[n].sg*a*1.62;}},wet(k){u.uWet.value=k;},front(on){if(N.south)N.south.visible=!on;seam.k.value=on?1:0;},seam};}
