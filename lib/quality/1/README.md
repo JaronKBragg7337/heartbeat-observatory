@@ -12,6 +12,16 @@ function frame(ms) { q.begin(); draw(); q.end(R.getContext()); q.tick((ms - last
 canvas.addEventListener('webglcontextlost', () => q.lost());
 menu.append(panel(q));              // the settings. Colours: --q-ink --q-soft --q-on --q-onink
 ```
+**Three.js page? Keep the canvas one size.** In Safari's engine on our test machine, the screen goes blank for good when a canvas changes size mid-visit
+(12/22 the mall, 12/24 The Defender; not seen on a real iPhone, not ruled out either). So:
+```js
+import { quality, steady } from './quality.js';
+const pic = steady(R, (w, h) => { cam.aspect = w / h; cam.updateProjectionMatrix(); });   // it also listens for the window changing size
+quality({ still: true, set: q => pic.set(q.dpr), ... });
+```
+Lighter happens at once, drawn in a corner and stretched. Sharper than the page opened with waits for the next visit and is tested then. Picking a sharper one
+in the menu still happens at once. To check a page: take real screenshots in WebKit, not copies of the canvas (`defender/build/frozen.mjs`).
+
 Before something big loads: `q.hush(3)`. Grow it: add a rung to the end of `LADDER`, or a line to `KNOBS`. After any change: `node try.mjs`.
 
 On the site: `https://heartbeatobservatory.com/lib/quality/1/quality.js`. Folder `1` only ever gets fixes that can't break a page already using it.
