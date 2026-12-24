@@ -5,6 +5,7 @@ import {Cast} from './cast.js';
 import {People} from './people.js';
 import {STATIONS,cardFor,noteFor} from './cards.js';
 import {Seam} from '/lab/seam-room/seam.js';
+import {quality,steady,panel} from '/lib/quality/1/quality.js';
 const $=i=>document.getElementById(i),{T,DK,FIRST}=S,PI=Math.PI,D2=PI/180,Qs=new URLSearchParams(location.search);
 const phone=matchMedia('(pointer:coarse)').matches||innerWidth<700;
 const st=new Stage($('gl'),phone),cam=st.cam,pp=new People(st.s),wrap=a=>{a=(a+PI)%(2*PI);return a<0?a+PI:a-PI;};
@@ -12,10 +13,14 @@ let cast=null,shift=0,rate=1,held=0,mode='follow',fn=0,replay=false,started=fals
 let ft=0,fdt=1/60;      // the moment this picture will be on the glass, so things move by the screen's own beat
 const live=()=>(performance.timeOrigin+(ft||performance.now()))/1000-S.EPOCH,now=()=>held||live()+shift;
 // ---- sizes: sharp when the phone can take it, softer when it can not
-let dpr=Math.min(devicePixelRatio||1,phone?1.8:1.6);const full=dpr;
-// a softer picture is drawn in a corner of the same canvas and stretched: changing the canvas size mid-visit can freeze the picture in Safari's engine (12/22)
-const soft=()=>{const k=dpr/full,c=st.r.domElement;st.r.setViewport(0,0,innerWidth*k,innerHeight*k);c.style.transformOrigin='0 100%';c.style.transform=k<.999?`scale(${1/k})`:'';};
-const size=()=>{const w=innerWidth,h=innerHeight;st.r.setPixelRatio(full);st.r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?60:50;const lift=w<h?.085:.045;cam.setViewOffset(w,h,0,Math.round(h*lift),w,h);cam.updateProjectionMatrix();const c=$('ids');c.width=w*Math.min(2,devicePixelRatio);c.height=h*Math.min(2,devicePixelRatio);soft();};addEventListener('resize',size);
+// The shared settings decide (/lib/quality/1/): they start at today's look, go lighter only when that helps, and leave a phone alone that holds a
+// steady 30 on purpose. Shadows: 3 = drawn for every picture, 2 = every other, 1 = every third, 0 = off.
+let shade=3;const pic=steady(st.r,(w,h)=>{cam.aspect=w/h;cam.fov=w<h?60:50;const lift=w<h?.085:.045;cam.setViewOffset(w,h,0,Math.round(h*lift),w,h);cam.updateProjectionMatrix();const c=$('ids');c.width=w*Math.min(2,devicePixelRatio);c.height=h*Math.min(2,devicePixelRatio);});
+const qual=quality({key:'hb.road.q',still:true,uses:['dpr','shadow'],start:3,ladder:[{id:'light',name:'Lightest',dpr:1,shadow:0},{id:'fair',name:'Light',dpr:1.25,shadow:1},{id:'good',name:'Good',dpr:1.5,shadow:2},{id:'sharp',name:'Sharp',dpr:phone?1.8:1.6,shadow:3},{id:'best',name:'Sharpest',dpr:2.4,shadow:3}],
+ set:q=>{pic.set(q.dpr);shade=q.shadow;st.sun.shadow.intensity=shade?1:0;st.r.shadowMap.needsUpdate=true;},place:()=>location.pathname.split('/')[2]||'',onnote:n=>tell(n)});
+function tell(n){const b=$('qnote'),p=document.createElement('p'),r=document.createElement('div'),bye=()=>{b.classList.remove('on');clearTimeout(tell.t);};p.textContent=n.text;n.acts.forEach(([l,f])=>{const q=document.createElement('button');q.textContent=l;q.onclick=()=>{f();bye();};r.append(q);});b.replaceChildren(p,r);b.classList.add('on');tell.t=setTimeout(bye,25000);}
+// A phone can wipe the graphics of a page it put aside. The pictures come back by themselves, the light from the sky has to be made again.
+let gone=false;st.r.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();gone=true;qual.lost();});st.r.domElement.addEventListener('webglcontextrestored',()=>{gone=false;st.skylight();pic.size();st.r.shadowMap.needsUpdate=true;});
 // ---- which tree
 const alive=n=>{const u=now()-n*T;return u>-40&&u<DK+126;};
 const inZone=(id)=>{const t=now(),n0=Math.floor(t/T),z=ZONES.find(z=>z.id===id);let here=null,next=null;for(let n=n0+1;n>n0-16;n--){const u=t-n*T;if(u<-12||u>DK+90)continue;const f=S.focus(n,u);if(!f)continue;if(f.x>=z.x0-(id==='harvest'?999:0)&&f.x<z.x1-8){if(here===null)here=n;}else if(f.x<z.x0)next=n;}return here??next??n0;};  // the newest one in that place, or the next one coming
@@ -55,7 +60,7 @@ function show(q){const u=q.n!==undefined?now()-q.n*T:null,c=cardFor(q,u,now());i
  if(c.log){const o=el('ol','log');for(const[a,b,cl,w]of c.log){const li=el('li',cl),sp=el('span','',a);if(w)sp.append(el('small','',w));li.append(sp,el('i','',b));o.append(li);}h.append(o);}
  if(c.made)h.append(el('p','made',c.made));if(c.src){const a=el('a','src','Where the facts come from');a.href=c.src;a.target='_blank';a.rel='noopener';h.append(a);}h.scrollTop=0;h.classList.add('on');document.body.classList.add('carded');}
 function acts(q){const o=[];if(q.n!==undefined&&alive(q.n)&&!(mode==='follow'&&fn===q.n))o.push(['Follow #'+(FIRST+q.n),()=>{closeAll();toFollow(q.n,replay);}]);if(q.kind==='chair'&&mode==='walk')o.push(...shop.acts(q));return o;}
-function closeAll(){openCard=null;$('card').classList.remove('on');$('menu').classList.remove('on');$('pick').classList.remove('on');$('credits').classList.remove('on');document.body.classList.remove('carded');}
+function closeAll(){openCard=null;$('card').classList.remove('on');$('menu').classList.remove('on');$('pick').classList.remove('on');$('credits').classList.remove('on');$('picture').classList.remove('on');$('picbox').replaceChildren();document.body.classList.remove('carded');}
 // ---- chairs a visitor can carry. They live on this phone only.
 const shop={list:[],hold:null,key:'road.chairs.v1',
  init(){const base=[[909.4,28.6,-60],[912.2,29.8,-95],[914.9,28.8,-125]];let s=null;try{s=JSON.parse(localStorage.getItem(this.key));}catch{}this.list=(s&&s.length===3?s:base.map((b,i)=>({num:[7298,7305,7311][i],x:b[0],y:b[1],h:b[2]*D2})));},
@@ -107,20 +112,15 @@ function step(){
  cam.getWorldDirection(V);W.copy(mode==='follow'?rig.t:cam.position).addScaledVector(V.setY(0).normalize(),mode==='follow'?Math.min(6,st.shR*.2):st.shR*.62);W.y=ground(W.x,-W.z);const wr=mode==='follow'?clamp(rig.r*2.4,13,46):24;if(Math.abs(wr-st.shR)>st.shR*.22)st.setShadow(wr);st.aim(W);
  cast.obs=[];cast.frame(t,dt,cam.position,fn);shop.draw();
  for(const q of cast.things){if(q.kind!=='machine')continue;if(/truck|semi|flat/.test(q.key)&&q.body)for(const b of q.body)cast.obs.push(b);else cast.obs.push([q.x,q.y,Math.min(1.7,q.r*.62)]);}
- st.lod(cam.position);const every=[1,2,2,3][Math.min(3,ease)];st.r.shadowMap.autoUpdate=__road.forceShadow===undefined?frameN%every===0:!!__road.forceShadow;st.r.render(st.s,cam);frameN++;
+ st.lod(cam.position);st.r.shadowMap.autoUpdate=__road.forceShadow===undefined?shade>0&&frameN%(4-shade)===0:!!__road.forceShadow;st.r.render(st.s,cam);frameN++;
  if(frameN%6===0){hud();actCheck();}if(ids||idsWas){drawIds();idsWas=ids;}chip(u);
 }
 let idsWas=false;
 function chip(u){const e=$('chip');if(mode!=='follow'||rig.glide||!started||openCard){e.style.opacity=0;return;}const f=S.focus(fn,u);if(!f){e.style.opacity=0;return;}V.copy(rig.t);V.y+=clamp(rig.r*.16,.45,2.6);V.project(cam);e.style.opacity=1;e.textContent='#'+(FIRST+fn);e.style.transform=`translate(${(V.x+1)/2*innerWidth}px,${(1-V.y)/2*innerHeight}px) translate(-50%,-100%)`;}
-// A slow phone first gets shadows redrawn less often, and only then a softer picture. If easing off does not help,
-// the phone is just holding a steady 30 (Low Power Mode does that), so put it back and leave it alone for a while.
-let ease=0,acc=0,cnt=0,was0=0,rest=0,wait=20;const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
-function perf(dt){if(document.hidden||window.NOPERF||dt>.15)return;if(rest>0){rest-=dt;return;}acc+=dt;if(++cnt<80)return;const avg=acc/cnt;acc=cnt=0;
- if(was0&&avg>was0*.95){ease=Math.max(0,ease-1);was0=0;rest=wait;wait*=2;return;}was0=0;if(avg<1/44||ease>=4)return;was0=avg;ease++;if(ease>(apple?3:1)&&dpr>1){dpr=Math.max(1,dpr-.25);soft();}}
-let prev=0;function loop(ts){requestAnimationFrame(loop);if(!cast||__road.dt!==undefined)return;ft=ts;if(prev){fdt=Math.min(.1,Math.max(.001,(ts-prev)/1000));perf((ts-prev)/1000);}prev=ts;step();}
+let prev=0;function loop(ts){requestAnimationFrame(loop);if(!cast||__road.dt!==undefined)return;ft=ts;if(prev){fdt=Math.min(.1,Math.max(.001,(ts-prev)/1000));}if(gone){prev=ts;return;}qual.begin();step();qual.end(st.r.getContext());if(prev&&!window.NOPERF)qual.tick((ts-prev)/1000);prev=ts;}
 // ---- begin
 async function begin(){
- size();const zone=seam.start();const h=location.hash.match(/^#(\d{1,7})$/);shop.init();
+ const zone=seam.start();const h=location.hash.match(/^#(\d{1,7})$/);shop.init();
  await st.init();cast=new Cast(st,pp,phone);
  if(h){const n=+h[1]-FIRST,u=live()-n*T;fn=n;if(!(u>-30&&u<DK+100)){let u0=-2;for(const[s,,z]of S.STAGES)if(z===zone.id){u0=s+2;break;}shift=n*T+u0-live();replay=true;}}else fn=inZone(zone.id);
  const f=S.focus(fn,now()-fn*T);await st.want(f?f.x:ZONES.find(z=>z.id===zone.id).start[0]);wantCam(now()-fn*T,0,want);rig.t.copy(want.t);rig.p.copy(want.p);rig.init=true;cast.frame(now(),0,cam.position,fn);await pictures();
@@ -131,8 +131,8 @@ function open(m){started=true;document.body.classList.add('open');if(m==='walk')
 $('mode').onclick=()=>{closeAll();if(mode==='follow')toWalk();else toFollow(nearest(),replay);hud(true);};$('fast').onclick=()=>{rate=rate>1?1:4;hud(true);};$('back').onclick=()=>{shift=0;rate=1;const n=inZone(seam.current.id);toFollow(n);};
 $('find').onclick=()=>{const o=$('pick').classList.contains('on');closeAll();if(!o){const l=$('list');l.innerHTML='';const t=now(),n0=Math.floor(t/T);for(let n=n0+1;n>=n0-13;n--){const u=t-n*T;if(u>DK+110)continue;const k=S.stage(u),b=document.createElement('button');const s=document.createElement('b'),i=document.createElement('span');s.textContent='#'+(FIRST+n);i.textContent=k.name;b.append(s,i);if(n===fn&&mode==='follow')b.className='on';b.onclick=()=>{closeAll();toFollow(n,replay);};l.append(b);}$('pick').classList.add('on');document.body.classList.add('carded');}};
 $('numform').onsubmit=e=>{e.preventDefault();const v=parseInt($('numin').value.replace(/\D/g,''),10);$('numin').blur();if(v)pickNumber(v);};
-$('more').onclick=()=>{const o=$('menu').classList.contains('on');closeAll();if(!o){$('menu').classList.add('on');document.body.classList.add('carded');}};$('idbtn').onclick=()=>{ids=!ids;$('idbtn').textContent=ids?'Hide IDs and grid':'Show IDs and grid';closeAll();};$('credbtn').onclick=()=>{closeAll();$('credits').classList.add('on');document.body.classList.add('carded');};document.querySelectorAll('.x').forEach(b=>b.onclick=closeAll);
+$('more').onclick=()=>{const o=$('menu').classList.contains('on');closeAll();if(!o){$('menu').classList.add('on');document.body.classList.add('carded');}};$('idbtn').onclick=()=>{ids=!ids;$('idbtn').textContent=ids?'Hide IDs and grid':'Show IDs and grid';closeAll();};$('picbtn').onclick=()=>{closeAll();$('picbox').replaceChildren(panel(qual));$('picture').classList.add('on');document.body.classList.add('carded');};$('credbtn').onclick=()=>{closeAll();$('credits').classList.add('on');document.body.classList.add('carded');};document.querySelectorAll('.x').forEach(b=>b.onclick=closeAll);
 $('sharebtn').onclick=async()=>{const url=location.origin+'/road/harvest/#'+(FIRST+fn);try{if(navigator.share)await navigator.share({title:'The Road, tree #'+(FIRST+fn),url});else{await navigator.clipboard.writeText(url);hint('Link copied.');}}catch{}closeAll();};
 document.querySelectorAll('#stops button').forEach(b=>b.onclick=()=>{closeAll();toFollow(inZone(b.dataset.z),replay);});
-window.__road={inZone,dt:undefined,set held(v){held=v;},S,st,cam,rig,me,get cast(){return cast;},settled(){return st.zones[ZONES.find(z=>rig.t.x<z.x1).id]?.info&&Object.values(st.zones).every(z=>z.info)},shot:null,seek(n,u,freeze=true){this.shot=null;fn=n;held=freeze?n*T+u:0;rig.glide=null;rig.init=false;rig.az=rig.el=0;mode='follow';},free(){held=0;},step,mode:()=>mode,toWalk,toFollow,look(x,y,z,tx,ty,tz){rig.init=false;mode='shot';},now,set shift(v){shift=v;},set rate(v){rate=v;},open,get fn(){return fn;},ids(v){ids=v;},info:()=>st.r.info,zones:()=>Object.keys(st.zones).filter(z=>st.zones[z].info)};
+window.__road={qual,pic,inZone,dt:undefined,set held(v){held=v;},S,st,cam,rig,me,get cast(){return cast;},settled(){return st.zones[ZONES.find(z=>rig.t.x<z.x1).id]?.info&&Object.values(st.zones).every(z=>z.info)},shot:null,seek(n,u,freeze=true){this.shot=null;fn=n;held=freeze?n*T+u:0;rig.glide=null;rig.init=false;rig.az=rig.el=0;mode='follow';},free(){held=0;},step,mode:()=>mode,toWalk,toFollow,look(x,y,z,tx,ty,tz){rig.init=false;mode='shot';},now,set shift(v){shift=v;},set rate(v){rate=v;},open,get fn(){return fn;},ids(v){ids=v;},info:()=>st.r.info,zones:()=>Object.keys(st.zones).filter(z=>st.zones[z].info)};
 begin().catch(e=>{console.error(e);document.body.classList.add('broke');});

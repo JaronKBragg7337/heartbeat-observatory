@@ -101,12 +101,14 @@ export class Stage{
  }
  async init(){ // the sky also lights everything that moves
   await new Promise(ok=>{const t=this.skyTex;const w=()=>t.image&&t.image.complete&&t.image.width?ok():setTimeout(w,20);w();});
-  const g=new THREE.PMREMGenerator(this.r),es=new THREE.Scene(),m=this.sky.clone();m.uniforms.t.value=this.skyTex;m.uniforms.g.value=1;m.toneMapped=false;m.fragmentShader=m.fragmentShader.replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','');es.add(new THREE.Mesh(new THREE.SphereGeometry(5,40,24),m));m.vertexShader='varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
-  this.s.environment=g.fromScene(es,.02,.1,20).texture;this.s.environmentIntensity=.92;
+  this.skylight();
   const paint=n=>new THREE.TextureLoader().loadAsync(A+'props/'+n+'.webp').then(t=>{t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return plain({map:t,roughness:.34,envMapIntensity:1.15});});const[t,p,k,k1,k2]=await Promise.all([gltf.loadAsync(A+'props/trees.glb'),gltf.loadAsync(A+'props/props.glb'),gltf.loadAsync(A+'props/pickup.glb'),paint('pickup'),paint('pickup2')]);this.trees={};t.scene.traverse(o=>{if(o.isMesh){const root=o.parent&&!o.parent.isMesh&&o.parent!==t.scene&&o.parent.type!=='Scene'?o.parent.name||o.name:o.name;(this.trees[root.replace(/_\d+$/,'')]??=[]).push(o);}});
   this.props={};this.mats=new Map();const shared=n=>{if(!this.mats.has(n))this.mats.set(n,material(n));return this.mats.get(n);};this.shared=shared;p.scene.traverse(o=>{if(o.isMesh){o.material=shared(o.material.name);o.castShadow=true;o.receiveShadow=true;if(['lamp','amber','red'].includes(o.material.name))o.castShadow=false;}});for(const c of p.scene.children)this.props[c.name]=c;for(const[n,m]of[['pickup',k1],['pickup2',k2]]){const o=k.scene.getObjectByName('pickup').clone(true);o.traverse(q=>{if(q.isMesh){q.material=m;q.castShadow=q.receiveShadow=true;}});this.props[n]=o;}this.propScene=p.scene;
   this.forest();this.far();
  }
+ skylight(){ // the sky lights everything. Made on the graphics chip, so it has to be made again if the phone wiped that
+  const g=new THREE.PMREMGenerator(this.r),es=new THREE.Scene(),m=this.sky.clone();m.uniforms.t.value=this.skyTex;m.uniforms.g.value=1;m.toneMapped=false;m.fragmentShader=m.fragmentShader.replace('#include <tonemapping_fragment>','').replace('#include <colorspace_fragment>','');es.add(new THREE.Mesh(new THREE.SphereGeometry(5,40,24),m));m.vertexShader='varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+  this.s.environment=g.fromScene(es,.02,.1,20).texture;this.s.environmentIntensity=.92;}
  setShadow(r){const c=this.sun.shadow.camera;c.left=c.bottom=-r;c.right=c.top=r;c.near=1;c.far=230;c.updateProjectionMatrix();this.shR=r;}
  aim(p){const r=this.shR,t=2*r/this.sun.shadow.mapSize.x,s=this.sun,z=SUN,x=new THREE.Vector3(0,1,0).cross(z).normalize(),y=z.clone().cross(x);const a=Math.round(p.dot(x)/t)*t,b=Math.round(p.dot(y)/t)*t,c=p.dot(z);s.target.position.set(0,0,0).addScaledVector(x,a).addScaledVector(y,b).addScaledVector(z,c);s.position.copy(s.target.position).addScaledVector(z,110);}
  // ---- places
