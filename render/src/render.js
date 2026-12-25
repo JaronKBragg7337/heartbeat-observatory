@@ -306,7 +306,7 @@ export async function createRenderer(opts) {
   // auto-exposure: read the accumulation after the first samples and return the EV that puts the
   // geometric-mean luminance near `target` (0.18 = a mid grey), clamped to +-4 EV. Sky pixels are
   // ignored (they would drag an interior's average up and leave the room dark).
-  R.autoExposure = async (target = 0.18) => {
+  R.autoExposure = async (target = 0.18, keep = null) => {
     const a = await R.readAccum();
     const g = new Float32Array(await (async () => { const rb = mk(npix * 32, GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST, 'rbg'); const enc = device.createCommandEncoder(); enc.copyBufferToBuffer(gbuf, 0, rb, 0, npix * 32); device.queue.submit([enc.finish()]); await rb.mapAsync(GPUMapMode.READ); const f = rb.getMappedRange().slice(0); rb.unmap(); rb.destroy(); return f; })());
     let sum = 0, n = 0; const ls = [];
@@ -324,7 +324,9 @@ export async function createRenderer(opts) {
     // keep the bright end in range: the 90th percentile should land at most around 1.0 before ACES
     ls.sort((x, y) => x - y);
     const p90 = ls[Math.floor(ls.length * 0.9)];
-    if (p90 > 0) ev = Math.min(ev, Math.log2(1.0 / p90));
+    if (p90 > 0) ev = Math.min(ev, Math.log2((keep?.bright ?? 1.0) / p90));
+    // keep.sky (off unless asked): also hold the sky and what it lights on water, so a pale sky keeps its colour
+    if (keep?.sky) { const all = []; for (let i = 0; i < npix; i += 7) { const c = a[i * 4 + 3]; if (c > 0) all.push((0.2126 * a[i * 4] + 0.7152 * a[i * 4 + 1] + 0.0722 * a[i * 4 + 2]) / c); } all.sort((x, y) => x - y); const s = all[Math.floor(all.length * 0.93)]; if (s > 0) ev = Math.min(ev, Math.log2(keep.sky / s)); }
     return Math.max(-4, Math.min(4, ev));
   };
 

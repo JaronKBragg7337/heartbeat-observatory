@@ -32,6 +32,7 @@
 <button id="go">Write the scene and render it here</button>
 <div class="row"><button class="secondary" id="more" disabled>Render longer (more samples)</button><button class="secondary" id="save" disabled>Save image</button></div>
 <div id="status"></div>
+<label class="sub" style="display:block;margin:4px 0"><input type="checkbox" id="rich" checked> Better light and surfaces (untick if your phone is slow)</label>
 <label class="sub" style="display:block;margin:4px 0"><input type="checkbox" id="denoise" checked> Clean up grain (edge-aware denoise on the final picture)</label>
 <canvas id="cv" width="1280" height="720"></canvas>
 <div id="report"></div>
@@ -42,6 +43,7 @@
 <script type="module">
 import { buildScene } from '/render/src/scene.js';
 import { createRenderer } from '/render/src/render.js';
+import { dressScene } from '/render/src/dress.js';
 const $ = (id) => document.getElementById(id);
 const canvas = $('cv'), ctx = canvas.getContext('2d');
 const log = (m) => { $('log').textContent = (m + '\n' + $('log').textContent).slice(0, 5000); };
@@ -95,7 +97,7 @@ async function renderMore(n) {
   while (done < n) {
     const k = Math.min(8, n - done); await R.pass(k); done += k; spp += k;
     // auto-exposure once, after the first samples: writer scenes (interiors especially) come out too dark otherwise
-    if (spp === 8 && scene.rest && !scene.camera.manualExposure) { const ev = await R.autoExposure(0.18); scene.camera.exposure = Math.round(ev * 10) / 10; log('auto-exposure ' + scene.camera.exposure + ' EV'); }
+    if (spp === 8 && scene.rest && !scene.camera.manualExposure) { const ev = scene.look?.expose ? await R.autoExposure(scene.look.expose.target, scene.look.expose) : await R.autoExposure(0.18); scene.camera.exposure = Math.round(ev * 10) / 10; log('auto-exposure ' + scene.camera.exposure + ' EV'); }
     setStatus(`rendering: ${spp} samples per pixel, ${((performance.now() - t0) / 1000).toFixed(1)} s`);
     if (done % 16 === 0) present(await R.finish({ denoise: false, exposure: scene.camera.exposure ?? 0 })); await yieldFrame();
   }
@@ -104,6 +106,18 @@ async function renderMore(n) {
   $('more').disabled = false;
   // make the PNG now, so the tap can open the share sheet right away (iOS refuses share() after an async wait)
   canvas.toBlob((b) => { readyFile = new File([b], (scene?.name || 'hb-render').replace(/[^\w-]+/g, '-') + '.png', { type: 'image/png' }); $('save').disabled = false; }, 'image/png');
+}
+async function draw() {
+  W = Math.min(scene.render.width || 1280, 1920); H = Math.min(scene.render.height || 720, 1080);
+  setStatus('loading assets and building (this device)...');
+  if (R) R.destroy();
+  R = await createRenderer({ width: W, height: H, baseUrl });
+  const skipped = [];
+  if (scene.dressed) scene.report = [...(scene.report || []), { object: '(light and air)', source: 'procedural:finish', note: ['softer light and developing', ...scene.dressed].join(', ') }];
+  S = await buildScene(scene, { log, baseUrl, yield: yieldFrame, device: R.device, onObjectError: (name, e) => skipped.push({ object: name, source: 'failed to load', note: e.message }) });
+  R.setScene(S); await R.buildCaustics(); spp = 0;
+  showReport(scene.report || [], [...skipped, ...(S.stats.cameraNote ? [{ object: '(camera)', source: 'procedural:camera', note: S.stats.cameraNote }] : []), { object: '(render)', source: 'this device', note: `${S.stats.triangles} triangles, ${S.stats.lights || 0} lights, ${S.stats.buildSeconds.toFixed(1)} s to build` }]);
+  await renderMore(scene.render.samples || 64);
 }
 async function go() {
   const prompt = $('prompt').value.trim(); if (!prompt) return;
@@ -118,19 +132,15 @@ async function go() {
       j = await r.json();
       if (!r.ok) throw new Error(j.error || ('writer ' + r.status));
     }
-    scene = j.scene;
+    scene = j.scene; const asWritten = JSON.stringify(scene); if ($('rich').checked) dressScene(scene, prompt);
     $('json').textContent = JSON.stringify(scene, null, 1).slice(0, 20000);
     log(`scene written in ${((performance.now() - t0) / 1000).toFixed(1)} s: ${scene.objects.length} objects`);
     showReport(scene.report || []);
-    W = Math.min(scene.render.width || 1280, 1920); H = Math.min(scene.render.height || 720, 1080);
-    setStatus('loading assets and building (this device)...');
-    if (R) R.destroy();
-    R = await createRenderer({ width: W, height: H, baseUrl });
-    const skipped = [];
-    S = await buildScene(scene, { log, baseUrl, yield: yieldFrame, device: R.device, onObjectError: (name, e) => skipped.push({ object: name, source: 'failed to load', note: e.message }) });
-    R.setScene(S); await R.buildCaustics(); spp = 0;
-    showReport(scene.report || [], [...skipped, ...(S.stats.cameraNote ? [{ object: '(camera)', source: 'procedural:camera', note: S.stats.cameraNote }] : []), { object: '(render)', source: 'this device', note: `${S.stats.triangles} triangles, ${S.stats.lights || 0} lights, ${S.stats.buildSeconds.toFixed(1)} s to build` }]);
-    await renderMore(scene.render.samples || 64);
+    try { await draw(); }
+    catch (e) {   // a device that cannot do the newer light still gets its picture, the plain way
+      if (!scene.dressed) throw e;
+      log('better light did not work here, drawing it plain: ' + e.message); scene = JSON.parse(asWritten); await draw();
+    }
   } catch (e) { setStatus('could not make it: ' + e.message); log(String(e.stack || e)); }
   $('go').disabled = false;
 }

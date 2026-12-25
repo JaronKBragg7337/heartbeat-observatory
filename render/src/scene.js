@@ -61,6 +61,15 @@ function vnoise(x, y) {
   return (a * (1 - sx) + b * sx) * (1 - sy) + (c * (1 - sx) + d * sx) * sy;
 }
 
+// flat-sided meshes (rooms): lay the picture in metres along each face, from its own position, so walls match across corners
+function trueSizeUV(mesh, off = [0, 0, 0]) {
+  const p = mesh.pos, n = mesh.nrm, uv = mesh.uv; if (!n || !uv) return;
+  for (let i = 0; i * 3 < p.length; i++) {
+    const x = p[i * 3] + off[0], y = p[i * 3 + 1] + off[1], z = p[i * 3 + 2] + off[2], ax = Math.abs(n[i * 3]), ay = Math.abs(n[i * 3 + 1]), az = Math.abs(n[i * 3 + 2]);
+    if (ay >= ax && ay >= az) { uv[i * 2] = x; uv[i * 2 + 1] = z; } else if (ax >= az) { uv[i * 2] = z; uv[i * 2 + 1] = -y; } else { uv[i * 2] = x; uv[i * 2 + 1] = -y; }
+  }
+}
+
 export async function buildScene(scene, opts = {}) {
   const log = opts.log || (() => {});
   const base = opts.baseUrl || '';
@@ -239,6 +248,7 @@ export async function buildScene(scene, opts = {}) {
       else if (ob.type === 'tree') parts = P.tree(ob.height ?? 4, ob.kind ?? 'conifer', ob.seed ?? 1);
       else parts = P.room(ob.width ?? 4, ob.depth ?? 4, ob.height ?? 2.7, ob.wall ?? 0.1, ob.window || null);
       for (const part of parts) {
+        if (ob.trueSize) trueSizeUV(part.mesh, part.offset);   // off unless asked: the picture runs in metres instead of stretching over each face
         if (part.offset) for (let i = 0; i < part.mesh.pos.length; i += 3) { part.mesh.pos[i] += part.offset[0]; part.mesh.pos[i + 1] += part.offset[1]; part.mesh.pos[i + 2] += part.offset[2]; }
         transformMesh(part.mesh, T);
         meshes.push({ mesh: part.mesh, materialId: part.material ? partMat(part.material) : mat, name: ob.name + (part.material ? ':' + part.material : '') });
@@ -250,14 +260,15 @@ export async function buildScene(scene, opts = {}) {
       const { loadGLTF, loadOBJ } = await import('./gltf.js');
       const src = /^(https?:|blob:|data:|\/)/.test(ob.src) ? ob.src : base + ob.src;
       // Reuse decoded GLBs and their materials across placed instances; transform a fresh mesh copy.
-      const key = JSON.stringify([src, ob.node, ob.lod, ob.files, ob.material, ob.materials, ob.cacheModel ? null : ob.name]);
+      const key = JSON.stringify([src, ob.node, ob.lod, ob.files, ob.material, ob.materials, ob.cacheModel ? null : ob.name, ob.surface]);
       let entry = modelCache.get(key);
       if (!entry) {
         const model = /\.obj$/i.test(ob.src) ? await loadOBJ(src, { log }) : await loadGLTF(src, { log, files: ob.files || null, node: ob.node, lod: ob.lod });
         const localMat = model.materials.map((m) => {
           const ov = (ob.materials && ob.materials[m.name]) || null;
           if (ob.material) return matIndex[ob.material];
-          const desc = { ...m, ...(ov || {}), name: ob.name + '/' + m.name };
+          const { shade, ...skin } = ob.surface || {}, desc = { ...m, ...skin, ...(ov || {}), name: ob.name + '/' + m.name };   // surface: one finish over every material of a model
+          if (shade) desc.baseColor = (desc.baseColor || [1, 1, 1]).map((v) => v * shade);
           if (ov && ov.baseColorTexture === null) delete desc.baseColorTexture;
           return addMaterial(desc);
         });
