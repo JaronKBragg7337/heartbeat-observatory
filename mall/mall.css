@@ -40,4 +40,6 @@ body:has(#score.on) #hint{top:calc(env(safe-area-inset-top) + 124px)}
 @media(max-height:500px){#place{display:none}}   /* phone turned sideways: the bar already says where you are, and the big name covered the things */
 #trisheet .more{position:sticky;bottom:-18px;margin:0 -18px -18px;padding:26px 0 12px;text-align:center;font:700 17px/1 var(--h);background:linear-gradient(transparent,var(--cream) 62%);pointer-events:none;transition:opacity .2s}
 .pic{margin-top:22px}
-.sheet img.pic.photo{width:auto;max-width:100%;height:auto;max-height:46vh;aspect-ratio:auto;object-fit:contain;display:block;margin:0 auto 12px;border-radius:10px;background:none;padding:0}
+.sheet img.pic.photo{float:none;clear:both;width:auto;max-width:100%;height:auto;max-height:46vh;aspect-ratio:auto;object-fit:contain;display:block;margin:0 auto 12px;border-radius:10px;background:none;padding:0}
+#picture{--q-ink:var(--ink);--q-soft:#cbb88c;--q-on:var(--green);--q-onink:var(--cream)}#picture h2{margin-bottom:10px}#picture .qp p{margin-top:0}
+#qnote{position:fixed;z-index:60;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);max-width:460px;margin:auto;background:var(--cream);color:var(--ink);border-radius:14px;padding:14px 16px;box-shadow:0 8px 28px #0007;font-size:16.5px;line-height:1.35;display:none}#qnote.on{display:block}#qnote div{display:flex;gap:9px;margin-top:11px}#qnote button{min-height:46px;padding:9px 16px;border-radius:11px;background:var(--sand);color:var(--ink);font-weight:650}#qnote button:first-child{background:var(--green);color:var(--cream)}

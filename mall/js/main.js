@@ -1,4 +1,5 @@
 // The Mall. This file is the visitor: walking, looking, tapping, the address bar. Everything else plugs into it.
+import {quality,steady,panel} from '/lib/quality/1/quality.js';
 import {THREE,Stage,U,A,BASE,again,v3,clamp,lerp,sm,setTime,pictures} from './stage.js';
 import {Place,UP,pd,wrap} from './place.js';
 import {buildSigns,mapPicture} from './signs.js';
@@ -9,11 +10,14 @@ export const M=window.__mall={THREE,st,cam,phone,SHOPS,mods:[],obs:[],t:0,skew:0
  ms(){return Date.now()+this.skew;},
  // Fort Wayne time, in hours
  hour(ms=this.ms()){const p=M.tz??=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',hour:'numeric',minute:'numeric',second:'numeric'});const o={};for(const q of p.formatToParts(new Date(ms)))o[q.type]=+q.value;return o.hour+o.minute/60+(o.second+(ms%1000)/1000)/3600;}};
-// ---- how sharp
-let dpr=Math.min(devicePixelRatio||1,phone?1.8:1.6);const full=dpr;
-// a softer picture is drawn in a corner of the same canvas and stretched. Changing the canvas size mid-visit can freeze the picture in Safari's engine (12/22).
-const soft=()=>{const k=dpr/full,c=st.r.domElement;st.r.setViewport(0,0,innerWidth*k,innerHeight*k);c.style.transformOrigin='0 100%';c.style.transform=k<.999?`scale(${1/k})`:'';M.dpr=dpr;for(const m of M.mods)m.size?.(innerWidth,innerHeight);};
-const size=()=>{const w=innerWidth,h=innerHeight;st.r.setPixelRatio(full);st.r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?72:58;cam.updateProjectionMatrix();soft();};addEventListener('resize',size);
+// ---- how sharp and how rich
+// The shared settings decide (/lib/quality/1/): they start at the look the mall always had, go lighter only when that helps, and leave a phone alone that holds a
+// steady 30 on purpose. The canvas keeps the size it opened with: changing it mid-visit can freeze the picture in Safari's engine (12/22). Menu > Picture.
+let shine=null,shiny=0;const pic=steady(st.r,(w,h)=>{cam.aspect=w/h;cam.fov=w<h?72:58;cam.updateProjectionMatrix();}),sized=()=>{M.dpr=pic.dpr;for(const m of M.mods)m.size?.(innerWidth,innerHeight);};addEventListener('resize',sized);
+const S0=phone?1.8:1.6,qual=M.qual=quality({key:'hb.mall.q',still:true,uses:['dpr','extra'],start:3,most:phone?3:99,/* phones have run out of memory in here, so Automatic never goes past the usual look by itself; you can */ladder:[['light','Lightest',1,0],['fair','Light',1.25,0],['good','Good',1.5,0],['sharp','Sharp',S0,0],['best','Sharpest',2.4,2],['show','Showpiece',3,3]].map(([id,name,dpr,extra])=>({id,name,dpr,extra})),
+ set:q=>{if(q.dpr!==pic.dpr){pic.set(q.dpr);sized();}shiny=q.extra;shine?.set?.(shiny);if(shiny&&!shine){shine={};import('./shine.js').then(m=>{shine=m.default(M);M.shine=shine;shine.set(shiny);}).catch(()=>{shine=null;});}},place:()=>location.pathname.split('/')[2]||'hall',onnote:n=>tell(n)});
+function tell(n){let b=$('qnote');if(!b){b=document.createElement('div');b.id='qnote';b.setAttribute('role','status');document.body.append(b);}const p=document.createElement('p'),r=document.createElement('div'),bye=()=>{b.classList.remove('on');clearTimeout(tell.t);};p.textContent=n.text;n.acts.forEach(([l,f])=>{const q=document.createElement('button');q.textContent=l;q.onclick=()=>{f();bye();};r.append(q);});b.replaceChildren(p,r);b.classList.add('on');tell.t=setTimeout(bye,25000);}
+M.soften=v=>{pic.set(v);sized();};
 // ---- you
 const me=M.me={x:0,y:0,z:0,h:0,pitch:-.02,vx:0,vy:0,bob:0,eye:1.6,sit:null,ride:null,look:0,went:0};
 const stick=M.stick={on:false,id:null,x0:0,y0:0,x:0,y:0},keys=M.keys={};
@@ -104,7 +108,7 @@ function step(dt){
  cam.updateMatrixWorld();
  for(const m of M.mods)m.late?.(dt);
  if(mapPath&&fn%16===0){const d=mapPath.target;const g=Array.isArray(d)?d:place.N[place.node[d]];if(zoneNow===mapPath.id||!mapPath.end&&Math.hypot(g[0]-me.x,g[1]-me.y)<2.2&&Math.abs(g[2]-me.z)<2){mapPath=null;lineO.visible=false;}else redraw();}
- want();st.r.render(st.s,cam);for(const m of M.mods)m.after?.(st.r);if(snap){const f=snap;snap=null;f(st.r.domElement);}
+ want();const soft=pic.dpr;if(snap&&soft<pic.room)pic.set(pic.room);/* a photo is always drawn at full size */shine?.frame?.(cam,dt);st.r.render(st.s,cam);for(const m of M.mods)m.after?.(st.r);if(snap){const f=snap;snap=null;f(st.r.domElement);if(soft<pic.room)pic.set(soft);}
  if(fn%7===0)hud();M.clock?.(M.hour(),1-(M.hour()%6)/6);fn++;}
 // look at yourself from behind, without the camera ending up inside a wall
 let camD=2.9;M.behind=(d,up,side,h,pitch)=>{const c=Math.cos(h),s=Math.sin(h),cp=Math.cos(pitch),sp=Math.sin(pitch);let k=d;for(let i=.4;i<=d+.2;i+=.2){const x=me.x-c*i*cp,y=me.y-s*i*cp,z=me.z+up-sp*i;if(z<me.z+.25||wallAt(x,y,z)||wallAt(x-s*.24,y+c*.24,z)||wallAt(x+s*.24,y-c*.24,z)||place.blocked(x,y,z)&&i<d){k=Math.max(.05,i-.38);break;}}camD=k<camD?k:lerp(camD,k,.08);M.close_=camD<.85;/* no room behind you: look out of your own eyes instead */if(M.close_)up=lerp(up,1.62,1-camD/.85);cam.position.set(me.x-c*camD*cp+s*side,eyeZ+up-sp*camD,-(me.y-s*camD*cp-c*side));cam.rotation.set(pitch,h-PI/2,0,'YXZ');};
@@ -120,18 +124,17 @@ M.hud=()=>{actKey=null;hud();};
 let got=0;function want(){if(fn%20)return;const f=me.z>3||place.onEsc(me.x,me.y,me.z);if(!st.parts.up&&(f||got>2))st.part('up').then(()=>M.fresh());if(!st.parts.low&&(!f||got>2))st.part('low').then(()=>M.fresh());if(!st.parts.out&&(got>1||/lot|trail/.test(sessionDoor)&&st.parts.low))st.part('out').then(()=>{st.trees();M.fresh();});got+=.25;
  const L=st.parts.low?.g,Upp=st.parts.up?.g;}
 M.fresh=()=>{if(M.lit)st.reflect();};
-// ---- slow phones get a softer picture, but only if that helps
-let acc=0,cnt=0,was=0,rest=3;function perf(dt){if(document.hidden||M.NOPERF||dt>.15)return;if(rest>0){rest-=dt;return;}acc+=dt;if(++cnt<90)return;const a=acc/cnt;acc=cnt=0;if(was&&a>was*.95){if(dpr<M.dpr0)dpr=Math.min(M.dpr0,dpr+.2);was=0;rest=40;soft();return;}was=0;if(a<1/45||dpr<=1)return;was=a;dpr=Math.max(1,dpr-.2);soft();}M.dpr0=dpr;M.soften=v=>{dpr=v;soft();};
-function loop(ts){requestAnimationFrame(loop);if(M.pause)return;const dt=prev?Math.min(.1,Math.max(.001,(ts-prev)/1000)):1/60;if(prev)perf((ts-prev)/1000);prev=ts;step(M.dt??dt);st.feed();}
+function loop(ts){requestAnimationFrame(loop);if(M.pause)return;const real=prev?(ts-prev)/1000:0,dt=prev?Math.min(.1,Math.max(.001,real)):1/60;prev=ts;if(st.q.length)qual.hush(1);qual.begin();step(M.dt??dt);qual.end(st.r.getContext());st.feed();if(real&&!M.NOPERF&&!document.hidden)qual.tick(real);}
 M.step=step;
 // ---- when the phone takes its graphics memory back: wait, paint the light again, carry on from the same spot
 let gone=0,busy=false;const lights=async()=>{if(busy)return;busy=true;try{M.trim?.(true);for(let i=0;i<4;i++){await st.relight();if(!st.dark())break;await new Promise(r=>setTimeout(r,400*2**i));}}catch(e){console.error('light',e);}busy=false;M.pause=false;prev=0;if(started)hint('The lights are back on.',1600);};
-st.r.domElement.addEventListener('webglcontextlost',()=>{gone=Date.now();M.pause=true;if(started)hint('One moment. Turning the lights back on…',15000);});
+let shown=0;/* a phone wipes any page it put aside; that says nothing about the picture. Losing it while you are looking does */
+st.r.domElement.addEventListener('webglcontextlost',()=>{if(!document.hidden&&performance.now()-shown>4000)qual.lost();gone=Date.now();M.pause=true;if(started)hint('One moment. Turning the lights back on…',15000);});
 st.r.domElement.addEventListener('webglcontextrestored',()=>{gone=0;lights();});
 setInterval(()=>{if(document.hidden){if(gone)gone=Date.now();return;}if(gone&&Date.now()-gone>5000&&Date.now()-(+sessionStorage.getItem('mall.re')||0)>6e4){sessionStorage.setItem('mall.re',Date.now());location.reload();}},1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{if(!gone&&!busy&&st.live&&st.dark())lights();},500);});
+document.addEventListener('visibilitychange',()=>{shown=performance.now();if(!document.hidden)setTimeout(()=>{if(!gone&&!busy&&st.live&&st.dark())lights();},500);});
 // ---- begin
-async function begin(){size();let cameBack=false;try{cameBack=!!sessionStorage.getItem('mall.back');}catch{}/* home from another world: no welcome card a second time */const z=seam.start();try{const q=location.hash.slice(1);if(/^(lot|trail|main)$/.test(q))sessionDoor='enter-'+q;}catch{}
+async function begin(){pic.size();let cameBack=false;try{cameBack=!!sessionStorage.getItem('mall.back');}catch{}/* home from another world: no welcome card a second time */const z=seam.start();try{const q=location.hash.slice(1);if(/^(lot|trail|main)$/.test(q))sessionDoor='enter-'+q;}catch{}
  const info=await st.data();place=M.place=new Place(info);M.info=info;spawn(z.id);const again_=back();M.light=setTime(M.ms());lastTime=M.ms();
  const f=me.z>3?'up':'low';await Promise.all([st.part('hall'),st.part('roof'),st.part(f),place.ware.at(me.x,me.y,me.z)?import('./ware.js').then(w=>w.first(M)):0]);M.clock=await buildSigns(st,info,SHOPS);
  step(1/60);st.reflect();M.lit=M.light;await pictures();document.body.classList.remove('slow','down');document.body.classList.add('ready');window.mallUp?.();st.live=true;requestAnimationFrame(loop);if(again_||cameBack){M.homeAgain=true;open();}
@@ -141,7 +144,9 @@ addEventListener('pagehide',()=>{if(started&&!me.ride)try{sessionStorage.setItem
 const back=()=>{try{const q=JSON.parse(sessionStorage.getItem('mall.at')||'0');if(!q||sessionStorage.getItem('mall.back')||performance.getEntriesByType('navigation')[0]?.type!=='back_forward'&&Date.now()-(+sessionStorage.getItem('mall.re')||0)>15e3||q[0]!==location.pathname||Date.now()-q[5]>36e5||location.hash)return false;put(q[1],q[2],q[3],q[4]);zoneNow=place.zone(q[1],q[2],q[3])?.id||'hall';return true;}catch{return false;}};
 const open=door=>{if(door&&zoneNow==='hall'&&door!==sessionDoor){sessionDoor=door;spawn('hall',1);}started=true;document.body.classList.add('open');if(!M.homeAgain)hint(phone?'Left thumb walks, right thumb looks. Walk up to anything and tap it.':'W A S D to walk, drag to look, click anything.',9000);M.hud();if(!M.homeAgain)setTimeout(()=>{let s=0;try{s=localStorage.getItem('mall.map');}catch{}if(!s&&!openSheet&&!me.ride&&!M.holding?.())hint('Not sure where to go? Tap Map. It has a list of fun things to try.',7000);},38000);import('./sound.js').then(s=>s.default(M,$('soundbtn'))).catch(()=>{});};
 document.querySelectorAll('#title [data-door]').forEach(b=>b.onclick=()=>open(b.dataset.door));$('go')&&($('go').onclick=()=>open());
-$('mapbtn').onclick=()=>{try{localStorage.setItem('mall.map','1');}catch{}showMap();};$('helpbtn')&&($('helpbtn').onclick=()=>M.card({title:'How to get around',acts:[['Open the map',showMap],['Back to the fountain',toFountain,'soft']],facts:phone?[['Walk:','slide your left thumb'],['Look:','slide your right thumb'],['Tap:','anything you want to know about'],['Ride:','push up to go, sideways to turn, down to stop'],['Find a shop:','Map, then follow the gold line on the floor'],['Doorways:','get the Triangle, then open one to any shop'],['Lost?','tap Back to the fountain']]:[['Walk:','W A S D, hold Shift to run'],['Look:','drag, or the arrow keys'],['Tap:','click anything you want to know about'],['Do the gold button:','E'],['Map:','M']]}));$('more').onclick=()=>show('menu');$('credbtn').onclick=()=>show('credits');$('where').onclick=()=>{const s=SHOPS.find(q=>q.id===seam.current.id);M.card(s?{title:s.n,text:s.d,acts:[['Share this shop',()=>share(s.n)]]}:{title:'The Mall',text:'Five sides, two floors, twenty shops. Every shop has its own address, and everything in it is free.',acts:[['Open the map',showMap],['Back to the fountain',toFountain,'soft'],['Share',()=>share('The Mall'),'soft']]});};
+$('mapbtn').onclick=()=>{try{localStorage.setItem('mall.map','1');}catch{}showMap();};$('helpbtn')&&($('helpbtn').onclick=()=>M.card({title:'How to get around',acts:[['Open the map',showMap],['Back to the fountain',toFountain,'soft']],facts:phone?[['Walk:','slide your left thumb'],['Look:','slide your right thumb'],['Tap:','anything you want to know about'],['Ride:','push up to go, sideways to turn, down to stop'],['Find a shop:','Map, then follow the gold line on the floor'],['Doorways:','get the Triangle, then open one to any shop'],['Lost?','tap Back to the fountain']]:[['Walk:','W A S D, hold Shift to run'],['Look:','drag, or the arrow keys'],['Tap:','click anything you want to know about'],['Do the gold button:','E'],['Map:','M']]}));$('more').onclick=()=>show('menu');$('credbtn').onclick=()=>show('credits');
+{const b=el('button','','Picture');b.id='picbtn';$('soundbtn').after(b);const s=el('section','sheet'),x=el('button','x','×'),h=el('div');s.id='picture';h.id='picbox';x.setAttribute('aria-label','Close');x.onclick=close;s.append(x,el('h2','','Picture'),h);document.body.append(s);b.onclick=()=>{h.replaceChildren(panel(qual));show('picture');};}
+$('where').onclick=()=>{const s=SHOPS.find(q=>q.id===seam.current.id);M.card(s?{title:s.n,text:s.d,acts:[['Share this shop',()=>share(s.n)]]}:{title:'The Mall',text:'Five sides, two floors, twenty shops. Every shop has its own address, and everything in it is free.',acts:[['Open the map',showMap],['Back to the fountain',toFountain,'soft'],['Share',()=>share('The Mall'),'soft']]});};
 const toFountain=()=>{close();M.stopLine?.();put(0,9.4,0,-PI/2);};
 const share=M.share=async(t,u=location.origin+location.pathname)=>{try{if(navigator.share){await navigator.share({title:t,url:u});return;}await navigator.clipboard.writeText(u);hint('Link copied.');}catch{}};$('sharebtn').onclick=()=>share(document.title.split(' · ')[0]);
 document.querySelectorAll('.sheet .x').forEach(b=>b.onclick=close);
