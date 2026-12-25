@@ -358,8 +358,40 @@ export class Fluid {
   }
 
   // Build a triangle mesh around the particles for which select(i) is true.
+  // Render-only wet film: a dark damp ring under every lone drop / drop edge that touches the sand, so beads sit IN a
+  // wet spot instead of on dry sand. Returns a copy of the wetness map (the simulation's own map is not touched).
+  wetFilm(groundFn, strength = 0.5) {
+    const w = this.wet; if (!w || !this.dens) return w ? w.data : null;
+    const out = Float32Array.from(w.data), res = w.res, cell = w.size / res;
+    const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const r = this.s * 3.2, kc = Math.ceil(r / cell);
+    for (let i = 0; i < this.n; i++) {
+      const sparse = 1 - ss(0.3, 0.9, this.dens[i]);
+      if (sparse < 0.05) continue;
+      const px = this.x[i * 3], py = this.x[i * 3 + 1], pz = this.x[i * 3 + 2];
+      if (py - groundFn(px, pz) > this.s * 3.5) continue;
+      const cx = Math.floor((px - w.origin[0]) / cell), cz = Math.floor((pz - w.origin[1]) / cell);
+      for (let dz = -kc; dz <= kc; dz++) for (let dx = -kc; dx <= kc; dx++) {
+        const x = cx + dx, z = cz + dz; if (x < 1 || z < 1 || x >= res - 1 || z >= res - 1) continue;
+        const ddx = (x + 0.5) * cell + w.origin[0] - px, ddz = (z + 0.5) * cell + w.origin[1] - pz;
+        const q2 = (ddx * ddx + ddz * ddz) / (r * r); if (q2 >= 1) continue;
+        const v = strength * sparse * (1 - q2) * (1 - q2);
+        const k = x + res * z; if (v > out[k]) out[k] = v;
+      }
+    }
+    return out;
+  }
+
+  // gloss map for the renderer: where there is still water lying on the sand (film), the sand is shiny; once it has
+  // infiltrated (film gone) it is matte. Straight from the simulated film field.
+  updateGloss() {
+    const w = this.wet; if (!w || !w.film) return;
+    const N = w.res * w.res; if (!w.gloss) w.gloss = new Float32Array(N);
+    const cap = w.saturation || 1.5; for (let i = 0; i < N; i++) { const t = Math.min(1, Math.max(0, (w.film[i] - 0.008 * cap) / (0.092 * cap))); w.gloss[i] = t * t * (3 - 2 * t); }
+  }
+
   surface(select = () => true, opts = {}) {
-    const R = opts.radius ?? this.s * 2.2, cell = opts.cell ?? this.s * 0.5, iso = opts.iso ?? 0.3;
+    const R = opts.radius ?? this.s * 2.2, cell0 = opts.cell ?? this.s * 0.5, iso = opts.iso ?? 0.3;
     const x = this.x, idx = [];
     const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
     for (let i = 0; i < this.n; i++) if (select(i)) {
@@ -367,19 +399,81 @@ export class Fluid {
       for (let a = 0; a < 3; a++) { mn[a] = Math.min(mn[a], x[i * 3 + a]); mx[a] = Math.max(mx[a], x[i * 3 + a]); }
     }
     if (idx.length === 0) return null;
-    const origin = [mn[0] - R - cell, mn[1] - R - cell, mn[2] - R - cell];
-    const nx = Math.ceil((mx[0] - mn[0] + 2 * R + 2 * cell) / cell) + 1, ny = Math.ceil((mx[1] - mn[1] + 2 * R + 2 * cell) / cell) + 1, nz = Math.ceil((mx[2] - mn[2] + 2 * R + 2 * cell) / cell) + 1;
+    const RB = R * (opts.varied ? 3.4 : 1);   // room for stretched drops
+    let cell = cell0;   // a stray far-away particle must not blow up the grid: coarsen the cell instead of failing
+    const RB0 = R * (opts.varied ? 3.4 : 1), cells = (c) => Math.ceil((mx[0] - mn[0] + 2 * RB0 + 2 * c) / c) * Math.ceil((mx[1] - mn[1] + 2 * RB0 + 2 * c) / c) * Math.ceil((mx[2] - mn[2] + 2 * RB0 + 2 * c) / c);
+    while (cells(cell) > 30e6) cell *= 1.25;
+    if (cell !== cell0) opts.coarsened = cell;
+    const origin = [mn[0] - RB - cell, mn[1] - RB - cell, mn[2] - RB - cell];
+    const nx = Math.ceil((mx[0] - mn[0] + 2 * RB + 2 * cell) / cell) + 1, ny = Math.ceil((mx[1] - mn[1] + 2 * RB + 2 * cell) / cell) + 1, nz = Math.ceil((mx[2] - mn[2] + 2 * RB + 2 * cell) / cell) + 1;
     if (nx * ny * nz > 40e6) throw new Error('fluid surface grid too large: ' + nx + 'x' + ny + 'x' + nz);
     const field = new Float32Array(nx * ny * nz);
-    const k = Math.ceil(R / cell);
+    // Drops: with `varied` (and per-particle density from the GPU solver) the lone drops stop being identical balls.
+    // A drop's weight is spread by its stable id into different sizes; fast ones stretch along their velocity (thin
+    // perpendicular, same volume); slow ones sitting on the sand squash flat and wide like a bead on a surface. The
+    // dense stream and pool (density ~1) use the plain round kernel, so they look exactly as before.
+    const V = opts.varied && this.dens ? opts.varied : null;
+    const hash = (i, k) => { let h = (Math.imul(i + 1, 0x9E3779B1) ^ Math.imul(k + 7, 0x85EBCA6B)) >>> 0; h = Math.imul(h ^ (h >>> 15), 0x2C1B3C6D) >>> 0; h = Math.imul(h ^ (h >>> 12), 0x297A2D39) >>> 0; return ((h ^ (h >>> 15)) >>> 0) / 4294967296; };
+    const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    let sparseCount = 0;
     for (const i of idx) {
       const px = x[i * 3], py = x[i * 3 + 1], pz = x[i * 3 + 2];
+      let amp = 1, aPar = 1, aPerp = 1, ux = 0, uy = 1, uz = 0;
+      if (V) {
+        const sparse = 1 - ss(0.3, 0.75, this.dens[i]);
+        if (sparse > 0.02) {
+          sparseCount++;
+          const id = this.id ? this.id[i] : i;
+          const r1 = hash(id, 1), r2 = hash(id, 2), r3 = hash(id, 3);
+          const vx = this.v[i * 3], vy = this.v[i * 3 + 1], vz = this.v[i * 3 + 2], sp = Math.hypot(vx, vy, vz);
+          // size: weight 0.5 .. 3 (squared random: many small, a few big). Round radius ~0.4R .. 0.73R
+          amp = 1 + sparse * ((0.5 + 2.5 * r1 * r1) - 1);
+          const fast = ss(0.12, 0.7, sp) * sparse;
+          const gh = opts.ground ? opts.ground(px, pz) : -1e9;
+          const sessile = sparse * (1 - ss(0.2, 0.7, sp)) * (1 - ss(this.s * 1.2, this.s * 3.5, py - gh));
+          if (fast > 0.05) {          // stretched along the motion
+            const L = 1 + Math.min(2.2, sp / (V.stretchSpeed ?? 0.7)) * fast;
+            aPar = L; aPerp = 1 / Math.sqrt(L); ux = vx / sp; uy = vy / sp; uz = vz / sp;
+          } else if (sessile > 0.05) { // thin sheet on the sand: flat and wide, each a different squash and width
+            const sq = 1 - sessile * (0.55 + 0.3 * r2);
+            aPar = sq; aPerp = 1 + sessile * (0.5 + 1.0 * r3) ; ux = 0; uy = 1; uz = 0;
+          } else {                     // slow in the air: an irregular blob, a random axis and stretch (never a perfect ball)
+            const th = r2 * 6.2832, cz = r3 * 2 - 1, sz = Math.sqrt(1 - cz * cz);
+            const L = 1 + sparse * (0.35 + 1.0 * hash(id, 4));
+            aPar = L; aPerp = 1 / Math.sqrt(L); ux = sz * Math.cos(th); uy = cz; uz = sz * Math.sin(th);
+          }
+        }
+      }
+      const Ri = R * Math.max(aPar, aPerp);
+      const k = Math.ceil(Ri / cell);
       const cx = Math.round((px - origin[0]) / cell), cy = Math.round((py - origin[1]) / cell), cz = Math.round((pz - origin[2]) / cell);
+      const ip2 = 1 / (R * R * aPar * aPar), pp2 = 1 / (R * R * aPerp * aPerp);
       for (let z = Math.max(0, cz - k); z <= Math.min(nz - 1, cz + k); z++) for (let y = Math.max(0, cy - k); y <= Math.min(ny - 1, cy + k); y++) for (let xx = Math.max(0, cx - k); xx <= Math.min(nx - 1, cx + k); xx++) {
         const dx = origin[0] + xx * cell - px, dy = origin[1] + y * cell - py, dz = origin[2] + z * cell - pz;
-        const q2 = (dx * dx + dy * dy + dz * dz) / (R * R);
-        if (q2 < 1) { const t = 1 - q2; field[xx + nx * (y + ny * z)] += t * t * t; }
+        const d2 = dx * dx + dy * dy + dz * dz;
+        const dpar = dx * ux + dy * uy + dz * uz;
+        const q2 = dpar * dpar * ip2 + (d2 - dpar * dpar) * pp2;
+        if (q2 < 1) { const t = 1 - q2; field[xx + nx * (y + ny * z)] += amp * t * t * t; }
       }
+    }
+    if (V) this.lastSparse = sparseCount;
+    // smooth the dense water (pools, stream core) so a shallow puddle gets a calm surface instead of the bumps of single particles;
+    // lone drops (low density) keep their own shape: only where the blurred density is high do we use the blurred value
+    if (opts.smooth) {
+      let a = field, b = new Float32Array(field.length);
+      const sx = 1, sy = nx, sz = nx * ny;
+      for (let it = 0; it < opts.smooth; it++) {
+        for (const [st, n, outer] of [[sx, nx, ny * nz], [sy, ny, nx * nz], [sz, nz, nx * ny]]) {
+          // 3-tap box along one axis (index math via strides)
+          for (let z = 0; z < nz; z++) for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
+            const i = x + nx * (y + ny * z); const c = st === sx ? x : st === sy ? y : z;
+            b[i] = (a[i] + (c > 0 ? a[i - st] : a[i]) + (c < n - 1 ? a[i + st] : a[i])) / 3;
+          }
+          const t = a; a = b; b = t;
+        }
+      }
+      const orig = field;
+      if (a !== orig) for (let i = 0; i < orig.length; i++) { const v = a[i]; const w = v < 0.35 ? 0 : v > 0.9 ? 1 : ((v - 0.35) / 0.55) ** 2 * (3 - 2 * (v - 0.35) / 0.55); orig[i] = orig[i] + (v * 1.0 - orig[i]) * w; }
     }
     // optional: clip the field below the ground so the water sits on the sand, not inside it
     if (opts.ground) {

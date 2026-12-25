@@ -93,3 +93,14 @@ export function buildEnvCDF(env) {
   // total integral of lum*sin over the sphere param space -> used for pdf
   return { cond, marg, total, rowSum };
 }
+
+// where the sun is in a sky picture and how strong it is: direction before rotation, light on a surface facing it, mean brightness of the rest of the sky
+export function findSun(env) {
+  const { width: W, height: H, data: d } = env; let best = 0, bx = 0, by = 0;
+  const lum = (o) => 0.2126 * d[o] + 0.7152 * d[o + 1] + 0.0722 * d[o + 2];
+  for (let i = 0; i < W * H; i++) { const l = lum(i * 4); if (l > best) { best = l; bx = i % W; by = (i / W) | 0; } }
+  let E = 0, sky = 0, om = 0;
+  for (let y = 0; y < H / 2; y++) { const w = 2 * Math.PI * Math.PI / (W * H) * Math.sin(Math.PI * (y + 0.5) / H); for (let x = 0; x < W; x++) { const l = lum((y * W + x) * 4); if (l > best * 0.1) E += l * w; else { sky += l * w; om += w; } } }
+  sky /= Math.max(om, 1e-9);
+  return { u: (bx + 0.5) / W, v: (by + 0.5) / H, irradiance: best > sky * 200 ? E : 0, sky };
+}

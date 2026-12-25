@@ -144,6 +144,8 @@ export async function loadGLTF(url, opts = {}) {
           if (nrm) { const d = v3.norm(m4.xformDir(world, [mesh.nrm[i * 3], mesh.nrm[i * 3 + 1], mesh.nrm[i * 3 + 2]])); mesh.nrm[i * 3] = d[0]; mesh.nrm[i * 3 + 1] = d[1]; mesh.nrm[i * 3 + 2] = d[2]; }
         }
         if (!nrm) computeNormals(mesh);
+        // corner values (wear, openness, piece number) packed in one float, only for files that say they carry them
+        if (json.asset?.extras?.hbCorner && prim.attributes.COLOR_0 !== undefined) { const c = accessor(prim.attributes.COLOR_0), k = c.length / n; mesh.aux = new Float32Array(n); for (let i = 0; i < n; i++) mesh.aux[i] = Math.round(c[i * k] * 255) + Math.round(c[i * k + 1] * 255) * 256 + Math.round(c[i * k + 2] * 255) * 65536; }
         meshes.push({ mesh, material: prim.material ?? 0, name: nd.name || ('node' + ni) });
       }
     }
@@ -151,7 +153,8 @@ export async function loadGLTF(url, opts = {}) {
   };
   const scene = json.scenes ? json.scenes[json.scene || 0] : { nodes: json.nodes.map((_, i) => i) };
   // opts.node: load only one root node of a set (a plant variant, one barrel) and stand it at the origin
-  const roots = (opts.node !== undefined && opts.node !== null) ? [opts.node] : scene.nodes;
+  const roots = opts.lod !== undefined ? scene.nodes.filter(i => (json.nodes[i].extras?.lod ?? json.nodes[i].extras?.hb?.lod) === opts.lod) : (opts.node !== undefined && opts.node !== null) ? [opts.node] : scene.nodes;
+  if (opts.lod !== undefined && !roots.length) throw new Error(`glTF ${url}: LOD${opts.lod} not found`);
   for (const ni of roots) visit(ni, m4.identity());
   if (opts.node !== undefined && opts.node !== null && meshes.length) {
     const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];

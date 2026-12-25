@@ -2,7 +2,7 @@
 // Builds geometry from the object list, runs the fluid to the requested time, extracts the
 // water surface, bakes the sand wetness map, flattens everything, and builds the BVH.
 
-import { m4, v3, lathe, bottle, sphere, box, heightfield, transformMesh, flattenMeshes, makeMesh, computeNormals } from './mesh.js';
+import { m4, v3, lathe, bottle, sphere, box, softBox, heightfield, transformMesh, flattenMeshes, makeMesh, computeNormals } from './mesh.js';
 
 // disc in the XZ plane facing -Y... built facing +Y then oriented with lookAlong(normal)
 function discMesh(radius, seg) {
@@ -22,8 +22,13 @@ function lookAlong(n) {
 }
 import { buildBVH } from './bvh.js';
 import { Fluid, latheSolid, profileSDF } from './fluid.js';
+import { Recorder, DropTracker } from './history.js';
+import { wetStats } from './wetstats.js';
+import { resolveLiquid, resolveSurface, resolveOutflow, bottleShellMass } from './physics-library.js';
+import { RigidBottle, SandBed } from './rigid-body.js';
+import { filmMesh } from './water-film.js';
 import { marchingTetrahedra } from './mc.js';
-import { parseHDR, buildEnvCDF } from './hdr.js';
+import { parseHDR, buildEnvCDF, findSun } from './hdr.js';
 
 const TEX_SIZE = 2048;
 
@@ -74,7 +79,8 @@ export async function buildScene(scene, opts = {}) {
     return i;
   };
   // material descriptors; models and lights append to this list, the GPU table is built at the end
-  const MAT_FLOATS = 28;
+  const MAT_FLOATS = 44;
+  const modelCache = new Map();
   const matList = matNames.map((n) => ({ ...scene.materials[n], name: n }));
   const addMaterial = (m) => { matList.push(m); matNames.push(m.name); matIndex[m.name] = matList.length - 1; return matList.length - 1; };
   const packMaterial = (m, o, out) => {
@@ -91,6 +97,12 @@ export async function buildScene(scene, opts = {}) {
     out.set([mr ? 1 : 0, m.alphaCutoff ?? 0, layerOf(m.emissiveTexture), (m.lightIndex ?? -1) + 1], o + 20);
     // sheen (fabric grazing glow), clearcoat (leather, varnished wood) + its roughness
     out.set([m.sheen ?? 0, m.sheenTint ?? 0.5, m.clearcoat ?? 0, m.clearcoatRoughness ?? 0.15], o + 24);
+    // optional pieces (0 = off): see-through share, varnish colour, wear on edges, dirt in gaps, piece-to-piece variation, dust, soft patches
+    const ct = m.clearcoatTint || [1, 1, 1], wc = m.wearColor || [0.6, 0.5, 0.4], dc = m.dirtColor || [0.05, 0.04, 0.03];
+    out.set([m.thin ?? 0, ct[0], ct[1], ct[2]], o + 28);
+    out.set([m.wear ?? 0, m.dirt ?? 0, m.vary ?? 0, m.dust ?? 0], o + 32);
+    out.set([wc[0], wc[1], wc[2], m.wearRoughness ?? 0.7], o + 36);
+    out.set([dc[0], dc[1], dc[2], m.patches ?? 0], o + 40);
   };
 
   // ---------- environment ----------
@@ -104,6 +116,7 @@ export async function buildScene(scene, opts = {}) {
   const solids = [];           // for the fluid
   const named = {};
   let groundFn = () => 0;
+  let motion = null, bed = null, motionMesh = null, groundMesh = null;
   const dispCache = {};
   for (const ob of scene.objects) {
     // with onObjectError set (the "make anything" page), a broken object is reported and skipped
@@ -114,7 +127,18 @@ export async function buildScene(scene, opts = {}) {
     await buildObject(ob);
   }
   async function buildObject(ob) {
-    const T = m4.fromTRS(ob.position || [0, 0, 0], ob.rotation || [0, 0, 0], ob.scale || [1, 1, 1]);
+    let position = ob.position || [0, 0, 0];
+    if (scene.event && scene.event.object === ob.name) {
+      const event = scene.event;
+      if (!['knock', 'drop', 'throw'].includes(event.kind)) throw new Error('event.kind must be knock, drop, or throw');
+      // For an upright bottle, its base is supported by the highest ground
+      // under the base ring, not the height at one arbitrarily chosen point.
+      const r=(ob.params?.radius ?? 0.0325)*0.92;
+      let support=groundFn(position[0],position[2]);
+      for(let k=0;k<16;k++) { const a=k*Math.PI/8; support=Math.max(support,groundFn(position[0]+r*Math.cos(a),position[2]+r*Math.sin(a))); }
+      position = [position[0], support + (event.height ?? 0), position[2]];
+    }
+    const T = ob.matrix || m4.fromTRS(position, ob.rotation || [0, 0, 0], ob.scale || [1, 1, 1]);
     const mat = matIndex[ob.material];
     if (mat === undefined && ob.type !== 'model' && ob.type !== 'building' && !ob.materials) throw new Error('unknown material ' + ob.material + ' on ' + ob.name);
     let mesh = null;
@@ -166,7 +190,7 @@ export async function buildScene(scene, opts = {}) {
     } else if (ob.type === 'sphere') {
       mesh = sphere(ob.radius ?? 0.5, ob.segments ?? 64, ob.rings ?? 40);
     } else if (ob.type === 'box') {
-      mesh = box(ob.size || [1, 1, 1]);
+      mesh = ob.bevel > 0 ? softBox(ob.size || [1, 1, 1], ob.bevel, ob.bevelSegments ?? 3, hash2(ob.name.length * 3.7 + (ob.name.charCodeAt(0) || 0), (ob.name.charCodeAt(ob.name.length - 1) || 0) * 1.3 + position[0] * 9 + position[2] * 5)) : box(ob.size || [1, 1, 1]);
     } else if (ob.type === 'lathe') {
       mesh = lathe(ob.profile, ob.segments ?? 96);
       if (ob.collider) solids.push(latheSolid(ob.profile, T));
@@ -225,23 +249,33 @@ export async function buildScene(scene, opts = {}) {
       // standard 3D file: glTF 2.0 / .glb or OBJ+MTL; its materials become scene materials
       const { loadGLTF, loadOBJ } = await import('./gltf.js');
       const src = /^(https?:|blob:|data:|\/)/.test(ob.src) ? ob.src : base + ob.src;
-      const model = /\.obj$/i.test(ob.src) ? await loadOBJ(src, { log }) : await loadGLTF(src, { log, files: ob.files || null, node: ob.node });
-      const localMat = model.materials.map((m) => {
-        const ov = (ob.materials && ob.materials[m.name]) || null;
-        if (ob.material) return matIndex[ob.material];
-        const desc = { ...m, ...(ov || {}), name: ob.name + '/' + m.name };
-        if (ov && ov.baseColorTexture === null) delete desc.baseColorTexture;
-        return addMaterial(desc);
-      });
+      // Reuse decoded GLBs and their materials across placed instances; transform a fresh mesh copy.
+      const key = JSON.stringify([src, ob.node, ob.lod, ob.files, ob.material, ob.materials, ob.cacheModel ? null : ob.name]);
+      let entry = modelCache.get(key);
+      if (!entry) {
+        const model = /\.obj$/i.test(ob.src) ? await loadOBJ(src, { log }) : await loadGLTF(src, { log, files: ob.files || null, node: ob.node, lod: ob.lod });
+        const localMat = model.materials.map((m) => {
+          const ov = (ob.materials && ob.materials[m.name]) || null;
+          if (ob.material) return matIndex[ob.material];
+          const desc = { ...m, ...(ov || {}), name: ob.name + '/' + m.name };
+          if (ov && ov.baseColorTexture === null) delete desc.baseColorTexture;
+          return addMaterial(desc);
+        });
+        entry = { model, localMat }; modelCache.set(key, entry);
+      }
+      const { model, localMat } = entry;
       for (const prim of model.meshes) {
-        transformMesh(prim.mesh, T);
-        meshes.push({ mesh: prim.mesh, materialId: localMat[prim.material], name: ob.name + ':' + prim.name });
+        const mesh = { pos: prim.mesh.pos.slice(), nrm: prim.mesh.nrm.slice(), uv: prim.mesh.uv, idx: prim.mesh.idx, aux: prim.mesh.aux };
+        transformMesh(mesh, T);
+        meshes.push({ mesh, materialId: localMat[prim.material], name: ob.name + ':' + prim.name });
       }
       log(`model ${ob.name}: ${model.meshes.length} primitives`);
       return;
     } else throw new Error('unknown object type ' + ob.type);
     transformMesh(mesh, T);
     meshes.push({ mesh, materialId: mat, name: ob.name });
+    if (scene.event && scene.event.object === ob.name) motionMesh = { mesh, pos: mesh.pos.slice(), nrm: mesh.nrm.slice(), initial: T };
+    if (ob.ground && ob.type==='heightfield') groundMesh = { mesh, pos: mesh.pos.slice(), nrm: mesh.nrm.slice(), segments: ob.segments || [200,200] };
     log(`object ${ob.name}: ${mesh.idx.length / 3} triangles`);
   }
 
@@ -299,16 +333,50 @@ export async function buildScene(scene, opts = {}) {
   stats.dropped = dropped;
 
   // ---------- fluid ----------
+  // buildFluid(time) steps the simulation forward to `time` (it never restarts: the GPU session and the CPU
+  // solver both keep their state), surfaces the free water, meshes the bottle pool and bakes the wetness map.
+  // Stills call it once; clips call S.update(time) for every frame (see tools/clip.mjs).
   let wetMap = null, fluidStats = null;
   const fl = scene.fluid;
+  // material / physics library (src/physics-library.js): liquid + ground surface -> solver, wet map and renderer numbers. Scene values override.
+  let liquid = null, groundPhys = null;
   if (fl) {
-    const tf = performance.now();
-    const fluid = new Fluid({ spacing: fl.spacing ?? 0.0025, ground: groundFn, solids, iterations: fl.iterations ?? 4, viscosity: fl.viscosity ?? 0.02, wetness: fl.sand ? { res: fl.sand.resolution ?? 256, origin: fl.sand.origin, size: fl.sand.size, absorbRate: fl.sand.absorbRate, deposit: fl.sand.deposit, diffusion: fl.sand.diffusion, saturation: fl.sand.saturation, trail: fl.sand.trail } : null, capacity: fl.capacity ?? 80000 });
+    liquid = resolveLiquid(fl.liquid || 'water', fl.liquidOverride || {});
+    if (fl.ground) {
+      const sres = fl.sand?.resolution ?? 256, ssize = fl.sand?.size ?? 0.3;
+      groundPhys = resolveSurface(fl.ground, { cell: ssize / sres, vp: Math.pow(fl.spacing ?? 0.0025, 3), over: fl.groundOverride || {} });
+      const { render: gr, properties, name, friction, ...simSand } = groundPhys;
+      fl.sand = { ...simSand, ...(fl.sand || {}) };
+      if (fl.friction === undefined) fl.friction = friction;
+      scene.render = scene.render || {};
+      for (const k of Object.keys(gr)) if (scene.render[k] === undefined) scene.render[k] = gr[k];
+    }
+    if (fl.viscosity === undefined) fl.viscosity = liquid.viscosity;
+    if (fl.cohesion === undefined) fl.cohesion = liquid.cohesion;
+  }
+  let buildFluid = null, disposeFluid = () => {}, fluidObj = null, rec0 = null, flowFallOut = null;
+  const flowRows = [];
+  const renderedGround = (x,z) => {
+    if(!groundMesh) return groundFn(x,z);
+    const p=groundMesh.mesh.pos,[nx,nz]=groundMesh.segments,w=nx+1;
+    const x0=p[0],z0=p[2],dx=p[3]-x0,dz=p[w*3+2]-z0;
+    if(Math.abs(dx)<1e-9 || Math.abs(dz)<1e-9 || Math.abs(p[5]-z0)>1e-6 || Math.abs(p[w*3]-x0)>1e-6) return groundFn(x,z);
+    const fx=(x-x0)/dx,fz=(z-z0)/dz;
+    if(fx<0 || fz<0 || fx>=nx || fz>=nz) return groundFn(x,z);
+    const i=Math.floor(fx),j=Math.floor(fz),u=fx-i,v=fz-j;
+    const a=(i+w*j)*3,b=a+3,c=a+w*3,d=c+3;
+    return u+v<=1 ? p[a+1]+(p[b+1]-p[a+1])*u+(p[c+1]-p[a+1])*v : p[d+1]+(p[c+1]-p[d+1])*(1-u)+(p[b+1]-p[d+1])*(1-v);
+  };
+  if (fl) {
+    const fluid = new Fluid({ spacing: fl.spacing ?? 0.0025, ground: groundFn, solids, iterations: fl.iterations ?? 4, viscosity: fl.viscosity ?? 0.02, maxSpeed: fl.maxSpeed, friction: fl.friction, wetness: fl.sand ? { res: fl.sand.resolution ?? 256, origin: fl.sand.origin, size: fl.sand.size, absorbRate: fl.sand.absorbRate, deposit: fl.sand.deposit, diffusion: fl.sand.diffusion, saturation: fl.sand.saturation, trail: fl.sand.trail } : null, capacity: fl.capacity ?? 80000 });
+    fluidObj = fluid;
     let container = null;
     if (fl.source && fl.source.object) {
       container = named[fl.source.object];
       if (!container) throw new Error('fluid source object not found: ' + fl.source.object);
-      const level = fl.source.fillLevel;
+      // fillHeight is a world-vertical fill surface above the initial bottle base;
+      // unlike an absolute fillLevel it works when the same bottle is dropped.
+      const level = fl.source.fillHeight != null ? container.matrix[13] + fl.source.fillHeight : fl.source.fillLevel;
       // fill the cavity: lattice points below the level and inside the inner wall by more than a radius
       const bb = fluidBounds(container);
       const count = fluid.fill(bb.min, bb.max, (x, y, z) => {
@@ -321,58 +389,165 @@ export async function buildScene(scene, opts = {}) {
       });
       log(`fluid: filled ${count} particles in ${fl.source.object}`);
     }
+    if (scene.event) {
+      if (!container || scene.event.object !== fl.source.object || !groundPhys || !fl.sand) throw new Error('event needs a fluid container and a library ground with a wet map');
+      if (!(fl.gpu ?? true) || !opts.device) throw new Error('moving-container events require the GPU fluid solver');
+      const rawGround=groundFn, w=fl.sand;
+      bed=new SandBed({origin:w.origin,size:w.size,res:w.resolution ?? 256,ground:rawGround,material:groundPhys.properties});
+      let localSum=[0,0,0];
+      for(let i=0;i<fluid.n;i++) {
+        const p=m4.xformPoint(container.inv,[fluid.x[3*i],fluid.x[3*i+1],fluid.x[3*i+2]]);
+        for(let j=0;j<3;j++) localSum[j]+=p[j];
+      }
+      const ob=scene.objects.find((o)=>o.name===scene.event.object), waterMass=fluid.n*Math.pow(fluid.s,3)*liquid.density;
+      motion=new RigidBottle({container,event:scene.event,bed,waterMass,emptyMass:bottleShellMass(container,ob.params?.wall ?? 0.0004,scene.event.bodyMaterial || 'pet'),
+        waterLocalCenter:localSum.map((v)=>v/Math.max(fluid.n,1)),onEvent:(e)=>opts.history?.H.addEvent(e)});
+      for(let i=0;i<fluid.n;i++) {
+        const v=motion.velocityAt([fluid.x[3*i],fluid.x[3*i+1],fluid.x[3*i+2]]);
+        fluid.v.set(v,i*3);
+      }
+      groundFn=(x,z)=>bed.groundHeight(x,z);
+      log(`event ${scene.event.kind}: bottle ${motion.emptyMass.toFixed(4)} kg, water ${waterMass.toFixed(4)} kg`);
+    }
     if (fl.emitter) fluid.addEmitter({ start: 0, stop: 1e9, radius: 0.004, speed: 0.5, ...fl.emitter });
     const dt = fl.dt ?? 1 / 240;
-    const steps = Math.round(scene.time / dt);
     let maxN = fluid.n;
+    // neck flow model (physics lives in fluid-gpu.wgsl ctlPass): geometry of the neck from the container, parameters from scene.fluid.flow
+    const ff = container ? { ...resolveOutflow(liquid, container.mouthInnerRadius), ...(fl.flow || {}) } : null;
+    let flowCfg = null;
+    if (ff && ff.enabled !== false && container) {
+      const gateY = container.height - (ff.gateBelowLip ?? 0.016);
+      const Tm = container.matrix;
+      const gc = m4.xformPoint(Tm, [0, gateY, 0]), lip = m4.xformPoint(Tm, [0, container.height, 0]);
+      const ax = [Tm[4], Tm[5], Tm[6]]; const axl = Math.hypot(...ax); for (let a = 0; a < 3; a++) ax[a] /= axl;
+      const rn = container.mouthInnerRadius, sigma = ff.surfaceTension ?? liquid.surfaceTension, rho = liquid.density, g = 9.81;
+      const dpBubble = ff.bubbleEntryPa ?? (rho * g * rn + 2 * sigma / rn);
+      const dpReset = -(ff.overshoot ?? 0.25) * dpBubble;
+      const vGlug = ff.glugVolume ?? 8e-6;     // water volume that leaves per bubble that gets in (sets how stiff the bottle's air is)
+      flowCfg = { gateY, rn, cd: ff.cd ?? 0.7, gc, ax, vp: Math.pow(fluid.s, 3), kg: (dpBubble - dpReset) / vGlug, dpBubble, dpReset,
+        qDrip: ff.dripBelow ?? 3e-6, dropN: ff.dropParticles ?? 90, a0: ff.rippleAmplitude ?? 0.03, airPath: ff.airPath ?? 0,
+        rho, holdFlow: ff.holdsBelow ?? 0, fall: Math.max(0.005, lip[1] - groundFn(lip[0] + ax[0] * 0.04, lip[2] + ax[2] * 0.04)), hold: ff.holdDepth ?? 0.002, sigmaRho: sigma / rho, logSteps: ff.logSteps ?? 16000 };
+      flowFallOut = flowCfg.fall;
+      log(`liquid ${liquid.name}, ground ${fl.ground || '(scene sand values)'}; flow model: neck r ${(rn * 1000).toFixed(1)} mm, gate at ${gateY.toFixed(3)}, gate centre y ${gc[1].toFixed(4)}, fall ${(flowCfg.fall * 1000).toFixed(0)} mm, Kg ${(flowCfg.kg / 1e6).toFixed(1)} MPa/m3, bubble ${dpBubble.toFixed(0)} Pa, airPath ${flowCfg.airPath}`);
+    }
+    const sandCfg = fl.sand ? { repellency: fl.sand.repellency ?? 0.5, beadMax: fl.sand.beadMax ?? 0.9, dryThr: fl.sand.dryThreshold ?? 0.08, afterBead: fl.sand.afterBeadSoak ?? 3,
+      permAmp: fl.sand.permeabilityNoise ?? 0.5, permScale: fl.sand.permeabilityScale ?? 110, drift: fl.sand.slopeDrift ?? 0.6, dimple: fl.sand.dimple ?? 1.2e-4,
+      pinning: fl.sand.edgePinning ?? 0, infilTau: fl.sand.infiltrationTau ?? 0.35, capacity: fl.sand.saturation ?? 1.5, impactSpread: groundPhys?.properties.impactLateralEnergy ?? 0.18 } : null;
     const useGPU = (fl.gpu ?? true) && opts.device && container && fluid.wet && !fl.emitter;
-    if (useGPU) {
-      const { runGPUFluid } = await import('./fluid-gpu.js');
-      const r = await runGPUFluid(opts.device, { cpu: fluid, steps, dt, container, groundFn, log, baseUrl: base, groundRect: fl.groundRect });
-      log(`gpu fluid: ${r.initial} -> ${r.particles} particles, ${r.absorbed} absorbed, ${r.seconds.toFixed(1)}s`);
-      fluidStats = { solver: 'webgpu', particles: fluid.n, maxParticles: maxN, steps, absorbed: fluid.absorbed, seconds: (performance.now() - tf) / 1000 };
-    } else {
-      for (let i = 0; i < steps; i++) {
-        fluid.step(dt);
-        if (fluid.n > maxN) maxN = fluid.n;
-        if (i % 60 === 0) log(`fluid t=${(fluid.time).toFixed(3)}s particles=${fluid.n} absorbed=${fluid.absorbed} maxSpeed=${(fluid.maxSpeedSeen || 0).toFixed(2)}`);
-        if (opts.yield && i % 30 === 0) await opts.yield();
+    let session = null, jsSteps = 0;
+    // event log + trails (src/history.js): GPU-side events (hit / soak / splash / bead) and the flow rows always feed the stats;
+    // particle read-backs only when `samples` is on (the traced 1-in-trackMod trails, plus `lowRows` for all other particles);
+    // drop clusters only with `drops`, coarse sand grids only with `sandGrids`. The optional parts are off unless asked for.
+    const hopt = useGPU && container ? opts.history : null;
+    const exitLocalY = container ? container.height - 0.0006 + 0.003 : 0;
+    const isInside = (x, y, z) => m4.xformPoint(container.inv, [x, y, z])[1] < exitLocalY;
+    let rec = null, dropTracker = null;
+    const setRec = () => { rec0 = rec; };
+    if (hopt) { rec = new Recorder(hopt.H, { dt, n: fluid.n + (fl.splash ? Math.min(fl.splash.extra ?? 30000, fluid.cap - fluid.n) : 0), isInside, trackMod: hopt.trackMod ?? 10, lowEvery: hopt.lowEvery ?? 8, evKeep: hopt.evKeep ?? 1, lowMod: hopt.lowMod ?? 1, lowRows: !!hopt.lowRows, sandGrids: !!hopt.sandGrids }); if (hopt.drops) dropTracker = new DropTracker(hopt.H); }
+    setRec();
+    disposeFluid = () => { if (session) { session.destroy(); session = null; } };
+    buildFluid = async (time, simOnly = false) => {
+      const dyn = [];
+      const tf = performance.now();
+      const steps = Math.round(time / dt);
+      if (useGPU) {
+        if (!session) { const { createGPUFluid } = await import('./fluid-gpu.js'); session = await createGPUFluid(opts.device, { cpu: fluid, dt, container, groundFn, motion, bed, historyObject: hopt?.H, log, baseUrl: base, groundRect: fl.groundRect, cohesion: fl.cohesion ?? 0, splash: fl.splash || null, soakSaturation: fl.sand?.soakSaturation ?? 0, flow: flowCfg, sandCfg,
+          history: hopt ? { exitY: exitLocalY, stride: hopt.stride ?? 5, capacity: hopt.capacity, onSample: hopt.samples === false ? null : (st, pos, vel) => rec.sample(st, pos, vel) } : null }); }
+        await session.advanceTo(steps);
+        const r = await session.snapshot();
+        const frows = await session.drainFlow();
+        for (const fr of frows) flowRows.push(fr);
+        if (motion) { const released=flowRows.reduce((a,r)=>a+r.released,0); motion.setWaterMass(Math.max(0,(motion.initialWaterParticles ?? (motion.initialWaterParticles=fluidStats?.maxParticles ?? maxN))-released)*Math.pow(fluid.s,3)*liquid.density); }
+        if (rec) {
+          rec.events(await session.drainEvents()); rec.flow(frows, flowCfg ? flowCfg.gc : null); if (dropTracker) dropTracker.update(steps * dt, fluid, isInside, fluid.s * 1.8);
+          const sst = wetStats(fluid.wet.data, fluid.wet.film, fluid.wet.res, fluid.wet.size / fluid.wet.res, fl.sand?.saturation ?? 1.5);
+          rec.sandRow(steps * dt, sst, fluid.wet.data, fluid.wet.film, fluid.absorbed, Math.pow(fluid.s, 3), fluid.wet.res, 8);
+        }
+        if (fluid.wet && fluid.updateGloss) fluid.updateGloss(steps * dt, fl.sand?.glossTau ?? 0.6);
+        log(`gpu fluid: ${r.initial} -> ${r.particles} particles, ${r.absorbed} absorbed, ${r.seconds.toFixed(1)}s`);
+        fluidStats = { solver: 'webgpu', particles: fluid.n, maxParticles: maxN, steps, absorbed: fluid.absorbed, seconds: (performance.now() - tf) / 1000 };
+      } else {
+        for (let i = jsSteps; i < steps; i++) {
+          fluid.step(dt);
+          if (fluid.n > maxN) maxN = fluid.n;
+          if (i % 60 === 0) log(`fluid t=${(fluid.time).toFixed(3)}s particles=${fluid.n} absorbed=${fluid.absorbed} maxSpeed=${(fluid.maxSpeedSeen || 0).toFixed(2)}`);
+          if (opts.yield && i % 30 === 0) await opts.yield();
+        }
+        jsSteps = Math.max(jsSteps, steps);
+        fluidStats = { solver: 'js', particles: fluid.n, maxParticles: maxN, steps, absorbed: fluid.absorbed, seconds: (performance.now() - tf) / 1000 };
       }
-      fluidStats = { solver: 'js', particles: fluid.n, maxParticles: maxN, steps, absorbed: fluid.absorbed, seconds: (performance.now() - tf) / 1000 };
-    }
-    log(`fluid done: ${JSON.stringify(fluidStats)}`);
+      log(`fluid done: ${JSON.stringify(fluidStats)}`);
+      if (simOnly) return dyn;
 
-    const waterMat = matIndex[fl.material];
-    // surface of the free water (outside the container)
-    let select = () => true;
-    let level = null;
-    const plug = 0.003; // the pool pokes a few mm past the lip so no flat cap shows inside the mouth
-    const exitY = container ? container.height - 0.0006 + plug : 0; // pool (and plug) below it, free water above it
-    if (container) {
-      const inBottle = (i) => container && (m4.xformPoint(container.inv, [fluid.x[i * 3], fluid.x[i * 3 + 1], fluid.x[i * 3 + 2]])[1] < exitY);
-      select = (i) => !inBottle(i);
-      // stream spill guard: particles still inside the neck count as pool, not stream
-      // water level inside the bottle at this moment = high percentile of the contained particles' height
-      const ys = [];
-      for (let i = 0; i < fluid.n; i++) if (inBottle(i)) ys.push(fluid.x[i * 3 + 1]);
-      ys.sort((a, b) => a - b);
-      level = ys.length ? ys[Math.floor(ys.length * 0.985)] + fluid.s * 0.3 : null;
-    }
-    const surf = fluid.surface(select, { radius: fl.surface?.radius ?? fluid.s * 2.2, cell: fl.surface?.cell ?? fluid.s * 0.5, iso: fl.surface?.iso ?? 0.3, ground: groundFn });
-    if (surf) { meshes.push({ mesh: surf, materialId: waterMat, name: 'fluid-surface' }); log(`fluid surface: ${surf.idx.length / 3} triangles`); }
-    // clean pool inside the container at the simulated level
-    const fillOb = scene.objects.find((o) => o.type === 'bottle_fill');
-    if (fillOb && container && level !== null) {
-      const pool = poolMesh(container, level, fillOb.cell ?? 0.001, exitY);
-      if (pool) { transformMesh(pool, m4.identity()); meshes.push({ mesh: pool, materialId: matIndex[fillOb.material], name: fillOb.name }); log(`pool: level ${level.toFixed(4)} m, ${pool.idx.length / 3} triangles`); }
-    }
-    if (fluid.wet) {
-      wetMap = { data: fluid.wet.data, res: fluid.wet.res, origin: fluid.wet.origin, size: fluid.wet.size };
-      let mx = 0, cnt = 0, sum = 0; for (const v of fluid.wet.data) { if (v > mx) mx = v; if (v > 0.2) cnt++; sum += v; }
-      log('wetness map: max ' + mx.toFixed(2) + ', ' + cnt + ' cells > 0.2, total ' + sum.toFixed(1));
-      fluidStats.wetMax = mx; fluidStats.wetCells = cnt;
-    }
-    stats.fluid = fluidStats;
+      if (motion && motionMesh) {
+        const delta=m4.mul(motion.matrix(),m4.invertRigid(motionMesh.initial)), mm=motionMesh.mesh;
+        for(let i=0;i<mm.pos.length;i+=3) {
+          const p=m4.xformPoint(delta,[motionMesh.pos[i],motionMesh.pos[i+1],motionMesh.pos[i+2]]), n=m4.xformDir(delta,[motionMesh.nrm[i],motionMesh.nrm[i+1],motionMesh.nrm[i+2]]);
+          mm.pos.set(p,i); mm.nrm.set(n,i);
+        }
+      }
+      if (bed && groundMesh) {
+        const gm=groundMesh.mesh, cs=bed.cell;
+        for(let i=0;i<gm.pos.length;i+=3) {
+          const x=groundMesh.pos[i], z=groundMesh.pos[i+2], h=bed.sample(x,z), nx=groundMesh.nrm[i], ny=groundMesh.nrm[i+1], nz=groundMesh.nrm[i+2];
+          gm.pos[i+1]=groundMesh.pos[i+1]+h;
+          const sx=(bed.sample(x+cs,z)-bed.sample(x-cs,z))/(2*cs), sz=(bed.sample(x,z+cs)-bed.sample(x,z-cs))/(2*cs);
+          const n=v3.norm([nx-sx*ny,ny,nz-sz*ny]); gm.nrm.set(n,i);
+        }
+      }
+
+      const waterMat = matIndex[fl.material];
+      // surface of the free water (outside the container)
+      let select = () => true;
+      let level = null;
+      const plug = 0.003; // the pool pokes a few mm past the lip so no flat cap shows inside the mouth
+      const exitY = container ? container.height - 0.0006 + plug : 0; // pool (and plug) below it, free water above it
+      if (container) {
+        const inBottle = (i) => container && (m4.xformPoint(container.inv, [fluid.x[i * 3], fluid.x[i * 3 + 1], fluid.x[i * 3 + 2]])[1] < exitY);
+        select = (i) => !inBottle(i) && !(fluid.bead && fluid.bead[i]);
+        // stream spill guard: particles still inside the neck count as pool, not stream
+        // water level inside the bottle at this moment = high percentile of the contained particles' height
+        const ys = [];
+        for (let i = 0; i < fluid.n; i++) if (inBottle(i)) ys.push(fluid.x[i * 3 + 1]);
+        ys.sort((a, b) => a - b);
+        level = ys.length ? ys[Math.floor(ys.length * 0.985)] + fluid.s * 0.3 : null;
+      }
+      { const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9]; for (let i = 0; i < fluid.n; i++) for (let a = 0; a < 3; a++) { const v = fluid.x[i * 3 + a]; if (v < mn[a]) mn[a] = v; if (v > mx[a]) mx[a] = v; } log('particle bounds x ' + mn[0].toFixed(3) + '..' + mx[0].toFixed(3) + ' y ' + mn[1].toFixed(3) + '..' + mx[1].toFixed(3) + ' z ' + mn[2].toFixed(3) + '..' + mx[2].toFixed(3) + ' n=' + fluid.n); if (fluid.id) { let ns = 0; const mn2 = [1e9,1e9,1e9], mx2 = [-1e9,-1e9,-1e9]; for (let i = 0; i < fluid.n; i++) if (fluid.id[i] >= 152217) { ns++; for (let a = 0; a < 3; a++) { const v = fluid.x[i*3+a]; if (v < mn2[a]) mn2[a] = v; if (v > mx2[a]) mx2[a] = v; } } log('spawned alive ' + ns + ' bounds ' + mn2.map((v) => v.toFixed(3)) + ' .. ' + mx2.map((v) => v.toFixed(3))); } }
+      const surf = fluid.surface(select, { radius: fl.surface?.radius ?? fluid.s * 2.2, cell: fl.surface?.cell ?? fluid.s * 0.5, iso: fl.surface?.iso ?? 0.3, ground: groundFn, varied: fl.surface?.varied ?? null, smooth: fl.surface?.smooth ?? 0 });
+      if (fluid.dens) { const h = [0,0,0,0,0]; for (let i = 0; i < fluid.n; i++) h[Math.min(4, Math.floor(fluid.dens[i] / 0.25))]++; log('fluid density histogram (<.25,<.5,<.75,<1,>=1): ' + h.join(' ') + ', varied drops ' + (fluid.lastSparse ?? 0)); }
+      // short-lived beads on dry, water-repellent sand: a dusty skin (sand grains stick to the water), their own mesh and material
+      if (fl.beadMaterial && fluid.bead && matIndex[fl.beadMaterial] !== undefined) {
+        const bsel = (i) => fluid.bead[i] && m4.xformPoint(container.inv, [fluid.x[i * 3], fluid.x[i * 3 + 1], fluid.x[i * 3 + 2]])[1] >= exitY;
+        let nb = 0; for (let i = 0; i < fluid.n; i++) if (bsel(i)) nb++;
+        fluidStats && (fluidStats.beads = nb);
+        if (nb > 0) { const bm = fluid.surface(bsel, { radius: fluid.s * 2.0, cell: fl.surface?.cell ?? fluid.s * 0.5, iso: 0.3, ground: groundFn, varied: null }); if (bm) dyn.push({ mesh: bm, materialId: matIndex[fl.beadMaterial], name: 'fluid-beads', dynamic: true }); }
+      }
+      if (surf) { dyn.push({ mesh: surf, materialId: waterMat, name: 'fluid-surface', dynamic: true }); log(`fluid surface: ${surf.idx.length / 3} triangles`); }
+      if (fl.ground && fluid.wet?.film) {
+        const fm=filmMesh({film:fluid.wet.film,res:fluid.wet.res,origin:fluid.wet.origin,size:fluid.wet.size,
+          particleVolume:Math.pow(fluid.s,3),deposit:fl.sand.deposit,ground:renderedGround});
+        if(fm) dyn.push({mesh:fm,materialId:waterMat,name:'surface-water-film',dynamic:true});
+      }
+      // clean pool inside the container at the simulated level
+      const fillOb = scene.objects.find((o) => o.type === 'bottle_fill');
+      if (fillOb && container && level !== null) {
+        const pool = poolMesh(container, level, fillOb.cell ?? 0.001, exitY);
+        if (pool) { transformMesh(pool, m4.identity()); dyn.push({ mesh: pool, materialId: matIndex[fillOb.material], name: fillOb.name, dynamic: true }); log(`pool: level ${level.toFixed(4)} m, ${pool.idx.length / 3} triangles`); }
+      }
+      if (fluid.wet) {
+        const haloK = fl.surface?.varied?.film ?? 0;    // 0 = off: the dark patch is only ever the simulated moisture
+        const film = haloK > 0 && fluid.wetFilm ? fluid.wetFilm(groundFn, haloK) : fluid.wet.data;
+        // Library surfaces render surface water as geometry. The substrate then
+        // receives moisture only; it does not fake that layer with gloss.
+        wetMap = { data: film, gloss: fl.ground ? new Float32Array(fluid.wet.res*fluid.wet.res) : (fluid.wet.gloss || null), dent: fluid.wet.dent || null, res: fluid.wet.res, origin: fluid.wet.origin, size: fluid.wet.size };
+        let mx = 0, cnt = 0, sum = 0; for (const v of fluid.wet.data) { if (v > mx) mx = v; if (v > 0.2) cnt++; sum += v; }
+        log('wetness map: max ' + mx.toFixed(2) + ', ' + cnt + ' cells > 0.2, total ' + sum.toFixed(1));
+        fluidStats.wetMax = mx; fluidStats.wetCells = cnt;
+      }
+      stats.fluid = fluidStats;
+      return dyn;
+    };
+    for (const m of await buildFluid(scene.time)) meshes.push(m);
   }
 
   // ---------- lights ----------
@@ -549,7 +724,67 @@ export async function buildScene(scene, opts = {}) {
   log(`BVH: ${flat.triCount} triangles, ${bvh.nodeCount} nodes, depth ${bvh.maxDepth}, ${stats.bvhSeconds.toFixed(2)}s`);
   stats.buildSeconds = (performance.now() - t0) / 1000;
 
-  return { bvh, matData, images, env, cdf, wetMap, camera: scene.camera, environment: scene.environment, render: scene.render || {}, stats, groundFn, meshes, matNames, lightData, lightCount: lightDefs.length,
+  // clips: advance the fluid to `time` and rebuild only what the water touches (its meshes, the wetness map, the BVH).
+  // Everything static (textures, sky, sand, bottle) is reused. Returns the fields R.updateGeometry() needs.
+  // probes (no meshes, no BVH): advance the simulation only and hand back the Fluid + controller rows
+  const advance = async (time) => { const dyn = await buildFluid(time, true); return { fluid: fluidObj, flowRows }; };
+  const update = async (time) => {
+    if (!buildFluid) throw new Error('scene has no fluid: nothing to animate');
+    const tu = performance.now();
+    const dyn = await buildFluid(time);
+    const list = meshes.filter((m) => !m.dynamic).concat(dyn);
+    const fl2 = flattenMeshes(list);
+    const tb2 = performance.now();
+    const bvh2 = buildBVH(fl2);
+    return { bvh: bvh2, wetMap, fluid: fluidObj, flowRows, triangles: fl2.triCount, fluidStats, bvhSeconds: (performance.now() - tb2) / 1000, updateSeconds: (performance.now() - tu) / 1000 };
+  };
+
+  // Replace baked rigid-body geometry at an exact recorded frame. Static materials and lighting stay resident.
+  const updateFrameObjects = (objects) => {
+    const t = performance.now();
+    const list = objects.map(ob => {
+      if (ob.type !== 'mesh' || matIndex[ob.material] === undefined) throw new Error('invalid frame mesh or material: ' + ob.name);
+      const mesh = makeMesh(ob.vertices, new Array(ob.vertices.length).fill(0), new Array(ob.vertices.length / 3 * 2).fill(0), ob.indices);
+      computeNormals(mesh);
+      return { mesh, materialId: matIndex[ob.material], name: ob.name };
+    });
+    const flat = flattenMeshes(list), bvh = buildBVH(flat);
+    return { bvh, wetMap, triangles: flat.triCount, bvhSeconds: (performance.now()-t)/1000 };
+  };
+
+  const eventStats = () => {
+    if (!motion) return null;
+    const state=motion.stats(), impactTime=state.impact?.t, vp=Math.pow(fluidObj.s,3);
+    const emitted=rec0?.agg?.emittedSet;
+    let preImpactParticles=null;
+    if(emitted && impactTime != null) { preImpactParticles=0; for(const t of emitted.values()) if(t<impactTime) preImpactParticles++; }
+    const wm=fluidObj.wet, M=motion.matrix(), mouth=m4.xformPoint(M,[0,motion.container.height,0]);
+    const axis=[M[4],M[6]], length=Math.hypot(...axis) || 1, dir=[-axis[0]/length,-axis[1]/length];
+    const a=m4.xformPoint(M,[0,0.012,0]), b=m4.xformPoint(M,[0,motion.container.bodyTop,0]);
+    const sx=b[0]-a[0], sz=b[2]-a[2], len2=sx*sx+sz*sz, cell=wm.size/wm.res;
+    let back=0,under=0,filmVolume=0,maxFilmDepth=0,boundaryWetCells=0,wetCells=0;
+    for(let z=0;z<wm.res;z++) for(let x=0;x<wm.res;x++) {
+      const i=x+wm.res*z, px=wm.origin[0]+(x+0.5)*cell, pz=wm.origin[1]+(z+0.5)*cell;
+      const depth=wm.film[i]*vp/(fl.sand.deposit*cell*cell); filmVolume+=depth*cell*cell; maxFilmDepth=Math.max(maxFilmDepth,depth);
+      const wet=wm.data[i]>=fl.sand.saturation*0.15 || depth>=0.00001;
+      if(!wet) continue;
+      wetCells++; if(x<2 || z<2 || x>=wm.res-2 || z>=wm.res-2) boundaryWetCells++;
+      const rx=px-mouth[0],rz=pz-mouth[2],along=rx*dir[0]+rz*dir[1],across=Math.abs(rx*dir[1]-rz*dir[0]);
+      if(along>0 && along<motion.container.height+2*motion.container.radius && across<2*motion.container.radius) back++;
+      const t=len2>1e-12 ? Math.max(0,Math.min(1,((px-a[0])*sx+(pz-a[2])*sz)/len2)) : 0;
+      if(Math.hypot(px-(a[0]+t*sx),pz-(a[2]+t*sz))<=motion.container.radius) under++;
+    }
+    return {...state,preImpactParticles,waterSpilledBeforeImpactMl:preImpactParticles==null?null:preImpactParticles*vp*1e6,
+      backSpreadAreaCm2:back*cell*cell*1e4,underBottleWetAreaCm2:under*cell*cell*1e4,
+      filmVolumeMl:filmVolume*1e6,maxFilmDepthMm:maxFilmDepth*1000,wetCells,boundaryWetCells,
+      backSpreadDefinition:'wet or filmed area from the final mouth toward the bottle, within one bottle length and two radii sideways; threshold 15% pore capacity or 0.01 mm film'};
+  };
+
+  // which optional pieces this scene asks for; anything not asked for is compiled out of the tracer
+  const has = (...k) => matList.some((m) => k.some((x) => Array.isArray(m[x]) ? m[x].some((v) => v !== 1) : m[x] > 0));
+  const look = scene.look || null;
+  const pieces = { USE_PICK: !!look?.lightPick, USE_HAZE: !!look?.haze, USE_METAL: !!look?.roughMetal, USE_NOISE: !!(look?.finish || look?.haze), USE_THIN: has('thin'), USE_COAT: has('clearcoatTint'), USE_WEAR: has('wear', 'dirt', 'vary', 'dust', 'patches') };
+  return { look, pieces, sun: look ? findSun(env) : null, update, updateFrameObjects, advance, eventStats, recorder: () => rec0, get flowFall() { return flowFallOut; }, fluid: fluidObj, flowRows, dispose: disposeFluid, bvh, matData, images, env, cdf, wetMap, camera: scene.camera, environment: scene.environment, render: scene.render || {}, stats, groundFn, meshes, matNames, lightData, lightCount: lightDefs.length,
     lightTris: Float32Array.from(lightTriList.length ? lightTriList : new Array(9).fill(0)), lightCdf: Float32Array.from(lightCdfList.length ? lightCdfList : [1]) };
 }
 

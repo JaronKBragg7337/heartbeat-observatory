@@ -243,6 +243,24 @@ export function box(size = [1, 1, 1]) {
 
 // Flat or displaced ground in the XZ plane, centered at the origin, facing +Y.
 // heightFn(x, z) -> y. uvScale = texture repeats across the whole plate.
+// a box with rounded edges (nothing real has a perfectly sharp one). The corner values mark the edges, so `wear` can rub them.
+export function softBox(size = [1, 1, 1], bevel = 0.004, seg = 3, one = 0.5) {
+  const h = size.map((s) => s / 2), b = Math.min(bevel, Math.min(...h) * 0.9), pos = [], nrm = [], uv = [], idx = [], aux = [];
+  const line = (H) => { const L = []; for (let i = 0; i <= seg; i++) L.push([-H + b * (1 - Math.tan((1 - i / seg) * Math.PI / 4)), 1]); const e = Math.min(b * 3 + 0.004, (H - b) * 0.6); if (H - b > 1e-6) L.push([-(H - b) + e, 0], [H - b - e, 0]); for (let i = seg; i >= 0; i--) L.push([H - b * (1 - Math.tan((1 - i / seg) * Math.PI / 4)), 1]); return L; };
+  for (let a = 0; a < 3; a++) for (const s of [-1, 1]) {
+    const u = (a + 1) % 3, v = (a + 2) % 3, U = line(h[u]), V = line(h[v]), o = pos.length / 3;
+    for (const [y, wy] of V) for (const [x, wx] of U) {
+      const p = [0, 0, 0]; p[a] = s * h[a]; p[u] = x; p[v] = y;
+      const q = p.map((c, i) => Math.max(-h[i] + b, Math.min(h[i] - b, c))), d = v3.norm(v3.sub(p, q));
+      pos.push(q[0] + d[0] * b, q[1] + d[1] * b, q[2] + d[2] * b); nrm.push(...d);
+      const t = a === 0 ? [p[2], p[1]] : a === 1 ? [p[0], p[2]] : [p[0], p[1]]; uv.push(t[0] + h[a === 0 ? 2 : 0], t[1] + h[a === 1 ? 2 : 1]);
+      aux.push(Math.round(Math.max(wx, wy) * 255) + 255 * 256 + Math.round(one * 255) * 65536);
+    }
+    const n = U.length; for (let j = 0; j + 1 < V.length; j++) for (let i = 0; i + 1 < n; i++) { const k = o + j * n + i; if (s > 0) idx.push(k, k + 1, k + n + 1, k, k + n + 1, k + n); else idx.push(k, k + n + 1, k + 1, k, k + n, k + n + 1); }
+  }
+  const m = makeMesh(pos, nrm, uv, idx); m.aux = Float32Array.from(aux); return m;
+}
+
 export function heightfield(size = [2, 2], segments = [200, 200], heightFn = () => 0, uvRepeat = 1) {
   const [sx, sz] = size, [nx, nz] = segments;
   const pos = [], uv = [], idx = [];
@@ -274,7 +292,7 @@ export function flattenMeshes(list) {
         const vi = idx[k + c];
         const o = t * 12 + c * 4;
         pos[o] = p[vi * 3]; pos[o + 1] = p[vi * 3 + 1]; pos[o + 2] = p[vi * 3 + 2]; pos[o + 3] = c === 0 ? materialId : 0;
-        nrm[o] = n[vi * 3]; nrm[o + 1] = n[vi * 3 + 1]; nrm[o + 2] = n[vi * 3 + 2]; nrm[o + 3] = 0;
+        nrm[o] = n[vi * 3]; nrm[o + 1] = n[vi * 3 + 1]; nrm[o + 2] = n[vi * 3 + 2]; nrm[o + 3] = mesh.aux ? mesh.aux[vi] : 0;
         uv[t * 6 + c * 2] = u[vi * 2]; uv[t * 6 + c * 2 + 1] = u[vi * 2 + 1];
       }
       t++;

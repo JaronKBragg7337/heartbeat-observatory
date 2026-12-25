@@ -205,14 +205,28 @@
    ],
    "size": 0.3,
    "resolution": 256,
-   "absorbRate": 40,
-   "deposit": 0.25,
+   "absorbRate": 36,
+   "deposit": 0.2,
    "diffusion": 0.004,
    "saturation": 1.5,
-   "trail": 0.2
+   "trail": 0.06,
+   "soakSaturation": 0.5,
+   "infiltrationTau": 0.03
   },
   "surface": {
-   "iso": 0.3
+   "iso": 0.3,
+   "varied": {
+    "stretchSpeed": 0.4,
+    "film": 0.4
+   }
+  },
+  "cohesion": 0.004,
+  "splash": {
+   "minSpeed": 0.2,
+   "probability": 0.1,
+   "up": 0.9,
+   "sideways": 0.5,
+   "extra": 12000
   }
  },
  "render": {
