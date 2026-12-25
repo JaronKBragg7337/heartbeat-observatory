@@ -178,7 +178,7 @@ export class People{
  /** height, metres of one walk cycle, eye height standing, and how far in front of the chair a person stands after 'rise' */
  facts(name){const L=lib[name]?.L;if(!L)return null;const f=L.f,k=(f.th+f.ca)/(M.ref.th+M.ref.ca),r=M.j.fit.rise;return{tall:f.ms.tall,stride:M.clip.walk.stride*k,carry:M.clip.carry.stride*k,eye:L.eyes[0].y,rise:r[2]+(r[3]-r[2])*k,tris:L.h.t,points:L.h.n};}
  end(){for(const[k,v]of this.on)if(!v.seen)this.drop(k,v);if(this.shade)this.floor();}
- floor(){const S=this.shade,I=M.I;if(this.on.size*3>S.cap)S.make(this.on.size*4);
+ floor(){if(!M)return; /* the movement file is still on its way: nobody stands anywhere yet */ const S=this.shade,I=M.I;if(this.on.size*3>S.cap)S.make(this.on.size*4);
   for(const v of this.on.values()){const B=v.b,o=B.o,k=o.scale.x,ry=o.rotation.y,y=o.position.y+.008;let mx=0,mz=0;
    for(const s of['l','r']){t1.copy(B.b[0].position);qb.copy(B.b[0].quaternion);for(const n of['thigh_','calf_','foot_']){const b=B.b[I[n+s]];t1.add(t2.copy(b.position).applyQuaternion(qb));qb.multiply(b.quaternion);}
     const up=Math.max(0,t1.y-.11);t1.z+=.055;t1.multiplyScalar(k).applyQuaternion(o.quaternion);const x=o.position.x+t1.x,z=o.position.z+t1.z;mx+=x/2;mz+=z/2;S.put(x,y,z,ry,.115*k,.215*k,.72*Math.exp(-up*7));}
