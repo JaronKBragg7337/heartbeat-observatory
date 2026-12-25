@@ -6,14 +6,14 @@
    "date": "2026-12-24",
    "title": "The Defender: walk into court and try the case",
    "tool": "Claude Opus 5.6 (Dello) with Claude helpers, Anthropic; idea by Jaron, brief by Claude Opus 5.5",
-   "image": "/lab/the-defender-3d/a/cover.jpg",
+   "image": "/games/the-defender-3d/a/cover.jpg",
    "what": "You are the defense lawyer. It starts the night before on Canal Street, where you can walk the scene, look out the witness's window and find what others missed. In the morning you walk through security, into a real-looking courtroom, and sit in your seat. You pick the jury, question witnesses, object under real rules, and build your closing from the court record. Twelve jurors each have a life and their own doubts. After the verdict you see the jury room as they argue, and a sealed envelope tells you what really happened. First person, or watch the whole room from above.",
    "made": "Remade from scratch in two days after Jaron asked for a full rebuild of the old courtroom game. The first case has 34 people and 1,193 spoken lines in 33 voices. The whole town around the courthouse is solid from every angle a player can reach. Picture settings go from Lightest to Showpiece, and the game steps down by itself if a phone struggles.",
    "honest": "Not there yet: one case so far. Jaron played it all the way through on his iPhone and lost 12 to 0; it is hard. The Showpiece setting has not been tried on a real phone. The old version is kept at /lab/the-defender-3d/old/.",
    "links": [
     [
      "Try the case",
-     "/lab/the-defender-3d/"
+     "/games/the-defender-3d/"
     ],
     [
      "The old version",

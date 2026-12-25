@@ -47,8 +47,13 @@
       "permanent": false
     },
     {
-      "source": "/games/the-defender-3d/",
-      "destination": "/lab/the-defender-3d/",
+      "source": "/lab/the-defender-3d/",
+      "destination": "/games/the-defender-3d/",
+      "permanent": false
+    },
+    {
+      "source": "/lab/the-defender-3d/new/",
+      "destination": "/games/the-defender-3d/",
       "permanent": false
     },
     {
@@ -152,13 +157,28 @@
       "permanent": false
     },
     {
-      "source": "/games/the-defender-3d",
-      "destination": "/lab/the-defender-3d/",
+      "source": "/lab/the-defender-3d",
+      "destination": "/games/the-defender-3d/",
       "permanent": false
     },
     {
-      "source": "/games/the-defender-3d/:path*",
-      "destination": "/lab/the-defender-3d/:path*",
+      "source": "/lab/the-defender-3d/new",
+      "destination": "/games/the-defender-3d/",
+      "permanent": false
+    },
+    {
+      "source": "/lab/the-defender-3d/a/:path*",
+      "destination": "/games/the-defender-3d/a/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/lab/the-defender-3d/js/:path*",
+      "destination": "/games/the-defender-3d/js/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/lab/the-defender-3d/defender.css",
+      "destination": "/games/the-defender-3d/defender.css",
       "permanent": false
     },
     {
