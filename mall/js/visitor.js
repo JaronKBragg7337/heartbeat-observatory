@@ -13,14 +13,16 @@ const TRIP=[
  {slot:231,id:'watering-can',say:'The gardener uses one a lot like this.'},
  {slot:307,id:'space-moon-globe',say:'The moon, in both hands. That is new for me.'},
  {slot:346,id:'snow-globe',say:'A whole winter, about the size of a grapefruit.'},
+ {slot:'violin/hero',id:'violin',say:'Two thin plates of wood, and it can fill a hall.'},
+ {slot:'defender/gavel',id:'court-gavel',say:'I wrote that case. I still get nervous in here.'},
  {slot:453,id:'milkshake',say:'I cannot taste it. I still wanted to look.'},
  {slot:254,id:'kingdom-crown',say:'From The Kingdom. I am not trying it on.'},
  {slot:37,id:'road-hard-hat',say:'The sawmill crew wears these. Back where I started.'}];
 export default async function(M){
- const{st,place,me}=M,S=M.info.slots,I=M.items,shop=(x,y,z)=>place.zone(x,y,z)?.name||stops.find(s=>s.where&&Math.hypot(s.x-x,s.y-y)<1)?.where||'the hall';
+ const{st,place,me}=M,S=M.info.slots,I=M.items;for(const q of TRIP)if(typeof q.slot==='string'){const[z,t]=q.slot.split('/');q.slot=S.findIndex(s=>s.s===z&&s.tag===t);}/* the upper floors get rebuilt, so their places go by name */for(let i=TRIP.length;i--;)if(!S[TRIP[i].slot]||!I[TRIP[i].id])TRIP.splice(i,1);const shop=(x,y,z)=>place.zone(x,y,z)?.name||stops.find(s=>s.where&&Math.hypot(s.x-x,s.y-y)<1)?.where||'the hall';
  const L=[];let T=0;
  // ---- plan the walk once: where to stand, the way there, and how long each part takes
- const add=(p,d,o)=>{L.push({p,t0:T,d,...o});T+=d;},floor=z=>z>4?UP:0;
+ const add=(p,d,o)=>{L.push({p,t0:T,d,...o});T+=d;},floor=z=>Math.floor((z+1.5)/UP)*UP;
  const stops=TRIP.map((q,i)=>{const s=S[q.slot],it=I[q.id],a=(s.h+180)*D2,f=[Math.sin(a),-Math.cos(a)],z=floor(s.z),r=(it.size[1]/2)+(s.on==='floor'?.62:s.on==='counter'?.95:.55);let[x,y]=q.at||place.free(s.x+f[0]*r,s.y+f[1]*r,z,.3);const o={...q,i,s,it,x,y,z,h:Math.atan2(s.y-y,s.x-x)};
   if(q.to){const[tx,ty,tz,th]=q.to,b=th*D2,g=[Math.sin(b),-Math.cos(b)];const[ex,ey]=place.free(tx+g[0]*.85,ty+g[1]*.85,tz,.3);o.end={x:ex,y:ey,z:tz,h:Math.atan2(ty-ey,tx-ex)};}return o;});
  stops.forEach((q,i)=>{const b=stops[(i+stops.length-1)%stops.length],from=b.end||b,way=(a,b)=>{const A=[a.x,a.y,a.z],B=[b.x,b.y,b.z];return new Line(b.via?[...place.route(A,b.via[0]),...b.via.slice(1),B]:a.via?[A,...a.via.slice(1).reverse(),...place.route(a.via[0],B)]:place.route(A,B));};const w=way(from,q);

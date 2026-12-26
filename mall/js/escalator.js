@@ -1,4 +1,4 @@
-// The moving parts of the four escalators: steps you can see, solid landings top and bottom, closed sides, and handrails that end properly.
+// The moving parts of every escalator: steps you can see, solid landings top and bottom, closed sides, and handrails that end properly.
 // The first real phone test found a hole here (12/22): the building only had the dark underside, so near the top you looked straight down to the ground floor.
 import {THREE,clamp,patch,cubeUniform} from './stage.js';
 import {UP} from './place.js';
@@ -32,10 +32,10 @@ export default async function(M){
   p.push(...half);bend([-B,.985],[0,.985],[B,.985+B*sl]);for(let i=1;i<6;i++){const t=B+(L-2*B)*i/6;p.push([t,.985+t*sl]);}bend([L-B,UP+.985-B*sl],[L,UP+.985],[L+B,UP+.985]);p.push(...half.map(q=>[L-q[0],UP+q[1]]).reverse());
   const m=14,P=[],N=[],I=[],W=.043,H=.027;p.forEach((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)],l1=Math.hypot(q[0]-a[0],q[1]-a[1])||1,l2=Math.hypot(b[0]-q[0],b[1]-q[1])||1;let dx=(q[0]-a[0])/l1+(b[0]-q[0])/l2,dy=(q[1]-a[1])/l1+(b[1]-q[1])/l2;const d=Math.hypot(dx,dy);dx/=d;dy/=d;/* across: x. up out of the loop: (-dy,dx) */for(let j=0;j<=m;j++){const t=j/m*Math.PI*2,c=Math.cos(t),z=Math.sin(t),nx=c/W,nz=z/H,k=Math.hypot(nx,nz);P.push(x+c*W,q[1]+dx*z*H,q[0]-dy*z*H);N.push(nx/k,dx*nz/k,-dy*nz/k);if(i&&j<m){const o=i*(m+1)+j,u=o-m-1;I.push(u,u+1,o,u+1,o+1,o);}}});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setIndex(I);return g;};
- for(const e of place.i.esc){const ac=cubeUniform(),mk=o=>patch(new THREE.MeshStandardMaterial({roughness:.5,metalness:.35,...o}),{ac,key:'it'}),L=e.L,G=new THREE.Group();G.position.set(e.a[0],0,-e.a[1]);/* local z runs along the escalator, x to its right */G.rotation.y=Math.atan2(e.d[0],-e.d[1]);
+ for(const e of place.i.esc){const ac=cubeUniform(),mk=o=>patch(new THREE.MeshStandardMaterial({roughness:.5,metalness:.35,...o}),{ac,key:'it'}),L=e.L,G=new THREE.Group();G.position.set(e.a[0],e.z0,-e.a[1]);/* local z runs along the escalator, x to its right */G.rotation.y=Math.atan2(e.d[0],-e.d[1]);
   const steps=new THREE.InstancedMesh(stepGeo(),mk({map:T,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),N);steps.frustumCulled=false;const body=new THREE.Mesh(still(L),mk({vertexColors:true,side:THREE.DoubleSide})),rail=mk({color:0x17191b,roughness:.55,metalness:0,side:THREE.DoubleSide});G.add(steps,body,new THREE.Mesh(railGeo(L,-1),rail),new THREE.Mesh(railGeo(L,1),rail));st.s.add(G);
-  units.push({e,G,L,steps,ac,x:(e.a[0]+e.b[0])/2,y:(e.a[1]+e.b[1])/2,lit:-9,drawn:0});}
+  units.push({e,G,L,steps,ac,x:(e.a[0]+e.b[0])/2,y:(e.a[1]+e.b[1])/2,z:e.z0,lit:-9,drawn:0});}
  const move=u=>{const o=(M.t*SPEED*u.e.dir%RUN+RUN)%RUN;for(let i=0;i<N;i++){const t=-.8+i*RUN+o-RUN*.5;m4.makeTranslation(0,clamp(t/u.L,0,1)*UP+.008,t);u.steps.setMatrixAt(i,m4);}u.steps.instanceMatrix.needsUpdate=true;};
  for(const u of units)move(u);M.escalators=units;
- return{frame(){for(const u of units){const d=Math.hypot(u.x-M.me.x,u.y-M.me.y);if(M.t-u.lit>3){u.lit=M.t;st.probes.at(u.x,u.y,UP*.62,u.ac.value);}if(d<34)move(u);}}};
+ return{frame(){for(const u of units){const d=Math.hypot(u.x-M.me.x,u.y-M.me.y);if(M.t-u.lit>3){u.lit=M.t;st.probes.at(u.x,u.y,u.z+UP*.62,u.ac.value);}if(d<34&&Math.abs(M.me.z-u.z-UP/2)<UP*1.6)move(u);}}};
 }
