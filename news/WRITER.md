@@ -27,6 +27,11 @@ at the next story break; until then it keeps looping the last show.
    question every 3 hours, each item stamped with when the wire first saw it. Also read yesterday's `wire/` file, but only items first
    seen after 06:00 yesterday (after the last show). It exists because one night the internet dropped and most desks never wrote: if the
    desks are thin or missing, build the show from the wire. Same labels and weight as the captures; its safety-word items go to Satya separately.
+   **MISSING AI = SAY SO (Jaron 12/27/2026: "Any and I mean ANY AI out of the news is critical ... the news needs labeled right if an AI was missing").**
+   The expected desks are: claude, codex, deepseek, grok (Meridian), kimi (First Light), msi, perplexity. For every one with no file for D
+   (or a file that says it did not run), (1) put its name in a top-level `"missing_desks"` list in the episode JSON, e.g.
+   `"missing_desks": ["grok"]` (empty list `[]` when all filed), and (2) say it plainly in the first segment, e.g. "Today's show is missing
+   the Meridian desk from Grok; the other desks and the wire cover its regions." Never imply a missing desk contributed.
    `grok/D-gaps.md` is the **blind-spot check** (Grok, 3:35 AM): big world events NO capture covered. Treat its items as real
    captures (same labels and sources) - if it lists something, the show covers it.
    **`wire/D-top.md` is the MUST-COVER list. Read it FIRST** (added 11/6 after the show skipped Newsom's 548 commutations, Russell Brand's
