@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<!-- hb:no-phone --><!-- hb:no-editor -->
+<meta name="robots" content="noindex">
+<title>Pyramid Globe 2 | Heartbeat Observatory</title>
+<meta name="description" content="The Pyramid Globe with experiments. Bring back the ice age, drain the ocean, rewind the continents, and walk inside the Great Pyramid.">
+<meta property="og:title" content="Pyramid Globe 2"><meta property="og:description" content="Bring back the ice age, drain the ocean, rewind the continents, and walk inside the Great Pyramid."><meta property="og:type" content="website"><meta property="og:url" content="https://heartbeatobservatory.com/lab/pyramids/explore/"><meta property="og:image" content="https://heartbeatobservatory.com/lab/pyramids/explore/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4l13 23H3z' fill='%23f2c14e'/%3E%3Cpath d='M16 4L9 27H3z' fill='%23a87a1d'/%3E%3C/svg%3E"><meta name="theme-color" content="#050912">
+<link rel="stylesheet" href="look.css">
+<script type="importmap">{"imports":{"three":"/road/vendor/three/build/three.module.min.js"}}</script>
+<link rel="modulepreload" href="/road/vendor/three/build/three.module.min.js"><link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/globe.js"><link rel="modulepreload" href="js/models.js"><link rel="preload" href="../data.json" as="fetch" crossorigin>
+</head>
+<body>
+<canvas id="gl" aria-label="The Earth with its pyramids. Drag to spin, pinch to zoom."></canvas>
+<div id="tags"></div>
+<div id="stick" aria-hidden="true"><i></i></div>
+<header><a href="/" id="home">Heartbeat Observatory</a><button id="menub" aria-label="Menu">Menu</button></header>
+<main id="open"><h1>Pyramid Globe 2</h1><p id="count">The same pyramids, plus experiments.</p><div class="row"><button id="go2" class="main">Pick an experiment</button><button id="go">Fly to Giza</button></div></main>
+<div id="side"><button id="north" aria-label="Turn north up"><svg viewBox="0 0 40 40"><path d="M20 5l7 15h-14z" fill="#f2c14e"/><path d="M20 35l7-15h-14z" fill="#8fa3c4"/></svg></button><button id="tilt" aria-label="Tilt the view">3D</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+<section id="card" class="sheet" aria-live="polite" hidden></section>
+<section id="bar" class="sheet" aria-live="polite" hidden></section>
+<nav id="foot"><button data-s="places">Places</button><button data-s="patterns">Patterns</button><button data-s="when">Time</button><button data-s="explore">Explore</button></nav>
+<button id="chip" hidden></button>
+<button id="room" class="on" hidden aria-live="polite"></button>
+<div id="tolist" hidden></div><button id="to">Walk me to</button>
+<section id="explore" class="sheet tall" hidden><button class="x" aria-label="Close">×</button><h2>Explore</h2><p class="where">Turn on one at a time. Closing it puts the Earth back.</p><div id="labs"></div><p class="where">Want it without the extras? <a href="../">Open the first Pyramid Globe</a>. It stays the way it is.</p></section>
+<section id="lay" class="sheet" aria-live="polite" hidden><button class="x" id="layx" aria-label="Turn it off">×</button><h2 id="layn"></h2><p id="lays"></p><input id="layr" type="range"><div class="ends"><span id="layl"></span><span id="layq"></span></div><div class="row" id="layb"></div></section>
+<section id="places" class="sheet tall" hidden><button class="x" aria-label="Close">×</button><h2>Places</h2><input id="find" type="search" placeholder="Search a name, country or king" autocomplete="off" aria-label="Search places"><div id="chips"></div><div id="list"></div></section>
+<section id="patterns" class="sheet tall" hidden><button class="x" aria-label="Close">×</button><h2>Patterns</h2><div class="pick" id="which" role="group" aria-label="Which places"></div><div id="modes"></div></section>
+<section id="when" class="sheet" hidden><button class="x" aria-label="Close">×</button><h2 id="year">Every year</h2><p id="whensay"></p><canvas id="bricks" aria-hidden="true"></canvas><input id="slide" type="range" min="-4000" max="2026" step="10" value="2026" aria-label="Year"><div class="row"><button id="play" class="main">Play history</button><button id="allyears">Show all</button></div></section>
+<section id="menu" class="sheet tall" hidden><button class="x" aria-label="Close">×</button><h2>Pyramid Globe 2</h2><div class="stack"><button id="look2">See the patterns</button><a href="../">The first Pyramid Globe</a><button id="nearme">Closest pyramid to me</button><button id="lucky">Take me somewhere</button><button id="oldb"></button><button id="share">Copy a link to this view</button><button id="picb">Picture</button><button id="credb">Credits and sources</button><a href="/">Heartbeat Observatory home</a></div></section>
+<section id="picture" class="sheet" hidden><button class="x" aria-label="Close">×</button><h2>Picture</h2><div id="picbox"></div></section>
+<section id="credits" class="sheet tall" hidden><button class="x" aria-label="Close">×</button><h2>Credits and sources</h2>
+<p>Made by Heartbeat Observatory, Fort Wayne, Indiana. The idea is Jaron's. Dello built it.</p>
+<p>Nobody has a full list of the world's pyramids. This one has the places we could put on the map for sure. In Sudan and in the jungles of Central America, there are many more.</p>
+<h3>What's measured and what's drawn</h3><p>Where they stand is real, and so is the ground around them. About 200 of them use their true outline on the map, so they face the right way. Heights and widths come from published numbers where we have them. The steps, stairs and small temples are our own drawing of that kind of pyramid. Worn ones are drawn as hills of about the right size.</p>
+<h3>Where it comes from</h3><ul><li>Earth from far away: NASA Blue Marble, public domain.</li><li>Earth close up: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017), CC BY 4.0.</li><li>Ground heights: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> on AWS, with data from SRTM, GMTED2010, ETOPO1 and other public surveys, courtesy of the U.S. Geological Survey and NOAA.</li><li>The shape of the Antarctic peak: <a href="https://www.pgc.umn.edu/data/rema/" target="_blank" rel="noopener">REMA</a>, Polar Geospatial Center, University of Minnesota, CC BY 4.0.</li><li>Outlines: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, ODbL.</li><li>Places, sizes and dates: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0) and Wikipedia. Every card links to its page so you can check.</li><li>Ice sheets: Evan J. Gowan and others, 2021, <a href="https://doi.org/10.1594/PANGAEA.905800" target="_blank" rel="noopener">PaleoMIST</a>, CC BY 4.0. We smoothed the melt between their 2,500 year steps.</li><li>Old sea levels: rounded from <a href="https://doi.org/10.1073/pnas.1411762111" target="_blank" rel="noopener">Lambeck and others, 2014</a>. We use one sea level for the whole Earth. Near the big ice sheets the real coast was different, because the ice pushed the land down.</li><li>Sea floor: ETOPO1 from NOAA, inside Terrain Tiles.</li><li>Drifting continents: R. Dietmar Müller and others, 2019, through the <a href="https://gwsdoc.gplates.org" target="_blank" rel="noopener">GPlates Web Service</a>, CC BY 4.0. The further back you go, the more of it is a best guess.</li><li>Inside the Great Pyramid: measured by W. M. Flinders Petrie in 1880 to 1882, <a href="https://www.ronaldbirdsall.com/gizeh/petrie/c7.html" target="_blank" rel="noopener">The Pyramids and Temples of Gizeh</a>. The big space (2017) and the hidden corridor (2023) come from <a href="https://doi.org/10.1038/nature24647" target="_blank" rel="noopener">ScanPyramids</a>. The rough tunnel, the rubble and the lamps are our drawing.</li><li>How fast the ground moves: ITRF2020 plate motion model and NNR-MORVEL56, with plate outlines by Peter Bird, 2003.</li><li>3D: three.js, MIT.</li></ul>
+<p><a href="/">Heartbeat Observatory home</a></p></section>
+<div id="note" role="status"></div>
+<p id="credit">NASA. Sentinel-2 cloudless 2016 by EOX. © OpenStreetMap</p>
+<noscript><p style="position:fixed;inset:40vh 24px auto;color:#efe6d2">Pyramid Globe 2 is a 3D map and needs JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body></html>
