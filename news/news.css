@@ -378,3 +378,16 @@ html.embed #screen { position: fixed; left: 0; top: 50%; transform: translateY(-
 .notice-panel a { color: #ffd58a; }
 /* .btn sets display:inline-flex, which beats the hidden attribute; keep hidden buttons (notice, Grid & IDs) really hidden */
 .controls [hidden], .notice-panel[hidden] { display: none !important; }
+
+/* Which AIs did not report for this show (Jaron 12/27). Under the picture, and on it. */
+.missing { margin: 16px 0 0; padding: 12px 16px 13px; border: 2px solid #f2b43c; border-radius: 14px; background: #2a1f08; }
+.missing[hidden], .miss-tag[hidden], .titlecard .n3[hidden] { display: none; }
+.missing h2 { margin: 0; font: 800 21px/1.2 var(--cond); letter-spacing: 0.02em; color: #ffd27a; text-wrap: balance; }
+.missing p { margin: 5px 0 0; color: #f3e6cb; font-size: 15px; line-height: 1.5; max-width: 75ch; }
+.missing + .controls { margin-top: 12px; }
+html.embed .missing { display: none; }
+/* On the picture: under the section tag while one anchor is on screen (the subtitles are at the bottom then). */
+.miss-tag { position: absolute; left: calc(var(--u) * 2.2); top: calc(var(--u) * 2 + max(16px, var(--u) * 3)); padding: calc(var(--u) * 0.35) calc(var(--u) * 0.8); background: #f2b43c; color: #1d1405; font-weight: 800; font-size: max(9px, calc(var(--u) * 1.5)); line-height: 1.25; letter-spacing: 0.03em; max-width: 34%; opacity: 0; transition: opacity .4s; }
+.screen[data-shot="joe"] .miss-tag, .screen[data-shot="vex"] .miss-tag { opacity: 1; }
+.titlecard .n3 { margin-top: calc(var(--u) * 0.8); padding: calc(var(--u) * 0.4) calc(var(--u) * 1.2); background: #f2b43c; color: #1d1405; font-weight: 800; font-size: max(11px, calc(var(--u) * 2.2)); letter-spacing: 0.03em; }
+.tk-move .it.miss { color: #ffd27a; }

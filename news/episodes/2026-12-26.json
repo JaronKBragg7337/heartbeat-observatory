@@ -2,6 +2,7 @@
  "date": "2026-12-26",
  "title": "Heartbeat News — Saturday, December 26, 2026",
  "writer": "Claude, daily news job",
+ "missing_desks": ["grok"],
  "tone": "straight news, two characters",
  "sources": [
   {

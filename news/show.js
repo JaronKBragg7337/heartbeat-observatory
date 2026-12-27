@@ -3,6 +3,7 @@
 import { drawnPlayer } from "/news/drawn/player.js";   // the show drawn in the browser, behaving like a <video>
 import { VoiceBox, silentLevel, sentences, DEFAULT_SETTINGS } from "/news/voices.js";
 import { createStandby } from "/news/standby.js";
+import { whoIsMissing, why, madeFrom, list } from "/news/missing.js";   // which AIs didn't report that day
 
 const SUPABASE_URL = "https://ygjpnvrwhkrowkrskftk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Y-duV64ayMMEvVwMs5PWuw_6kvzbOrN";
@@ -240,8 +241,8 @@ function setCaption(text) { $("ccText").textContent = text || ""; $("cc").style.
 // ---- ticker + clock -----------------------------------------------------------------------------------------------
 let tkX = 0, tkSetW = 0;
 function buildTicker() {
-  const lines = [].concat(ep && ep.ticker ? ep.ticker : [], wire.map((w) => cleanHeadline(w.title).toUpperCase() + (w.source ? " — " + String(w.source).toUpperCase() : "")));
-  const one = lines.map((l) => `<span class="it">${esc(l)}</span><span class="sep"></span>`).join("");
+  const lines = [].concat(missing.length ? ["\u0001" + missLine().toUpperCase()] : [], ep && ep.ticker ? ep.ticker : [], wire.map((w) => cleanHeadline(w.title).toUpperCase() + (w.source ? " — " + String(w.source).toUpperCase() : "")));
+  const one = lines.map((l) => `<span class="it${l[0] === "\u0001" ? " miss" : ""}">${esc(l.replace("\u0001", ""))}</span><span class="sep"></span>`).join("");
   const mv = $("tkmove");
   mv.innerHTML = `<span style="display:inline-flex;align-items:center" id="tkA">${one}</span><span style="display:inline-flex;align-items:center">${one}</span>`;
   requestAnimationFrame(() => { const a = $("tkA"); tkSetW = a ? a.getBoundingClientRect().width : 0; });
@@ -358,8 +359,8 @@ function jumpToSeg(si) {
 
 function swapEpisode() {
   ep = pendingEp; pendingEp = null;
-  build(ep); lastSegIndex = -1; renderRundown(); buildTicker();
-  updateNotice();
+  missing = []; build(ep); lastSegIndex = -1; renderRundown(); buildTicker();
+  updateNotice(); loadSourcesNote(ep.date).then((n) => { srcNote = n; findMissing(); });
 }
 
 // ---- viewer notice (Jaron 11/19) ------------------------------------------------------------------------------------
@@ -388,6 +389,32 @@ async function loadSourcesNote(d) {   // {"date", "level": "none"|"standin"|"out
 async function loadBreak() {
   try { const r = await timeout(fetch("/news/break.json", { cache: "no-store" }), 4000); return r.ok ? await r.json() : null; } catch (e) { return null; }
 }
+// ---- which AIs are missing from this show (Jaron 12/27) ---------------------------------------------------------------
+// The label sits under the picture, always open, and on the picture itself: the opening card, a tag while one anchor is on
+// screen, and the first line of the ticker. The MSI writes news-video/sources-<date>.json at 3:45 AM (watch repo collectors/sources_notice.py).
+let missing = [], missKey = "";
+function missLine() { const t = ep && ep.date === showClock().today; return `${t ? "Today" : "This show is"} without: ${list(missing.map((m) => m.name))}`; }
+async function deskFiled(id) {   // true / false / null = couldn't look
+  const p = `${id}/${ep.date}.md`; let no = false;
+  for (const u of [`https://raw.githubusercontent.com/JaronKBragg7337/watch/master/${p}`, `https://cdn.jsdelivr.net/gh/JaronKBragg7337/watch@master/${p}`]) {
+    try { const r = await timeout(fetch(u, { method: "HEAD", cache: "no-cache" }), 6000); if (r.ok) return true; if (r.status === 404) { no = true; break; } } catch (e) {}
+  }
+  return no ? false : null;
+}
+async function findMissing() {
+  const e = ep; if (!e || !e.date) return;
+  const m = await whoIsMissing(e, srcNote, deskFiled).catch(() => []);
+  if (e === ep) { missing = m; showMissing(); }
+}
+function showMissing() {
+  const k = missing.length ? missLine() + missing.map((m) => m.how).join() : "none " + ep.date; if (k === missKey) return; missKey = k;
+  const any = missing.length > 0, short = any ? "Without " + list(missing.map((m) => m.name.replace(/^the /, ""))) : "";
+  $("missing").hidden = $("missTag").hidden = $("tcMiss").hidden = !any;
+  $("missHd").textContent = any ? missLine() : ""; $("missWhy").textContent = missing.map(why).join(" ");
+  $("missTag").textContent = short; $("tcMiss").textContent = any ? missLine() : "";
+  const f = madeFrom(missing); $("madeFrom").textContent = `This show was made from ${f.here}.` + (f.gone ? ` Missing: ${f.gone}.` : "");
+  if ($("tkmove").firstChild) buildTicker();
+}
 function updateNotice() {
   const btn = $("noticeBtn"), panel = $("noticePanel");
   if (!btn || !panel || !ep || !ep.date) return;
@@ -405,25 +432,18 @@ function updateNotice() {
   if (w && !/^claude/i.test(w)) {
     notes.push({ t: "Written by a backup AI", b: `Claude usually writes Heartbeat News. The ${longDate(ep.date)} show was written by ${esc(w.split(",")[0])} instead, because Claude's writer didn't run that morning. It worked from the same sources, listed under "Every story, every source".` });
   }
-  // 12/2/2026 (Jaron): when Kimi's Eastern Hemisphere desk is out, say so under the video. The MSI writes
-  // news-video/sources-<date>.json at 3:45 AM (watch repo collectors/sources_notice.py). The words live here, not in the file.
-  if (srcNote && srcNote.date === ep.date && srcNote.level === "out") {
-    notes.push({ open: true, t: "Current error: part of the world is missing", b: `Kimi, the AI that covers Asia, the Middle East, Russia, Africa and Oceania for this show, is out for now. So the ${longDate(ep.date)} show was built from sources found by our American AIs, and it may miss news from that side of the world. This clears by itself when Kimi is back.` });
-  } else if (srcNote && srcNote.date === ep.date && srcNote.level === "standin") {
-    const kept = Number(srcNote.kept) > 0 ? ` (${Number(srcNote.kept)} kept)` : "";
-    notes.push({ t: "A stand-in covered the Eastern desk", b: `Kimi usually covers Asia, the Middle East, Russia, Africa and Oceania for this show. For the ${longDate(ep.date)} show, DeepSeek stood in, searching local-language sources with its own search engine. A script opened every link and kept only stories dated in the last two days${kept}. It is not Kimi's own view.` });
-  }
+  // Missing AIs (Kimi included) have their own label under the picture now: showMissing() below, words in missing.js.
   const key = JSON.stringify(notes);
   if (key === noticeKey) return;
   noticeKey = key;
   btn.hidden = !notes.length;
   $("noticeLabel").textContent = notes.length > 1 ? `Heads up (${notes.length})` : "Heads up";
   panel.innerHTML = notes.map((n) => `<h3>${n.t}</h3><p>${n.b}</p>`).join("");
-  if (onBreak || notes.some((n) => n.open)) { panel.hidden = false; btn.setAttribute("aria-expanded", "true"); }   // a break or a missing desk is shown open, not behind a tap
+  if (onBreak || notes.some((n) => n.open)) { panel.hidden = false; btn.setAttribute("aria-expanded", "true"); }   // a break is shown open, not behind a tap
   if (!notes.length) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); }
 }
 $("noticeBtn").addEventListener("click", () => { const p = $("noticePanel"); p.hidden = !p.hidden; $("noticeBtn").setAttribute("aria-expanded", String(!p.hidden)); });
-setInterval(updateNotice, 60 * 1000);
+setInterval(() => { updateNotice(); if (missing.length) showMissing(); }, 60 * 1000);   // "Today without" becomes "This show is without" after midnight
 setInterval(async () => { brk = await loadBreak(); updateNotice(); }, 10 * 60 * 1000);
 if (new URLSearchParams(location.search).get("grid") === "1") $("dbgBtn").hidden = false;   // the AIs' debug layer
 
@@ -688,7 +708,7 @@ async function boot() {
   // The rendered (Unreal) episode, when the MSI has made today's: play the video instead of drawing the studio live.
   const rendered = await renderedFor(ep.date);
   if (rendered && rendered.date !== ep.date) { try { ep = await loadEpisode(rendered.date); } catch (e) {} }   // yesterday's words with yesterday's video
-  loadSourcesNote(ep.date).then((n) => { srcNote = n; updateNotice(); });   // never holds up the show
+  loadSourcesNote(ep.date).then((n) => { srcNote = n; updateNotice(); return findMissing(); }).catch(() => {});   // never holds up the show
   if (rendered) {
     updateNotice();
     // Playing an older filmed show: look for today's every 10 minutes so the notice can say "today's is up now, reload".
