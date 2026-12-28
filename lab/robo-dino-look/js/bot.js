@@ -87,7 +87,7 @@ export class Bot {
   wear(group, x) { const g = this.groups[group]; if (!g) return; if (g.off && x < 1) this.mend(group); g.hp = 1 - x; for (const p of g.p) this.num(p, 0, x * .86); if (x >= 1) this.break(group); }
   break(group, at) {
     const g = this.groups[group]; if (!g || g.off || !g.on) return; g.off = true; g.hp = 0; const c = new V3(); this.root.updateMatrixWorld(true);
-    for (const q of g.p) { q.o.getWorldPosition(c); const w = q.mid.clone().applyMatrix4(q.o.matrixWorld); this.solo(q); for (const o of q.m) o.visible = true; this.world.attach(q.o); q.loose = true; const out = w.clone().sub(this.chest(new V3())); out.y *= .4; out.normalize(); q.v = out.multiplyScalar(1.4 + Math.random() * 2.2).add(new V3((Math.random() - .5) * 1.2, 1.2 + Math.random() * 2.4, (Math.random() - .5) * 1.2)); if (at) q.v.addScaledVector(w.clone().sub(at).normalize(), 1.5); q.w = new V3(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(6); q.rest = 0; this.num(q, 0, Math.max(this.num(q, 0), .62)); this.num(q, 1, 1); q.said = 0; this.loose.push(q); } this.sort();
+    for (const q of g.p) { q.o.getWorldPosition(c); const w = q.mid.clone().applyMatrix4(q.o.matrixWorld); this.solo(q); for (const o of q.m) o.visible = true; this.world.attach(q.o); q.loose = true; const out = w.clone().sub(this.chest(new V3())); out.y *= .4; out.normalize(); q.v = out.multiplyScalar(1.4 + Math.random() * 2.2).add(new V3((Math.random() - .5) * 1.2, 1.2 + Math.random() * 2.4, (Math.random() - .5) * 1.2)); if (at) q.v.addScaledVector(w.clone().sub(at).normalize(), 1.5); q.w = new V3(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(6); q.rest = 0; this.num(q, 0, Math.max(this.num(q, 0), .62)); this.num(q, 1, .55); q.said = 0; this.loose.push(q); } this.sort();
     this.onbreak?.(group, g);
   }
   catch(q) { this.loose = this.loose.filter(x => x !== q); q.home.add(q.o); q.o.position.copy(q.at); q.o.quaternion.copy(q.turn); q.o.scale.set(1, 1, 1); q.loose = false; for (const o of q.m) o.visible = false; }
@@ -95,7 +95,7 @@ export class Bot {
   chest(v) { const b = this.bones[san(this.info.chest || 'hips')]; return b ? b.getWorldPosition(v) : v.copy(this.root.position).setY(3); }
   /** pieces on their way down: a box with corners, a floor, and friction */
   fall(dt) {
-    for (const q of this.list) { const h = this.num(q, 1); if (h > .002) this.num(q, 1, h * Math.exp(-dt * (q.loose ? .55 : .9))); else if (h) this.num(q, 1, 0); }
+    for (const q of this.list) { const h = this.num(q, 1); if (h > .002) this.num(q, 1, h * Math.exp(-dt * (q.loose ? .9 : .9))); else if (h) this.num(q, 1, 0); }
     if (!this.loose.length) return; const n = Math.max(1, Math.ceil(dt / .008)), h = dt / n, c = new V3(), r = new V3(), vp = new V3(), j = new V3(), t = new V3(), dq = new Q4(), cm = new V3();
     for (const q of this.loose) { if (q.rest > .6) continue; const o = q.o, I = (q.half.x * q.half.x + q.half.y * q.half.y + q.half.z * q.half.z) * .5 + .012;
       for (let s = 0; s < n; s++) {
