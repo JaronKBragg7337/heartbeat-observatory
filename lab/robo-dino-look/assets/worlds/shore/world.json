@@ -1,0 +1,39 @@
+{
+ "id": "shore",
+ "name": "Black beach",
+ "sun": {
+  "dir": [
+   0,
+   1,
+   0
+  ],
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "strength": 0
+ },
+ "shade": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "haze": {
+  "color": [
+   1.5724,
+   1.6987,
+   1.783
+  ],
+  "density": 0.0016
+ },
+ "wet": 0.6,
+ "note": "One big soft white sky and a wet floor that mirrors. Metal picks up long clean reflections, so dents and wobbly panels are easy to see.",
+ "dome": 90,
+ "near": true,
+ "wide": 160,
+ "lift": [
+  45,
+  110
+ ]
+}

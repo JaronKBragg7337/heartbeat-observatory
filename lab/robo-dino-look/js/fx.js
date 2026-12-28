@@ -1,0 +1,19 @@
+// Sparks, smoke, dust and cannon light. One pool of soft dots.
+import * as THREE from 'three';
+const N = 900;
+export class Fx {
+  constructor(scene) {
+    this.p = []; this.i = 0; const g = new THREE.BufferGeometry(); this.pos = new Float32Array(N * 3); this.col = new Float32Array(N * 4); this.siz = new Float32Array(N * 2); g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3).setUsage(35048)); g.setAttribute('col', new THREE.BufferAttribute(this.col, 4).setUsage(35048)); g.setAttribute('siz', new THREE.BufferAttribute(this.siz, 2).setUsage(35048));
+    this.m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { h: { value: 800 } },
+      vertexShader: 'attribute vec4 col;attribute vec2 siz;varying vec4 c;varying float k;uniform float h;void main(){c=col;k=siz.y;vec4 v=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*v;gl_PointSize=min(siz.x*h*projectionMatrix[1][1]*.5/max(-v.z,.1),h*.8);}',
+      fragmentShader: 'varying vec4 c;varying float k;void main(){vec2 q=gl_PointCoord-.5;float d=length(q)*2.;if(d>1.)discard;float a=k>.5?pow(1.-d,2.2):smoothstep(1.,.0,d)*smoothstep(1.,.3,d);gl_FragColor=vec4(c.rgb*c.a*a*(k>.5?1.+3.*pow(1.-d,6.):1.),k>.5?0.:c.a*a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
+    this.o = new THREE.Points(g, this.m); this.o.frustumCulled = false; this.o.renderOrder = 20; scene.add(this.o); this.g = g; for (let i = 0; i < N; i++) this.p.push({ l: 0 });
+  }
+  add(x, y, z, vx, vy, vz, life, size, grow, r, g, b, a, glow, grav = 0, drag = 0) { const p = this.p[this.i = (this.i + 1) % N]; Object.assign(p, { x, y, z, vx, vy, vz, l: life, L: life, s: size, grow, r, g, b, a, glow, grav, drag }); }
+  sparks(v, n = 14, pw = 3) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, u = Math.random(); this.add(v.x, v.y, v.z, Math.cos(a) * pw * u, (Math.random() * .9 + .1) * pw * .9, Math.sin(a) * pw * u, .35 + Math.random() * .7, .045 + Math.random() * .04, 0, 5, 2.1, .45, 1, 1, 9.8, .4); } this.add(v.x, v.y, v.z, 0, 0, 0, .10, .9, 2, 3, 1.5, .5, .8, 1); }
+  smoke(v, n = 3, dark = .06, s = .5) { for (let i = 0; i < n; i++) this.add(v.x + (Math.random() - .5) * .3, v.y, v.z + (Math.random() - .5) * .3, (Math.random() - .5) * .4, .5 + Math.random() * .8, (Math.random() - .5) * .4, 1.6 + Math.random() * 1.6, s * (.6 + Math.random() * .6), .9, dark, dark, dark * 1.05, .30, 0, -.15, .5); }
+  dust(v, c, n = 8, s = .5, pw = 1) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, u = .4 + Math.random() * .9; this.add(v.x + Math.cos(a) * .35, .08, v.z + Math.sin(a) * .35, Math.cos(a) * u * pw, .15 + Math.random() * .5 * pw, Math.sin(a) * u * pw, .9 + Math.random() * 1.1, s * (.5 + Math.random() * .7), 1.1, c[0], c[1], c[2], .20, 0, -.05, 1.6); } }
+  bolt(v, d) { for (let i = 0; i < 5; i++) this.add(v.x - d.x * i * .16, v.y - d.y * i * .16, v.z - d.z * i * .16, d.x * 42, d.y * 42, d.z * 42, .55, .20 - .03 * i, 0, 6, 2.2, .35, 1, 1); this.add(v.x, v.y, v.z, d.x, d.y, d.z, .06, 1.5, 0, 5, 2.4, .7, .9, 1); }
+  tick(dt, h) { this.m.uniforms.h.value = h; let any = 0; for (let i = 0; i < N; i++) { const p = this.p[i]; if (p.l <= 0) { this.siz[i * 2] = 0; continue; } any = 1; p.l -= dt; const k = Math.max(0, p.l / p.L); p.vy -= p.grav * dt; const d = Math.exp(-p.drag * dt); p.vx *= d; p.vy *= d; p.vz *= d; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.y < .02 && p.glow) { p.y = .02; p.vy *= -.35; p.vx *= .6; p.vz *= .6; } p.s += p.grow * dt; this.pos.set([p.x, p.y, p.z], i * 3); this.col.set([p.r, p.g, p.b, p.a * (p.glow ? k : Math.min(1, (1 - k) * 6) * k)], i * 4); this.siz[i * 2] = p.s; this.siz[i * 2 + 1] = p.glow; }
+    this.o.visible = !!any; if (any || this.was) for (const n in this.g.attributes) this.g.attributes[n].needsUpdate = true; this.was = any; }
+}

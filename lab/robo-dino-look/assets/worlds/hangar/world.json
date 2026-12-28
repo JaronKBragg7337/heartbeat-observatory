@@ -1,0 +1,38 @@
+{
+ "id": "hangar",
+ "name": "Repair hangar",
+ "sun": {
+  "dir": [
+   -0.86454,
+   0.45399,
+   -0.21555
+  ],
+  "color": [
+   1.0,
+   0.9,
+   0.76
+  ],
+  "strength": 0.0
+ },
+ "shade": [
+  1.0,
+  1.0,
+  0.9999
+ ],
+ "haze": {
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "density": 0
+ },
+ "wet": 0.12,
+ "note": "Big door light on one side and rows of lamps above. This is where a machine belongs, so scale mistakes and toy-like parts are easy to spot.",
+ "dome": 40,
+ "near": true,
+ "lift": [
+  30,
+  60
+ ]
+}

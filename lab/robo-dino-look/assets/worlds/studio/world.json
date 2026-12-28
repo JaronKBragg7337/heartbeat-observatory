@@ -1,0 +1,38 @@
+{
+ "id": "studio",
+ "name": "Photo studio",
+ "sun": {
+  "dir": [
+   0,
+   1,
+   0
+  ],
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "strength": 0
+ },
+ "shade": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "haze": {
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "density": 0
+ },
+ "wet": 0.08,
+ "note": "Big soft lights and a plain grey room. Nothing hides here, so every flat panel, fake edge and real reflection shows.",
+ "dome": 38,
+ "near": false,
+ "lift": [
+  24,
+  50
+ ]
+}

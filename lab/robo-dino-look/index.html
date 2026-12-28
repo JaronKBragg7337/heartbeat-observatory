@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<!-- hb:no-phone --><!-- hb:no-editor -->
+<meta name="robots" content="noindex">
+<title>Robo-dino Look Lab | Heartbeat Observatory</title>
+<meta name="description" content="The same robot dinosaur in different worlds, side by side, so you can see how it really looks before any game is built.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23333230'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='7' fill='%23ff9a2e'/%3E%3Cellipse cx='16' cy='16' rx='2' ry='6' fill='%23111'/%3E%3C/svg%3E"><meta name="theme-color" content="#333230">
+<link rel="stylesheet" href="look.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/jsm/"}}</script>
+<link rel="modulepreload" href="vendor/three/build/three.module.min.js"><link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/bot.js"><link rel="modulepreload" href="js/world.js">
+</head>
+<body>
+<canvas id="gl" aria-label="A robot dinosaur in a test world. Drag to look around, pinch to zoom."></canvas>
+<div id="vids"></div><div id="labels"></div>
+<header><h1>Robo-dino Look Lab</h1><button id="menub">Menu</button></header>
+<div id="mode" role="group" aria-label="What to compare"><button data-m="one">One picture</button><button data-m="worlds">Every world</button><button data-m="bots">Every dinosaur</button></div>
+<p id="say" aria-live="polite"></p>
+<section id="dock"><div id="tray"></div><nav id="tabs"><button data-t="world">World</button><button data-t="bot">Dinosaur</button><button data-t="parts">Parts</button><button data-t="move">Moves</button><button data-t="cam">Camera</button></nav></section>
+<section id="sheet" hidden><button class="x" aria-label="Close">Close</button><div id="sheetin"></div></section>
+<input id="file" type="file" accept=".glb,.gltf,model/gltf-binary,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" hidden>
+<div id="wait"><p id="waitp">Rolling the robot out</p><i></i></div>
+<noscript>This page needs JavaScript to draw the robots.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
