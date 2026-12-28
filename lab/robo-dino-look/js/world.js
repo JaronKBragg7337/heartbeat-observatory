@@ -1,11 +1,11 @@
 // A world = one path-traced picture all around, laid on a flat ground, plus the light that made it. The robot is drawn live in the middle.
-import * as THREE from 'three';
+import * as THREE from 'three'; import { again } from './again.js';
 const M = 8, DEC = `vec3 dec(vec3 c){return pow(c,vec3(2.4))*${M.toFixed(1)};}`;
 const tl = new THREE.TextureLoader(), wait = u => new Promise((ok, no) => tl.load(u, ok, null, no));
-async function pic(u, wrap, aniso = 1) { const t = await wait(u); t.colorSpace = THREE.NoColorSpace; t.wrapS = wrap ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.wrapT = wrap === 2 ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.anisotropy = aniso; return t; }
+async function pic(u, wrap, aniso = 1) { const t = await again(() => wait(u)); t.colorSpace = THREE.NoColorSpace; t.wrapS = wrap ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.wrapT = wrap === 2 ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.anisotropy = aniso; return t; }
 // Radiance .hdr, the plain run-length kind
 async function hdr(u) {
-  const b = new Uint8Array(await (await fetch(u)).arrayBuffer()); let p = 0, s = ''; while (true) { let e = p; while (b[e] !== 10) e++; const l = new TextDecoder().decode(b.subarray(p, e)); p = e + 1; if (/^-Y/.test(l)) { s = l; break; } } const [, h, w] = s.match(/-Y (\d+) \+X (\d+)/).map(Number), out = new Float32Array(w * h * 4), row = new Uint8Array(w * 4);
+  const b = new Uint8Array(await again(async () => { const r = await fetch(u); if (!r.ok) throw new Error(r.status + ' ' + u); return r.arrayBuffer(); })); let p = 0, s = ''; while (true) { let e = p; while (b[e] !== 10) e++; const l = new TextDecoder().decode(b.subarray(p, e)); p = e + 1; if (/^-Y/.test(l)) { s = l; break; } } const [, h, w] = s.match(/-Y (\d+) \+X (\d+)/).map(Number), out = new Float32Array(w * h * 4), row = new Uint8Array(w * 4);
   for (let y = 0; y < h; y++) {
     if (b[p] === 2 && b[p + 1] === 2 && w > 7 && w < 32768) { p += 4; for (let c = 0; c < 4; c++) { let x = 0; while (x < w) { let n = b[p++]; if (n > 128) { n -= 128; const v = b[p++]; while (n--) row[x++ * 4 + c] = v; } else while (n--) row[x++ * 4 + c] = b[p++]; } } } else { row.set(b.subarray(p, p + w * 4)); p += w * 4; }
     for (let x = 0; x < w; x++) { /* turned a quarter: three.js puts its middle at +X, our pictures at +Z */ const e = row[x * 4 + 3], f = e ? Math.pow(2, e - 136) : 0, i = (y * w + (x + w / 4) % w) * 4; out[i] = row[x * 4] * f; out[i + 1] = row[x * 4 + 1] * f; out[i + 2] = row[x * 4 + 2] * f; out[i + 3] = 1; }
@@ -76,8 +76,8 @@ export class Worlds {
   load(id, size, gltf) {
     const w = this.all[id] ??= { id, size: 0, jobs: {} }; if (w.size >= size) return Promise.resolve(w); for (let k = 3; k >= size; k--) if (w.jobs[k]) return w.jobs[k];
     const b = this.base + id + '/', v = '?v=' + (globalThis.HBV || 1);
-    w.core ??= Promise.all([fetch(b + 'world.json' + v).then(r => r.json()), hdr(b + 'light.hdr' + v), pic(b + 'detail.jpg' + v, 2, 4)]).then(async ([j, h, d]) => {
-      w.j = j; w.detail = d; w.env = this.pm.fromEquirectangular(h).texture; h.dispose(); if (j.wide) w.wide = await pic(b + 'wide.jpg' + v, 0, 8).catch(() => null); if (j.near) { const g = await (gltf || this.gltf).loadAsync(b + 'near.glb' + v); w.near = g.scene; w.near.traverse(o => { if (o.isMesh) { const s = o.material; o.material = this.nearMat(s, j); o.castShadow = false; o.receiveShadow = false; } }); w.near.visible = false; this.scene.add(w.near); } });
+    w.core ??= Promise.all([again(() => fetch(b + 'world.json' + v).then(r => r.json())), hdr(b + 'light.hdr' + v), pic(b + 'detail.jpg' + v, 2, 4)]).then(async ([j, h, d]) => {
+      w.j = j; w.detail = d; w.env = this.pm.fromEquirectangular(h).texture; h.dispose(); if (j.wide) w.wide = await pic(b + 'wide.jpg' + v, 0, 8).catch(() => null); if (j.near) { const g = await again(() => (gltf || this.gltf).loadAsync(b + 'near.glb' + v)); w.near = g.scene; w.near.traverse(o => { if (o.isMesh) { const s = o.material; o.material = this.nearMat(s, j); o.castShadow = false; o.receiveShadow = false; } }); w.near.visible = false; this.scene.add(w.near); } });
     return w.jobs[size] = Promise.all([w.core, pic(b + ['', 'pano2.jpg', 'pano2.jpg', 'pano.jpg'][size] + v, 1, 4), pic(b + ['', 'ground1.jpg', 'ground2.jpg', 'ground.jpg'][size] + v, 0, 8)]).then(([, p, g]) => { delete w.jobs[size]; if (size > w.size) { w.pano?.dispose(); w.map?.dispose(); w.pano = p; w.map = g; w.size = size; } else { p.dispose(); g.dispose(); } w.ready = true; return w; }, e => { delete w.jobs[size]; if (!w.j || !w.env) w.core = null; throw e; });
   }
   /** give back the memory of worlds that aren't on the screen */

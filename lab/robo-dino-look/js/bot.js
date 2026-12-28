@@ -1,7 +1,7 @@
 // A robot: its frame, its armour pieces, its moves. Pieces can be hidden, swapped, dented, scorched, broken off, and they fall like real things.
-import * as THREE from 'three'; import { RING } from './world.js';
+import * as THREE from 'three'; import { RING } from './world.js'; import { again } from './again.js';
 const san = n => n.replace(/[\[\]\.:\/]/g, ''), V3 = THREE.Vector3, Q4 = THREE.Quaternion;
-const tl = new THREE.TextureLoader(), texs = {}; const tex = (u, srgb, rep) => texs[u + rep] ??= new Promise((ok, no) => tl.load(u, t => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.flipY = false; t.anisotropy = 4; ok(t); }, null, no));
+const tl = new THREE.TextureLoader(), texs = {}; const tex = (u, srgb, rep) => texs[u + rep] ??= again(() => new Promise((ok, no) => tl.load(u, t => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.flipY = false; t.anisotropy = 4; ok(t); }, null, no))).catch(e => { delete texs[u + rep]; throw e; });
 export const U = { haze: { value: new THREE.Vector4() }, ring: { value: null }, dap: { value: new THREE.Vector4(0, 1, 0, 0) }, t: { value: 0 }, h: { value: 800 }, halo: { value: .5 } };   // shared by every robot part
 const NOISE = `float hh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -35,7 +35,7 @@ export const TOUGH = [0, 2, 4, 8];   // how many hits a part of each level takes
 export class Bot {
   constructor(who, info) { this.who = who; this.info = info; this.root = new THREE.Group(); this.root.name = who; this.pieces = {}; this.groups = {}; this.level = {}; this.loose = []; this.acts = {}; this.time = 0; this.pos = new V3(); this.head = 0; this.now = null; }
   static async load(who, gltf, base, big) {
-    const v = '?v=' + (globalThis.HBV || 1), info = await (await fetch(base + who + '_info.json' + v)).json(), g = await gltf.loadAsync(base + who + (big ? '_full' : '_lite') + '.glb' + v), b = new Bot(who, info); b.base = base; b.big = big; b.v = v; await b.build(g); return b;
+    const v = '?v=' + (globalThis.HBV || 1), info = await again(async () => (await fetch(base + who + '_info.json' + v)).json()), g = await again(() => gltf.loadAsync(base + who + (big ? '_full' : '_lite') + '.glb' + v)), b = new Bot(who, info); b.base = base; b.big = big; b.v = v; await b.build(g); return b;
   }
   async build(g) {
     const B = this.base, v = this.v, s = this.big ? '' : '_s', t = (n, srgb) => tex(B + '../tex/' + n + v, srgb, 1); const [ma, mo, mn, ia, io, inn, ca, co, cn, wa, wo, wn, dc, sc, sn] = await Promise.all([t('metal_a.jpg', 1), t('metal_o.jpg'), t('metal_n.jpg'), t('inner_a.jpg', 1), t('inner_o.jpg'), t('inner_n.jpg'), t('cloth_a.jpg', 1), t('cloth_o.jpg'), t('cloth_n.jpg'), t('wood_a.jpg', 1), t('wood_o.jpg'), t('wood_n.jpg'), t('decals.webp', 1), t('screens.jpg', 1), tex(B + this.who + '_n' + s + '.webp' + v)]);
@@ -67,7 +67,7 @@ export class Bot {
   sort() { for (const d of this.draws) { const I = d.m.geometry.index; let n = 0; for (const r of d.runs) if (!r.q || (this.groups[r.q.g].on && !r.q.loose)) { I.array.set(d.idx.subarray(r.s, r.s + r.n), n); n += r.n; } I.needsUpdate = true; d.m.geometry.setDrawRange(0, n); d.m.visible = n > 0; } }
   num(q, k, v) { const i = (k < 4 ? q.i : this.n + q.i) * 4 + k % 4; if (v === undefined) return this.data[i]; if (this.data[i] !== v) { this.data[i] = v; this.state.needsUpdate = true; } }
   // ---- armour levels ----
-  async skinOf(l) { const s = this.big ? '' : '_s', B = this.base + this.who; return this['L' + l] ??= Promise.all([tex(B + '_a' + l + s + '.webp' + this.v, 1), tex(B + '_o' + l + s + '.webp' + this.v)]); }
+  async skinOf(l) { const s = this.big ? '' : '_s', B = this.base + this.who; return this['L' + l] ??= Promise.all([tex(B + '_a' + l + s + '.webp' + this.v, 1), tex(B + '_o' + l + s + '.webp' + this.v)]).catch(e => { this['L' + l] = null; throw e; }); }
   async setLevel(group, l) { const [a, o] = await this.skinOf(l); const u = this.skinU, first = !u.a1.value.image; for (const k of first ? [1, 2, 3] : [l]) { u['a' + k].value = a; u['o' + k].value = o; } for (const n in this.groups) if (!group || n === group) { this.level[n] = l; for (const q of this.groups[n].p) this.num(q, 3, l); } }
   show(group, on) { const g = this.groups[group]; if (!g) return; g.on = on; for (const q of g.p) if (q.loose) this.catch(q); if (this.now) this.sort(); }
   // ---- moves ----

@@ -1,9 +1,9 @@
 // People, for size and for climbing in. Poses are read as plain numbers and blended, so nobody snaps.
-import * as THREE from 'three'; import { clone } from 'three/addons/utils/SkeletonUtils.js'; import { wire } from './bot.js';
+import * as THREE from 'three'; import { clone } from 'three/addons/utils/SkeletonUtils.js'; import { wire } from './bot.js'; import { again } from './again.js';
 const lib = {}; const PACE = 1.16;
 export function person(base, n, gltf) {
   return lib[n] ??= (async () => {
-    const v = '?v=' + (globalThis.HBV || 1), g = await gltf.loadAsync(base + n + '.glb' + v), t = await new THREE.TextureLoader().loadAsync(base + n + '.webp' + v); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; let rig = null; const m = wire(new THREE.MeshStandardMaterial({ map: t, alphaTest: .4, roughness: .78, side: THREE.DoubleSide }));
+    const v = '?v=' + (globalThis.HBV || 1), g = await again(() => gltf.loadAsync(base + n + '.glb' + v)), t = await again(() => new THREE.TextureLoader().loadAsync(base + n + '.webp' + v)); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; let rig = null; const m = wire(new THREE.MeshStandardMaterial({ map: t, alphaTest: .4, roughness: .78, side: THREE.DoubleSide }));
     g.scene.traverse(o => { if (o.userData.clips) rig = o; if (o.isMesh) { o.material = m; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } }); const cl = {}; for (const [c, s, k, secs, loop] of JSON.parse(rig.userData.clips)) cl[c] = { s, n: k, secs, loop }; const N = Math.max(...Object.values(cl).map(c => c.s + c.n)), tracks = [];
     for (const tr of g.animations[0].tracks) { const i = tr.name.lastIndexOf('.'), b = tr.name.slice(0, i), prop = tr.name.slice(i + 1); if (prop === 'scale') continue; const sz = prop === 'quaternion' ? 4 : 3, I = tr.createInterpolant(), d = new Float32Array(N * sz); for (let f = 0; f < N; f++) { const r = I.evaluate(Math.min(f / 30, tr.times[tr.times.length - 1])); for (let k = 0; k < sz; k++) d[f * sz + k] = r[k]; } tracks.push({ b, q: sz === 4, d }); }
     return { scene: g.scene, cl, tracks };

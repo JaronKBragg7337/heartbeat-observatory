@@ -15,8 +15,8 @@
   "strength": 0.0
  },
  "shade": [
-  1.0,
-  1.0,
+  0.9999,
+  0.9999,
   0.9999
  ],
  "haze": {
@@ -29,7 +29,7 @@
  },
  "wet": 0.12,
  "note": "Big door light on one side and rows of lamps above. This is where a machine belongs, so scale mistakes and toy-like parts are easy to spot.",
- "dome": 40,
+ "dome": 35,
  "near": true,
  "lift": [
   30,
