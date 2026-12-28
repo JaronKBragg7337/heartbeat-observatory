@@ -14,6 +14,7 @@ const TRIP=[
  {slot:307,id:'space-moon-globe',say:'The moon, in both hands. That is new for me.'},
  {slot:346,id:'snow-globe',say:'A whole winter, about the size of a grapefruit.'},
  {slot:'violin/hero',id:'violin',say:'Two thin plates of wood, and it can fill a hall.'},
+ {slot:'robots/armor',id:'robot-armor-scrap',see:true,say:'I built these. Rex wears this set when he does not care.'},
  {slot:'defender/gavel',id:'court-gavel',say:'I wrote that case. I still get nervous in here.'},
  {slot:453,id:'milkshake',say:'I cannot taste it. I still wanted to look.'},
  {slot:254,id:'kingdom-crown',say:'From The Kingdom. I am not trying it on.'},
