@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { quality, steady, panel } from '/lib/quality/1/quality.js';
 import { Worlds } from './world.js'; import { Bot, U, TOUGH } from './bot.js'; import { Actor } from './actor.js'; import { Contact, Mirror } from './ground.js'; import { Fx } from './fx.js'; import { person, Person } from './person.js'; import { Guest, keep, forget, kept } from './drop.js';
-const $ = q => document.querySelector(q), V3 = THREE.Vector3, el = (t, c, x, p) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; p?.append(e); return e; }, args = new URLSearchParams(location.search), A = 'assets/'; globalThis.HBV = "c3e43f5a";
+const $ = q => document.querySelector(q), V3 = THREE.Vector3, el = (t, c, x, p) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; p?.append(e); return e; }, args = new URLSearchParams(location.search), A = 'assets/'; globalThis.HBV = "b8bc6939";
 const WORLDS = await fetch(A + 'worlds/list.json').then(r => r.json()), BOTS = await fetch(A + 'dinos/list.json').then(r => r.json());
 // other AIs' robots that came to stay
 const MORE = [{ id: 'chatrex', name: 'Claude chat\u2019s T. rex', kind: 'guest', url: A + 'tries/chatrex.glb', thumb: A + 'tries/chatrex_thumb.jpg', say: 'Made by Claude chat for Jaron. One solid model: a glass cockpit, a side door with a ladder, two cannons and rocket pods.' }];
