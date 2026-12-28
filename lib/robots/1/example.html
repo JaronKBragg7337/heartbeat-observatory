@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="robots" content="noindex"><!-- hb:no-phone --><!-- hb:no-editor --><title>One robot, shortest page | Heartbeat Observatory</title>
+<!-- The shortest page with a robot you can drive. Copy it to start a game. Change WHO to rex, flyer, trike or guest. How it works: README.md next to this file. -->
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#9fb4c4;font:600 17px/1.3 system-ui,sans-serif;-webkit-user-select:none;user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#stick{position:fixed;left:84px;top:calc(100dvh - 118px);width:0;height:0;pointer-events:none}#stick::before{content:"";position:absolute;left:-58px;top:-58px;width:116px;height:116px;border-radius:50%;border:3px solid #fff9}#stick i{position:absolute;left:-27px;top:-27px;width:54px;height:54px;border-radius:50%;background:#fffc}button{position:fixed;right:20px;bottom:30px;width:92px;height:92px;border-radius:50%;border:0;background:#f2cf4a;font:inherit;touch-action:none}#act{right:124px;width:70px;height:70px;background:#333;color:#fff}</style>
+<script type="importmap">{"imports":{"three":"/lib/robots/1/three_/three/build/three.module.min.js","three/addons/":"/lib/robots/1/three_/three/jsm/"}}</script></head>
+<body><canvas id="gl"></canvas><div id="stick"><i></i></div><button id="act">Bite</button><button id="fire">Fire</button>
+<script type="module">
+import * as THREE from 'three'; import { robot, loader, Pad, Worlds, Fx, WORLDS } from '/lib/robots/1/robots.js';
+const WHO = new URLSearchParams(location.search).get('robot') || 'rex';
+const R = new THREE.WebGLRenderer({ canvas: document.querySelector('#gl'), antialias: true }); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .86; R.shadowMap.enabled = true; R.setPixelRatio(Math.min(2, devicePixelRatio));
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(62, 1, .1, 900), fx = new Fx(scene);
+// the place: here one of the lab's ready worlds. A game brings its own ground, sky and sun
+const worlds = new Worlds(R, scene, WORLDS); await worlds.load('plain', 2, loader());
+// the robot
+const m = await robot(WHO, scene);
+m.on.step = (m, p) => fx.dust(p, [.34, .3, .24], 5); m.on.shot = (m, p, d) => fx.bolt(p, d);   // also: roar, bite, sweep, swipe, crash
+// the thumbs
+const pad = new Pad(R.domElement, document.querySelector('#stick')); pad.bind(document.querySelector('#fire'), 'fire'); pad.bind(document.querySelector('#act'), 'act');
+let yaw = 0, pitch = .16, last = 0; const at = new THREE.Vector3(), f = new THREE.Vector3(), aim = new THREE.Vector3();
+R.setAnimationLoop(ms => {
+  const dt = Math.min(.05, (ms - last) / 1000); last = ms; const i = pad.read(dt); yaw -= i.lx; pitch = Math.max(-.4, Math.min(1.1, pitch + i.ly)); const s = Math.sin(yaw), c = Math.cos(yaw);
+  if (i.hit.has('act')) m.act(); if (i.hit.has('roar')) m.roar(); if (i.hit.has('tail')) m.sweep(); if (i.hit.has('fly')) m.flying ? m.land() : m.takeoff();
+  m.tick(dt, { x: i.y * s - i.x * c, z: i.y * c + i.x * s, run: i.run, turn: i.x, up: i.y, fire: i.down.has('fire'), aim: aim.copy(cam.position).addScaledVector(f, 60) }); fx.tick(dt, innerHeight * R.getPixelRatio());
+  const w = innerWidth, h = innerHeight; if (cam.aspect !== w / h) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } m.b.chest(at); at.y += 1.6; f.set(s * Math.cos(pitch), -Math.sin(pitch), c * Math.cos(pitch)); cam.position.copy(at).addScaledVector(f, -14); cam.position.y = Math.max(.4, cam.position.y); cam.lookAt(at.add(f)); worlds.use('plain', m.pos, 16); worlds.back.material.uniforms.eye.value.copy(cam.position); R.render(scene, cam);
+});
+globalThis.m = m; document.title = m.name + ' | Heartbeat Observatory';
+</script></body></html>
