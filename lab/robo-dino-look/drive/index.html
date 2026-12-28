@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<!-- hb:no-phone --><!-- hb:no-editor -->
+<meta name="robots" content="noindex">
+<title>Robot Yard | Heartbeat Observatory</title>
+<meta name="description" content="Climb into a robot dinosaur and drive it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23333230'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='7' fill='%23ff9a2e'/%3E%3Cellipse cx='16' cy='16' rx='2' ry='6' fill='%23111'/%3E%3C/svg%3E"><meta name="theme-color" content="#333230">
+<link rel="stylesheet" href="../look.css"><link rel="stylesheet" href="drive.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.min.js","three/addons/":"../vendor/three/jsm/"}}</script>
+<link rel="modulepreload" href="../vendor/three/build/three.module.min.js"><link rel="modulepreload" href="js/play.js"><link rel="modulepreload" href="js/mech.js"><link rel="modulepreload" href="js/range.js"><link rel="modulepreload" href="../js/bot.js">
+</head>
+<body class="drive">
+<canvas id="gl" aria-label="A yard with robot dinosaurs you can drive"></canvas>
+<header><h1 id="who">Robot Yard</h1><button id="menub">Menu</button></header>
+<div id="aim" hidden><i></i></div>
+<div id="bars" hidden><div id="me"><span></span><b><i></i></b></div><div id="foe" hidden><span></span><b><i></i></b></div></div>
+<p id="say" aria-live="polite"></p>
+<div id="stick"><i></i></div>
+<div id="use"><button id="useb" hidden></button></div>
+<div id="keys" aria-hidden="true"></div>
+<div id="btns" hidden><button id="b_fire" class="big">Fire</button><button id="b_act">Bite</button><button id="b_tail">Tail</button><button id="b_roar">Roar</button><button id="b_fly">Take off</button></div>
+<section id="pick" hidden><h2>Which one do you want to drive?</h2><div id="cards"></div><button id="walk" class="c">Walk up to them on foot</button></section>
+<section id="sheet" hidden><button class="x" aria-label="Close">Close</button><div id="sheetin"></div></section>
+<div id="wait"><p id="waitp">Opening the yard</p><i></i></div>
+<noscript>This page needs JavaScript to draw the robots.</noscript>
+<script type="module" src="js/play.js"></script>
+</body>
+</html>
