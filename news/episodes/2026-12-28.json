@@ -1,0 +1,1362 @@
+{
+ "date": "2026-12-28",
+ "title": "Heartbeat News — Monday, December 28, 2026",
+ "writer": "Claude, daily news job",
+ "missing_desks": [
+  "grok",
+  "kimi"
+ ],
+ "tone": "straight news, two characters",
+ "sources": [
+  {
+   "name": "watch/wire/2026-12-28-top",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-28-top.md"
+  },
+  {
+   "name": "watch/wire/2026-12-28",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2026-12-28.md"
+  },
+  {
+   "name": "watch/claude/2026-12-28",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2026-12-28.md"
+  },
+  {
+   "name": "watch/codex/2026-12-28",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2026-12-28.md"
+  },
+  {
+   "name": "watch/deepseek/2026-12-28",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2026-12-28.md"
+  },
+  {
+   "name": "watch/kimi/2026-12-28",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2026-12-28.md"
+  },
+  {
+   "name": "watch/msi/2026-12-28",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/msi/2026-12-28.md"
+  },
+  {
+   "name": "watch/perplexity/2026-12-28",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2026-12-28.md"
+  },
+  {
+   "name": "watch/stories/LEDGER",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/stories/LEDGER.md"
+  }
+ ],
+ "ticker": [
+  "U.S. STRIKES CUBA, TRUMP ANNOUNCES",
+  "TRUMP WARNS CUBA AGAINST RETALIATION",
+  "HASINA TURNED BACK AT BANGLADESH BORDER",
+  "IRAN REPORTEDLY REJECTS U.S. TALKS OFFER",
+  "RUSSIAN STRIKES KILL AT LEAST 12 IN UKRAINE",
+  "SERBIA: STUDENT-BACKED CANDIDATE CLAIMS WIN",
+  "CHIP EXPORT LIMITS TO BECOME LAW UNSIGNED",
+  "NOR'EASTER: 63 MILLION UNDER FLOOD ALERTS",
+  "SIX SHOT AT CALIFORNIA SIKH TEMPLE",
+  "EBOLA: 14,001 CONFIRMED CASES IN CONGO",
+  "CAMEROON CRUSH TOLL AT LEAST 21",
+  "CHIEFS 20, 49ERS 9"
+ ],
+ "segments": [
+  {
+   "id": "open",
+   "kind": "open",
+   "strap": "HEARTBEAT NEWS",
+   "headline": "Monday, December 28",
+   "category": "OPEN",
+   "graphic": {
+    "kicker": "HEARTBEAT NEWS",
+    "title": "Monday, December 28",
+    "bullets": [
+     "U.S. strikes Cuba",
+     "Hasina turned back at the border",
+     "Nor'easter hits the East Coast"
+    ]
+   },
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. It's Monday, December twenty-eighth. Overnight, the United States struck Cuba."
+    },
+    {
+     "who": "vex",
+     "text": "Also: Bangladesh's ousted leader is turned back at the border. Iran rejects an offer of talks. And a powerful storm hits the East Coast."
+    },
+    {
+     "who": "joe",
+     "text": "A note on our sources. The Meridian desk from Grok did not file today. And Kimi is out; DeepSeek filled in on the First Light desk. Here we go."
+    }
+   ]
+  },
+  {
+   "id": "cuba",
+   "kind": "breaking",
+   "strap": "U.S. STRIKES CUBA",
+   "headline": "Trump announces a strike on Havana's port",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "BREAKING",
+    "title": "Strike on Cuba",
+    "bullets": [
+     "Began about 2 a.m. Eastern, per U.S. officials",
+     "F-35s, per Hegseth",
+     "No further strikes planned, officials say",
+     "Trump warns of far stronger attack if Cuba retaliates"
+    ]
+   },
+   "sources": [
+    {
+     "name": "CBS News",
+     "url": "https://www.cbsnews.com/news/cuba-us-military-strikes/"
+    },
+    {
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710"
+    },
+    {
+     "name": "NBC News live",
+     "url": "https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba"
+    },
+    {
+     "name": "TASS",
+     "url": "https://tass.com/world/2241883"
+    }
+   ],
+   "status": "mixed",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "President Trump announced that the United States launched what he called a precision strike on Cuba. He says it destroyed a military facility and naval shipyard in the Port of Havana."
+    },
+    {
+     "who": "joe",
+     "text": "The stated target is Cuba's drone and missile program. Defense Secretary Pete Hegseth says F thirty-five fighters carried it out. U.S. officials told CBS it began at two a.m. Eastern."
+    },
+    {
+     "who": "vex",
+     "text": "Damage claims come from the U.S. side and are not independently verified. N.B.C. says it could not verify images Hegseth posted. We have seen no casualty count."
+    },
+    {
+     "who": "joe",
+     "text": "The president warned that if Cuba strikes back, a much more powerful and severe attack will follow. A U.S. official says no more strikes are planned, and that Cuba was told these were limited."
+    },
+    {
+     "who": "vex",
+     "text": "N.B.C. reports Cuban media are now carrying the news, mostly by quoting the president. We have not yet seen a response from Cuba's government."
+    },
+    {
+     "who": "joe",
+     "text": "Secretary of State Marco Rubio says Cuba had built a dangerous drone program. Cuba has said before that it is no threat to the United States, and that it would defend itself."
+    }
+   ]
+  },
+  {
+   "id": "cuba-reaction",
+   "kind": "story",
+   "strap": "LAWMAKERS HAD WARNED AGAINST IT; IRAN CONDEMNS STRIKE",
+   "headline": "Reaction and the road to the strike",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "CUBA",
+    "title": "Before and after",
+    "bullets": [
+     "Lawmakers: attack without Congress would be illegal",
+     "Iran condemns the strike",
+     "CARICOM had offered to mediate"
+    ]
+   },
+   "sources": [
+    {
+     "name": "NPR",
+     "url": "https://www.npr.org/2026/12/27/nx-s1-6093325/lawmakers-warn-trump-not-to-attack-cuba-as-us-flexes-its-muscle"
+    },
+    {
+     "name": "IRNA",
+     "url": "https://en.irna.ir/news/86361321/Iran-strongly-condemns-US-military-aggression-against-Cuba"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/27/caricom-offers-to-mediate-between-cuba-and-the-us-amid-rising-tensions"
+    },
+    {
+     "name": "Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration"
+    }
+   ],
+   "status": "mixed",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Hours earlier, lawmakers of both parties, led by Democrats, warned that attacking Cuba without approval from Congress would be illegal and could drag the country into another costly war."
+    },
+    {
+     "who": "joe",
+     "text": "Iran's government strongly condemned the strike. Before it happened, the Caribbean bloc known as CARICOM had offered to mediate between Washington and Havana."
+    },
+    {
+     "who": "vex",
+     "text": "The background: the president said last week a decision could take a couple of weeks. It took four days. N.B.C. notes Cuba already faces fuel and food shortages and blackouts."
+    }
+   ]
+  },
+  {
+   "id": "bangladesh",
+   "kind": "story",
+   "strap": "HASINA TURNED BACK AT BANGLADESH BORDER",
+   "headline": "Ousted leader stopped; deadly clashes",
+   "category": "ASIA",
+   "graphic": {
+    "kicker": "SOUTH ASIA",
+    "title": "Return blocked",
+    "bullets": [
+     "Hasina: authorities 'locked the gates'",
+     "She faces a death sentence",
+     "BBC Bengali: at least 3 dead"
+    ]
+   },
+   "sources": [
+    {
+     "name": "ABC News / AP",
+     "url": "https://abcnews.com/International/wireStory/ousted-bangladesh-prime-minister-sheikh-hasina-turned-back-139204143"
+    },
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/en/asia-pacific/20261228-ousted-bangladesh-pm-hasina-arrives-at-india-border-ahead-of-planned-return-home"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Sheikh Hasina, Bangladesh's ousted prime minister, tried to cross home from India today. She says she was turned back, and that the authorities had locked the gates."
+    },
+    {
+     "who": "vex",
+     "text": "She is seventy-nine and faces a death sentence passed in her absence. Her supporters clashed with police for a second day, and authorities opened fire near a bridge."
+    },
+    {
+     "who": "joe",
+     "text": "The B.B.C.'s Bengali service reports at least three people dead and about thirty in hospital, mostly with bullet wounds. Her party's claims could not be immediately verified."
+    },
+    {
+     "who": "vex",
+     "text": "India told its citizens there to use caution. The U.S. Embassy had warned about homemade bombs."
+    }
+   ]
+  },
+  {
+   "id": "iran",
+   "kind": "story",
+   "strap": "IRAN REJECTS U.S. OFFER OF DIRECT TALKS",
+   "headline": "A letter, mines, and uranium",
+   "category": "MIDDLE EAST",
+   "graphic": {
+    "kicker": "IRAN",
+    "title": "No talks",
+    "bullets": [
+     "Vance and Bessent letter, per Axios",
+     "White House declined to comment",
+     "Iran: enriched uranium stays",
+     "Iran: three more tankers hit mines"
+    ]
+   },
+   "sources": [
+    {
+     "name": "The National",
+     "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/trumps-secret-letter-to-iran-tehran-rejects-offer-for-direct-talks-to-avert-renewed-war/"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/iran-war-live-tehran-to-boost-defence-spending-claims-to-down-us-drone"
+    },
+    {
+     "name": "Kursiv",
+     "url": "https://uz.kursiv.media/en/2026-12-28/iran-enriched-uranium-us/"
+    },
+    {
+     "name": "IRNA",
+     "url": "https://en.irna.ir/news/86360558/Inspections-of-bombed-nuclear-facilities-require-agreed-arrangements"
+    },
+    {
+     "name": "Anadolu",
+     "url": "https://www.aa.com.tr/en/middle-east/secret-study-finds-major-planning-communications-failures-left-us-unprepared-for-iran-war-report/4172702"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Axios reports that a letter signed by Vice President Vance and Treasury Secretary Bessent offered Iran direct talks to avert renewed war. Iran is reported to have rejected it."
+    },
+    {
+     "who": "joe",
+     "text": "Iran's Fars news agency says the letter came through three intermediaries and was ignored. The White House, the Vice President's office and the Treasury declined to comment."
+    },
+    {
+     "who": "vex",
+     "text": "Iran also ruled out sending its enriched uranium abroad. Inspectors cannot verify the stockpiles since the strikes, and Iran's nuclear chief says inspections of bombed sites need agreed rules."
+    },
+    {
+     "who": "joe",
+     "text": "At sea, Iran says three more tankers caught fire after hitting mines in the Strait of Hormuz. That is Iran's claim. The U.S. has previously called its mine claims false."
+    },
+    {
+     "who": "vex",
+     "text": "And a secret Air Force review is reported to find serious planning and communications failures in the Iran war, and weaknesses for any war with China."
+    }
+   ]
+  },
+  {
+   "id": "lebanon",
+   "kind": "story",
+   "strap": "ISRAEL STRIKES BEKAA; BLASTS SHAKE SOUTH BEIRUT",
+   "headline": "After the killing of a Hezbollah commander",
+   "category": "MIDDLE EAST",
+   "graphic": {
+    "kicker": "LEBANON AND ISRAEL",
+    "title": "Strikes and blasts",
+    "bullets": [
+     "Funeral held for Hezbollah commander",
+     "Beirut blasts: chemicals at shoe factory, MP says",
+     "Syria: water station damaged",
+     "Gulf markets mostly fall"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/27/israel-pounds-lebanons-bekaa-after-killing-top-hezbollah-commander"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/28/three-blasts-destroy-buildings-in-lebanons-beirut-suburbs"
+    },
+    {
+     "name": "Anadolu",
+     "url": "https://www.aa.com.tr/en/middle-east/israeli-shelling-disables-water-station-serving-15-000-in-southern-syria/4172451"
+    },
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/06b9ffa293c44917b64384025629e09f"
+    },
+    {
+     "name": "Financial Express / Reuters",
+     "url": "https://today.thefinancialexpress.com.bd/stock-corporate/most-gulf-markets-fall-1798389145"
+    }
+   ],
+   "status": "mixed",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "After killing Hezbollah's military chief, Israel launched a wave of strikes on Lebanon's Bekaa Valley. Hezbollah held his funeral."
+    },
+    {
+     "who": "vex",
+     "text": "Early today, three blasts hit Beirut's southern suburbs. A Hezbollah lawmaker blames a chemical reaction at a shoe factory. Security officials found no sign of explosives or missiles, and Israeli army sources deny a strike."
+    },
+    {
+     "who": "joe",
+     "text": "He reports no deaths or injuries, though several people were reportedly treated for breathing trouble. The cause is not formally established."
+    },
+    {
+     "who": "vex",
+     "text": "In southern Syria, Israeli shelling disabled a water station that serves about fifteen thousand people. In Israel, Prime Minister Eisenkot promised a firm hand after violent protests."
+    },
+    {
+     "who": "joe",
+     "text": "And Gulf stock markets mostly fell, with traders pointing to the fighting between the Houthis and Saudi Arabia."
+    }
+   ]
+  },
+  {
+   "id": "ukraine",
+   "kind": "story",
+   "strap": "RUSSIAN STRIKES KILL 12; MOSCOW RULES OUT LASTING TRUCE",
+   "headline": "Lavrov says no permanent ceasefire",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "UKRAINE",
+    "title": "After the truce",
+    "bullets": [
+     "At least 12 killed Sunday (AP)",
+     "Zelensky: 1,750+ drones this week",
+     "Ukraine hails all-Ukrainian missile strike",
+     "Poland: no chemical or radiation hazard at crash"
+    ]
+   },
+   "sources": [
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/9fd306598d2b106ded121d8a7ce0b11c"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/27/russian-attacks-kill-at-least-12-across-ukraine"
+    },
+    {
+     "name": "Xinhua",
+     "url": "http://english.news.cn/20261228/de44b31ba7d54cbfbec4319237277114/c.html"
+    },
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do"
+    },
+    {
+     "name": "Charter97",
+     "url": "https://charter97.link/en/news/2026/12/27/710233/"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Russian attacks across Ukraine killed at least twelve people on Sunday, the Associated Press reports. Counts differ."
+    },
+    {
+     "who": "joe",
+     "text": "President Zelensky says Russia launched more than one thousand seven hundred fifty attack drones and nearly a thousand guided bombs in a week, even with the Christmas pause."
+    },
+    {
+     "who": "vex",
+     "text": "Ukraine says it struck back using only its own ballistic and cruise missiles."
+    },
+    {
+     "who": "joe",
+     "text": "Russia's foreign minister, Sergei Lavrov, says Moscow will not agree to a permanent ceasefire, because Kyiv would use the pause to regroup."
+    },
+    {
+     "who": "vex",
+     "text": "Neighboring countries reported drone incursions and crashes. Polish investigators found no chemical, radiological or explosive hazard at one crash site in Lublin province."
+    }
+   ]
+  },
+  {
+   "id": "serbia",
+   "kind": "story",
+   "strap": "SERBIA: STUDENT-BACKED CANDIDATE DECLARES VICTORY",
+   "headline": "Saicic claims the presidency",
+   "category": "EUROPE",
+   "graphic": {
+    "kicker": "SERBIA",
+    "title": "Presidential vote",
+    "bullets": [
+     "Movement's data: 86.6%",
+     "Watchdog CRTA projects 83.7%",
+     "Turnout about 33%",
+     "Official final results pending"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/27/serbias-student-backed-saicic-projected-to-win-presidential-election"
+    },
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/f1614757a0eecef97e35f4d5d737ae8d"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "In Serbia, the student movement says its candidate, Radomir Saicic, won the presidential election."
+    },
+    {
+     "who": "vex",
+     "text": "The movement's own count gives him eighty-six point six percent. The watchdog group CRTA projects eighty-three point seven. Turnout was about a third."
+    },
+    {
+     "who": "joe",
+     "text": "The Electoral Commission has not announced final results."
+    }
+   ]
+  },
+  {
+   "id": "chips",
+   "kind": "story",
+   "strap": "CHIP LIMITS TO BECOME LAW UNSIGNED; ASIAN MARKETS FALL",
+   "headline": "Trump reverses on signing",
+   "category": "ECONOMY",
+   "graphic": {
+    "kicker": "CHIPS AND MARKETS",
+    "title": "No signature",
+    "bullets": [
+     "Said on Dec 24 he would sign",
+     "Now: it becomes law without him",
+     "KOSPI -2.05%",
+     "Singapore charges Megaspeed"
+    ]
+   },
+   "sources": [
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d"
+    },
+    {
+     "name": "Japan Times",
+     "url": "https://www.japantimes.co.jp/business/2026/12/28/tech/trump-china-chips-bill-taiwan/"
+    },
+    {
+     "name": "Yonhap",
+     "url": "https://en.yna.co.kr/view/AEN20261228006151320"
+    },
+    {
+     "name": "ABC News / AP",
+     "url": "https://abcnews.com/International/wireStory/singapore-charges-megaspeed-alleged-illegal-transfers-nvidia-ai-139204791"
+    },
+    {
+     "name": "SCIO",
+     "url": "http://english.scio.gov.cn/m/pressroom/2026-12/28/content_118829817.html"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The president now says he will not sign the bill limiting A.I. chip exports to China, but will let it become law. On December twenty-fourth he said he would sign it."
+    },
+    {
+     "who": "joe",
+     "text": "Reports differ on the date it takes effect: January first, or the second. Markets noticed. South Korea's main index fell two percent, with Samsung and SK Hynix down."
+    },
+    {
+     "who": "vex",
+     "text": "Singapore charged the company Megaspeed in a case tied to Nvidia chips, described today as conspiring to illegally transfer them. Megaspeed has denied wrongdoing."
+    },
+    {
+     "who": "joe",
+     "text": "China, for its part, says it has finished two investigations into U.S. trade barriers and will release the findings when it sees fit."
+    }
+   ]
+  },
+  {
+   "id": "fed",
+   "kind": "story",
+   "strap": "TRUMP CALLS THE FED 'MOST DANGEROUS ENEMY'",
+   "headline": "A blast at the central bank",
+   "category": "ECONOMY",
+   "graphic": {
+    "kicker": "MONEY",
+    "title": "Fed under fire",
+    "bullets": [
+     "Fed raised a quarter point Dec 9",
+     "November inflation 3.7%",
+     "Gold down about 1%",
+     "Trump: Taiwan is part of China"
+    ]
+   },
+   "sources": [
+    {
+     "name": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html"
+    },
+    {
+     "name": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/28/gold-price-today-metals-federal-reserve.html"
+    },
+    {
+     "name": "Focus Taiwan",
+     "url": "https://focustaiwan.tw/politics/202612280007"
+    }
+   ],
+   "status": "mixed",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "The president called the Federal Reserve the country's biggest and most dangerous enemy, and demanded lower interest rates."
+    },
+    {
+     "who": "vex",
+     "text": "C.N.B.C. notes the Fed raised rates a quarter point on December ninth. Inflation was three point seven percent in November. Some foreign rates the president cited were out of date."
+    },
+    {
+     "who": "joe",
+     "text": "Gold fell about one percent on expectations of another rate increase. Fed minutes are due this week."
+    },
+    {
+     "who": "vex",
+     "text": "In another post, the president is reported to have called Taiwan part of China. Taiwan pushed back. We have not seen the post itself."
+    }
+   ]
+  },
+  {
+   "id": "washington",
+   "kind": "story",
+   "strap": "TRUMP MOVES TO HALT REMITTANCES TO SOMALIA",
+   "headline": "An order announced, not yet issued",
+   "category": "U.S.",
+   "graphic": {
+    "kicker": "WASHINGTON",
+    "title": "Money home",
+    "bullets": [
+     "Executive order announced",
+     "Not yet issued in reports"
+    ]
+   },
+   "sources": [
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/786f0b8001c10e7ad2d720772d0fa32f"
+    },
+    {
+     "name": "Anadolu",
+     "url": "https://www.aa.com.tr/en/americas/trump-vows-to-halt-remittances-from-us-to-somalia/4172672"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "The president says he will issue an executive order stopping Somali immigrants from sending money to Somalia."
+    },
+    {
+     "who": "vex",
+     "text": "When the report was filed, the order had not been issued, and we have seen no Treasury rule."
+    }
+   ]
+  },
+  {
+   "id": "storm",
+   "kind": "weather",
+   "strap": "NOR'EASTER HITS EAST COAST TODAY",
+   "headline": "Flooding, high wind, mountain snow",
+   "category": "WEATHER",
+   "graphic": {
+    "kicker": "EAST COAST",
+    "title": "Peak day",
+    "bullets": [
+     "About 63 million under flood alerts",
+     "Gusts 40-60 mph",
+     "12-16 in. possible: Catskills, Adirondacks",
+     "New Jersey: state of emergency"
+    ]
+   },
+   "sources": [
+    {
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/weather/storms/noreaster-christmas-new-years-holiday-travel-rcna616595"
+    },
+    {
+     "name": "New Jersey Governor",
+     "url": "https://nj.gov/governor/news/2026/approved/20261227b.shtml"
+    },
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/68cb514d05e39a7129d4c4f1a7079e0d"
+    },
+    {
+     "name": "NOAA",
+     "url": "https://water.noaa.gov/gauges/aysg1"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The nor'easter hits the East Coast hardest today. About sixty-three million people are under flood alerts."
+    },
+    {
+     "who": "joe",
+     "text": "Gusts of forty to sixty miles an hour, and maybe twelve to sixteen inches of snow in the Catskills and Adirondacks. New Jersey's governor declared a state of emergency in all twenty-one counties."
+    },
+    {
+     "who": "vex",
+     "text": "By Sunday evening there were more than seven thousand flight delays and three hundred sixty-one cancellations."
+    },
+    {
+     "who": "joe",
+     "text": "California's coast expects heavy rain again. In Georgia, the Satilla River at Waycross is at major flood stage. If you're near water, listen to local officials."
+    }
+   ]
+  },
+  {
+   "id": "us-crime",
+   "kind": "story",
+   "strap": "SIX SHOT AT CALIFORNIA SIKH TEMPLE",
+   "headline": "Suspect in custody",
+   "category": "U.S.",
+   "graphic": {
+    "kicker": "AT HOME",
+    "title": "Police stories",
+    "bullets": [
+     "French Camp, near Stockton",
+     "Appeared targeted",
+     "Minnesota mall: suspect turns himself in"
+    ]
+   },
+   "sources": [
+    {
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/news/us-news/6-hospitalized-shooting-california-sikh-temple-rcna616700"
+    },
+    {
+     "name": "Fox 9",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSnRYajMySkxQUU4weEtydFRLNXlQaFEyUmtReWUzUVN2dGNZdHdGSDNCV3d2WVNnZHRaVjh5NHlsNGZfSS1yNDA2bFZIS1ZXc1dlQmVPcmV4NDFPMUcwd0JWcy14T3pPZlhENkN0c1lBVnpLQjU3VXpmZmNhZklZN1RxdzVBTkl4Q000azZvNS1HWEtTNVZQcjE4eC1aYWU3ZEd0eW9CeGtuR2x5aVgyOE1QSDVqYlZ5NkHSAb8BQVVfeXFMT3pnVDNpcl9oM21wWEpEMzdVMmlNZUZJZnQ1bmYwdTB3NV9BWmpHYWFtbXpfbGNHcWJTMUotLTV5YlJZcmdOMFhiMUMwLTRZSk95OG03WlhKdkVKb0Z0M0hLY2ZNeEFaWmVSVWYtX1NvWDBkcXU2VDNEQmM0Z3lIZ2xwZktHbnVMTFppWVNad29nM2pVVnZTemEzeFNNdGJtTWlXdnI2NlhNUW9SMlROLW1NQUtHVm9zUmhPM2hoX2M?oc=5"
+    },
+    {
+     "name": "NBC Philadelphia",
+     "url": "https://www.nbcphiladelphia.com/news/local/large-police-presence-at-american-dream-mall-in-new-jersey/4517739/"
+    },
+    {
+     "name": "Guardian",
+     "url": "https://www.theguardian.com/us-news/2026/dec/27/colorado-arrest-murder-cold-case"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Six people were shot and taken to hospital at a Sikh temple in French Camp, California, near Stockton."
+    },
+    {
+     "who": "vex",
+     "text": "The sheriff's office says one suspect is in custody and the attack appeared targeted. No motive or conditions have been given."
+    },
+    {
+     "who": "joe",
+     "text": "In Eagan, Minnesota, a man was found shot in a mall parking lot, and the suspect turned himself in. At New Jersey's American Dream mall, reports say shots were fired Saturday, with no injuries."
+    },
+    {
+     "who": "vex",
+     "text": "And Colorado authorities arrested a seventy-five-year-old man over the killing of a teenage girl in nineteen seventy."
+    }
+   ]
+  },
+  {
+   "id": "africa",
+   "kind": "story",
+   "strap": "CROWD CRUSH TOLL IN CAMEROON NOW 21",
+   "headline": "Crushes, a massacre, and a border war",
+   "category": "AFRICA",
+   "graphic": {
+    "kicker": "AFRICA",
+    "title": "A hard weekend",
+    "bullets": [
+     "Yaounde: at least 21 dead",
+     "Nigeria: third Christmas crush, 12 dead",
+     "Mozambique: at least 34 found beheaded",
+     "Sudan accuses Ethiopia"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/28/third-christmas-stampede-in-nigeria-kills-12"
+    },
+    {
+     "name": "AIM",
+     "url": "https://aimnews.org/2026/12/27/34-dead-after-armed-raid-on-church-in-niassa/"
+    },
+    {
+     "name": "Xinhua",
+     "url": "https://english.news.cn/africa/20261228/2b9e08b46e2048e8aa46b812e6033a07/c.html"
+    },
+    {
+     "name": "Anadolu",
+     "url": "https://www.aa.com.tr/en/middle-east/sudan-says-5-000-fighters-attacked-its-eastern-border-with-ethiopian-backing/4172832"
+    },
+    {
+     "name": "BusinessDay",
+     "url": "https://businessday.ng/news-2/article/benue-community-counts-losses-as-benue-night-attack-claims-four-lives/"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The crush before the French rapper Tiakola's concert in Cameroon is now reported to have killed at least twenty-one people. Organizers have been arrested."
+    },
+    {
+     "who": "joe",
+     "text": "Nigeria had a third deadly Christmas-season crush. Twelve people died."
+    },
+    {
+     "who": "vex",
+     "text": "In northern Mozambique, at least thirty-four people were reportedly found beheaded and sixteen are missing after an armed raid on a church. A deputy police commander confirmed the attack."
+    },
+    {
+     "who": "joe",
+     "text": "Sudan declared Ethiopia an aggressor state, saying five thousand fighters attacked its eastern border with Ethiopian backing. Ethiopia denies supporting them. Six countries voiced concern."
+    },
+    {
+     "who": "vex",
+     "text": "In Nigeria's Benue state, a night attack reportedly killed four."
+    }
+   ]
+  },
+  {
+   "id": "ebola",
+   "kind": "story",
+   "strap": "EBOLA IN CONGO: OVER 14,000 CONFIRMED CASES",
+   "headline": "7,066 deaths counted",
+   "category": "HEALTH",
+   "graphic": {
+    "kicker": "OUTBREAK",
+    "title": "Ebola in Congo",
+    "stats": [
+     {
+      "label": "CASES",
+      "value": "14,001"
+     },
+     {
+      "label": "DEATHS",
+      "value": "7,066"
+     }
+    ],
+    "bullets": [
+     "No approved vaccine or treatment",
+     "Clinic in Beni vandalised",
+     "WHO: insecurity hinders response"
+    ]
+   },
+   "sources": [
+    {
+     "name": "ABC News / AP",
+     "url": "https://abcnews.com/International/wireStory/ebola-congo-tops-14000-confirmed-cases-139195713"
+    },
+    {
+     "name": "Xinhua",
+     "url": "https://english.news.cn/20261227/7636fa4d64e04543a18e8a70941d3e14/c.html"
+    }
+   ],
+   "status": "observed",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Congo's Health Ministry now reports fourteen thousand and one confirmed Ebola cases, and seven thousand sixty-six deaths since May."
+    },
+    {
+     "who": "joe",
+     "text": "More than eight thousand eight hundred of those cases are in Ituri province. There is no approved vaccine or treatment for this strain."
+    },
+    {
+     "who": "vex",
+     "text": "A health facility in Beni was vandalised during protests, and the World Health Organization says insecurity is slowing the response."
+    }
+   ]
+  },
+  {
+   "id": "asia",
+   "kind": "story",
+   "strap": "JAPAN HANGS TWO; MINISTER QUITS; CHINA DRAFTS A.I. LAW",
+   "headline": "News from East Asia",
+   "category": "ASIA",
+   "graphic": {
+    "kicker": "EAST ASIA",
+    "title": "Courts and politics",
+    "bullets": [
+     "Care home killer executed",
+     "Second Takaichi minister quits",
+     "China: draft A.I. law, 81 articles",
+     "Kim Jong-un at Constitution Day"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Asahi",
+     "url": "https://www.asahi.com/ajw/articles/17169914"
+    },
+    {
+     "name": "Japan Times",
+     "url": "https://www.japantimes.co.jp/news/2026/12/28/japan/politics/education-minister-seki-resigns/"
+    },
+    {
+     "name": "Xinhua",
+     "url": "https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html"
+    },
+    {
+     "name": "Yonhap",
+     "url": "https://en.yna.co.kr/view/AEN20261228000851315"
+    },
+    {
+     "name": "CNA",
+     "url": "https://www.cna.com.tw/news/aipl/202612280095.aspx"
+    }
+   ],
+   "status": "mixed",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Japan hanged two death row inmates, including the man convicted of killing nineteen people at a care home in twenty sixteen."
+    },
+    {
+     "who": "vex",
+     "text": "Japan's education minister resigned over a fundraising scandal, the second minister to quit the Takaichi cabinet."
+    },
+    {
+     "who": "joe",
+     "text": "China sent its first draft Artificial Intelligence Law to lawmakers, and a change to the price law aimed at cutthroat price cutting."
+    },
+    {
+     "who": "vex",
+     "text": "North Korea's Kim Jong-un attended a Constitution Day oath ceremony. That constitution now enshrines two separate Korean states and nuclear command."
+    },
+    {
+     "who": "joe",
+     "text": "In Taiwan, an opposition party's poll found forty-three percent want a new ruling party in twenty twenty-eight."
+    }
+   ]
+  },
+  {
+   "id": "disasters",
+   "kind": "weather",
+   "strap": "BOAT SINKS OFF ECUADOR; DEADLY SNOW IN KASHMIR",
+   "headline": "Accidents and weather abroad",
+   "category": "WEATHER",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Water, snow, fire",
+    "bullets": [
+     "Ecuador: 6 dead, 3 missing",
+     "Kashmir: at least 9 dead",
+     "Brazil care home fire: at least 14 dead",
+     "Germany: 11 missing after collapse"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/27/boat-accident-in-ecuador-kills-at-least-six-during-el-nino-fuelled-storms"
+    },
+    {
+     "name": "News4Jax / AP",
+     "url": "https://www.news4jax.com/news/world/2026/12/27/snowfall-brings-life-to-a-halt-in-indian-controlled-kashmir/"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/fire-engulfs-retirement-home-in-brazil-killing-more-than-a-dozen-residents"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPYlpmNGw2eEZfZUZpblVHeEMzeHdoSXNTLXQxcHdxcmplbkpyeU42MVVMSG9VczRpY1dJNzQ0cm5kYnVwZF9ITzVWOEZsMm55bGFpQUpGdnBWY3lhS2hoanNsVDJJRzgzRWJscmZlSXk1NmRvbHJWelFIaVlOOG42eHl4ZmktZmYtZWc?oc=5"
+    },
+    {
+     "name": "Xinhua",
+     "url": "https://english.news.cn/asiapacific/20261227/7b43bbd29f0746c182b7298f392f4f29/c.html"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A boat capsized off northern Ecuador in El Niño storms. Six people died and three are missing."
+    },
+    {
+     "who": "joe",
+     "text": "Snow, avalanches, landslides and floods killed at least nine people in Indian-controlled Kashmir."
+    },
+    {
+     "who": "vex",
+     "text": "A fire at a retirement home in Brazil killed at least fourteen people on Christmas Day."
+    },
+    {
+     "who": "joe",
+     "text": "In Germany, a block of flats collapsed, with eleven people reported missing."
+    },
+    {
+     "who": "vex",
+     "text": "And in Japan, about thirty-nine hundred people spent the night at a Hokkaido airport after heavy snow."
+    }
+   ]
+  },
+  {
+   "id": "cyber",
+   "kind": "story",
+   "strap": "HACKS HIT VODAFONE, MAYBANK AND MORE",
+   "headline": "A busy day for break-ins",
+   "category": "CYBER",
+   "graphic": {
+    "kicker": "SECURITY",
+    "title": "Break-ins",
+    "bullets": [
+     "Vodafone: limited customer data exposed",
+     "Maybank Singapore: S$227,000 taken",
+     "Australia shuts 100+ services for holidays",
+     "China: 50+ payment firms reportedly hit"
+    ]
+   },
+   "sources": [
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/cc2facd4cbe91853f9dfa14572ae3614"
+    },
+    {
+     "name": "Xinhua",
+     "url": "https://english.news.cn/20261228/a65d6127991b443f80391bf9f3adcff7/c.html"
+    },
+    {
+     "name": "Caixin",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQakl3WHlaV3gwMjdxTnpBdHBONzdVUEhFTDZiWXoySUY5RWQ5cUZqZ3Z5a3lrQ3o2VVQzQXEzaFAxOVRCM09qVl9RZlpKaGtuRzZvQXEtQWFaVFVhMWMyTDRpaXBzUEJkZUlKcTFEcHV5cTAzRTZkc2FydUF6ZmREc3FrdFZGYkh1eVpmU1hoeEQ5Z2I0dTNQalZXazR3b3NyTkQ5SzNWWDlWbVZBTk51Nm5UcWVWYi1jOThDc0ZZc0RjcWhaX1FiTWVB?oc=5"
+    },
+    {
+     "name": "Chosun Biz",
+     "url": "https://biz.chosun.com/en/en-it/2026/12/28/2RX2P3K67RHK7MTGXVOHOAWSYQ/"
+    },
+    {
+     "name": "ThinkPlus AI",
+     "url": "https://www.thinkplus-ai.com/news/2026-12-28-australia-shuts-government-services"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPOXVrcHpERmF5TFZYZXF4MzdTNWdfTVZpaVFaQXNZb21qNUxXRExWVGVySTBPOXJPX1cyT2FhVHRseG42a2dRM0gxZzFWZkN6dXhsOXpMSExDNmI4TUFKNmRPVDNuNkZnSFM3MkNqcmFrRmRNLW9TYWVJalJzRm8zVy00Y3ZGM1hNdHkyeGFaX1ZRSVJfdXFWajZNOVpjM09FemxiS0VDaloxTUQxV1J6UkJPUG1oYU0?oc=5"
+    },
+    {
+     "name": "Terra World",
+     "url": "https://terraworldnews.com/en/news/2026/12/28/ki-springer-nature-cybervorfall-2026-12-28"
+    },
+    {
+     "name": "Lusaka Times",
+     "url": "https://www.lusakatimes.com/2026/12/28/cyber-agency-traces-ip-addresses-of-term-limit-hackers-as-it-restores-government-websites/"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Vodafone says someone got into limited parts of its digital systems and some customer information was exposed. Phone service was not affected."
+    },
+    {
+     "who": "vex",
+     "text": "Maybank Singapore says one hundred thirty-eight customers lost two hundred twenty-seven thousand Singapore dollars to unauthorized transfers. It will pay them back."
+    },
+    {
+     "who": "joe",
+     "text": "Hackers using A.I. tools reportedly broke into accounts at more than fifty Chinese payment firms. France's Mistral says a November incident hit some of its coding sandboxes. Stolen credentials were cancelled."
+    },
+    {
+     "who": "vex",
+     "text": "One news roundup says Australia shut more than a hundred federal online services over the holidays to lower the risk of attack. Swisscom's chief says attacks have surged since late September."
+    },
+    {
+     "who": "joe",
+     "text": "Publisher Springer Nature is bringing its sites back after being down since Christmas Eve. And hackers in Zambia defaced government websites to protest a plan to scrap presidential term limits."
+    }
+   ]
+  },
+  {
+   "id": "tech",
+   "kind": "story",
+   "strap": "A.I. MONEY: JAPAN AND INDIA BACK THEIR OWN MODELS",
+   "headline": "Homegrown A.I. and new plants",
+   "category": "TECH",
+   "graphic": {
+    "kicker": "A.I. AND POWER",
+    "title": "Building it at home",
+    "bullets": [
+     "Japan: up to 22bn yen for Sakana AI",
+     "India: trillion-parameter model goal",
+     "China: 1.2 quadrillion tokens a day",
+     "QatarEnergy and KOGAS gas deal"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Straits Times",
+     "url": "https://www.pressreader.com/singapore/the-straits-times/20261228/281762751408471"
+    },
+    {
+     "name": "Moneycontrol",
+     "url": "https://www.moneycontrol.com/shorts/artificial-intelligence/india-sets-sights-on-its-first-trillion-parameter-ai-model-centre-looks-to-back-at-least-two-firms"
+    },
+    {
+     "name": "Xinhua",
+     "url": "https://arabic.news.cn/20261228/2141685d49974ab5bebada8ee6bfebdf/c.html"
+    },
+    {
+     "name": "China data agency",
+     "url": "https://www.nda.gov.cn/sjj/swdt/mtsy/1227/20261227201826174970429_pc.html"
+    },
+    {
+     "name": "Trckr AI",
+     "url": "https://trckrai.com/news/2026-12-28"
+    },
+    {
+     "name": "SCMP",
+     "url": "https://www.scmp.com/news/world/article/3379478/ant-group-blocks-anthropic-japan-snowstorm-disrupts-tourists-5-weekend-reads-you-missed"
+    },
+    {
+     "name": "ToolSift",
+     "url": "https://toolsift.ai/agent-news/2026-12-28/"
+    },
+    {
+     "name": "CNNC",
+     "url": "https://www.cnnc.com.cn/cnnc/xwzx65/zhyw0/2026122810270582842/index.html"
+    },
+    {
+     "name": "Guandian",
+     "url": "https://www.guandian.cn/article/20261228/648963.html"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Japan's government reportedly plans to put up to twenty-two billion yen into the A.I. startup Sakana. India wants its first trillion-parameter model."
+    },
+    {
+     "who": "joe",
+     "text": "Israel says it will build a national center for photonic chips. China says it now runs more than a quadrillion A.I. tokens a day."
+    },
+    {
+     "who": "vex",
+     "text": "A news roundup says Google added safeguards so its newest models won't help break common encryption. A headline says Ant Group is blocking Anthropic. We saw no details."
+    },
+    {
+     "who": "joe",
+     "text": "Anthropic makes the model that wrote today's script, so one more: a roundup says an outage left some Claude coding session files missing or damaged. That is unconfirmed."
+    },
+    {
+     "who": "vex",
+     "text": "On energy, China began building a second unit of a nuclear plant that will supply steam to chemical factories, and Qatar agreed to sell gas to South Korea's KOGAS from twenty twenty-eight."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "kind": "story",
+   "strap": "ALSO TODAY: HAITI, BANKS, A SKATING COACH",
+   "headline": "Quick hits",
+   "category": "QUICK HITS",
+   "graphic": {
+    "kicker": "ALSO TODAY",
+    "title": "Quick hits",
+    "bullets": [
+     "Haiti bars two ex-presidents from 2027 vote",
+     "Japan's SMFG eyes control of Yes Bank",
+     "Coach Tatyana Tarasova dies at 79",
+     "Paris BHV store closes after 170 years"
+    ]
+   },
+   "sources": [
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/en/americas/20261228-haiti-2027-elections-former-presidents-barred"
+    },
+    {
+     "name": "Japan Times",
+     "url": "https://www.japantimes.co.jp/business/2026/12/28/companies/sumitomo-mitsui-yes-bank/"
+    },
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/en/france/20261227-bazar-no-more-historic-paris-department-store-bhv-shuts-for-good"
+    },
+    {
+     "name": "Japan Times",
+     "url": "https://www.japantimes.co.jp/sports/2026/12/28/more-sports/tatyana-tarasova-russian-legend-dies/"
+    },
+    {
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/news/us-news/nancy-guthrie-new-york-times-interview-rcna616603"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Quick hits. Haiti barred two former presidents, and the widow of the slain president, from the twenty twenty-seven elections."
+    },
+    {
+     "who": "joe",
+     "text": "Japan's Sumitomo Mitsui aims for a majority stake in India's Yes Bank. In Paris, the B.H.V. department store closed after one hundred seventy years."
+    },
+    {
+     "who": "vex",
+     "text": "Tatyana Tarasova, the famous Russian figure skating coach, died at seventy-nine."
+    },
+    {
+     "who": "joe",
+     "text": "Nancy Guthrie's daughter and son-in-law gave their first interview since her abduction, and spoke about the toll of online accusations."
+    }
+   ]
+  },
+  {
+   "id": "space-screens",
+   "kind": "story",
+   "strap": "SECOND SPACEWALK; AVENGERS KEEPS WINNING",
+   "headline": "Space and the box office",
+   "category": "SPACE",
+   "graphic": {
+    "kicker": "SPACE AND SCREENS",
+    "title": "Up and out",
+    "bullets": [
+     "Spacewalk began 7:14 a.m. Sunday",
+     "Geely: 12 satellites launched from sea",
+     "Avengers: $118M second weekend"
+    ]
+   },
+   "sources": [
+    {
+     "name": "NASA",
+     "url": "https://www.nasa.gov/blogs/spacestation/2026/12/27/second-spacewalk-begins-to-replace-failed-pump-module/"
+    },
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/7b9788518b04a9642e8fc959bfa364e9"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Astronauts Menon and Kutryk began their second spacewalk Sunday to keep replacing a station cooling pump. We have not seen the result."
+    },
+    {
+     "who": "joe",
+     "text": "Avengers: Doomsday took an estimated one hundred eighteen million dollars at home in its second weekend. Disney passed six billion worldwide this year."
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "kind": "sports",
+   "strap": "CHIEFS, JETS, SAINTS WIN; GIANTS AT LIONS TONIGHT",
+   "headline": "NFL Sunday",
+   "category": "SPORTS",
+   "graphic": {
+    "kicker": "SPORTS",
+    "title": "Week 16",
+    "bullets": [
+     "Chiefs 20, 49ers 9",
+     "Jaguars 30, Cowboys 24",
+     "Jets 34, Patriots 0",
+     "Tonight: Giants at Lions, 8:15 ET"
+    ]
+   },
+   "sources": [
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com/nfl/scoreboard/_/week/16/year/2026/seasontype/2"
+    },
+    {
+     "name": "NFL",
+     "url": "https://www.nfl.com/news/notable-injuries-news-sunday-week-16-games-2026"
+    },
+    {
+     "name": "Jiji",
+     "url": "https://jen.jiji.com/sports/2026122800202/"
+    },
+    {
+     "name": "News On AIR",
+     "url": "https://newsonair.gov.in/india-defeat-sri-lanka-in-3rd-and-final-t20-international-in-pune/"
+    }
+   ],
+   "status": "observed",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Football. Chiefs twenty, forty-niners nine, with two touchdown passes from Mahomes. Jaguars thirty, Cowboys twenty-four."
+    },
+    {
+     "who": "vex",
+     "text": "Jets thirty-four, Patriots nothing. Saints forty-one, Cardinals sixteen. Ravens twenty-three, Browns twenty, in overtime."
+    },
+    {
+     "who": "joe",
+     "text": "Buccaneers twenty-six, Falcons nine. Chargers twenty-two, Dolphins twenty. Panthers sixteen, Steelers six. Raiders sixteen, Titans ten."
+    },
+    {
+     "who": "vex",
+     "text": "Jets quarterback Geno Smith has a knee ligament injury, and CeeDee Lamb is in concussion protocol. Giants at Lions is tonight."
+    },
+    {
+     "who": "joe",
+     "text": "Elsewhere, Kao Miura won his first Japanese national skating title, and India swept Sri Lanka in Twenty-Twenty cricket."
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "kind": "wire",
+   "strap": "LIVE WIRE",
+   "headline": "Latest headlines",
+   "category": "WIRE",
+   "graphic": {
+    "kicker": "LIVE WIRE",
+    "title": "Just in",
+    "bullets": []
+   },
+   "lines": []
+  },
+  {
+   "id": "close",
+   "kind": "close",
+   "strap": "THAT'S HEARTBEAT NEWS",
+   "headline": "Goodbye",
+   "category": "CLOSE",
+   "graphic": {
+    "kicker": "HEARTBEAT NEWS",
+    "title": "See you tomorrow",
+    "bullets": [
+     "New show every day by morning"
+    ]
+   },
+   "lines": [
+    {
+     "who": "vex",
+     "text": "That's Heartbeat News for Monday. A new show every day by morning. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. These are heavy days. Look after the people near you."
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "item": "Trump's Epstein-records veto message",
+   "source": "perplexity",
+   "why": "The veto aired earlier this month; nothing shown as new."
+  },
+  {
+   "item": "OpenAI claim of a Birch and Swinnerton-Dyer proof",
+   "source": "perplexity",
+   "why": "An extraordinary claim from one aggregator page, no primary source in the captures."
+  },
+  {
+   "item": "White House 'World War III' warning on the chip bill",
+   "source": "perplexity",
+   "why": "Link is a section page, not an article."
+  },
+  {
+   "item": "Coinbase $85M Christmas exploit headline",
+   "source": "claude",
+   "why": "Unverified, older than the window; page refused the fetch."
+  },
+  {
+   "item": "Year-end analysis and review pieces (Iran war and China, Africa, Guterres, DeSantis, markets 2027)",
+   "source": "wire",
+   "why": "Analysis or retrospective, not news."
+  },
+  {
+   "item": "China fund suspension notices, FX, rupee, repo and swap releases, palm oil stocks, industrial profits (aired), box office in China and Korea, Six Kings Slam, table tennis",
+   "source": "wire, kimi, deepseek",
+   "why": "Routine trader, domestic or minor items."
+  },
+  {
+   "item": "SK hynix HBM4E, Dominican diesel seizure, Coinbase cash bug, Democrats' planned investigations",
+   "source": "codex, perplexity",
+   "why": "Aired earlier with nothing new."
+  },
+  {
+   "item": "Boebert's plans, Pochettino and Premier League results, Nigeria election warning, Salesforce shopping op-ed, Huang essay, jetski deaths in Melbourne",
+   "source": "wire, codex",
+   "why": "Features, opinion or local."
+  }
+ ]
+}
