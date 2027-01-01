@@ -1,0 +1,1425 @@
+{
+ "date": "2027-01-01",
+ "title": "Heartbeat News — Friday, January 1, 2027",
+ "writer": "Claude, daily news job",
+ "missing_desks": [
+  "grok",
+  "kimi"
+ ],
+ "tone": "straight news, two characters",
+ "sources": [
+  {
+   "name": "watch/wire/2027-01-01-top",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2027-01-01-top.md"
+  },
+  {
+   "name": "watch/wire/2027-01-01",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2027-01-01.md"
+  },
+  {
+   "name": "watch/claude/2027-01-01",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2027-01-01.md"
+  },
+  {
+   "name": "watch/codex/2027-01-01",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2027-01-01.md"
+  },
+  {
+   "name": "watch/deepseek/2027-01-01",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2027-01-01.md"
+  },
+  {
+   "name": "watch/kimi/2027-01-01",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2027-01-01.md"
+  },
+  {
+   "name": "watch/msi/2027-01-01",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/msi/2027-01-01.md"
+  },
+  {
+   "name": "watch/perplexity/2027-01-01",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2027-01-01.md"
+  }
+ ],
+ "ticker": [
+  "TRUMP ON IRAN: \"NOTHING IMMINENT\"",
+  "IRAN SAYS IT IS READY FOR WAR",
+  "U.S. WORKS TO GET STRANDED AMERICANS OUT OF CUBA",
+  "RUSSIA-UKRAINE NEW YEAR TRUCE LARGELY HOLDS",
+  "KASHMIR AVALANCHE: AT LEAST 65 DEAD",
+  "CANADIAN AUTO TARIFF TO RISE TO 35%",
+  "15% COPPER TARIFF TAKES EFFECT",
+  "VIRGINIA DECLARES CYBER EMERGENCY",
+  "ROSE PARADE MOVES TO SATURDAY",
+  "ZELDIN TO BE ACTING U.N. AMBASSADOR",
+  "CONGO AGREES ONE-MONTH HUMANITARIAN PAUSE",
+  "BENGALS CLINCH AFC NORTH"
+ ],
+ "skipped": [
+  {
+   "item": "Anthropic share drop, copper futures 'up 18%', 10-year yield 5.18%, European banks restricting services, France tax site offline, MIT magnet claim, California workplace A.I. rules",
+   "source": "perplexity",
+   "why": "Each rests only on an aggregator or content-farm style page; not solid enough to air."
+  },
+  {
+   "item": "Reports of six or seven more tankers burning",
+   "source": "wire (IRNA)",
+   "why": "Same unverified claim set aired yesterday."
+  },
+  {
+   "item": "Trump notified Congress of the Cuba strike; some Havana flights resuming; regime-change analysis",
+   "source": "wire top",
+   "why": "Aired yesterday or analysis; nothing new."
+  },
+  {
+   "item": "Mozambique beheadings, Epstein ranch report, Gemini theft first report, Somalia order and AGOA removal",
+   "source": "msi, kimi, codex",
+   "why": "Aired yesterday; no material new development."
+  },
+  {
+   "item": "China commerce ministry routine briefing, Kyodo digest, youth outlook and religious-left opinion pieces, New Year photo galleries, Kochi, Taipei, London and Australia celebrations",
+   "source": "wire top",
+   "why": "Routine, opinion or covered by the fireworks line."
+  },
+  {
+   "item": "LPL layoffs, Nissan fundraising, regional budgets, Macau gaming, China box office, e-CNY law, flu report, Nigeria election logistics, BTS greeting, Barty, mpox (older), market forecasts",
+   "source": "claude, deepseek, kimi",
+   "why": "Minor, routine or outside the window."
+  }
+ ],
+ "segments": [
+  {
+   "id": "open",
+   "kind": "open",
+   "strap": "HEARTBEAT NEWS",
+   "headline": "Friday, January 1, 2027",
+   "category": "OPEN",
+   "graphic": {
+    "kicker": "OPEN",
+    "title": "Friday, January 1"
+   },
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. Happy New Year. It's Friday, January first, twenty twenty-seven. The president says no strike on Iran is imminent, and Iran says it is ready for war."
+    },
+    {
+     "who": "vex",
+     "text": "Also today: new steps and new questions on Cuba. A deadly avalanche in Kashmir. New tariffs. And a storm in Southern California."
+    },
+    {
+     "who": "joe",
+     "text": "A note on our sources. Today's show is missing the Meridian desk from Grok. Kimi is out; DeepSeek filled in on the First Light desk. The other desks and the wire cover the gaps. Here we go."
+    }
+   ]
+  },
+  {
+   "id": "iran",
+   "kind": "breaking",
+   "strap": "TRUMP: NOTHING IMMINENT. IRAN: READY FOR WAR",
+   "headline": "The president says no strike is imminent but does not rule one out",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Iran",
+    "bullets": [
+     "Trump: \"Nothing imminent\"",
+     "Axios: no decision yet on major strikes",
+     "Iran: forces ready for a new attack",
+     "Blasts reported in Iran; U.S. denies strikes"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/1/iranian-foreign-minister-says-tehran-ready-for-war-as-us-mulls-next-steps?traffic_source=rss"
+    },
+    {
+     "name": "Axios",
+     "url": "https://www.axios.com/2026/12/31/trump-iran-war-major-combat-decision"
+    },
+    {
+     "name": "Jerusalem Post",
+     "url": "https://www.jpost.com/middle-east/iran-news/article-920017"
+    },
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "President Trump says nothing is imminent, but that Iran is misbehaving. The president did not rule out action, and told Axios no decision has been made on resuming major strikes."
+    },
+    {
+     "who": "joe",
+     "text": "Iran's foreign minister says the country is ready for war. The B.B.C. reports Iran's warning that it is locked and loaded. Iranian officials threaten broader retaliation if the U.S. attacks again."
+    },
+    {
+     "who": "vex",
+     "text": "Overnight, Iranian media reported blasts at Bandar Abbas and Qeshm, with later reports from other cities. U.S. military officials deny any American strikes."
+    },
+    {
+     "who": "joe",
+     "text": "Some local Iranian officials deny parts of those reports. The cause is unknown, and no damage or casualties are confirmed."
+    }
+   ]
+  },
+  {
+   "id": "iran-region",
+   "kind": "story",
+   "strap": "MEDIATORS MOVE AS THE REGION BRACES",
+   "headline": "Qatar and Oman try to mediate; Israel reportedly raises readiness",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Diplomacy and tension",
+    "bullets": [
+     "Qatar and Oman: urgent mediation",
+     "Iran to host regional foreign ministers",
+     "Israel readiness raised, per Channel 12",
+     "Jeffries: Democrats would limit war powers"
+    ]
+   },
+   "sources": [
+    {
+     "name": "SBS",
+     "url": "http://news.sbs.co.kr/english/article.do?news_id=N1008919156"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss"
+    },
+    {
+     "name": "APA, citing Channel 12",
+     "url": "https://en.apa.az/asia/israel-preparing-for-possible-renewed-escalation-with-iran-545598"
+    },
+    {
+     "name": "Axios",
+     "url": "https://www.axios.com/2026/12/31/trump-iran-war-major-combat-decision"
+    },
+    {
+     "name": "Washington Post headline",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNMGRoUGhGV1JjTzY5RDBJNmM5b1VzbXVmamNOY0lSNmVyaWdEeUdwS290LXFtLVd2OHJIaWVRcW1jMXN2bENYUlZqUENKeGxpMW5ZUVNDVFBQYUowR08wejFaUHRMbnVvNkdKWHZBYXl3c2tSUmFGbndGLTc3U1NnaGs3TFZkQjZZcExsRGlYbFMxMFQ4WGoweXpFaTYxUmlueVctdzR0b2pBQ3pvbnZPcXI3QTZZczdRbEtjWEhZM3pqY3d5X2psaXJ5RzA0U01S?oc=5"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Qatar and Oman are making an urgent push to mediate. Al Jazeera reports Iran will host foreign ministers from the region for security talks."
+    },
+    {
+     "who": "vex",
+     "text": "In Israel, Channel Twelve reports, citing a political source, that the security cabinet met and military readiness was raised for a possible new round with Iran."
+    },
+    {
+     "who": "joe",
+     "text": "In Washington, Axios reports the incoming House speaker, Hakeem Jeffries, says Democrats will pursue legislation to limit the president's power to restart major combat."
+    },
+    {
+     "who": "vex",
+     "text": "And a Washington Post headline says Iran's deeply buried nuclear site is a challenge even for the biggest American bombs."
+    }
+   ]
+  },
+  {
+   "id": "hormuz-oil",
+   "kind": "story",
+   "strap": "TANKERS, OIL AND THE STRAIT",
+   "headline": "Two seafarers missing after a tanker attack; oil jumps",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Strait of Hormuz",
+    "bullets": [
+     "2 Indian seafarers missing",
+     "Monitors: reports point to projectiles, not mines",
+     "Oil up about 5% Thursday (Reuters)",
+     "Brent: biggest annual gain in five years"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Anadolu",
+     "url": "https://www.aa.com.tr/en/asia-pacific/2-indian-seafarers-missing-after-liberia-flagged-tanker-attacked-near-strait-of-hormuz/4177633"
+    },
+    {
+     "name": "FXStreet",
+     "url": "https://www.fxstreet.com/analysis/iran-claims-seven-tankers-struck-mines-as-trump-weighs-fresh-attacks-202612311103"
+    },
+    {
+     "name": "Reuters via Euronext",
+     "url": "https://live.euronext.com/en/financial-news/oil-prices-5-after-report-us-weighing-new-iran-strikes"
+    },
+    {
+     "name": "The National",
+     "url": "https://www.thenationalnews.com/business/energy/2027/01/01/brent-posts-biggest-annual-gain-in-five-years-as-iran-looms-over-2027/"
+    },
+    {
+     "name": "Anadolu on Yemen",
+     "url": "https://www.aa.com.tr/en/middle-east/houthi-attacks-kill-or-injure-over-1-000-civilians-in-yemen-s-taiz-over-nearly-5-months/4177621"
+    }
+   ],
+   "status": "mixed",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Near the Strait of Hormuz, Turkey's Anadolu agency reports two Indian seafarers are missing after a Liberian-flagged tanker was attacked."
+    },
+    {
+     "who": "joe",
+     "text": "Yesterday we told you Iran's claim that tankers hit mines. Reuters could not verify it, and a maritime monitoring center says official reports point to projectiles, not mines."
+    },
+    {
+     "who": "vex",
+     "text": "Reuters reports oil rose about five percent on Thursday. The National says Brent crude posted its biggest yearly gain in five years."
+    },
+    {
+     "who": "joe",
+     "text": "And in Yemen, Anadolu reports Houthi attacks have killed or injured more than one thousand civilians around Taiz in nearly five months."
+    }
+   ]
+  },
+  {
+   "id": "cuba",
+   "kind": "story",
+   "strap": "U.S. WORKS TO GET STRANDED AMERICANS OUT OF CUBA",
+   "headline": "Estimate: 5,000 to 12,000 may be stuck; a rare regional travel warning",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Cuba",
+    "bullets": [
+     "Group estimate: 5,000–12,000 stranded",
+     "Rare Caribbean travel warning",
+     "Trump confirms drone briefing",
+     "Cuba says dialogue is possible"
+    ]
+   },
+   "sources": [
+    {
+     "name": "News4Jax",
+     "url": "https://www.news4jax.com/news/politics/2027/01/01/trump-administration-probes-supporters-of-cuban-government-citing-controversial-anti-communist-law/"
+    },
+    {
+     "name": "ABC7",
+     "url": "https://abc7.com/story/us-cuba-news-state-department-issues-rare-regional-travel-warning-caribbean-strikes/20213416/"
+    },
+    {
+     "name": "NBC",
+     "url": "https://www.nbcnews.com/video/trump-says-he-was-briefed-on-threat-of-cuban-drones-potentially-targeting-mar-a-lago-276156997724"
+    },
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/16aac6eb07ca531a96da00db1421c91e"
+    },
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/en/americas/20261231-cuba-calls-for-respectful-dialogue-with-us-deploys-anti-aircraft-guns-in-havana"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "The president says the U.S. is working to bring stranded Americans home from Cuba. A nonprofit, Project Dynamo, estimates five thousand to twelve thousand may be stuck."
+    },
+    {
+     "who": "vex",
+     "text": "A.B.C. Seven reports the State Department issued a rare travel warning for the Caribbean region after the strike."
+    },
+    {
+     "who": "joe",
+     "text": "The president also confirmed being briefed that Cuban drones could target Mar-a-Lago. Yesterday's reports said American intelligence doubted part of the case for the strike. That dispute is not settled."
+    },
+    {
+     "who": "vex",
+     "text": "Cuba is calling for respectful dialogue, and is also deploying anti-aircraft guns in Havana. The A.P. reports a deputy foreign minister said structured talks with the U.S. are possible."
+    }
+   ]
+  },
+  {
+   "id": "cuba-home",
+   "kind": "story",
+   "strap": "TRUMP TURNS TO A 1954 ANTI-COMMUNIST LAW",
+   "headline": "A memo targets people tied to Cuba's government; critics call it likely unconstitutional",
+   "category": "POLITICS",
+   "graphic": {
+    "kicker": "POLITICS",
+    "title": "Communist Control Act",
+    "bullets": [
+     "Attorney General told to assess use",
+     "No targets named",
+     "Free-speech groups: likely unconstitutional",
+     "Dissident released to house arrest"
+    ]
+   },
+   "sources": [
+    {
+     "name": "PBS",
+     "url": "https://www.pbs.org/newshour/politics/trump-invokes-1950s-anti-communist-law-after-u-s-strikes-on-cuba-draw-criticism"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law"
+    },
+    {
+     "name": "The Guardian on the release",
+     "url": "https://www.theguardian.com/world/2026/dec/31/cuban-authorities-release-activist-manuel-cuesta-morua"
+    },
+    {
+     "name": "DW",
+     "url": "https://www.dw.com/en/after-us-airstrikes-an-uneasy-calm-in-havana/a-80325266?maca=en-rss-en-world-4025-rdf"
+    },
+    {
+     "name": "Reuters headline",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRmlmcmY5eEoxd19qWG85V0laMDBDS0Fjd1kyNEN5T3lsUl9vWlNleEFfeHpzRnVTTFgwWTUteHhvcy1Qa243M2xWcncwVmU0ZEVCVDhKRVVwWnhRbkVpMEVIVlRqYXh4NU1GVjN6dmVaMmRVdXRmVlRidnFZQS1NaEtmdzc5VHlfcS14R19fS1FzRl9fbkhtMWUxU19Yc2hIUnhBRjI0SXFnaTNfVV9KOWV4azQ0Zmx1U0czVg?oc=5"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A presidential memo tells the Attorney General to assess using the Communist Control Act of nineteen fifty-four against people and groups tied to Cuba's government."
+    },
+    {
+     "who": "joe",
+     "text": "No one is named. Free-speech groups call it likely unconstitutional."
+    },
+    {
+     "who": "vex",
+     "text": "In Havana, Reuters reports armed military vehicles and soldiers are posted in the city. D.W. describes an uneasy calm."
+    },
+    {
+     "who": "joe",
+     "text": "And Cuba released the activist Manuel Cuesta Morúa, who was detained after the strikes. The release is into house arrest."
+    }
+   ]
+  },
+  {
+   "id": "cuba-world",
+   "kind": "story",
+   "strap": "KIM WRITES TO CUBA; NIGERIA RECALLS ITS U.N. ENVOY",
+   "headline": "Reaction to the U.S. strikes keeps spreading",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "World reaction",
+    "bullets": [
+     "Kim: Cuba should defend sovereignty",
+     "Kim also cites \"good feelings\" toward Trump",
+     "Nigeria recalls U.N. ambassador",
+     "Cubans: \"I just want it to end\""
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera on Kim",
+     "url": "https://www.aljazeera.com/news/2027/1/1/kim-jong-un-urges-cuba-to-safeguard-its-sovereignty-following-us-strikes?traffic_source=rss"
+    },
+    {
+     "name": "Al Jazeera on Nigeria",
+     "url": "https://www.aljazeera.com/news/2027/1/1/nigeria-recalls-un-ambassador-over-cuba-remarks?traffic_source=rss"
+    },
+    {
+     "name": "Al Jazeera from Havana",
+     "url": "https://www.aljazeera.com/features/longform/2026/12/31/i-just-want-it-to-end-cubans-reflect-on-the-us-strikes-in-havana?traffic_source=rss"
+    },
+    {
+     "name": "ABC",
+     "url": "https://abcnews.com/International/wireStory/home-security-footage-captures-us-strike-cuba-139284825"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "North Korea's Kim Jong Un wrote to Cuba's president, urging Cuba to firmly safeguard its sovereignty. Kim also said they still have good feelings toward President Trump."
+    },
+    {
+     "who": "joe",
+     "text": "Nigeria is recalling its U.N. ambassador over remarks on Cuba that the government says were not authorized."
+    },
+    {
+     "who": "vex",
+     "text": "A.B.C. has home security footage that captures the U.S. strike."
+    },
+    {
+     "who": "joe",
+     "text": "And Al Jazeera spoke to people in Havana. One line from its report: I just want it to end."
+    }
+   ]
+  },
+  {
+   "id": "ukraine",
+   "kind": "story",
+   "strap": "NEW YEAR TRUCE LARGELY HOLDS",
+   "headline": "Ukraine reports 3 civilians killed in alleged violations",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Russia and Ukraine",
+    "bullets": [
+     "48-hour pause runs to January 2",
+     "Ukraine: 3 killed, 11 wounded",
+     "350 prisoners swapped by each side",
+     "Both sides accuse each other"
+    ]
+   },
+   "sources": [
+    {
+     "name": "AFP",
+     "url": "https://www.afp.com/en/latest-developments-world-welcomes-2027"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners"
+    },
+    {
+     "name": "Al Jazeera on Putin",
+     "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/putin-hails-war-effort-as-russians-wish-for-peace?traffic_source=rss"
+    },
+    {
+     "name": "Al Jazeera on Zelenskyy",
+     "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/ukraines-zelenskyy-urges-country-to-stand-strong-against-russia?traffic_source=rss"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "The forty-eight hour New Year truce between Russia and Ukraine appears to be largely holding."
+    },
+    {
+     "who": "vex",
+     "text": "Ukraine reports three civilians killed and eleven wounded in alleged violations. Each side accuses the other of breaking it. They also swapped about three hundred fifty prisoners each."
+    },
+    {
+     "who": "joe",
+     "text": "In New Year messages, Russia's president praised the war effort. Ukraine's President Zelenskyy urged the country to stand strong."
+    },
+    {
+     "who": "vex",
+     "text": "The pause is set to end on Saturday. It is temporary, not a peace agreement."
+    }
+   ]
+  },
+  {
+   "id": "mideast",
+   "kind": "story",
+   "strap": "GAZA, LEBANON AND IRAQ",
+   "headline": "Deadly strikes in Gaza; the U.N. mission in Lebanon ends",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Middle East",
+    "bullets": [
+     "Arab News: 10 killed in Gaza strikes",
+     "U.N. Lebanon mandate ends",
+     "Beirut: Hezbollah sit-ins",
+     "West Bank: 2 Palestinians injured"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Arab News",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWlh5Ri0xWkdJZUpzVko4MGUwNzJ1ZjdtTER1dTl6X0hvZjhNbDBDUnlhM285cnZra2lwbnNIRUtacE5fc1hnSjg3ODZ3VUpPQ3duaFNvelNTcjdEX1hsc0VJUVo1SWlmeHRMLUlDSWN2NnJieUx3VVU5NkFMdTYzMmkybVdDS2h0YmdmdGt3LWdYOEY0QjQxYTY2bkpjYTA1?oc=5"
+    },
+    {
+     "name": "Anadolu",
+     "url": "https://www.aa.com.tr/en/middle-east/palestinian-woman-killed-9-injured-in-israeli-strike-on-gaza-displacement-camp/4177431"
+    },
+    {
+     "name": "AP via Inquirer",
+     "url": "https://www.inquirer.com/wires/ap/ap-top-international-news-1206-am-est-20270101.html"
+    },
+    {
+     "name": "The National",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/31/tense-beirut-keeps-roads-open-on-new-years-eve-despite-sporadic-hezbollah-sit-ins/"
+    },
+    {
+     "name": "Al Jazeera on Iraq",
+     "url": "https://www.aljazeera.com/news/2027/1/1/disarmament-drive-deepens-rift-between-iraqi-pm-and-dominant-shia-alliance?traffic_source=rss"
+    },
+    {
+     "name": "New York Times headline",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPemZLQ3pQOGVwNkxhWGZKaklENXJySWwxZkY2N3hiTnhvN3pRNmdDTTRoOGE4MFFEVGUtaENGaU5vOXFWYXNza0RUYm1WNEZ1bjhYNGVyV0xGb19INUJFaGdyWlFrdGF2dkR6WGdJVnVJWllHb0w1eUlRNHRGLUZWUlVCQkVLNnVyam5KWkFKQkJSa1pWZ3R4RGYtMFNXRTlJU2c?oc=5"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Arab News reports Israeli strikes in Gaza killed ten people, including two children. Anadolu reports a strike on a displacement camp killed a Palestinian woman and injured nine."
+    },
+    {
+     "who": "joe",
+     "text": "Anadolu also reports Israelis injured two Palestinians in an attack near Nablus, in the West Bank."
+    },
+    {
+     "who": "vex",
+     "text": "The U.N. peacekeeping mandate in southern Lebanon has ended after nearly fifty years. Beirut kept roads open despite scattered Hezbollah sit-ins over disarmament."
+    },
+    {
+     "who": "joe",
+     "text": "In Iraq, Al Jazeera says the disarmament push is deepening a rift between the prime minister and the main Shia alliance. And a New York Times headline says Israel's Netanyahu isn't going quietly."
+    }
+   ]
+  },
+  {
+   "id": "africa",
+   "kind": "story",
+   "strap": "CONGO PAUSE, EBOLA TOLL, SUDAN BORDER",
+   "headline": "A one-month humanitarian pause as Ebola deaths pass 7,000",
+   "category": "AFRICA",
+   "graphic": {
+    "kicker": "AFRICA",
+    "title": "Africa",
+    "bullets": [
+     "Congo: one-month pause",
+     "U.N.: 14,000+ cases, 7,184 deaths",
+     "Ethiopia accuses Sudan of shelling",
+     "Sudan rejects the charge"
+    ]
+   },
+   "sources": [
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/a6f1338da970523920617e8d6f68c2c6"
+    },
+    {
+     "name": "QNA on Ebola",
+     "url": "https://qna.org.qa/en/news/news-details?id=dr-congo-ebola-outbreak-surpasses-14000-cases-and-7000-deaths&date=31/12/2026"
+    },
+    {
+     "name": "Reuters via StreetInsider",
+     "url": "https://www.streetinsider.com/Reuters/Ethiopia%2Bsays%2BSudan%2Bshelling%2Bkilled%2Bscores%2Bof%2Bcivilians%2Bin%2Bborder%2Btown/27528858.html"
+    },
+    {
+     "name": "Dawn",
+     "url": "https://www.dawn.com/news/2055155/drone-attack-kills-al-jazeera-staffer-two-others-in-sudan"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount?traffic_source=rss"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Congo's government and rebels agreed to a renewable one-month pause in fighting, so aid can reach areas hit by Ebola."
+    },
+    {
+     "who": "joe",
+     "text": "The U.N. reports more than fourteen thousand confirmed Ebola cases and seven thousand one hundred eighty-four deaths. There is no approved vaccine or treatment for this strain."
+    },
+    {
+     "who": "vex",
+     "text": "Ethiopia accuses Sudan's army of shelling a border town and killing civilians. Sudan rejects that and wants a U.N. fact-finding mission."
+    },
+    {
+     "who": "joe",
+     "text": "And the U.N. condemned the drone strike that killed an Al Jazeera cameraman in Sudan. Al Jazeera reports fears of a wider war along that border."
+    }
+   ]
+  },
+  {
+   "id": "asia",
+   "kind": "story",
+   "strap": "TAIWAN ANSWERS TRUMP; XI AND KIM SPEAK",
+   "headline": "New Year messages across Asia",
+   "category": "ASIA",
+   "graphic": {
+    "kicker": "ASIA",
+    "title": "Taiwan, China, Korea, Japan",
+    "bullets": [
+     "Lai: Taiwan-made is not China-made",
+     "Xi calls for \"reunification\"",
+     "Kim claims missile-defense test",
+     "Japan: food tax cut from April"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Bilyonaryo, on Lai",
+     "url": "https://bnc.bilyonaryo.com/taiwan-president-says-taiwan-is-taiwan-china-is-china-after-trump-remark/world/"
+    },
+    {
+     "name": "CNA",
+     "url": "https://www.cna.com.tw/news/aipl/202701010071.aspx"
+    },
+    {
+     "name": "Yonhap",
+     "url": "https://m-en.yna.co.kr/view/AEN20270101001700315"
+    },
+    {
+     "name": "Bernama/Kyodo",
+     "url": "https://www.bernama.com/en/world/news.php?id=2653929"
+    },
+    {
+     "name": "Al Jazeera on Pakistan",
+     "url": "https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces?traffic_source=rss"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Taiwan's President Lai rejected President Trump's remark treating Taiwan as part of China. Lai said Taiwan-made and China-made are completely different."
+    },
+    {
+     "who": "vex",
+     "text": "China's leader Xi, in a New Year address, called on Taiwan's people to promote reunification, in a softer tone than recent speeches."
+    },
+    {
+     "who": "joe",
+     "text": "North Korea claims a December test of a new air defense system intercepted ballistic missiles. That is state media's claim."
+    },
+    {
+     "who": "vex",
+     "text": "Japan's prime minister pledged to cut the food sales tax from eight percent to one percent from April, and to revise three security documents. Pakistan says twenty-three soldiers and forty-five fighters were killed in two provinces."
+    }
+   ]
+  },
+  {
+   "id": "avalanche",
+   "kind": "story",
+   "strap": "KASHMIR AVALANCHE: TOLL CLIMBS PAST 60",
+   "headline": "India's minister says at least 65 people were killed",
+   "category": "DISASTERS",
+   "graphic": {
+    "kicker": "DISASTERS",
+    "title": "Kashmir",
+    "bullets": [
+     "At least 65 dead (India's minister)",
+     "A village was buried",
+     "Rescuers working in severe weather",
+     "Turkey bus crash: 23 dead"
+    ]
+   },
+   "sources": [
+    {
+     "name": "NPR",
+     "url": "https://www.npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir"
+    },
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/kashmir-avalanche-gurez-village-india-ee2e7bd2c5f334c38507dff66905db9a"
+    },
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "BBC on Turkey",
+     "url": "https://www.bbc.co.uk/news/articles/cxg55q0zp831o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "Bernama",
+     "url": "https://www.bernama.com/en/world/news.php?id=2653632"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The toll from the avalanche in Indian-administered Kashmir is much higher than we reported yesterday. India's minister says at least sixty-five people were killed."
+    },
+    {
+     "who": "joe",
+     "text": "A village was buried, and rescue teams have been working in severe weather. Our thoughts are with those families."
+    },
+    {
+     "who": "vex",
+     "text": "In Turkey, the death toll from the tour bus crash stands at twenty-three."
+    },
+    {
+     "who": "joe",
+     "text": "And in New Zealand, more than a hundred firefighters are battling a large wildfire near Christchurch, with strong winds on the way."
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "kind": "weather",
+   "strap": "TORNADO IN ALTADENA; ROSE PARADE MOVES TO SATURDAY",
+   "headline": "Flooding rain in Southern California, blizzards in the Sierra",
+   "category": "WEATHER",
+   "graphic": {
+    "kicker": "WEATHER",
+    "title": "California storm",
+    "bullets": [
+     "EF0 tornado hit Altadena",
+     "Water rescues and evacuation orders",
+     "Rose Parade: Jan. 2, 8 a.m.",
+     "Blizzard warnings in the Sierra"
+    ]
+   },
+   "sources": [
+    {
+     "name": "ABC7",
+     "url": "https://abc7.com/live-updates/atmospheric-river-bring-days-rain-southern-california-new-years-week/20202083/"
+    },
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/rose-parade-postponed-new-date-2027-8da10e78dab5c754391c545eeb92b7a8"
+    },
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "NWS",
+     "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.40422da42e9435fec686cef50cf82245c72abd92.001.1.cap"
+    },
+    {
+     "name": "China weather service",
+     "url": "http://news.weather.com.cn/2026/12/4916549.shtml"
+    }
+   ],
+   "status": "mixed",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "In Southern California, a weak tornado hit Altadena, an area already damaged by fire. There were water rescues and some evacuation orders. We have seen no reports of deaths."
+    },
+    {
+     "who": "vex",
+     "text": "The forecast calls for three to ten inches of rain in Los Angeles County, and more in some mountains. The Sierra Nevada has blizzard warnings."
+    },
+    {
+     "who": "joe",
+     "text": "The Rose Parade is now set for Saturday, January second, at eight in the morning. Organizers confirmed it. The Rose Bowl game stays today."
+    },
+    {
+     "who": "vex",
+     "text": "Overseas, China issued a cold wave warning, with drops of up to sixteen degrees Celsius in parts of the northeast."
+    }
+   ]
+  },
+  {
+   "id": "tariffs",
+   "kind": "story",
+   "strap": "CANADIAN AUTO TARIFF RISES TO 35%; COPPER DUTY STARTS",
+   "headline": "China vows countermeasures over the car ban",
+   "category": "TRADE",
+   "graphic": {
+    "kicker": "TRADE",
+    "title": "Tariffs",
+    "bullets": [
+     "Canada cars and core parts: 25% to 35%",
+     "Not in force until a Commerce notice",
+     "Copper: 15% now, 30% in 2028",
+     "China: countermeasures \"at an appropriate time\""
+    ]
+   },
+   "sources": [
+    {
+     "name": "White House on Canada",
+     "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/"
+    },
+    {
+     "name": "Global News",
+     "url": "https://globalnews.ca/news/12210975/us-tariffs-canada-jan-1/"
+    },
+    {
+     "name": "White House on copper",
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/"
+    },
+    {
+     "name": "NBC on copper",
+     "url": "https://www.nbcnews.com/business/markets/trump-copper-tariffs-oil-iran-markets-rcna617217"
+    },
+    {
+     "name": "ANI",
+     "url": "https://www.aninews.in/news/world/asia/china8217s-commerce-ministry-warns-of-retaliation-after-us-signs-15-year-ban-on-chinese-cars20270101104705/"
+    }
+   ],
+   "status": "mixed",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The president signed a proclamation raising tariffs on Canadian passenger vehicles and core auto parts from twenty-five percent to thirty-five percent."
+    },
+    {
+     "who": "joe",
+     "text": "It is not in force yet. It takes effect after a Commerce Department notice. The rate is below the fifty percent that was threatened."
+    },
+    {
+     "who": "vex",
+     "text": "A fifteen percent tariff on refined copper took effect today, rising to thirty percent in twenty twenty-eight. N.B.C. reports copper prices surging."
+    },
+    {
+     "who": "joe",
+     "text": "And China's Commerce Ministry vows countermeasures at an appropriate time against the U.S. ban on Chinese cars."
+    }
+   ]
+  },
+  {
+   "id": "washington",
+   "kind": "story",
+   "strap": "ZELDIN TO ACT AS U.N. AMBASSADOR",
+   "headline": "The chief justice warns about threats to judges",
+   "category": "POLITICS",
+   "graphic": {
+    "kicker": "POLITICS",
+    "title": "Washington",
+    "bullets": [
+     "Zeldin replaces Waltz, on an acting basis",
+     "Roberts: threats against judges rising",
+     "Aircraft-locator safety law signed",
+     "Golf course plan approved"
+    ]
+   },
+   "sources": [
+    {
+     "name": "NBC on Zeldin",
+     "url": "https://www.nbcnews.com/politics/trump-administration/trump-appoints-epa-chief-lee-zeldin-acting-un-ambassador-rcna617285"
+    },
+    {
+     "name": "NBC on Roberts",
+     "url": "https://www.nbcnews.com/politics/supreme-court/chief-justice-john-roberts-calls-mutual-respect-divided-washington-rcna617257"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/legal/government/trump-signs-us-aviation-safety-bill-after-fatal-air-collision-2026-12-31/"
+    },
+    {
+     "name": "Senate Commerce Committee",
+     "url": "https://www.commerce.senate.gov/press/rep/release/president-trump-signs-rotor-act-into-law-enacting-critical-aviation-safety-reform/"
+    },
+    {
+     "name": "Euronews",
+     "url": "https://www.euronews.com/2027/01/01/us-planning-commission-approves-trumps-dc-golf-course-project-despite-public-opposition"
+    },
+    {
+     "name": "New York Times headline",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZ3dwdzBpT3JVTEJ3T3lkTjB2UG1yajVLWkNkdmM0eDl1WEo5V3NtMUt2UngzLUdscGxlZEtST1JfTGlRMFhqT0Zsa3JNRmMtVlpFWmhkbUVSMWlKNTdjMm9hc0RtM3l3MmdsaWN6c2Y0SUpUd2RVZ0JhcW5zYWd2N1RsN29xbVZqa1ZkUGJwSTByNmJnamxYWnlaaWlmOEk?oc=5"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The president says E.P.A. chief Lee Zeldin will serve as acting ambassador to the United Nations, replacing Mike Waltz."
+    },
+    {
+     "who": "joe",
+     "text": "In a year-end report, Chief Justice John Roberts warned that political pressure and threats against judges are rising, and urged respect among the branches."
+    },
+    {
+     "who": "vex",
+     "text": "The president signed an aviation safety law requiring nearly all aircraft to use systems that show nearby traffic. It follows the Potomac River collision that killed sixty-seven people."
+    },
+    {
+     "who": "joe",
+     "text": "A federal commission approved the president's plan to redo a public golf course in Washington, despite opposition. And a New York Times headline says an ethics review faults Representative Nancy Mace over housing expense charges."
+    }
+   ]
+  },
+  {
+   "id": "california",
+   "kind": "story",
+   "strap": "COURT BLOCKS NEWSOM ON DEATH SENTENCES",
+   "headline": "California joins a federal school choice program",
+   "category": "STATES",
+   "graphic": {
+    "kicker": "STATES",
+    "title": "California",
+    "bullets": [
+     "State Supreme Court rejects commutations",
+     "Hundreds of death sentences affected",
+     "Newsom opts into school choice program",
+     "Move divides Democrats"
+    ]
+   },
+   "sources": [
+    {
+     "name": "NBC",
+     "url": "https://www.nbcnews.com/news/us-news/newsoms-bid-commute-death-sentences-fails-california-supreme-court-rcna617317"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/1/california-supreme-court-blocks-newsoms-bid-to-commute-all-death-sentences?traffic_source=rss"
+    },
+    {
+     "name": "AP headline",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQlB0SmZySTdkNFZDV01COHhGVzd5RTVncVhXb1pXb1NEZE1tYllrbmZTTEZvQXZNMlhnY0R6MnlMQ0FhOFU2RndEUmZ1d2pqdTlGbzkzeGdiakVvZVJUMVZmanBtMHd1SjJIcVlxLTRDMi1NdkFfbHZPWFNPV2hfRFFKMnNJUUU1Z2NkSVc2NGxsRVJuVUJ0S1RvN1paMVF2SHVRdXVjUXptVkRDOWtPVDVPQWd3WG1a?oc=5"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "California's Supreme Court rejected Governor Newsom's request to commute hundreds of death sentences."
+    },
+    {
+     "who": "joe",
+     "text": "And the A.P. reports Newsom is opting California into a federal school choice program, a move that divides Democrats."
+    }
+   ]
+  },
+  {
+   "id": "january-first",
+   "kind": "story",
+   "strap": "WHAT CHANGES TODAY",
+   "headline": "Medicaid work rules, higher minimum wages, new limits abroad",
+   "category": "DAILY LIFE",
+   "graphic": {
+    "kicker": "DAILY LIFE",
+    "title": "New on January 1",
+    "bullets": [
+     "Medicaid work requirements begin",
+     "Minimum wage up in 16 states",
+     "U.K. tobacco sales ban: born after 2008",
+     "Greece: no social media under 15"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Latino News Network",
+     "url": "https://latinonewsnetwork.com/politics/what-changes-for-latino-families-on-january-1-health-coverage-paychecks-and-workplace-protections/"
+    },
+    {
+     "name": "The Guardian on tobacco",
+     "url": "https://www.theguardian.com/society/2027/jan/01/uk-new-smoking-tobacco-ban-sales-anyone-born-after-2008"
+    },
+    {
+     "name": "Al Jazeera on Greece",
+     "url": "https://www.aljazeera.com/news/2026/12/30/greece-to-enforce-social-media-ban-for-under-15s-from-january-1"
+    },
+    {
+     "name": "Bernama on Malaysia",
+     "url": "https://bernama.com/en/crime_courts/news.php?id=2653912"
+    },
+    {
+     "name": "Chinanews",
+     "url": "https://www.chinanews.com.cn/gj/2027/01-01/10758291.shtml"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "New year, new rules. Medicaid work requirements begin. Many adults on expanded Medicaid will generally need eighty hours a month of work or similar activity, or five hundred eighty dollars of income, or an exemption."
+    },
+    {
+     "who": "vex",
+     "text": "States may hold off on ending anyone's coverage through June thirtieth. Minimum wages rise in sixteen states."
+    },
+    {
+     "who": "joe",
+     "text": "Britain now bans tobacco sales to anyone born after two thousand eight. Greece begins its social media ban for children under fifteen."
+    },
+    {
+     "who": "vex",
+     "text": "Malaysia's new cybercrime law takes effect, and India extended its waiver on cotton import duty to June."
+    }
+   ]
+  },
+  {
+   "id": "cyber",
+   "kind": "story",
+   "strap": "VIRGINIA DECLARES A CYBER EMERGENCY",
+   "headline": "The National Guard is helping after attacks on state agencies",
+   "category": "CYBER",
+   "graphic": {
+    "kicker": "CYBER",
+    "title": "Cyberattacks",
+    "bullets": [
+     "Virginia: state of emergency",
+     "Chemist Warehouse: customer data stolen",
+     "Australia, Israel: replace weak encryption",
+     "China: A.I. attacks on bank links"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Governor of Virginia",
+     "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website"
+    },
+    {
+     "name": "AFR",
+     "url": "https://www.afr.com/politics/federal/top-cyber-spy-agency-issues-rare-ai-threat-warning-to-business-20270101-p61pmb"
+    },
+    {
+     "name": "Globes",
+     "url": "https://en.globes.co.il/en/article-National-Cyber-Directorate-issues-new-security-alert-1001569936"
+    },
+    {
+     "name": "Guangming",
+     "url": "https://m.gmw.cn/2026-12/30/content_1304599549.htm"
+    }
+   ],
+   "status": "mixed",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Virginia's governor declared a state of emergency over escalating cyber threats and attacks on state agencies. National Guard cyber teams are supporting the response."
+    },
+    {
+     "who": "joe",
+     "text": "In Australia, the pharmacy chain Chemist Warehouse says customer data was stolen, and it shut down its website."
+    },
+    {
+     "who": "vex",
+     "text": "Australia's and Israel's cyber agencies are urging organizations to replace vulnerable encryption, citing A.I.-driven threats."
+    },
+    {
+     "who": "joe",
+     "text": "And a Chinese payments association says hackers used A.I. tools to attack business bank links."
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "kind": "story",
+   "strap": "ANTHROPIC PROMISES A DATA AUDIT",
+   "headline": "Two privacy incidents in a week",
+   "category": "TECH",
+   "graphic": {
+    "kicker": "TECH",
+    "title": "A.I.",
+    "bullets": [
+     "Anthropic to audit data and vendors",
+     "Gemini code theft under investigation",
+     "Mistral reports a security incident",
+     "Korea, Taiwan set big A.I. plans"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Reuters via Yahoo",
+     "url": "https://finance.yahoo.com/news/anthropic-audit-data-practices-vendor-031423514.html"
+    },
+    {
+     "name": "Google filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi"
+    },
+    {
+     "name": "Rappler",
+     "url": "https://www.rappler.com/technology/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents/"
+    },
+    {
+     "name": "Yonhap",
+     "url": "https://www.yna.co.kr/view/AKR20261231132400017"
+    },
+    {
+     "name": "CNA",
+     "url": "https://www.cna.com.tw/news/aipl/202701010071.aspx"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Anthropic says it will audit how it collects data and works with vendors, after disclosing two privacy incidents in a week. One of today's desks, Claude, is made by Anthropic."
+    },
+    {
+     "who": "joe",
+     "text": "Google confirms copies of some Gemini code were taken and law enforcement is investigating. The Verge reports it is the F.B.I. Nothing shows the model weights were copied."
+    },
+    {
+     "who": "vex",
+     "text": "France's Mistral reported a separate security incident. We have few details."
+    },
+    {
+     "who": "joe",
+     "text": "And South Korea says it will launch its own frontier A.I. development. Taiwan announced a ten-year A.I. build-out."
+    }
+   ]
+  },
+  {
+   "id": "markets",
+   "kind": "story",
+   "strap": "OIL UP, STOCKS DOWN TO END 2026",
+   "headline": "The S&P still finished the year up 6.1%",
+   "category": "MONEY",
+   "graphic": {
+    "kicker": "MONEY",
+    "title": "Markets and economy",
+    "bullets": [
+     "S&P −0.9% Thursday, +6.1% for the year",
+     "Jobless claims: 188,000",
+     "30-year mortgage: 7.25%",
+     "Bitcoin below $50,000"
+    ]
+   },
+   "sources": [
+    {
+     "name": "AP",
+     "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-5100e06c7dfd3bae4fc2b18021c0b273"
+    },
+    {
+     "name": "Labor Department",
+     "url": "https://oui.doleta.gov/press/2026/123126.pdf"
+    },
+    {
+     "name": "Freddie Mac via FRED",
+     "url": "https://fred.stlouisfed.org/series/MORTGAGE30US"
+    },
+    {
+     "name": "Nasdaq",
+     "url": "https://www.nasdaq.com/articles/crypto-market-today-dec-31-bitcoins-rally-fizzles-prices-slip-below-50000-can-crypto"
+    },
+    {
+     "name": "Reuters headline on Evergrande",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaUxoZHVSUE9yb1g1M0F6dm5vdmZ1RW55cXRWZ0xMenBCUm53cTFNZE9ONDN3SFg5bDdJbVY1YTVPLUkwWmxnT3BPWGg4XzY0OHp6amxlSEZXamZGbXI2Z1lVYjdZUlhoOWgyWkxYMVRVVjBqdnZleG53S1lMYXAzTHRCUVB0TDlIeUxxczNjcUJOSDExa2hYNDdKNWVhZTBKb3k0MXMtcU5pcVJCR1RramJHMA?oc=5"
+    },
+    {
+     "name": "Eastmoney",
+     "url": "https://finance.eastmoney.com/a/202612313968976841.html"
+    }
+   ],
+   "status": "mixed",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "On the last trading day of the year, the S and P five hundred and the Dow each fell nine tenths of a percent. The Nasdaq fell one percent. The S and P finished the year up six point one percent."
+    },
+    {
+     "who": "joe",
+     "text": "New jobless claims came in at one hundred eighty-eight thousand. The average thirty-year mortgage is seven point two five percent."
+    },
+    {
+     "who": "vex",
+     "text": "Bitcoin ended the year below fifty thousand dollars, down about forty-two percent."
+    },
+    {
+     "who": "joe",
+     "text": "In China, Reuters reports a court declared Evergrande's main property unit bankrupt. And the official factory survey shows a third month of contraction."
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "kind": "story",
+   "strap": "BRIE RECALL AND A LISTERIA OUTBREAK",
+   "headline": "F.D.A. and C.D.C. are still investigating",
+   "category": "HEALTH",
+   "graphic": {
+    "kicker": "HEALTH",
+    "title": "Listeria",
+    "bullets": [
+     "Multistate outbreak",
+     "Tied to recalled Point Reyes brie",
+     "Investigation continuing"
+    ]
+   },
+   "sources": [
+    {
+     "name": "FDA",
+     "url": "https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-listeria-monocytogenes-soft-cheese-december-2026"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The F.D.A. and C.D.C. are still investigating a Listeria outbreak in several states, tied to recalled Point Reyes brie."
+    },
+    {
+     "who": "joe",
+     "text": "If you saved party cheese from last night, check the label. If it was recalled, throw it out."
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "kind": "sports",
+   "strap": "BENGALS CLINCH THE NORTH; PLAYOFF QUARTERFINALS TODAY",
+   "headline": "Three college football quarterfinals on New Year's Day",
+   "category": "SPORTS",
+   "graphic": {
+    "kicker": "SPORTS",
+    "title": "Sports",
+    "bullets": [
+     "Bengals 37, Ravens 30 (OT)",
+     "Noon: Iowa–Notre Dame",
+     "4 p.m.: BYU–Georgia",
+     "8 p.m.: Texas–Wake Forest"
+    ]
+   },
+   "sources": [
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com/nfl/recap?gameId=401873156"
+    },
+    {
+     "name": "Yahoo Sports",
+     "url": "https://sports.yahoo.com/college-football/articles/2026-27-college-football-playoff-215916148.html"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/sports/2027/1/1/victor-wembanyama-san-antonio-spurs-charlotte-hornets-nba-basketball?traffic_source=rss"
+    },
+    {
+     "name": "Mainichi",
+     "url": "https://mainichi.jp/articles/20270101/spp/sp0/002/240000c"
+    },
+    {
+     "name": "Al Jazeera on Gabriel",
+     "url": "https://www.aljazeera.com/sports/2027/1/1/jj-gabriel-manchester-united-real-madrid-transfer-sign-football?traffic_source=rss"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "The Bengals beat the Ravens thirty-seven to thirty in overtime and clinched their division. Joe Burrow threw for four hundred ten yards."
+    },
+    {
+     "who": "vex",
+     "text": "Three college playoff quarterfinals today, Eastern time. Iowa and Notre Dame at noon. B.Y.U. and Georgia at four. Texas and Wake Forest at eight, in the Pasadena storm area."
+    },
+    {
+     "who": "joe",
+     "text": "Victor Wembanyama scored thirty-one as the Spurs won their seventh straight. Kashima Antlers won Japan's Emperor's Cup on penalties."
+    },
+    {
+     "who": "vex",
+     "text": "And the sixteen-year-old J.J. Gabriel has joined Real Madrid from Manchester United."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "kind": "story",
+   "strap": "ALSO TODAY",
+   "headline": "Fireworks, New Year messages and more",
+   "category": "ALSO TODAY",
+   "graphic": {
+    "kicker": "ALSO TODAY",
+    "title": "Quick hits",
+    "bullets": [
+     "World welcomes 2027",
+     "Germany's Merz: \"sticks together\"",
+     "Kiefer Sutherland charged",
+     "Ex-FBI agent John Connolly dies"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Rappler",
+     "url": "https://www.rappler.com/world/world-welcome-2027-fireworks-hopes-peace/"
+    },
+    {
+     "name": "Kazinform",
+     "url": "https://qazinform.com/news/hong-kong-welcomes-new-year-with-record-breaking-drone-show-bc7be8"
+    },
+    {
+     "name": "Anadolu on Germany",
+     "url": "https://www.aa.com.tr/en/europe/year-ender-germanys-merz-faces-high-stakes-2027-election-battles-after-historic-afd-advances/4177026"
+    },
+    {
+     "name": "The Guardian on Sutherland",
+     "url": "https://www.theguardian.com/culture/2027/jan/01/kiefer-sutherland-charged-alleged-assault-uber-driver"
+    },
+    {
+     "name": "AP headline",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaTByQ0tDOGV2NmhGMDd2UHZrZTVXUnpMYy11UDdqZkFJemkyY3NsdUQxYjc5YUwzbmExMjRycnFSVHQyRkwzZkhMVVl5U1VtYzFvcWw1RE83dHd3dmpkVzM4alRaODVSWmV2SlVXdjhUS2JHdXRzZWdBQVNBb2M0ZEt2OTlTWDYxeUc0UDBfR29jT0Vhc083NnAyNkxrTE13VUE?oc=5"
+    },
+    {
+     "name": "The Guardian on Hungary",
+     "url": "https://www.theguardian.com/world/2026/dec/31/hungarian-police-arrest-man-roma-girl-shot-killed"
+    },
+    {
+     "name": "NBC",
+     "url": "https://www.nbcnews.com/pop-culture/pop-culture-news/nyc-gay-bar-apologizes-airing-harry-potter-series-says-staff-received-rcna617223"
+    },
+    {
+     "name": "The Guardian on Minchin",
+     "url": "https://www.theguardian.com/us-news/2027/jan/01/nick-minchin-911-attacks-pentagon-crash-comments-ntwnfb"
+    },
+    {
+     "name": "NASA",
+     "url": "https://www.nasa.gov/blogs/watch-the-skies/2026/12/31/most-notable-2027-astronomical-events-your-yearlong-guide-to-the-night-sky/"
+    },
+    {
+     "name": "Bangkok Post",
+     "url": "https://www.bangkokpost.com/world/3380226/at-least-37-flights-set-to-take-off-in-2027-and-land-in-2026"
+    },
+    {
+     "name": "Dawn on Dune",
+     "url": "https://www.dawn.com/news/2055208/dune-part-three-opens-in-china-despite-controversy-over-dalai-lama-inspired-robe"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The world welcomed twenty twenty-seven with fireworks. Hong Kong reports its largest display ever. In Germany, Chancellor Merz's New Year message said the country sticks together."
+    },
+    {
+     "who": "joe",
+     "text": "Hungarian police are looking into a possible racist motive in the fatal shooting of a Roma girl."
+    },
+    {
+     "who": "vex",
+     "text": "A New York gay bar apologized for showing a Harry Potter series, and says its staff received death threats. In Australia, former senator Nick Minchin drew attention for casting doubt on the September eleventh attack on the Pentagon."
+    },
+    {
+     "who": "joe",
+     "text": "The actor Kiefer Sutherland has been charged over an alleged assault on an Uber driver. John Connolly, the former F.B.I. agent convicted of tipping off Whitey Bulger, has died."
+    },
+    {
+     "who": "vex",
+     "text": "Dune: Part Three opened in China after canceled advance screenings. And N.A.S.A. published its guide to the sky in twenty twenty-seven."
+    },
+    {
+     "who": "joe",
+     "text": "And at least thirty-seven flights were set to take off in twenty twenty-seven and land in twenty twenty-six. Even your calendar needs a lie down."
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "kind": "wire",
+   "strap": "LIVE WIRE",
+   "headline": "Latest headlines",
+   "category": "WIRE",
+   "graphic": {
+    "kicker": "WIRE",
+    "title": "Live wire"
+   },
+   "lines": []
+  },
+  {
+   "id": "close",
+   "kind": "close",
+   "strap": "THAT'S HEARTBEAT NEWS",
+   "headline": "Sign-off",
+   "category": "CLOSE",
+   "graphic": {
+    "kicker": "CLOSE",
+    "title": "Heartbeat News"
+   },
+   "lines": [
+    {
+     "who": "vex",
+     "text": "That's Heartbeat News for Friday, the first show of twenty twenty-seven. A new show every day by morning. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. Happy New Year. Look after each other."
+    }
+   ]
+  }
+ ]
+}
