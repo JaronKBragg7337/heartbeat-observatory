@@ -1,0 +1,1464 @@
+{
+ "date": "2027-01-02",
+ "title": "Heartbeat News — Saturday, January 2, 2027",
+ "writer": "Claude, daily news job",
+ "missing_desks": [
+  "grok",
+  "kimi"
+ ],
+ "tone": "straight news, two characters",
+ "sources": [
+  {
+   "name": "watch/wire/2027-01-02-top",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2027-01-02-top.md"
+  },
+  {
+   "name": "watch/wire/2027-01-02",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/wire/2027-01-02.md"
+  },
+  {
+   "name": "watch/claude/2027-01-02",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/claude/2027-01-02.md"
+  },
+  {
+   "name": "watch/codex/2027-01-02",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/codex/2027-01-02.md"
+  },
+  {
+   "name": "watch/deepseek/2027-01-02",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/deepseek/2027-01-02.md"
+  },
+  {
+   "name": "watch/kimi/2027-01-02",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/kimi/2027-01-02.md"
+  },
+  {
+   "name": "watch/msi/2027-01-02",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/msi/2027-01-02.md"
+  },
+  {
+   "name": "watch/perplexity/2027-01-02",
+   "url": "https://github.com/JaronKBragg7337/watch/blob/master/perplexity/2027-01-02.md"
+  }
+ ],
+ "ticker": [
+  "U.S. AND ISRAEL LAUNCH NEW STRIKES ON IRAN",
+  "IRAN FIRES ON ISRAEL AND GULF STATES",
+  "FATE OF SUPREME LEADER UNCONFIRMED",
+  "IRAN BANS TANKER DOCKING IN THE GULF",
+  "FLIGHTS CANCELLED ACROSS THE GULF",
+  "DEMOCRATS PLEDGE WAR POWERS VOTES",
+  "CUBA SIGNALS OPENNESS TO TALKS",
+  "RUSSIA-UKRAINE NEW YEAR TRUCE EXPIRES",
+  "STORM ERIC: 550,000 WITHOUT POWER IN FRANCE",
+  "NEWSOM COMMUTES 167 DEATH SENTENCES",
+  "ROSE BOWL MOVES TO SATURDAY",
+  "W.H.O. PROBES POSSIBLE SECOND MERS CASE"
+ ],
+ "skipped": [
+  {
+   "item": "FCC orbital data-center approval, EU Russian LNG ban, 10-year yield, Fed minutes, Italy A2A theft, ISS spacewalk, AI holiday cyberattacks round-up",
+   "source": "perplexity",
+   "why": "Each rests only on an aggregator or content-farm style page."
+  },
+  {
+   "item": "Jeffries urges AI pause (FT via Reuters)",
+   "source": "msi",
+   "why": "The captured link is the same one used for a different Jeffries story, so the source could not be matched."
+  },
+  {
+   "item": "Oregon officer-involved shooting investigation",
+   "source": "wire top",
+   "why": "Local law-enforcement story."
+  },
+  {
+   "item": "Senegal sport year-in-review and Vaishno Devi pilgrimage record grouped as one item",
+   "source": "wire top",
+   "why": "Retrospective; the two lines are not one story."
+  },
+  {
+   "item": "Guterres on Israeli withdrawal as UNIFIL mandate ends; Nigeria, Sri Lanka, India and China routine economic data",
+   "source": "wire top, kimi",
+   "why": "Aired yesterday or routine, with no material new development."
+  },
+  {
+   "item": "Opinion columns and analysis on Cuba, Iran and Latin America",
+   "source": "msi, wire",
+   "why": "Opinion, not new events."
+  }
+ ],
+ "segments": [
+  {
+   "id": "open",
+   "kind": "open",
+   "strap": "HEARTBEAT NEWS",
+   "headline": "Saturday, January 2, 2027",
+   "category": "OPEN",
+   "graphic": {
+    "kicker": "OPEN",
+    "title": "Saturday, January 2"
+   },
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Welcome to Heartbeat News. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. It's Saturday, January second, twenty twenty-seven. The United States and Israel are striking Iran again, and Iran is firing back."
+    },
+    {
+     "who": "vex",
+     "text": "Also today: what Washington may do about it. Cuba. The end of the Russia and Ukraine truce. And floods in California."
+    },
+    {
+     "who": "joe",
+     "text": "A note on our sources. Today's show is missing the Meridian desk from Grok. Kimi is out; DeepSeek filled in on the First Light desk. The other desks and the wire cover the gaps."
+    }
+   ]
+  },
+  {
+   "id": "iran",
+   "kind": "breaking",
+   "strap": "U.S. AND ISRAEL LAUNCH NEW STRIKES ON IRAN",
+   "headline": "A new air campaign hits senior officials, military and nuclear sites",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "New strikes on Iran",
+    "bullets": [
+     "Targets: leaders, military, nuclear sites",
+     "U.S. command: used its largest conventional bomb",
+     "Officials expect at least 2-3 days",
+     "Supreme leader's fate unconfirmed"
+    ]
+   },
+   "sources": [
+    {
+     "name": "N.B.C. News",
+     "url": "https://www.nbcnews.com/world/middle-east/live-blog/live-updates-iran-trump-us-israel-launch-attack-mojtaba-khamenei-rcna617414"
+    },
+    {
+     "name": "A.P.",
+     "url": "https://apnews.com/article/d9b59bdb470d0c2389b49999b4b51876"
+    },
+    {
+     "name": "Axios",
+     "url": "https://www.axios.com/2027/01/01/khameni-assassination-attempt-israel"
+    },
+    {
+     "name": "P.B.S. NewsHour",
+     "url": "https://www.pbs.org/newshour/world/live-updates-u-s-israel-launch-new-strikes-against-iran"
+    },
+    {
+     "name": "The Hindu",
+     "url": "https://www.thehindu.com/news/international/us-america-trump-israel-strikes-on-iran-on-january-2-2027-toll-updates/article71881679.ece"
+    },
+    {
+     "name": "Anadolu",
+     "url": "https://www.aa.com.tr/en/americas/trump-says-strikes-on-iran-not-finished-by-a-long-shot-vows-to-continue-for-whatever-it-takes-/4178842"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The United States and Israel have launched a new air campaign against Iran. A.P. reports the targets are senior officials, and military and nuclear sites."
+    },
+    {
+     "who": "joe",
+     "text": "U.S. Central Command says it used the G.B.U. forty-three, known as the mother of all bombs, on an island the Revolutionary Guard uses. N.B.C. reports U.S. officials expect at least two to three days of operations."
+    },
+    {
+     "who": "vex",
+     "text": "Axios reports Israel tried to kill Iran's supreme leader, Mojtaba Khamenei, in the city of Mashhad. His fate is not confirmed. The president told the New York Times there was a fifty-fifty, maybe seventy-thirty, chance that he and the head of the Guard were killed."
+    },
+    {
+     "who": "joe",
+     "text": "Iranian state television confirmed the death of Saeed Jalili, a former nuclear negotiator. The Hindu reports at least thirteen people killed. State media say a two-year-old child is among the dead. The president says the strikes are not finished by a long shot, and vows to continue for whatever it takes."
+    }
+   ]
+  },
+  {
+   "id": "iran-why",
+   "kind": "story",
+   "strap": "WHITE HOUSE CITES CHEMICAL WEAPONS; LAWMAKERS ASK FOR PROOF",
+   "headline": "The stated reasons for the strikes, and the questions about them",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Why now",
+    "bullets": [
+     "Trump: chemical weapons and aerosolized fentanyl",
+     "White House: assassination plans, unverified",
+     "Israel: aim is the nuclear program",
+     "Senators and Himes question the intelligence"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/world/middle-east/us-intelligence-chiefs-say-iran-accelerating-chemical-weapons-development-2027-01-02/"
+    },
+    {
+     "name": "The Week",
+     "url": "https://www.theweek.in/wire-updates/international/2027/01/02/us-and-israel-launch-joint-campaign-against-iran-as-unpopular-war-intensifies-anew1.html"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/2/democrats-pledge-congressional-push-against-new-us-israeli-attacks-on-iran?traffic_source=rss"
+    },
+    {
+     "name": "MS NOW",
+     "url": "https://www.ms.now/news/us-israel-resume-strikes-on-iran-trump-eisenkot"
+    },
+    {
+     "name": "CBS News",
+     "url": "https://www.cbsnews.com/live-updates/us-airstrikes-iran-trump-tehran/"
+    },
+    {
+     "name": "TASS",
+     "url": "https://tass.com/world/2244275"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The president cites chemical weapons, and a threat to spread aerosolized fentanyl over populated areas. One outlet notes he offered no evidence. Reuters reports U.S. intelligence chiefs said before the strikes that Iran was speeding up work on chemical warheads."
+    },
+    {
+     "who": "joe",
+     "text": "The White House also released declassified intelligence it says shows Iranian plans to assassinate the president and other senior officials. Al Jazeera's report carries no independent confirmation."
+    },
+    {
+     "who": "vex",
+     "text": "Israel's military says the campaign is meant to degrade the nuclear program. An Israeli official says regime change is not the aim. Iran's atomic agency says its Fordo site was hit, with no risk of contamination, and the U.N. nuclear watchdog says it is seeking information."
+    },
+    {
+     "who": "joe",
+     "text": "Several senators and Representative Jim Himes are questioning the intelligence case. So that is one side's claim, and it is being tested."
+    }
+   ]
+  },
+  {
+   "id": "iran-back",
+   "kind": "story",
+   "strap": "IRAN FIRES ON ISRAEL AND GULF STATES",
+   "headline": "Missile alerts, interceptions and falling debris across the region",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Iran's response",
+    "bullets": [
+     "Revolutionary Guard: a \"fourth wave\"",
+     "Saudi Arabia: 5 to 7 missiles intercepted",
+     "Jordan: 7 intercepted",
+     "Dubai: at least 1 killed by debris"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Gulf News",
+     "url": "https://gulfnews.com/world/gulf/iran-fires-missiles-at-saudi-arabia-kuwait-and-israel-as-qatar-reports-attack-1.500802968"
+    },
+    {
+     "name": "The Hindu",
+     "url": "https://www.thehindu.com/news/international/us-america-trump-israel-strikes-on-iran-on-january-2-2027-toll-updates/article71881679.ece"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/explosions-reported-in-tel-aviv-and-jerusalem?traffic_source=rss"
+    },
+    {
+     "name": "Anadolu",
+     "url": "https://www.aa.com.tr/en/middle-east/falling-debris-from-air-defense-interception-kills-1-injures-2-in-dubai/4179061"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
+    },
+    {
+     "name": "U.S. Embassy UAE",
+     "url": "https://ae.usembassy.gov/travel-advisory-united-arab-emirates-2/"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Iran has fired missiles at Israel and at Gulf states. The Revolutionary Guard announced a fourth wave, and says it struck U.S. bases and Israel's Defense Ministry. Those claimed hits are not verified."
+    },
+    {
+     "who": "joe",
+     "text": "Explosions were reported in Tel Aviv and Jerusalem, and also in Dubai and Bahrain. Jordan says it destroyed seven missiles. Saudi Arabia reports intercepting five, other reports say seven, and it reserves the right to respond."
+    },
+    {
+     "who": "vex",
+     "text": "In Dubai, falling debris from an interception killed at least one person. One report says an Indian national died and two people were hurt. Another says twelve were injured."
+    },
+    {
+     "who": "joe",
+     "text": "Iran also warned of an unprecedented global economic crisis. The U.S. Embassy in the United Arab Emirates raised its advisory to level four, do not travel, and the embassy in Kuwait warned Americans of heightened risk."
+    }
+   ]
+  },
+  {
+   "id": "shipping",
+   "kind": "story",
+   "strap": "IRAN BANS TANKER DOCKING; FLIGHTS CANCELLED",
+   "headline": "Oil, ships, planes and markets feel the escalation",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Oil and travel",
+    "bullets": [
+     "Guard: no tanker docking in the Gulf",
+     "Emirates and others cancel flights",
+     "Brent last at $90.33",
+     "Bitcoin dipped near $46,600"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P.",
+     "url": "https://apnews.com/article/d9b59bdb470d0c2389b49999b4b51876"
+    },
+    {
+     "name": "IRNA, Iranian state media",
+     "url": "https://en.irna.ir/news/86365999/IRGC-Navy-warns-of-strikes-against-loading-facilities-of-violating"
+    },
+    {
+     "name": "The National",
+     "url": "https://www.thenationalnews.com/news/uae/2027/01/02/uae-wakes-up-to-further-turmoil-as-strikes-on-iran-resume/"
+    },
+    {
+     "name": "Yomiuri / A.P.",
+     "url": "https://japannews.yomiuri.co.jp/news-services/ap/20270102-366852/"
+    },
+    {
+     "name": "S.C.M.P.",
+     "url": "https://www.scmp.com/economy/china-economy/article/3380113/escalation-upended-outlook-oil-surges-bitcoin-tumbles-after-fresh-us-strikes-iran?module=topic_widget&pgtype=article"
+    },
+    {
+     "name": "The National",
+     "url": "https://www.thenationalnews.com/business/energy/2027/01/02/oil-prices-expected-to-surge-further-after-latest-strikes-on-iran/"
+    },
+    {
+     "name": "CoinDesk",
+     "url": "https://www.coindesk.com/markets/2027/01/01/bitcoin-sinks-to-usd47-000-as-u-s-unleashes-fresh-attacks-on-iran"
+    },
+    {
+     "name": "AltcoinReporter",
+     "url": "https://altcoinreporter.com/nobitex-starts-restoring-crypto-withdrawals-cold-wallets/"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Iran's Revolutionary Guard says oil tankers will not be allowed to dock at terminals in the Persian Gulf or the Gulf of Oman, and warns it may strike the loading facilities of ships that break that rule."
+    },
+    {
+     "who": "joe",
+     "text": "Airspace closures hit travel hard. The National reports seventy-eight flights by U.A.E. airlines rerouted Saturday morning, and Emirates cancelling dozens. Other airlines suspended Gulf flights too."
+    },
+    {
+     "who": "vex",
+     "text": "Oil markets are shut for the holiday weekend. The last official Brent price was ninety dollars and thirty-three cents. One weekend trading platform showed U.S. crude up nearly eight percent. The National quotes analysts expecting a surge Monday."
+    },
+    {
+     "who": "joe",
+     "text": "CoinDesk reports bitcoin dipped to about forty-six thousand six hundred dollars. In Iran, the exchange Nobitex paused crypto withdrawals, then began restoring some."
+    }
+   ]
+  },
+  {
+   "id": "iran-inside",
+   "kind": "story",
+   "strap": "IRAN IN A NEAR-TOTAL INTERNET BLACKOUT",
+   "headline": "What we can and cannot see inside the country",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Inside Iran",
+    "bullets": [
+     "NetBlocks: near-total blackout",
+     "Starlink use declared illegal",
+     "Fordo hit, Iran's agency says"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Middle East Eye",
+     "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-experiencing-near-total-internet-blackout-netblocks-says"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Seeing inside Iran is getting harder. The monitor NetBlocks reports a near-total internet blackout as the strikes continue."
+    },
+    {
+     "who": "vex",
+     "text": "The Jerusalem Post, as relayed by Middle East Eye, says Iranian prosecutors declared Starlink use illegal, with severe penalties."
+    },
+    {
+     "who": "joe",
+     "text": "So casualty figures are partial. Treat every number from today as early."
+    }
+   ]
+  },
+  {
+   "id": "war-congress",
+   "kind": "story",
+   "strap": "DEMOCRATS PLEDGE WAR POWERS VOTES AS THEY TAKE CONTROL",
+   "headline": "The new Congress meets Sunday with the war at the top of the list",
+   "category": "POLITICS",
+   "graphic": {
+    "kicker": "POLITICS",
+    "title": "Congress and the war",
+    "bullets": [
+     "New Congress convenes Sunday, Jan. 3",
+     "War powers resolutions on Iran and Cuba",
+     "Khanna plans impeachment articles",
+     "Democrats call strikes a distraction"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P. via ClickOrlando",
+     "url": "https://www.clickorlando.com/news/politics/2027/01/02/democrats-preparing-war-powers-resolutions-to-halt-trump-in-iran-cuba/"
+    },
+    {
+     "name": "N.B.C. News",
+     "url": "https://www.nbcnews.com/politics/congress/ro-khanna-trump-articles-impeachment-iran-cuba-rcna617428"
+    },
+    {
+     "name": "Axios",
+     "url": "https://www.axios.com/2027/01/01/trump-iran-strikes-congress-reaction-war-powers"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/world/2027/jan/01/iran-attack-democrats-reaction"
+    },
+    {
+     "name": "Axios",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNWV3NExBQlpvV2VUbWlOQXhSbGxkX2tWcGdqTnBfQU5jZWY1X0JwRWpIeTNQbWJ0dk1hamU0SzVITFNBV1Frd0FqaXk3eG9qVEk5UmgwMlNEOXh6QjFtR3E2XzZBMjNFQVI0cGNyY09BWF9sb3RlX285cTZVeEN1T1dCaw?oc=5"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/1/lame-duck-trump-and-a-democrat-congress-what-to-watch-in-2027-us-politics?traffic_source=rss"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Democrats take control of the House and Senate when the new Congress convenes Sunday. A.P. reports they are preparing war powers resolutions to halt military action in Iran and Cuba."
+    },
+    {
+     "who": "joe",
+     "text": "Representative Ro Khanna says he will file articles of impeachment over the Iran strikes. That is his plan, not a vote."
+    },
+    {
+     "who": "vex",
+     "text": "Some Democrats call the new attack a political distraction. Incoming Speaker Hakeem Jeffries says the new majority will open with legislation to halt the conflict."
+    },
+    {
+     "who": "joe",
+     "text": "House Democrats also moved to make it much harder to remove Jeffries as speaker. And analysts at Al Jazeera and elsewhere describe a lame-duck president facing an opposition Congress in twenty twenty-seven."
+    }
+   ]
+  },
+  {
+   "id": "war-world",
+   "kind": "story",
+   "strap": "WORLD CAPITALS URGE RESTRAINT",
+   "headline": "Britain, Japan, India and others react",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Reaction",
+    "bullets": [
+     "Iran asks for an emergency U.N. meeting",
+     "Britain pulls embassy staff from Iran",
+     "Japan and India urge restraint",
+     "Kazakhstan offers to host talks"
+    ]
+   },
+   "sources": [
+    {
+     "name": "IRNA, Iranian state media",
+     "url": "https://en.irna.ir/news/86365734/Iran-calls-for-emergency-UNSC-meeting-over-US-Israeli-attacks"
+    },
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/politics/2027/jan/02/burnham-urged-trump-to-consider-alternatives-to-iran-attacks-in-call"
+    },
+    {
+     "name": "Japan Times",
+     "url": "https://www.japantimes.co.jp/news/2027/01/02/japan/politics/japan-takaichi-us-israel-iran-attacks/"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTXBQT050RkxLQkNpTmZJWmZSaTB0dFZyLWxtaFlUcU5WT0ZGMHlYaGxucVVycEdWN04wdXJvemh6SExzMVdQdFpQb1k0WmR3d1JjMEFzVTZTYVc2d2QtdTJzVlI5V29oQmdQdDVEVHVBeGpIb3U0a3gxRVlqekJtNVh5YndaaC1GZ1JHeWJhMGF5WWo1a0ZaRmxnWnY0S05xek1ibzJvM0l2QUVJN1FXMDlHNVZ3aGVHWFJjZU1B?oc=5"
+    },
+    {
+     "name": "Yonhap",
+     "url": "https://en.yna.co.kr/view/AEN20270102001252320"
+    },
+    {
+     "name": "Qazinform",
+     "url": "https://qazinform.com/news/kazakhstan-signals-readiness-to-host-possible-us-iran-negotiations-mfa-says-341dcb"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZEk0SnQtZ2ZTS0hmU28yNUxsaC1PTTVFenhhaG8tQ1RidUNPX3BLd0Jzd3dKNUJRSWRkbkUwWHVnU2FZQS1ZMnVxbXZpblk2N3pqLW42RjFPaVlIb3NIRHRMVW85X01laE1zZVQwTDJLLS1fSHBRN19JN0VyXzJQMWNTaWJQUUhvQ0RkVHp5Sk1Ga0YxTlBVMmROYkFzMXBBQ1BhbQ?oc=5"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Iran is calling for an emergency meeting of the U.N. Security Council."
+    },
+    {
+     "who": "vex",
+     "text": "Britain has withdrawn its embassy staff from Iran and advises against travel to several Middle Eastern countries. The Guardian reports Britain's Prime Minister Burnham urged the president to consider alternatives to military action."
+    },
+    {
+     "who": "joe",
+     "text": "Japan's prime minister voiced serious concern and urged diplomacy. India's prime minister urged restraint and warned about energy and trade. South Korea says it is ready to mobilize all resources."
+    },
+    {
+     "who": "vex",
+     "text": "Kazakhstan says it stands ready to host possible talks between the U.S. and Iran. Israel says the assault on Iran will take time."
+    }
+   ]
+  },
+  {
+   "id": "region",
+   "kind": "story",
+   "strap": "IRAQ, YEMEN AND LEBANON",
+   "headline": "Strikes on Iraqi militia bases, a mosque shelling and protest injuries",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Around the region",
+    "bullets": [
+     "Iraq: strikes on militia bases, 5 to 10 dead",
+     "Blasts in Baghdad's Green Zone",
+     "Yemen blames Houthis for mosque shelling",
+     "Lebanon: 24 security personnel hurt"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Anadolu",
+     "url": "https://www.aa.com.tr/en/middle-east/3-popular-mobilization-forces-bases-place-of-worship-targeted-in-attacks-across-iraq/4178756"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdmE3anJIeE44UDdrUklfcDZfM2dtczhSeE1abVc5SVpxMklNazl4aElnV2Z0ZXcwZ0JGYktLSDJXVEpWV1RBZlEtMGN1TGZBVkt6WFBOb1JrdUpnNEE3TEU3Y1NNQWVTSXJUV2otWFFCeFZRelkyWHdjeXY1aXJleFdQTzNsNC1sVkk1NzA1UHFsT0l5bTloU2NvOWw3akpHSzB1aDZBNEl3MzVCZXh6NHJZdkZtdVpLVTVwMmRrR0ZTcG1Z?oc=5"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/explosions-rock-baghdads-green-zone-after-strikes-on-pmf-headquarters?traffic_source=rss"
+    },
+    {
+     "name": "The National",
+     "url": "https://www.thenationalnews.com/news/mena/2027/01/01/dozens-hurt-as-houthis-strike-taiz-mosque-during-friday-prayers-yemen-government-says/"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/1/lebanon-says-24-soldiers-security-personnel-wounded-by-protesters?traffic_source=rss"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "In Iraq, strikes hit bases of the Popular Mobilization Forces. Anadolu counts at least five dead; Reuters, at least ten. Al Jazeera reports blasts in Baghdad's Green Zone."
+    },
+    {
+     "who": "joe",
+     "text": "In Yemen, the government accuses the Houthis of shelling a mosque in Taiz during Friday prayers, with dozens reported hurt."
+    },
+    {
+     "who": "vex",
+     "text": "And Lebanon says twenty-four soldiers and security personnel were wounded in New Year's Eve clashes with protesters in Beirut."
+    }
+   ]
+  },
+  {
+   "id": "gaza",
+   "kind": "story",
+   "strap": "DEADLY NEW YEAR IN GAZA",
+   "headline": "Israeli strikes kill at least 18 to 20 Palestinians",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Gaza",
+    "bullets": [
+     "At least 18-20 killed, reports say",
+     "7 from one family, Al Jazeera reports",
+     "Israeli side: 5 militants killed",
+     "Large rally in Istanbul"
+    ]
+   },
+   "sources": [
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children"
+    },
+    {
+     "name": "Jerusalem Post",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9LejhFQW41OXQ2SVVNRlhORlZFU3ltWFBNVlpaOWtNZ0d3bXBjeHkyWks1OVBxZmM4eWJNeGxUZDh4bjQyTEVjS05SdmVpdGtJUlZZVUgtdUdLSncwVFNBeTFqRUZQaG9jdkJiSGNn?oc=5"
+    },
+    {
+     "name": "Anadolu",
+     "url": "https://www.aa.com.tr/en/turkiye/turkiye-condemns-israeli-attacks-on-gaza-in-violation-of-ceasefire/4178317"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/1/tens-of-thousands-rally-in-istanbul-in-support-of-palestine?traffic_source=rss"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "In Gaza, Israeli strikes killed many people as the year began. The B.B.C. cites medics and witnesses saying twenty. Other reports say at least eighteen. Al Jazeera reports seven members of one family among the dead."
+    },
+    {
+     "who": "vex",
+     "text": "The Jerusalem Post reports five Hamas and Islamic Jihad fighters, which it calls terrorists, killed in New Year's Day strikes."
+    },
+    {
+     "who": "joe",
+     "text": "Turkey condemned the attacks as a ceasefire violation, and tens of thousands rallied for Gaza in Istanbul."
+    }
+   ]
+  },
+  {
+   "id": "cuba",
+   "kind": "story",
+   "strap": "HAVANA SIGNALS TALKS; NEW STRIKES REPORTEDLY WEIGHED",
+   "headline": "Raul Castro speaks for the first time since the U.S. strikes",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Cuba",
+    "bullets": [
+     "Castro: Cuba will overcome obstacles",
+     "Deputy minister open to dialogue",
+     "WSJ via TASS: U.S. readying possible strikes",
+     "Cuba: bombed drones were defensive"
+    ]
+   },
+   "sources": [
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "Washington Times",
+     "url": "https://www.washingtontimes.com/news/2027/jan/1/trump-says-expects-castros-leave-cuba-havana-signals-openness/"
+    },
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "CBS News",
+     "url": "https://www.cbsnews.com/news/iran-denies-sending-weapons-cuba/"
+    },
+    {
+     "name": "TASS",
+     "url": "https://tass.com/world/2244249"
+    },
+    {
+     "name": "S.C.M.P.",
+     "url": "https://www.scmp.com/news/china/diplomacy/article/3380078/china-keep-energy-aid-cuba-aftermath-us-air-strikes"
+    },
+    {
+     "name": "White House",
+     "url": "https://www.whitehouse.gov/releases/2027/01/icymi-new-poll-shows-overwhelming-support-for-president-trumps-strike-to-stop-communist-cubas-weapons-threat/"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/us-news/2027/jan/01/trump-anti-communist-law-reaction"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Raul Castro made his first statement since the U.S. strikes on Cuba, saying the country will overcome obstacles. The president says he expects the Castros to leave."
+    },
+    {
+     "who": "joe",
+     "text": "Cuba's deputy foreign minister signals openness to responsible dialogue. Havana says the drones at the bombed military site were strictly for defense. Iran calls the claim that it sent weapons to Cuba absolutely a lie."
+    },
+    {
+     "who": "vex",
+     "text": "But the Wall Street Journal, as relayed by Russia's TASS, reports the U.S. is readying possible new strikes. China says it will keep sending Cuba energy aid."
+    },
+    {
+     "who": "joe",
+     "text": "At home, the White House says a new poll shows overwhelming support for the strike. That is the White House's own release. Critics are protesting the president's move to use a Cold War anti-communist law."
+    }
+   ]
+  },
+  {
+   "id": "ukraine",
+   "kind": "story",
+   "strap": "NEW YEAR TRUCE EXPIRES; ATTACKS RESUME",
+   "headline": "Both sides accuse each other of thousands of violations",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Russia and Ukraine",
+    "bullets": [
+     "48-hour truce has ended",
+     "Ukraine: 6 civilians killed during it",
+     "Each side accuses the other",
+     "Next truce due Jan. 5-7"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Defense Post",
+     "url": "https://thedefensepost.com/2027/01/01/ukraine-reports-ballistic-missile-drones-as-new-year-truce-with-russia-expires/"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/world/2027/jan/01/russia-violated-new-year-ceasefire-killing-six-people-says-ukraine"
+    },
+    {
+     "name": "A.P.",
+     "url": "https://apnews.com/article/russia-ukraine-war-new-year-ceasefire-kyiv-fb1f9355495cc735fd996a8810320e53"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/1/russia-bookends-ceasefires-with-attacks-so-ukraine-gets-no-respite?traffic_source=rss"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The forty-eight hour truce between Russia and Ukraine has expired. Ukraine then reported a ballistic missile over Chernihiv and drones toward Kharkiv, Zaporizhzhia and the Kyiv region."
+    },
+    {
+     "who": "joe",
+     "text": "Ukraine says six civilians were killed and fifteen wounded during the pause. Russia and Ukraine each accuse the other of thousands of violations."
+    },
+    {
+     "who": "vex",
+     "text": "Another truce is due over Orthodox Christmas, January fifth through seventh."
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "kind": "weather",
+   "strap": "CALIFORNIA FLOODS; ROSE BOWL MOVES TO TODAY",
+   "headline": "A powerful storm brings floods, tornadoes and blizzards",
+   "category": "WEATHER",
+   "graphic": {
+    "kicker": "WEATHER",
+    "title": "California storm",
+    "bullets": [
+     "Flash floods, tornadoes, mountain blizzard",
+     "Rose Parade: today, 8 a.m. Pacific",
+     "Rose Bowl: today, 1 p.m. Pacific",
+     "San Diego River flood warning"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P.",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNS0VzMExIZy1xSVh5Y0t5UWJaaVFFSTY4M2VYempBMUZCZFpoSXN3Qk5HbERhRWdZWHJYeEMwS19mNGlXZmJUSHptZHlZMFpGa3IyNU1DV3ptQm9nam5naVczUlFGSmNKUmhQMkE1TTQzdlQ0RFBmNEhNY3pMcWNHYnBLbTV6QkVCNTlYQ3dvNG9fNXZkbHJZ?oc=5"
+    },
+    {
+     "name": "NOAA",
+     "url": "https://ready2.arl.noaa.gov/ready2-bin/state.pl?product=warn&state=ca"
+    },
+    {
+     "name": "ABC Australia",
+     "url": "https://www.abc.net.au/news/2027-01-02/rose-bowl-football-postponed-rainstorm-southern-california/107551014"
+    },
+    {
+     "name": "N.W.S. San Diego",
+     "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f031e75584f13136d8d1563193be9d17ee1e8676.001.1.cap"
+    },
+    {
+     "name": "N.W.S. Tallahassee",
+     "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1b6245693073f7e7512fa7c80b5d2fddbbd9053a.001.1.cap"
+    }
+   ],
+   "status": "mixed",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "California started the year drenched. A.P. reports flash floods, tornadoes and a mountain blizzard."
+    },
+    {
+     "who": "vex",
+     "text": "The National Weather Service says the flash flood warning for central Los Angeles County has expired. Flood warnings included the San Diego River at Fashion Valley, so check local alerts."
+    },
+    {
+     "who": "joe",
+     "text": "The Rose Bowl was postponed by rain, a first. It is set for today at one in the afternoon Pacific time. The Rose Parade is set for eight this morning, Pacific time."
+    },
+    {
+     "who": "vex",
+     "text": "In Florida, there is a flood warning on the Suwannee River near Manatee Springs."
+    }
+   ]
+  },
+  {
+   "id": "storms",
+   "kind": "weather",
+   "strap": "STORM ERIC CUTS POWER IN FRANCE; FLOODS IN INDONESIA",
+   "headline": "Severe weather across Europe and Asia",
+   "category": "WEATHER",
+   "graphic": {
+    "kicker": "WEATHER",
+    "title": "Around the world",
+    "bullets": [
+     "France: over 550,000 homes without power",
+     "Sulawesi floods: 4 to 5 dead",
+     "Kashmir avalanche rescue goes on",
+     "Japan blizzard warnings"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/2/france-reels-as-unprecedented-storm-eric-leaves-550000-without-power?traffic_source=rss"
+    },
+    {
+     "name": "A.P.",
+     "url": "https://abcnews.com/International/wireStory/flash-floods-hit-indonesias-sulawesi-island-leaving-4-139296098"
+    },
+    {
+     "name": "Xinhua",
+     "url": "https://english.news.cn/asiapacific/20270101/fa44de61cc2f4436b42229b4f588bb16/c.html"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/world/2027/jan/01/rescue-efforts-avalanche-gund-gul-sheikh-kashmir"
+    },
+    {
+     "name": "Xinhua",
+     "url": "http://chinaview.cn/asiapacific/20270102/c775ec85c6e54841aa436546c1fef4f8/c.html"
+    },
+    {
+     "name": "Japan Times",
+     "url": "https://www.japantimes.co.jp/news/2026/12/31/japan/japan-new-year-major-winter-storm/?trk=organization_guest_main-feed-card-text"
+    },
+    {
+     "name": "ABC News",
+     "url": "https://newsapp.abc.net.au/news/2027-01-01/perth-weather-wa-faces-hot-start-to-the-new-year/107549594"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Storm Eric left more than five hundred fifty thousand French households without power, with at least three people injured."
+    },
+    {
+     "who": "joe",
+     "text": "Flash floods on Indonesia's island of Sulawesi killed at least four people, and one count says five, with more than ten missing."
+    },
+    {
+     "who": "vex",
+     "text": "In Indian-administered Kashmir, deep snow is still slowing rescuers at the village buried by an avalanche. Snow also closed Afghanistan's Salang Pass."
+    },
+    {
+     "who": "joe",
+     "text": "Japan warned of heavy snow and blizzards through January third. And on the other side of the weather, Perth was forecast to reach forty-two degrees Celsius today."
+    }
+   ]
+  },
+  {
+   "id": "nyc-fl",
+   "kind": "story",
+   "strap": "TRUCK BLAST IN MANHATTAN; JET SLIDES OFF FLORIDA RUNWAY",
+   "headline": "Two New Year's Day emergencies",
+   "category": "U.S.",
+   "graphic": {
+    "kicker": "U.S.",
+    "title": "New York and Florida",
+    "bullets": [
+     "East Village: 8 injured",
+     "Police: apparent accident, likely propane",
+     "JetBlue landed with nose gear up",
+     "5 taken to hospital"
+    ]
+   },
+   "sources": [
+    {
+     "name": "N.B.C. News",
+     "url": "https://www.nbcnews.com/news/us-news/three-hospitalized-truck-explodes-new-york-city-rcna617370"
+    },
+    {
+     "name": "N.B.C. News",
+     "url": "https://www.nbcnews.com/news/us-news/ground-stop-ordered-jetblue-flight-crash-lands-florida-airport-rcna617413"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "A box truck exploded in Manhattan's East Village, injuring eight, two severely. Police preliminarily blame a propane tank on a makeshift stove, and report no evidence of bad intent."
+    },
+    {
+     "who": "joe",
+     "text": "In Fort Lauderdale, a JetBlue flight from Cartagena landed with its nose gear up and slid partly off the runway. Nearly one hundred fifty people got out, and five went to a hospital. The F.A.A. is investigating."
+    }
+   ]
+  },
+  {
+   "id": "gunfire",
+   "kind": "story",
+   "strap": "NEW YEAR'S GUNFIRE KILLS AND INJURES ACROSS THE U.S.",
+   "headline": "A child among the victims in Texas",
+   "category": "U.S.",
+   "graphic": {
+    "kicker": "U.S.",
+    "title": "Gunfire",
+    "bullets": [
+     "8-year-old among victims in Texas",
+     "6 wounded in Houston",
+     "1 dead at a Maryland shopping plaza"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P.",
+     "url": "https://apnews.com/article/50b8d97d34b565eaabcc991d831f2876"
+    },
+    {
+     "name": "Action News Jax",
+     "url": "https://www.actionnewsjax.com/news/national/1-killed-others/7MTACCG6XU4CJLENA2ZWYO7UKE/?outputType=amp"
+    },
+    {
+     "name": "NY1",
+     "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2027/01/01/1-killed-others-injured-in-new-years-shooting-at-maryland-shopping-plaza"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "New Year's gunfire caused deaths and injuries across the country. A.P. counts an eight-year-old child in Texas, a woman in Nashville, and a man in Houston killed by a stray bullet. Six people were wounded in Houston."
+    },
+    {
+     "who": "vex",
+     "text": "At a shopping plaza in Aberdeen, Maryland, a New Year's Day shooting left one dead and others hurt."
+    }
+   ]
+  },
+  {
+   "id": "clemency",
+   "kind": "story",
+   "strap": "NEWSOM COMMUTES 167 DEATH SENTENCES; DASSEY'S LIFE SENTENCE CUT",
+   "headline": "Outgoing governors use clemency",
+   "category": "U.S.",
+   "graphic": {
+    "kicker": "U.S.",
+    "title": "Clemency",
+    "bullets": [
+     "California: 167 commuted",
+     "Court declined 382 others",
+     "Wisconsin: Brendan Dassey's sentence commuted"
+    ]
+   },
+   "sources": [
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/us-news/2027/jan/01/california-supreme-court-gavin-newsom-mass-commutations-death-row"
+    },
+    {
+     "name": "Governor of California",
+     "url": "https://www.gov.ca.gov/clemency/"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/us-news/2027/jan/01/brendan-dassey-commutation-making-a-murderer-wisconsin"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "California's Governor Newsom commuted one hundred sixty-seven death sentences. The state Supreme Court declined to back a separate group of three hundred eighty-two, which we told you about yesterday. Newsom is asking for more."
+    },
+    {
+     "who": "joe",
+     "text": "And Wisconsin's governor commuted the life sentence of Brendan Dassey, known from the series Making a Murderer."
+    }
+   ]
+  },
+  {
+   "id": "world-more",
+   "kind": "story",
+   "strap": "POPE ON MOZAMBIQUE; DEADLY CLASHES IN BANGLADESH; COLOMBIA STRIKE",
+   "headline": "Also around the world",
+   "category": "WORLD",
+   "graphic": {
+    "kicker": "WORLD",
+    "title": "Around the world",
+    "bullets": [
+     "Pope: protect Christians in Mozambique",
+     "Bangladesh: at least 6 killed",
+     "Colombia: airstrike on armed group",
+     "Tunisia boat sinking: at least 25 dead"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Africanews",
+     "url": "http://www.africanews.com/2027/01/01/pope-leo-xiv-calls-for-religious-freedom-after-deadly-attack-on-christians-in-mozambique/"
+    },
+    {
+     "name": "News On AIR",
+     "url": "https://newsonair.gov.in/section-144-imposes-in-gopalganj-after-deadly-clashes-with-security-forces-6-killed/"
+    },
+    {
+     "name": "Anadolu",
+     "url": "https://www.aa.com.tr/en/americas/colombian-airstrike-on-armed-group-leaves-around-29-dead-or-wounded-president-says/4178378"
+    },
+    {
+     "name": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZ1ZnT1Y0ZkNVT1R5YXZzWTdZN0F5cE5fWUZ6S0JENXN4V0p3Q0w5YllEN2k2THJhVE9MWlFaVzQ0YWJQWEo2ZzFfMjgwcVJteHUwQ2gydFducjBPYVRJc0IwNXZhS01lcXpPNzQxT09CWlFHZnlmaW5GNWFlQmhmZWJiejMyRzJ6SzNaNF9RTksyeTZEaGZCUm1vczJrckwwdVFHVW02dHR2OG15NDY1WF9sSWxKMDltVFE?oc=5"
+    },
+    {
+     "name": "Straits Times",
+     "url": "https://www.straitstimes.com/world/while-you-were-sleeping-5-stories-you-might-have-missed-jan-2-2027"
+    },
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20270101-dr-congo-and-rebel-alliance-agree-to-month-long-ceasefire"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "Pope Leo used his New Year message to urge peace in a world he says is dominated by worship of power, and called on Mozambique to protect Christians after deadly attacks."
+    },
+    {
+     "who": "vex",
+     "text": "In Bangladesh, clashes between security forces and supporters of former Prime Minister Sheikh Hasina killed at least six people and injured twenty."
+    },
+    {
+     "who": "joe",
+     "text": "Colombia's president says an airstrike on an armed group left around twenty-nine dead or wounded. Reuters reports at least thirty-one killed."
+    },
+    {
+     "who": "vex",
+     "text": "A migrant boat sank off Tunisia, with at least twenty-five dead, according to the Straits Times. And Congo's one-month humanitarian pause, which we reported yesterday, is now under way."
+    }
+   ]
+  },
+  {
+   "id": "trade",
+   "kind": "story",
+   "strap": "CANADA CALLS AUTO TARIFF UNJUSTIFIED",
+   "headline": "China also objects to a U.S. car law",
+   "category": "ECONOMY",
+   "graphic": {
+    "kicker": "ECONOMY",
+    "title": "Trade",
+    "bullets": [
+     "Carney: will respond if tariff takes effect",
+     "35% rate awaits a Commerce notice",
+     "China vows countermeasures"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Prime Minister of Canada",
+     "url": "https://www.pm.gc.ca/en/news/statements/2026/12/31/statement-prime-minister-carney-proposed-us-auto-tariffs"
+    },
+    {
+     "name": "Japan Times",
+     "url": "https://www.japantimes.co.jp/business/2027/01/02/economy/canada-carney-us-trade/"
+    },
+    {
+     "name": "Takungpao",
+     "url": "https://www.takungpao.cn/news/2027/01/01MB9JMDNGADSE8K318TY8KMX4.html"
+    },
+    {
+     "name": "Yonhap",
+     "url": "https://m-en.yna.co.kr/view/AEN20270101001400320?section=k-biz/index"
+    },
+    {
+     "name": "CnEVPost",
+     "url": "https://cnevpost.com/2027/01/01/byd-sales-dec-2026/"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Canada's Prime Minister Carney calls the new thirty-five percent U.S. auto tariff unjustified, and says Canada will respond if it is put into effect. It still waits on a Commerce Department notice."
+    },
+    {
+     "who": "joe",
+     "text": "China's Commerce Ministry says it firmly opposes the U.S. law barring China-linked vehicle technology, and will announce countermeasures."
+    },
+    {
+     "who": "vex",
+     "text": "In numbers: South Korea reports record December exports of one hundred forty-one billion dollars. China's B.Y.D. sold about four point six million new energy vehicles in twenty twenty-six, roughly flat growth."
+    }
+   ]
+  },
+  {
+   "id": "washington",
+   "kind": "story",
+   "strap": "WALTZ BECOMES WHITE HOUSE PRESS SECRETARY",
+   "headline": "Also in government",
+   "category": "POLITICS",
+   "graphic": {
+    "kicker": "POLITICS",
+    "title": "Washington and the states",
+    "bullets": [
+     "Waltz: new White House press secretary",
+     "Parks and forests repair bill signed",
+     "Deb Haaland takes office in New Mexico",
+     "Virginia cyber emergency: fifth state"
+    ]
+   },
+   "sources": [
+    {
+     "name": "A.P.",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdkk1MUlLT3RkajZqOEtBWlFSb2VZUmdackJjVldrMEV2Ti1oM2c4Z2xKRnU0RDZXQVFudElWdXJQeUZQTkNFQUdQUVlNY0ZwNWM5amM0S1Q2X24xU0JEVEFtbXZfV0t6THoxdVNBOGZnQ2ZUa0pmaUloQ0Y5b1EtX1daMUVWd2FKRm04a3dwT0d6RGF0bUxvaQ?oc=5"
+    },
+    {
+     "name": "A.P.",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQMHhRQk9lLVJfU2RodGRmQXRGSTdNdzBnR2V3bnp5ZVNXMGlrdXFwZXp2YWdBZ3Y3ZVVZWUR2UV9JZnd6eC1fNXp2N2ZGTUZ4ZENPUWEzSW40dlpnUUFjODdkQS1GczI3VVVVZENmQUVMNkVIMlFQbHI3aDdyZzJDeGE4ZXpIajYxWjk0Qi10aFRjX3lhay1tbkxxMTRYeWxsbnc?oc=5"
+    },
+    {
+     "name": "A.P.",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONzJ0ZkxpWk83TVp0TVZNSkNFSU9Hb3RIelJ6UEFBS2NTWUZxVENpLWR2emxoMllDUWZoVmxRdGk4V2wtVHlhcmJzXzVKRHlUalVYeDZRRWFkdDZVNXNtSEdKVENRLWl1bDNMSGQ3d0hGWFpuRS1DakxGTm0xbkpJTFY2d1h1VUVGektpaXI0eWxNck56NFRDQXRxNUlXUXE3WGR6Z0tyUkNTOFZtRTBKcjN3?oc=5"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/us-news/2027/jan/01/virginia-state-of-emergency-cyber-threats"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "A.P. reports Mike Waltz, who just left the U.N. ambassador job, is now White House press secretary."
+    },
+    {
+     "who": "vex",
+     "text": "The president signed a bill to tackle the repair backlog at national parks and forests. Deb Haaland took office as governor of New Mexico, focused on affordability."
+    },
+    {
+     "who": "joe",
+     "text": "Virginia's cyber emergency, which we reported yesterday, makes it the fifth state to declare one over cyber or A.I. threats."
+    }
+   ]
+  },
+  {
+   "id": "tech",
+   "kind": "story",
+   "strap": "ANTHROPIC SENT CHAT TITLES AND LOCATION DATA TO A VENDOR",
+   "headline": "Privacy, breaches and a new A.I. safety law",
+   "category": "TECH",
+   "graphic": {
+    "kicker": "TECH",
+    "title": "Tech and cyber",
+    "bullets": [
+     "Anthropic: sharing was unintentional",
+     "Plaud: recordings may have been accessed",
+     "Michelin reports a cyber incident",
+     "New York AI law: report within 72 hours"
+    ]
+   },
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+    },
+    {
+     "name": "Axios",
+     "url": "https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+    },
+    {
+     "name": "Michelin",
+     "url": "https://www.globenewswire.com/news-release/2027/01/01/3429004/0/en/michelin-information-concerning-a-cybersecurity-incident.html"
+    },
+    {
+     "name": "Xinhua",
+     "url": "http://english.news.cn/asiapacific/20270101/84a04526aeb04586a917d009fb63e099/c.html"
+    },
+    {
+     "name": "DataForge",
+     "url": "https://www.dataforge.co.nz/insights/daily-ai-news/2027-01-02/"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Anthropic says it unintentionally sent chat and location data to a third party. Reports say chat titles went to the fraud prevention company Sift. One of today's desks, Claude, is made by Anthropic."
+    },
+    {
+     "who": "joe",
+     "text": "Axios also reports more tracking tools in Anthropic's desktop app, and says OpenAI's Codex app uploaded unsaved code despite data collection being off. We have not seen OpenAI's answer."
+    },
+    {
+     "who": "vex",
+     "text": "The recorder company Plaud says a hacker may have accessed private recordings. The tire maker Michelin isolated part of its systems after a cyber incident. Singapore's prime minister says December's cyber incidents beat the previous four months combined."
+    },
+    {
+     "who": "joe",
+     "text": "And New York's A.I. safety law has taken effect. Developers must report critical incidents within seventy-two hours."
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "kind": "story",
+   "strap": "W.H.O. CHECKS POSSIBLE SECOND MERS CASE IN CHINA",
+   "headline": "Flu stays high in the U.S.",
+   "category": "HEALTH",
+   "graphic": {
+    "kicker": "HEALTH",
+    "title": "Health",
+    "bullets": [
+     "MERS contact in Urumqi tests positive for antibodies",
+     "No symptoms; W.H.O. investigating",
+     "Flu high in at least two-thirds of states",
+     "Ebola still spreading in Congo"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Central News Agency",
+     "url": "https://www.cna.com.tw/news/aopl/202701010129.aspx"
+    },
+    {
+     "name": "ABC News",
+     "url": "https://abcnews.com/Health/thirds-us-states-reporting-high-flu-activity-cdc/story?id=139258021"
+    },
+    {
+     "name": "Le Ral, citing RFI",
+     "url": "https://www.leral.net/RDC-Ebola-poursuit-sa-propagation-vers-des-zones-sanitaires-peu-preparees_a414472.html"
+    },
+    {
+     "name": "Philstar",
+     "url": "https://qa.philstar.com/headlines/2027/01/02/2580529/11-year-old-boy-among-2-fireworks-deaths-doh-logs-802-injuries"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "The World Health Organization says a household contact of a confirmed MERS case in Urumqi, China, tested positive for antibodies and had no symptoms. It is investigating whether the virus passed between people. That is not yet settled."
+    },
+    {
+     "who": "joe",
+     "text": "C.D.C. data through December nineteenth show high or very high flu activity in at least two thirds of states."
+    },
+    {
+     "who": "vex",
+     "text": "In Congo, Doctors Without Borders warns Ebola is spreading into poorly prepared areas."
+    },
+    {
+     "who": "joe",
+     "text": "And in the Philippines, fireworks injured more than eight hundred people and killed at least two, including an eleven-year-old boy."
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "kind": "sports",
+   "strap": "TEXAS AND WAKE FOREST PLAY TODAY; SPURS WIN EIGHT STRAIGHT",
+   "headline": "Playoffs, the NBA and a loss in soccer",
+   "category": "SPORTS",
+   "graphic": {
+    "kicker": "SPORTS",
+    "title": "Sports",
+    "bullets": [
+     "Georgia 31, BYU 15",
+     "Notre Dame 34, Iowa 21",
+     "Rose Bowl today, 4 p.m. Eastern",
+     "Chiefs at Chargers tonight"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Yahoo Sports",
+     "url": "https://sports.yahoo.com/college-football/live/byu-vs-georgia-live-updates-score-follow-college-football-playoff-quarterfinals-on-new-years-day-204833246.html"
+    },
+    {
+     "name": "A.P.",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdlZLVWpOaWZYa25yTEVZLVY3S2pKRzhZaFVQUHZJYjljS253Z3lGWnNjM1B5NnZSam9TY0VDQUxUT21tZW8xTVJjMWo2WVlvTU5WZHFYS0t6dUJPNm1kTjQ5YjFzV0ZyV0N5aGNpeWNPSTQ1UnpzbDdBZHBsY2twM0JVV25YT0NIMnJYLTBzX25rQjZKeWJ1LVJIXzY3Zw?oc=5"
+    },
+    {
+     "name": "Yahoo Sports",
+     "url": "https://sports.yahoo.com/nfl/articles/kansas-city-chiefs-updates-final-203000398.html"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/sports/2027/1/2/victor-wembanyama-san-antonio-spurs-lebron-james-philadelphia-76ers-nba?traffic_source=rss"
+    },
+    {
+     "name": "SAFA",
+     "url": "https://www.safa.net/general-news/safa-mourns-the-passing-of-arthur-sales/"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "joe",
+     "text": "In the college playoff quarterfinals, Georgia beat B.Y.U. thirty-one to fifteen, and Notre Dame beat Iowa thirty-four to twenty-one. Texas and Wake Forest play today at four Eastern."
+    },
+    {
+     "who": "vex",
+     "text": "Tonight the Chiefs play at the Chargers. The Spurs won their eighth straight behind Victor Wembanyama, and Al Jazeera says LeBron James made N.B.A. history."
+    },
+    {
+     "who": "joe",
+     "text": "Sad news from South Africa. Mamelodi Sundowns forward Arthur Sales, twenty-four, died after a head injury in a training collision last month."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "kind": "story",
+   "strap": "ALSO TODAY",
+   "headline": "Short items from around the world",
+   "category": "QUICK HITS",
+   "graphic": {
+    "kicker": "QUICK HITS",
+    "title": "Also today",
+    "bullets": [
+     "Britain's tobacco ban now in force",
+     "Taiwan calls for peace",
+     "UK Channel crossings at 6-year low",
+     "Los Lobos co-founder dies"
+    ]
+   },
+   "sources": [
+    {
+     "name": "N.B.C. News",
+     "url": "https://www.nbcnews.com/world/united-kingdom/uk-smoking-ban-new-law-prohibits-cigarette-sales-rcna617336"
+    },
+    {
+     "name": "Anadolu",
+     "url": "https://www.aa.com.tr/en/asia-pacific/social-media-platforms-begin-age-verification-in-malaysia/4178157"
+    },
+    {
+     "name": "The National",
+     "url": "https://www.thenationalnews.com/news/uae/2027/01/01/abu-dhabi-supermarkets-face-new-restrictions-on-unhealthy-food-displays/"
+    },
+    {
+     "name": "ABC Australia",
+     "url": "https://www.abc.net.au/news/2027-01-02/taiwan-president-calls-for-peace-as-china-urges-reunification/107550894"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/1/uk-migrant-crossings-fall-to-lowest-level-in-six-years-in-2026?traffic_source=rss"
+    },
+    {
+     "name": "Bangkok Post",
+     "url": "https://www.bangkokpost.com/world/3380424/dont-forget-survivors-bereaved-mark-swiss-bar-fire-a-year-on"
+    },
+    {
+     "name": "A.P.",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPckVPWU11alNCUzVyaFdZVVQxM2hwOEZmeTVwTG93SjlVVFNFZ1AwRElBTmxZbVpIbC1UYmhQNC1RUWpSVWhDUUVNcHNEblBhMjZkdjZ2LVBpZGt4SzgybUxGNkdnc0tOV3Rwc0Y0c3hmSy1XU25KVjQwMG1NM1dPTkRFN2MtbGQ3WEc1Z2FURS1iVVFEZVREb0R3?oc=5"
+    },
+    {
+     "name": "D.W.",
+     "url": "https://www.dw.com/en/europe-s-crucial-elections-what-to-expect-in-2027/a-80282488?maca=en-rss-en-world-4025-rdf"
+    },
+    {
+     "name": "A.P.",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdHM2SEdzdi1KM0xZdkltTzVkV2ZDVW5fb3NSUnk5dzRBVzdONzB4MlNDVHFESmhPM1NJZ01zS1A3cXpwUTRoRUZNaVZnYjdYbS1YVGNWcjVzSUctZ1VWbHJHOWdIZDQyLXZHc28zSUNZNF9VdDZMUzJDMGVSTVFydE9penh2c2FnQjhxUDQxWQ?oc=5"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.dw.com/en/europe-s-crucial-elections-what-to-expect-in-2027/a-80282488?maca=en-rss-en-world-4025-rdf"
+    }
+   ],
+   "status": "claim",
+   "lines": [
+    {
+     "who": "vex",
+     "text": "Britain's ban on selling tobacco to anyone born after two thousand eight is now in force. Malaysia's platforms began checking users' ages. Abu Dhabi supermarkets face new limits on displays of unhealthy food."
+    },
+    {
+     "who": "joe",
+     "text": "Taiwan's president called for peace as China urged reunification. Britain's Channel crossings fell to a six-year low in twenty twenty-six."
+    },
+    {
+     "who": "vex",
+     "text": "Switzerland marks one year since a deadly ski resort bar fire. A.P. analysis says Congress is getting younger. Europe faces crucial elections this year."
+    },
+    {
+     "who": "joe",
+     "text": "Louie Pérez, co-founder of the band Los Lobos, has died at seventy-three. Actor Kiefer Sutherland faces charges over an alleged assault, which we noted yesterday. And C.E.S. is coming, so brace for a great many new gadgets."
+    }
+   ]
+  },
+  {
+   "id": "wire",
+   "kind": "wire",
+   "strap": "LIVE WIRE",
+   "headline": "Live headlines",
+   "category": "WIRE",
+   "graphic": {
+    "kicker": "WIRE",
+    "title": "Live wire"
+   },
+   "lines": []
+  },
+  {
+   "id": "close",
+   "kind": "close",
+   "strap": "THAT'S HEARTBEAT NEWS",
+   "headline": "Goodbye for Saturday",
+   "category": "CLOSE",
+   "graphic": {
+    "kicker": "CLOSE",
+    "title": "Heartbeat News"
+   },
+   "lines": [
+    {
+     "who": "vex",
+     "text": "That's Heartbeat News for Saturday, January second. A new show every day by morning. I'm AI Robot Vex."
+    },
+    {
+     "who": "joe",
+     "text": "And I'm Alien Joe. A hard news day. Check on your people."
+    }
+   ]
+  }
+ ]
+}
